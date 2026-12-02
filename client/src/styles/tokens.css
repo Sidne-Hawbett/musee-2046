@@ -26,7 +26,7 @@
   --erreur: #a1231c;
 
   /* Typographie : une seule grotesque ; la serif ne sert qu'aux citations du Voyageur */
-  --sans: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --sans: 'Archivo Variable', Archivo, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --citation: 'Source Serif 4 Variable', 'Source Serif 4', Georgia, 'Times New Roman', serif;
   --interligne: 1.6;
   --espacement-lettres: normal;

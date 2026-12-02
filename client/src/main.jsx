@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { createBrowserRouter } from 'react-router-dom';
 import { RouterProvider } from 'react-router-dom';
 import '@fontsource-variable/source-serif-4/opsz.css';
-import '@fontsource-variable/inter/index.css';
+import '@fontsource-variable/archivo/index.css';
 import '@fontsource/atkinson-hyperlegible/400.css';
 import '@fontsource/atkinson-hyperlegible/700.css';
 import './styles/tokens.css';

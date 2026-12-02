@@ -118,7 +118,7 @@ retire les photos de décor.
 
 Inspirée du Centre Pompidou : fond blanc, encre presque noire, un seul accent (bleu, ou la
 couleur de l'époque), angles droits, un seul bouton plein par écran. Les photos portent la
-couleur. Police Inter (l'UniversNext du Centre Pompidou est sous licence), serif réservé aux
+couleur. Police Archivo, libre (l'UniversNext du Centre Pompidou est sous licence), serif réservé aux
 citations du Voyageur.
 
 ## Choix techniques
