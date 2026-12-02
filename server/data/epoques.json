@@ -1,10 +1,57 @@
 [
   {
+    "id": "origines",
+    "nom": "Les origines",
+    "debut": 1796,
+    "fin": 2005,
+    "comprimee": true,
+    "theme": {
+      "mode": "clair",
+      "fond": "#f2ece0",
+      "fond-2": "#fbf7ee",
+      "texte": "#2a2118",
+      "texte-doux": "#5b4d3c",
+      "accent": "#7a4a1e",
+      "accent-texte": "#ffffff",
+      "ligne": "#c9b99d",
+      "nuit": "#1f1710",
+      "nuit-accent": "#e6c692",
+      "texture": "grain"
+    },
+    "accroche": "Avant 2006, les grands premiers pas qui ont tout préparé.",
+    "intro": "Un vaccin, six points en relief, un avion de douze secondes, une sphère qui bipe, une trace sur la Lune, des pages reliées entre elles : voici quelques racines des réussites que montre le musée.",
+    "chiffres": [
+      {
+        "valeur": "12 s",
+        "legende": "durée du premier vol motorisé des frères Wright, en 1903",
+        "source": { "titre": "Wright Flyer — Wikipedia (en anglais)", "url": "https://en.wikipedia.org/wiki/Wright_Flyer" }
+      },
+      {
+        "valeur": "83,6 kg",
+        "legende": "poids de Spoutnik 1, premier satellite, en 1957",
+        "source": { "titre": "Spoutnik 1 — Wikipédia", "url": "https://fr.wikipedia.org/wiki/Spoutnik_1" }
+      },
+      {
+        "valeur": "6",
+        "legende": "points au maximum pour chaque signe braille",
+        "source": { "titre": "Louis Braille — Wikipédia", "url": "https://fr.wikipedia.org/wiki/Louis_Braille" }
+      }
+    ],
+    "narration": "Je n'étais pas né. Je tiens ces souvenirs d'autres mémoires, un peu jaunies, que l'on m'a confiées.",
+    "image": {
+      "fichier": "origines.jpg",
+      "alt": "Photochrome ancien : Paris vers 1890-1900, les ponts sur la Seine et la tour Eiffel au loin sous un grand ciel pâle.",
+      "credit": "Auteur inconnu",
+      "licence": "Domaine public",
+      "source": "https://commons.wikimedia.org/wiki/File:Panorama_of_the_seven_bridges,_Paris,_France,_ca._1890-1900.jpg"
+    }
+  },
+  {
     "id": "2006-2015",
     "nom": "L'ère du smartphone",
     "debut": 2006,
     "fin": 2015,
-    "accroche": "Le monde tient dans la poche, et tout brille.",
+    "accroche": "Le monde tient dans la poche, et la science regarde loin.",
     "theme": {
       "mode": "clair",
       "fond": "#e9eff6",
@@ -24,14 +71,33 @@
       "credit": "PattayaPatrol",
       "licence": "CC BY-SA 4.0",
       "source": "https://commons.wikimedia.org/wiki/File:DSC_6211_Crowd_member_holding_up_a_phone_to_capture_a_nighttime_waterfront_light_display_with_colorful_bokeh_lights_reflecting_on_the_water.jpg"
-    }
+    },
+    "intro": "Le téléphone devient une fenêtre sur tout. Pendant ce temps, on se pose sur une comète, on observe le boson de Higgs, et près de 200 pays signent à Paris un accord pour le climat.",
+    "chiffres": [
+      {
+        "valeur": "155",
+        "legende": "personnes sauvées lors de l'amerrissage sur l'Hudson, en 2009",
+        "source": { "titre": "Vol US Airways 1549 — Wikipédia", "url": "https://fr.wikipedia.org/wiki/Vol_US_Airways_1549" }
+      },
+      {
+        "valeur": "2 500+",
+        "legende": "exoplanètes confirmées grâce à Kepler fin 2017, mission lancée en 2009",
+        "source": { "titre": "Kepler — Wikipédia", "url": "https://fr.wikipedia.org/wiki/Kepler_(t%C3%A9lescope_spatial)" }
+      },
+      {
+        "valeur": "20 m",
+        "legende": "diamètre de la voile solaire d'IKAROS, en 2010",
+        "source": { "titre": "IKAROS — Wikipédia", "url": "https://fr.wikipedia.org/wiki/IKAROS" }
+      }
+    ],
+    "narration": "Tout le monde photographiait tout. Moi, j'ai gardé les images floues : on y entend encore les rires."
   },
   {
     "id": "2016-2026",
     "nom": "Aujourd'hui",
     "debut": 2016,
     "fin": 2026,
-    "accroche": "Le musée tel qu'on le connaît.",
+    "accroche": "Des machines apprennent, des soins se personnalisent, on repart vers la Lune.",
     "theme": {
       "mode": "clair",
       "fond": "#f5f0e6",
@@ -51,14 +117,33 @@
       "credit": "NASA",
       "licence": "Domaine public",
       "source": "https://commons.wikimedia.org/wiki/File:ISS-65_Italy_and_Sicily_at_night.jpg"
-    }
+    },
+    "intro": "L'intelligence artificielle surprend, des vaccins arrivent en un temps record, un hélicoptère vole sur Mars, un traitement est écrit pour un seul bébé. Et quatre astronautes contournent de nouveau la Lune.",
+    "chiffres": [
+      {
+        "valeur": "43 041 km",
+        "legende": "parcourus par Solar Impulse 2 sans carburant",
+        "source": { "titre": "Solar Impulse — Wikipédia", "url": "https://fr.wikipedia.org/wiki/Solar_Impulse" }
+      },
+      {
+        "valeur": "57,1 km",
+        "legende": "longueur du tunnel de base du Saint-Gothard, ouvert en 2016",
+        "source": { "titre": "Tunnel de base du Saint-Gothard — Wikipédia", "url": "https://fr.wikipedia.org/wiki/Tunnel_de_base_du_Saint-Gothard" }
+      },
+      {
+        "valeur": "406 771 km",
+        "legende": "distance record à la Terre atteinte par Artemis II, en 2026",
+        "source": { "titre": "Artemis II — Wikipedia (en anglais)", "url": "https://en.wikipedia.org/wiki/Artemis_II" }
+      }
+    ],
+    "narration": "On parlait à des machines, on s'applaudissait aux fenêtres, on levait les yeux vers la Lune."
   },
   {
     "id": "2027-2036",
     "nom": "La transition",
     "debut": 2027,
     "fin": 2036,
-    "accroche": "Un futur clair et sobre, qui apprend à réparer.",
+    "accroche": "La transition : réparer, stocker, soigner, et apprendre la patience.",
     "theme": {
       "mode": "clair",
       "fond": "#ecf6f1",
@@ -78,14 +163,33 @@
       "credit": "Kim Hansen, retouches de Richard Bartz et Kim Hansen",
       "licence": "CC BY-SA 3.0",
       "source": "https://commons.wikimedia.org/wiki/File:Middelgrunden_wind_farm_2009-07-01_edit_filtered.jpg"
-    }
+    },
+    "intro": "Les inventions deviennent des habitudes : on répare plus, le soleil entre dans les murs, des voiles reviennent sur les cargos, une sonde tourne autour d'une lune de Jupiter. Rien n'est magique, beaucoup avance.",
+    "chiffres": [
+      {
+        "valeur": "1",
+        "legende": "nuit mondiale passée à regarder Apophis, dans notre récit de 2029",
+        "mention": "imaginé"
+      },
+      {
+        "valeur": "1 sur 3",
+        "legende": "objets réparés au lieu d'être remplacés, dans notre récit de 2035",
+        "mention": "imaginé"
+      },
+      {
+        "valeur": "12",
+        "legende": "ateliers de réparation à moins d'un kilomètre, dans la rue du Voyageur",
+        "mention": "imaginé"
+      }
+    ],
+    "narration": "J'ai appris à recoudre, à brancher, à attendre. Le futur ressemblait à un atelier ouvert tard."
   },
   {
     "id": "2037-2046",
     "nom": "L'horizon",
     "debut": 2037,
     "fin": 2046,
-    "accroche": "La nuit est calme, quelques lumières montrent la suite.",
+    "accroche": "L'horizon : des projets patients portent enfin leurs fruits.",
     "theme": {
       "mode": "clair",
       "fond": "#070c13",
@@ -105,14 +209,33 @@
       "credit": "NASA",
       "licence": "Domaine public",
       "source": "https://commons.wikimedia.org/wiki/File:ISS-59_Waxing_Crescent_Moon_just_above_Earth%27s_limb_(1).jpg"
-    }
+    },
+    "intro": "Trois satellites écoutent l'Univers, l'eau sort de l'air sec et de la glace lunaire, on devine un peu le langage des cachalots. En 2046, des rues retrouvent leurs étoiles.",
+    "chiffres": [
+      {
+        "valeur": "3",
+        "legende": "satellites qui écoutent l'Univers en 2042",
+        "mention": "imaginé"
+      },
+      {
+        "valeur": "1",
+        "legende": "premier verre d'eau lunaire, bu en 2045",
+        "mention": "imaginé"
+      },
+      {
+        "valeur": "2046",
+        "legende": "année où le Musée confie ses souvenirs à la glace",
+        "mention": "imaginé"
+      }
+    ],
+    "narration": "Je me souviens surtout d'un silence : celui d'une rue éteinte, et de tout le monde dehors."
   },
   {
     "id": "hors-du-temps",
     "nom": "Hors du temps",
     "debut": null,
     "fin": null,
-    "accroche": "Les rêves qui n'ont pas de date, projetés dans le noir.",
+    "accroche": "Les rêves sans date, que la science regarde en souriant.",
     "theme": {
       "mode": "clair",
       "fond": "#0b090b",
@@ -132,6 +255,25 @@
       "credit": "NASA, ESA, CSA, STScI",
       "licence": "Domaine public",
       "source": "https://commons.wikimedia.org/wiki/File:NASA%E2%80%99s_Webb_Reveals_Cosmic_Cliffs,_Glittering_Landscape_of_Star_Birth.jpg"
-    }
+    },
+    "intro": "Téléportation, dinosaures ressuscités, machine consciente : ces idées n'ont pas de date. Elles nous aident à distinguer ce qui se prépare, ce qui reste ouvert et ce qui appartient à l'imagination.",
+    "chiffres": [
+      {
+        "valeur": "0",
+        "legende": "personne téléportée, même dans nos souvenirs",
+        "mention": "imaginé"
+      },
+      {
+        "valeur": "1",
+        "legende": "dinosaure qui revient toujours : celui de nos rêves",
+        "mention": "imaginé"
+      },
+      {
+        "valeur": "∞",
+        "legende": "questions posées à une machine qui dit « je »",
+        "mention": "imaginé"
+      }
+    ],
+    "narration": "Ici, je ne me souviens de rien : je rêve. Entrez sans montre, personne ne vous demandera l'année."
   }
 ]

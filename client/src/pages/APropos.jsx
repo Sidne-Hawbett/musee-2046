@@ -51,9 +51,9 @@ export default function APropos() {
           restaure et fait monter la jauge de mémoire jusqu'à 100 %.
         </p>
         <p>
-          La ligne en bas d'écran règle l'époque du musée, de 2006 à 2046 : elle change la photo
+          La ligne en bas d'écran règle l'époque du musée, des origines à 2046 : elle change la photo
           d'accueil et l'accent, emmène la visite à la première œuvre de l'époque et préremplit la
-          recherche.
+          recherche. Arrêtée sur une année, elle en donne le titre et mène à ses œuvres.
         </p>
       </section>
 
@@ -87,6 +87,8 @@ export default function APropos() {
       <section aria-labelledby="sources">
         <h2 id="sources">Sources des œuvres</h2>
         <p>Chaque œuvre réelle et chaque « origine en 2026 » s'appuie sur au moins une source.</p>
+        <details>
+          <summary>Les sources des {oeuvres.length} œuvres</summary>
         {etat !== 'pret' ? (
           <p role="status">Chargement…</p>
         ) : (
@@ -110,6 +112,7 @@ export default function APropos() {
             ))}
           </ul>
         )}
+        </details>
       </section>
 
       <section aria-labelledby="technique">

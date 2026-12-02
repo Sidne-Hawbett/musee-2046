@@ -4,6 +4,9 @@ import { useMemoire } from '../../stores/memoire.js';
 import { effacementActif, parallaxeActive, useReglages } from '../../stores/reglages.js';
 import { BaieEntree, BaieOeuvre, Decor } from './Baie.jsx';
 
+// Dans les grandes salles, seules les œuvres proches de la caméra reçoivent leur image.
+const VOISINES = 3;
+
 // La scène : un long mur que la caméra longe. Tout est en CSS et SVG.
 export default function Scene({
   salle, oeuvres, index, zoom, restauree,
@@ -94,6 +97,7 @@ export default function Scene({
                 couleur={salle.couleur}
                 position={position}
                 active={active}
+                proche={Math.abs(position - index) <= VOISINES}
                 effacee={!visitee && effacement}
                 restauration={active && restauree === o.id && effacement}
                 interactive={interactive(position)}

@@ -68,6 +68,11 @@ html { scroll-padding-bottom: calc(var(--cadran-h, 0px) + 0.5rem); }
 }
 .cadran[hidden] { display: none; }
 
+.cadran-annee { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 1.5rem; }
+.cadran-annee p { max-width: none; margin: 0; font-size: var(--t-petit); }
+.cadran-annee span { color: var(--texte-doux); }
+.cadran-annee-liens { display: flex; gap: 1.25rem; }
+.cadran-annee-liens a { display: inline-block; min-height: 24px; }
 .cadran-bande { position: relative; height: 46px; isolation: isolate; touch-action: none; }
 .cadran-echelle { position: absolute; inset: 0 13px; pointer-events: none; }
 .cadran-plage { position: absolute; top: 0; height: 17px; overflow: hidden; }

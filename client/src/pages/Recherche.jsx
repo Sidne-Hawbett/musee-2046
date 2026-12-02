@@ -78,7 +78,7 @@ export default function Recherche() {
           <select id="periode" value={periode} onChange={(e) => setPeriode(e.target.value)}>
             <option value="">Toutes les périodes</option>
             <optgroup label="Par nature">
-              <option value="reel">Réel (2006–2026)</option>
+              <option value="reel">Réel (jusqu'en 2026)</option>
               <option value="futur">Futur plausible (2026–2046)</option>
               <option value="jamais">Jamais réalisé</option>
             </optgroup>

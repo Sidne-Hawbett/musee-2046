@@ -19,7 +19,7 @@ function Temps() {
     <section className="section" aria-labelledby="titre-temps">
       <h2 id="titre-temps" className="annees-affiche">2006 → 2046</h2>
       <span className="apercu-frise" aria-hidden="true">
-        {oeuvres.filter((o) => o.annee).map((o) => (
+        {oeuvres.filter((o) => o.annee >= 2006).map((o) => (
           <span key={o.id} style={{ left: `${((o.annee - 2006) / 40) * 100}%` }} />
         ))}
       </span>

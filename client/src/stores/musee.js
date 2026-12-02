@@ -9,18 +9,25 @@ const json = (url) =>
     return r.json();
   });
 
+// Une époque « comprimée » (les origines) ne s'arrête qu'aux années qui ont une œuvre.
+const avecArrets = (epoques, oeuvres) => epoques.map((e) => (e.comprimee
+  ? { ...e, arrets: [...new Set(oeuvres.map((o) => o.annee).filter((a) => a >= e.debut && a <= e.fin))] }
+  : e));
+
 export const useMusee = create((set) => ({
   oeuvres: [],
   salles: [],
   recit: { intro: [], fin: '' },
   epoques: [],
+  annees: [],
   etat: 'vide', // vide | chargement | pret | erreur
 
   charger() {
     if (promesse) return promesse;
     set({ etat: 'chargement' });
-    promesse = Promise.all([json('/api/oeuvres'), json('/api/salles'), json('/api/recit'), json('/api/epoques')])
-      .then(([oeuvres, salles, recit, epoques]) => set({ oeuvres, salles, recit, epoques, etat: 'pret' }))
+    promesse = Promise.all(['oeuvres', 'salles', 'recit', 'epoques', 'annees'].map((r) => json(`/api/${r}`)))
+      .then(([oeuvres, salles, recit, epoques, annees]) =>
+        set({ oeuvres, salles, recit, epoques: avecArrets(epoques, oeuvres), annees, etat: 'pret' }))
       .catch(() => {
         promesse = null;
         set({ etat: 'erreur' });

@@ -199,6 +199,24 @@ export default function VisiteImmersive({
               ))}
             </ul>
           </nav>
+          <div className="champ hud-aller">
+            <label htmlFor="aller-oeuvre">Aller à une œuvre de la salle</label>
+            <select
+              id="aller-oeuvre"
+              value={index}
+              onChange={(e) => {
+                const i = Number(e.target.value);
+                if (!i || !interactive(i)) return;
+                setMenu(false);
+                onChoisir(i);
+              }}
+            >
+              <option value={0}>Entrée de la salle</option>
+              {oeuvres.map((o, i) => (
+                <option key={o.id} value={i + 1} disabled={!interactive(i + 1)}>{anneeTexte(o)} · {o.titre}</option>
+              ))}
+            </select>
+          </div>
           <Link to={`/salles/${salle.id}`} className="lien-fleche">
             Version texte de la salle <Icone nom="fleche" taille={18} />
           </Link>

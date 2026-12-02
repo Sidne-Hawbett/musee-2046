@@ -1,42 +1,498 @@
 {
-  "epoques/2006-2015.jpg": "74ada40480f33d15e0238c2fb198492c1eeb32d6e6aaaabbb2bb60a22466b397",
-  "epoques/2016-2026.jpg": "a909a46e113387437b96252c62fe9f5604a8aaa4d99ba292bd135621b4abefbb",
-  "epoques/2027-2036.jpg": "17f6d38ffb95dba190d1f34e0c8493483ccf21147775bbe5a98bdbcf22c4edb5",
-  "epoques/2037-2046.jpg": "37a06346c82cd775d2392ab7cab52ce82b28bf4fad6309b56e0c7f0170928c74",
-  "epoques/hors-du-temps.jpg": "80af5e247e42d2199a2c690f88e7dad2007648ef0e52a8ec2775f89e4079a35c",
-  "oeuvres/accord-de-paris.jpg": "25fb53fc2b46908462160e7a744c02cf25c31433ec05b5b2fe28d698ec56c81b",
-  "oeuvres/alphafold.jpg": "42cf494a862db3dd37ac3026a7fdb866b926c9206916c311044723c70341bd5f",
-  "oeuvres/base-lunaire.jpg": "8afe7aced13471b37ec39b2b6ac4e51d232a78eacd68b52d8d6f1f7fef04d6fc",
-  "oeuvres/beton-capteur-co2.jpg": "a8509ebc0afe4dd371fbb82a0bd2652a104d741eb945d6e5141d2057e1ed4f16",
-  "oeuvres/cancer-prise-de-sang.jpg": "7426e7f1199e218cc256c8a711a69b05f941bd898ba749c3603a47f696777479",
-  "oeuvres/centrale-fusion.jpg": "3440578a1ca7a2f53a6dcbb03d8a31624933c0aac9b24ae1f9fcca06ce45a4d2",
-  "oeuvres/chaussettes-appairees.jpg": "c1131445ab499ee569c2ee31c78a7f1003c4f589ebeb122786dbc12c5685cf8f",
-  "oeuvres/crispr-cas9.jpg": "d65485e29095410d4fd3a36a3493aa02e05ed1979a956791b43eba3c33712ed8",
-  "oeuvres/datacenters-chauffage.jpg": "c7d0990a7fdfe7f2f2f1d183920920efff592e8098be840e61ba5dc9bcb4109b",
-  "oeuvres/droit-a-la-reparation.jpg": "1015a147240d97acc277856ebcd1f2b32386dc50b85911d6958aeb645d14972c",
-  "oeuvres/fermes-verticales.jpg": "2c28e75b7cc237b57a60947046948f50cb26f5e2a7e1e30e316bf734a8456d99",
-  "oeuvres/ignition-fusion-nif.jpg": "fb2d203ec886c7c4441fcdc4adb6a841fa015d44caaee53b85bcda1d6e4869c9",
-  "oeuvres/image-trou-noir.jpg": "1dbc18e1a42ce8140e29d6ca38a56a671b2d226e04a3f87f8cac405b2bcac9ac",
-  "oeuvres/ingenuity-mars.jpg": "7d8122f353efefdf6e96aa92c8a12d78463aa4740d26fdbc16d47846a918c63a",
-  "oeuvres/nettoyage-debris.jpg": "4267f7c69ab68e9264241496d3d5090b648baa897ca7ee9239bb15e74fbb3727",
-  "oeuvres/nobel-microcredit.jpg": "815a083bb562dfeb77647cb640eba9b5345339d476359f945913460067dfba23",
-  "oeuvres/parapluie-anti-vent.jpg": "870a94833d818f1a985033575c19e1a56bed0be90f3233dd4761686f66e4acb8",
-  "oeuvres/pont-digital.jpg": "5e93eccc6f4215ce671ba5dc04a38e5999eba310e222ded81e715dbab1d67709",
-  "oeuvres/robot-conscient.jpg": "61992269ca3f123292240b557e03bc6df2c524290e377e42516541d954840d37",
-  "oeuvres/smartphone.jpg": "860e3889001343a7069d7df58963f77210fe823f8efa988f6903011bfe6d522c",
-  "oeuvres/teleportation.jpg": "566025286243272fda177460e339ddb4a3d72d5d549aeea0e9d1c83e67b20805",
-  "oeuvres/telescope-james-webb.jpg": "d2ed3ac3f85911b7711b77d23f88988418d791d15f76922346314c12815f8eae",
-  "oeuvres/traduction-langue-des-signes.jpg": "3a26d2b2bc77c9a0f9b34d22856de7b989205e3cbe2ac562e9ecd89bb2afa48b",
-  "oeuvres/vaccin-grippe-universel.jpg": "21916bf173fd225f7e90f708d5bfcdc5ba9b9bc0cd8e55d76f23c8ae75b54a1e",
-  "oeuvres/vaccin-paludisme.jpg": "d5fd428a72fca90e34012a1bceeff5225f0148d0b051d6b55c6bbd234e14f3eb",
-  "oeuvres/vaccins-arn.jpg": "b76e2445d868d5795486294113ca2783a0a20c7e77c8a121819ff4b19d616b75",
-  "oeuvres/visiophone.jpg": "33e4b4b2720854f81d03dd1134b8fe8a0ddffa5cecf2a9bd1a0bcbc1643c4323",
-  "oeuvres/voiture-volante.jpg": "43a6fdf15f031bc231595fdd488ff820703d49794d4fac59c17d81bef9596e3d",
-  "salles/climat.jpg": "7154a75d3ccb17c9b9f6fea8ec956f37236cc9d92a658a703cd2b2ac8ec21e73",
-  "salles/espace.jpg": "f8a94c9d700b34ead0c68c3753b47143aa311a943a2d016031a739f6af6aefab",
-  "salles/insolite.jpg": "951298eb0b5962716f9b706d4fc64c8567dd9862e02dc7a2554fdb3aad80ddd3",
-  "salles/numerique.jpg": "cc227d2f99e457cfbb85a696e6160a5aadbbaff0e1a78fbf907522451fcbf3d4",
-  "salles/sante.jpg": "7ceb8a8a9115a12af0fd191f9a4fe78633a9b6517517285d0ec5916ec659fb06",
-  "salles/science-fiction.jpg": "92e406557cfe138229643fc0a6636f644b84a2e3d97ff3208248a98f1bddd1c4",
-  "salles/societe.jpg": "d9627e0710c3d64c597070f05a461e7a82d00858ce35db10fcb621c4b10dad4e"
+  "epoques/2006-2015.jpg": {
+    "origine": "74ada40480f33d15e0238c2fb198492c1eeb32d6e6aaaabbb2bb60a22466b397",
+    "copie": "74ada40480f33d15e0238c2fb198492c1eeb32d6e6aaaabbb2bb60a22466b397"
+  },
+  "epoques/2016-2026.jpg": {
+    "origine": "a909a46e113387437b96252c62fe9f5604a8aaa4d99ba292bd135621b4abefbb",
+    "copie": "3ecfe2e08ea3c6a8e3359d92454721d49c417b5a0ca0ac06ed2a03cc10509104"
+  },
+  "epoques/2027-2036.jpg": {
+    "origine": "17f6d38ffb95dba190d1f34e0c8493483ccf21147775bbe5a98bdbcf22c4edb5",
+    "copie": "17f6d38ffb95dba190d1f34e0c8493483ccf21147775bbe5a98bdbcf22c4edb5"
+  },
+  "epoques/2037-2046.jpg": {
+    "origine": "37a06346c82cd775d2392ab7cab52ce82b28bf4fad6309b56e0c7f0170928c74",
+    "copie": "37a06346c82cd775d2392ab7cab52ce82b28bf4fad6309b56e0c7f0170928c74"
+  },
+  "epoques/hors-du-temps.jpg": {
+    "origine": "80af5e247e42d2199a2c690f88e7dad2007648ef0e52a8ec2775f89e4079a35c",
+    "copie": "7299bb29bad75ec1a903036a7a923ede402f7e31854f58ae2179504f8de5df32"
+  },
+  "epoques/origines.jpg": {
+    "origine": "01e00414e5048b07015f7b9f73194b5e50a86987177a17cd0086fccbecb2dd5a",
+    "copie": "8bae4c5842467dc5415bb43a2e2299a3e948843068f99a2089a84de8dba4af5d"
+  },
+  "oeuvres/accord-de-paris.jpg": {
+    "origine": "25fb53fc2b46908462160e7a744c02cf25c31433ec05b5b2fe28d698ec56c81b",
+    "copie": "25fb53fc2b46908462160e7a744c02cf25c31433ec05b5b2fe28d698ec56c81b"
+  },
+  "oeuvres/air-transforme-en-pierre.jpg": {
+    "origine": "5a9fb911ee1ca6021880c7c9997375ce41d83ab8c0a9829997a079e32b440d5c",
+    "copie": "5a9fb911ee1ca6021880c7c9997375ce41d83ab8c0a9829997a079e32b440d5c"
+  },
+  "oeuvres/alphafold.jpg": {
+    "origine": "42cf494a862db3dd37ac3026a7fdb866b926c9206916c311044723c70341bd5f",
+    "copie": "42cf494a862db3dd37ac3026a7fdb866b926c9206916c311044723c70341bd5f"
+  },
+  "oeuvres/alphago.jpg": {
+    "origine": "a99cdf57c65f0632745c68fc8da69dfaeca979188e929a3bd3b66f7532f78276",
+    "copie": "a99cdf57c65f0632745c68fc8da69dfaeca979188e929a3bd3b66f7532f78276"
+  },
+  "oeuvres/amerrissage-hudson.jpg": {
+    "origine": "255c3115fd2e75850646f261177faf7d411ecf0a9f3c1d2fb2327d4d37357408",
+    "copie": "255c3115fd2e75850646f261177faf7d411ecf0a9f3c1d2fb2327d4d37357408"
+  },
+  "oeuvres/apophis-2029.jpg": {
+    "origine": "7ed24d81ba7135fced56d7420e6e8f8a35bef5853ccb2aba20b1a1066a4a2403",
+    "copie": "7ed24d81ba7135fced56d7420e6e8f8a35bef5853ccb2aba20b1a1066a4a2403"
+  },
+  "oeuvres/artemis-2.jpg": {
+    "origine": "2f497aebaaeed9ce6d30f776afb1718732a499c9cf74233664c7bc33b06f6b51",
+    "copie": "2f497aebaaeed9ce6d30f776afb1718732a499c9cf74233664c7bc33b06f6b51"
+  },
+  "oeuvres/avion-solaire.jpg": {
+    "origine": "2a574620985016e2145c674587bb3f122f63ec0cbf067c086e42b8ed56d9deab",
+    "copie": "2a574620985016e2145c674587bb3f122f63ec0cbf067c086e42b8ed56d9deab"
+  },
+  "oeuvres/base-lunaire.jpg": {
+    "origine": "8afe7aced13471b37ec39b2b6ac4e51d232a78eacd68b52d8d6f1f7fef04d6fc",
+    "copie": "8afe7aced13471b37ec39b2b6ac4e51d232a78eacd68b52d8d6f1f7fef04d6fc"
+  },
+  "oeuvres/batterie-de-sable.jpg": {
+    "origine": "86e4fcb95baa1b7d2a5518011c94d9e1cca721b3e3e7a4b8c6cae78c317c166a",
+    "copie": "86e4fcb95baa1b7d2a5518011c94d9e1cca721b3e3e7a4b8c6cae78c317c166a"
+  },
+  "oeuvres/batteries-au-sel.jpg": {
+    "origine": "17fc7cd027318db883a28962d392219d0e4943f40389cc1e548bdd4e8561f29e",
+    "copie": "17fc7cd027318db883a28962d392219d0e4943f40389cc1e548bdd4e8561f29e"
+  },
+  "oeuvres/beton-capteur-co2.jpg": {
+    "origine": "a8509ebc0afe4dd371fbb82a0bd2652a104d741eb945d6e5141d2057e1ed4f16",
+    "copie": "a8509ebc0afe4dd371fbb82a0bd2652a104d741eb945d6e5141d2057e1ed4f16"
+  },
+  "oeuvres/boson-de-higgs.jpg": {
+    "origine": "20ce2bc18f3efac993bf6ad6727624f053c6f9b582810c7e4b3f8680d32c2540",
+    "copie": "20ce2bc18f3efac993bf6ad6727624f053c6f9b582810c7e4b3f8680d32c2540"
+  },
+  "oeuvres/calcul-quantique-utile.jpg": {
+    "origine": "42025338e3872e0828022c7b5967e2207be4900186882ed07741de2883cbc613",
+    "copie": "42025338e3872e0828022c7b5967e2207be4900186882ed07741de2883cbc613"
+  },
+  "oeuvres/cancer-prise-de-sang.jpg": {
+    "origine": "7426e7f1199e218cc256c8a711a69b05f941bd898ba749c3603a47f696777479",
+    "copie": "7426e7f1199e218cc256c8a711a69b05f941bd898ba749c3603a47f696777479"
+  },
+  "oeuvres/cargos-a-voiles.jpg": {
+    "origine": "e9f8e1e48688bcadd55cb61982afff106bc04a6a066f2a2d66b2c33d4f339749",
+    "copie": "e9f8e1e48688bcadd55cb61982afff106bc04a6a066f2a2d66b2c33d4f339749"
+  },
+  "oeuvres/carte-du-ciel-roman.jpg": {
+    "origine": "28b6febec95832136f84436ae3d17f206f9cce09b87ac2525c065d239d113f85",
+    "copie": "28b6febec95832136f84436ae3d17f206f9cce09b87ac2525c065d239d113f85"
+  },
+  "oeuvres/cellule-solaire.jpg": {
+    "origine": "66ce39aa37d14f6199fcb5b1b4e1bc2f7a0ec04834a37c2eb7991158be8881b8",
+    "copie": "66ce39aa37d14f6199fcb5b1b4e1bc2f7a0ec04834a37c2eb7991158be8881b8"
+  },
+  "oeuvres/cellules-souches-adultes.jpg": {
+    "origine": "66c6827ca2e145110a8d267c71003243fdbdc387ab033354fc0e2ee2a30b08cd",
+    "copie": "66c6827ca2e145110a8d267c71003243fdbdc387ab033354fc0e2ee2a30b08cd"
+  },
+  "oeuvres/centrale-fusion.jpg": {
+    "origine": "3440578a1ca7a2f53a6dcbb03d8a31624933c0aac9b24ae1f9fcca06ce45a4d2",
+    "copie": "3440578a1ca7a2f53a6dcbb03d8a31624933c0aac9b24ae1f9fcca06ce45a4d2"
+  },
+  "oeuvres/chaussettes-appairees.jpg": {
+    "origine": "c1131445ab499ee569c2ee31c78a7f1003c4f589ebeb122786dbc12c5685cf8f",
+    "copie": "c1131445ab499ee569c2ee31c78a7f1003c4f589ebeb122786dbc12c5685cf8f"
+  },
+  "oeuvres/crispr-cas9.jpg": {
+    "origine": "d65485e29095410d4fd3a36a3493aa02e05ed1979a956791b43eba3c33712ed8",
+    "copie": "d65485e29095410d4fd3a36a3493aa02e05ed1979a956791b43eba3c33712ed8"
+  },
+  "oeuvres/cuillere-salee.jpg": {
+    "origine": "77c976a6daac23f40252518de416f9a1f0513d03827d3d5ac82fef511175c94f",
+    "copie": "77c976a6daac23f40252518de416f9a1f0513d03827d3d5ac82fef511175c94f"
+  },
+  "oeuvres/datacenters-chauffage.jpg": {
+    "origine": "c7d0990a7fdfe7f2f2f1d183920920efff592e8098be840e61ba5dc9bcb4109b",
+    "copie": "c7d0990a7fdfe7f2f2f1d183920920efff592e8098be840e61ba5dc9bcb4109b"
+  },
+  "oeuvres/dents-qui-repoussent.jpg": {
+    "origine": "b09431503bc308404425bb4e1180ba56fc769430d487dd628878a742a23bad64",
+    "copie": "b09431503bc308404425bb4e1180ba56fc769430d487dd628878a742a23bad64"
+  },
+  "oeuvres/deviation-asteroide.jpg": {
+    "origine": "53a2e307c8dd73396c2441ffa3d57b02950ddf09a70c0683fae7eabef0ea3972",
+    "copie": "53a2e307c8dd73396c2441ffa3d57b02950ddf09a70c0683fae7eabef0ea3972"
+  },
+  "oeuvres/dinosaures-ressuscites.jpg": {
+    "origine": "58eedfc52fc423437269e964db57b38fb98a9360e6c20d965ffb0529f97484a1",
+    "copie": "58eedfc52fc423437269e964db57b38fb98a9360e6c20d965ffb0529f97484a1"
+  },
+  "oeuvres/dirigeable-grue.jpg": {
+    "origine": "4225a50ef81cf29aaa7ef038f87a8ac08f0640e51c17b3ec389977d403a3515b",
+    "copie": "4225a50ef81cf29aaa7ef038f87a8ac08f0640e51c17b3ec389977d403a3515b"
+  },
+  "oeuvres/double-helice-adn.jpg": {
+    "origine": "43febee3183f065968b219c20b02e290a5b2b512f6d5ccf175628528f1b3defd",
+    "copie": "43febee3183f065968b219c20b02e290a5b2b512f6d5ccf175628528f1b3defd"
+  },
+  "oeuvres/droit-a-la-reparation.jpg": {
+    "origine": "1015a147240d97acc277856ebcd1f2b32386dc50b85911d6958aeb645d14972c",
+    "copie": "1015a147240d97acc277856ebcd1f2b32386dc50b85911d6958aeb645d14972c"
+  },
+  "oeuvres/droits-personnes-handicapees.jpg": {
+    "origine": "dcb7711e7a110dec3a3192e0635912b315576365778c8b4ee723f734de6a56c6",
+    "copie": "dcb7711e7a110dec3a3192e0635912b315576365778c8b4ee723f734de6a56c6"
+  },
+  "oeuvres/drone-sur-titan.jpg": {
+    "origine": "ce0234083bacf4e946e6d1496c4f8bda911b024f1eee7c3ec38a8ee6e89e688b",
+    "copie": "ce0234083bacf4e946e6d1496c4f8bda911b024f1eee7c3ec38a8ee6e89e688b"
+  },
+  "oeuvres/eau-de-la-lune.jpg": {
+    "origine": "b723d3097966f81a66eee8cf69ccc9bccdfc2b70da99ef14ee88ef4f93dcec5d",
+    "copie": "b723d3097966f81a66eee8cf69ccc9bccdfc2b70da99ef14ee88ef4f93dcec5d"
+  },
+  "oeuvres/eau-tiree-de-l-air.jpg": {
+    "origine": "8be197febe0988818875e66d1c17df6066a2b4b3b80e9b81c66087eead08b88b",
+    "copie": "8be197febe0988818875e66d1c17df6066a2b4b3b80e9b81c66087eead08b88b"
+  },
+  "oeuvres/echographe-de-poche.jpg": {
+    "origine": "39b0babf14949c748c7b2df1194f118d49f041df03692b72fd9f5a6a36fcf35d",
+    "copie": "39b0babf14949c748c7b2df1194f118d49f041df03692b72fd9f5a6a36fcf35d"
+  },
+  "oeuvres/fenetres-solaires-perovskite.jpg": {
+    "origine": "ad1cffb04694add1161efb81711695f21039b20d42fb35a9c5a54e32b8346fbb",
+    "copie": "ad1cffb04694add1161efb81711695f21039b20d42fb35a9c5a54e32b8346fbb"
+  },
+  "oeuvres/fermes-verticales.jpg": {
+    "origine": "2c28e75b7cc237b57a60947046948f50cb26f5e2a7e1e30e316bf734a8456d99",
+    "copie": "2c28e75b7cc237b57a60947046948f50cb26f5e2a7e1e30e316bf734a8456d99"
+  },
+  "oeuvres/fin-du-charbon-britannique.jpg": {
+    "origine": "8dc06c715bbbe53c277da008c161cc731d0216f2850d535427d896fb8d8578d8",
+    "copie": "8dc06c715bbbe53c277da008c161cc731d0216f2850d535427d896fb8d8578d8"
+  },
+  "oeuvres/fleuve-whanganui.jpg": {
+    "origine": "0556fe9191f114267e03e5c930f9efd2498a4440233d78be8afd26213a3907d3",
+    "copie": "0556fe9191f114267e03e5c930f9efd2498a4440233d78be8afd26213a3907d3"
+  },
+  "oeuvres/fusee-reutilisable.jpg": {
+    "origine": "a3094c85a026e496a741f2d1763958b57c99fd81d8fc1863741e26b4c9dd7d02",
+    "copie": "a3094c85a026e496a741f2d1763958b57c99fd81d8fc1863741e26b4c9dd7d02"
+  },
+  "oeuvres/genome-synthetique.jpg": {
+    "origine": "0916b363d66dd7495263c7e01b5e04284c25d3bb1dac9f094d73ff7863045b0a",
+    "copie": "0916b363d66dd7495263c7e01b5e04284c25d3bb1dac9f094d73ff7863045b0a"
+  },
+  "oeuvres/grande-muraille-verte.jpg": {
+    "origine": "ff0fb68b08204feb61802e214dbb5a7727fe040481980f568c851e7251bcc035",
+    "copie": "ff0fb68b08204feb61802e214dbb5a7727fe040481980f568c851e7251bcc035"
+  },
+  "oeuvres/greffe-rein-de-porc.jpg": {
+    "origine": "4e3d8555388207462a184a4c291c8be6053d670cafc3412427d4fd108d26539f",
+    "copie": "4e3d8555388207462a184a4c291c8be6053d670cafc3412427d4fd108d26539f"
+  },
+  "oeuvres/greffe-uterus-naissance.jpg": {
+    "origine": "d38b43bf2cfe4d5f8d814e6fb5dd3c3eb979a47915ab644dcd8f1e5fd67225c9",
+    "copie": "d38b43bf2cfe4d5f8d814e6fb5dd3c3eb979a47915ab644dcd8f1e5fd67225c9"
+  },
+  "oeuvres/ignition-fusion-nif.jpg": {
+    "origine": "fb2d203ec886c7c4441fcdc4adb6a841fa015d44caaee53b85bcda1d6e4869c9",
+    "copie": "fb2d203ec886c7c4441fcdc4adb6a841fa015d44caaee53b85bcda1d6e4869c9"
+  },
+  "oeuvres/image-trou-noir.jpg": {
+    "origine": "1dbc18e1a42ce8140e29d6ca38a56a671b2d226e04a3f87f8cac405b2bcac9ac",
+    "copie": "1dbc18e1a42ce8140e29d6ca38a56a671b2d226e04a3f87f8cac405b2bcac9ac"
+  },
+  "oeuvres/ingenuity-mars.jpg": {
+    "origine": "7d8122f353efefdf6e96aa92c8a12d78463aa4740d26fdbc16d47846a918c63a",
+    "copie": "7d8122f353efefdf6e96aa92c8a12d78463aa4740d26fdbc16d47846a918c63a"
+  },
+  "oeuvres/invention-du-braille.jpg": {
+    "origine": "952bb34eee54d0986616b0cb2f1a779f42168c6cc9e4aaa0def3cb1e8c959f96",
+    "copie": "952bb34eee54d0986616b0cb2f1a779f42168c6cc9e4aaa0def3cb1e8c959f96"
+  },
+  "oeuvres/jardins-de-corail.jpg": {
+    "origine": "b668455bdde3471fa0d6b5b9c22128a15c8a054114496f40be782df8c2221a45",
+    "copie": "b668455bdde3471fa0d6b5b9c22128a15c8a054114496f40be782df8c2221a45"
+  },
+  "oeuvres/jetman-manche.jpg": {
+    "origine": "3408ed18ec26de5f52f1eb48dde8353ddc28d711e8509d470ec80da2c3810aeb",
+    "copie": "3408ed18ec26de5f52f1eb48dde8353ddc28d711e8509d470ec80da2c3810aeb"
+  },
+  "oeuvres/juice-ganymede.jpg": {
+    "origine": "a357abacaf3e59f364cfcf137799866590503b0749a9eb762d361647b627f0b0",
+    "copie": "a357abacaf3e59f364cfcf137799866590503b0749a9eb762d361647b627f0b0"
+  },
+  "oeuvres/kepler-exoplanetes.jpg": {
+    "origine": "77a25157a7f64253c435fd3baae9c34ec6cd2c1aac5805755ab623a6aabe57c0",
+    "copie": "77a25157a7f64253c435fd3baae9c34ec6cd2c1aac5805755ab623a6aabe57c0"
+  },
+  "oeuvres/langage-des-cachalots.jpg": {
+    "origine": "b4db50d032f8e0f6b25b52e7c705a292e846af0be0575aac33e33b4a656e2e01",
+    "copie": "b4db50d032f8e0f6b25b52e7c705a292e846af0be0575aac33e33b4a656e2e01"
+  },
+  "oeuvres/lisa-ecoute-l-univers.jpg": {
+    "origine": "5b2939c20917011e5504fae83fc0348164b2f844d3628deeefd4c9bb5b18428e",
+    "copie": "5b2939c20917011e5504fae83fc0348164b2f844d3628deeefd4c9bb5b18428e"
+  },
+  "oeuvres/livres-accessibles.jpg": {
+    "origine": "ac1fa4221a7dd40409f757f42a7d36c3dc90b729a4862179e900ea60995d109d",
+    "copie": "ac1fa4221a7dd40409f757f42a7d36c3dc90b729a4862179e900ea60995d109d"
+  },
+  "oeuvres/maisons-imprimees.jpg": {
+    "origine": "557610b32f1b320aa3c0bdb9391489808027212e074704e1d6314eb7b6782020",
+    "copie": "557610b32f1b320aa3c0bdb9391489808027212e074704e1d6314eb7b6782020"
+  },
+  "oeuvres/memoire-adn.jpg": {
+    "origine": "cec020634a45d6a53f7642fb8c1540c8540aed1a8378e44424fbcbe935517810",
+    "copie": "cec020634a45d6a53f7642fb8c1540c8540aed1a8378e44424fbcbe935517810"
+  },
+  "oeuvres/memoire-sous-la-glace.jpg": {
+    "origine": "5b62e69723c115b535868e5582bcdf25dc361766fa9f39e5ab9e6fc04251e15a",
+    "copie": "5b62e69723c115b535868e5582bcdf25dc361766fa9f39e5ab9e6fc04251e15a"
+  },
+  "oeuvres/naissance-du-web.jpg": {
+    "origine": "32fd31fca97c67dadcacac8e05b3918bb8234b5bbe50e14f7d386130aa321ca4",
+    "copie": "32fd31fca97c67dadcacac8e05b3918bb8234b5bbe50e14f7d386130aa321ca4"
+  },
+  "oeuvres/nettoyage-debris.jpg": {
+    "origine": "4267f7c69ab68e9264241496d3d5090b648baa897ca7ee9239bb15e74fbb3727",
+    "copie": "4267f7c69ab68e9264241496d3d5090b648baa897ca7ee9239bb15e74fbb3727"
+  },
+  "oeuvres/nobel-microcredit.jpg": {
+    "origine": "815a083bb562dfeb77647cb640eba9b5345339d476359f945913460067dfba23",
+    "copie": "815a083bb562dfeb77647cb640eba9b5345339d476359f945913460067dfba23"
+  },
+  "oeuvres/nuit-etoilee-retrouvee.jpg": {
+    "origine": "024fad39950f618d61d6f14719c9c9203c712683e3afbc8e3dd9c2e4fe34f274",
+    "copie": "024fad39950f618d61d6f14719c9c9203c712683e3afbc8e3dd9c2e4fe34f274"
+  },
+  "oeuvres/ondes-gravitationnelles.jpg": {
+    "origine": "24655d903d9c0d173c44a09d4b3bbf5439978936d6d3663ea94f411f75236aad",
+    "copie": "24655d903d9c0d173c44a09d4b3bbf5439978936d6d3663ea94f411f75236aad"
+  },
+  "oeuvres/ordinateur-eniac.jpg": {
+    "origine": "c6087556f96d403ecb26efdff490e6eb62379a502e94ad67a332d7e23e5d5adb",
+    "copie": "c6087556f96d403ecb26efdff490e6eb62379a502e94ad67a332d7e23e5d5adb"
+  },
+  "oeuvres/paludisme-recule.jpg": {
+    "origine": "8290ee92b5d479dbc67e5c9736b2a0d9c14e133a6e6da8a8cf75d39b52d834b5",
+    "copie": "8290ee92b5d479dbc67e5c9736b2a0d9c14e133a6e6da8a8cf75d39b52d834b5"
+  },
+  "oeuvres/parapluie-anti-vent.jpg": {
+    "origine": "870a94833d818f1a985033575c19e1a56bed0be90f3233dd4761686f66e4acb8",
+    "copie": "870a94833d818f1a985033575c19e1a56bed0be90f3233dd4761686f66e4acb8"
+  },
+  "oeuvres/peste-bovine-eradiquee.jpg": {
+    "origine": "a4d66a22e138f945b6f025dd0ca4ac272518ed9a260897d10e6bab03cb43d682",
+    "copie": "a4d66a22e138f945b6f025dd0ca4ac272518ed9a260897d10e6bab03cb43d682"
+  },
+  "oeuvres/pluton-new-horizons.jpg": {
+    "origine": "82afb5bfd2c23d8f65bad9c182eb6b81887bf3265063de01c1c264a0b3d4060e",
+    "copie": "82afb5bfd2c23d8f65bad9c182eb6b81887bf3265063de01c1c264a0b3d4060e"
+  },
+  "oeuvres/pluton-planete-naine.jpg": {
+    "origine": "40806c2ba3933851c195f3f5a5dd829d687fb8dc9842dd3fb0af4bf8b2ef60fd",
+    "copie": "40806c2ba3933851c195f3f5a5dd829d687fb8dc9842dd3fb0af4bf8b2ef60fd"
+  },
+  "oeuvres/pont-digital.jpg": {
+    "origine": "5e93eccc6f4215ce671ba5dc04a38e5999eba310e222ded81e715dbab1d67709",
+    "copie": "5e93eccc6f4215ce671ba5dc04a38e5999eba310e222ded81e715dbab1d67709"
+  },
+  "oeuvres/premier-vol-motorise.jpg": {
+    "origine": "f44d9d80815d21ae94284dc72e0f97273a2b0aa268ef51af253080a24c17e381",
+    "copie": "f44d9d80815d21ae94284dc72e0f97273a2b0aa268ef51af253080a24c17e381"
+  },
+  "oeuvres/premiers-pas-sur-la-lune.jpg": {
+    "origine": "4848dc0c23e86e19b054a22010cb2e493b09f6f2b1819203974d38b60abd6164",
+    "copie": "4848dc0c23e86e19b054a22010cb2e493b09f6f2b1819203974d38b60abd6164"
+  },
+  "oeuvres/prevention-vih-deux-injections.jpg": {
+    "origine": "9e78c061e586c24aa2b9e1ae89e4a69f65a0143f12399d05b3764b20675dd93a",
+    "copie": "9e78c061e586c24aa2b9e1ae89e4a69f65a0143f12399d05b3764b20675dd93a"
+  },
+  "oeuvres/protocole-de-montreal.jpg": {
+    "origine": "3e0b1d51e38fea0347ea704539c384694e86dce7879b83187da7643ec58e85cf",
+    "copie": "3e0b1d51e38fea0347ea704539c384694e86dce7879b83187da7643ec58e85cf"
+  },
+  "oeuvres/reserve-de-graines.jpg": {
+    "origine": "cacf9b7563e31057556cb1846d661161f612b92aeaabc827bdb28d2c97611dd2",
+    "copie": "cacf9b7563e31057556cb1846d661161f612b92aeaabc827bdb28d2c97611dd2"
+  },
+  "oeuvres/retour-sur-la-lune.jpg": {
+    "origine": "ae1024343206748cc621008cdad09aa1955f0bc0de16a7c481de153071828e8a",
+    "copie": "ae1024343206748cc621008cdad09aa1955f0bc0de16a7c481de153071828e8a"
+  },
+  "oeuvres/robot-conscient.jpg": {
+    "origine": "61992269ca3f123292240b557e03bc6df2c524290e377e42516541d954840d37",
+    "copie": "61992269ca3f123292240b557e03bc6df2c524290e377e42516541d954840d37"
+  },
+  "oeuvres/robot-d-aide-a-domicile.jpg": {
+    "origine": "887d2168ee3e047145e5ac5247d82349554f85c7ea03f4d81e216ef9114ed37f",
+    "copie": "887d2168ee3e047145e5ac5247d82349554f85c7ea03f4d81e216ef9114ed37f"
+  },
+  "oeuvres/rosetta-philae.jpg": {
+    "origine": "4a251eb8bca93274469a2e994f33d7b979d001c9ec640f52f34557005de20e54",
+    "copie": "4a251eb8bca93274469a2e994f33d7b979d001c9ec640f52f34557005de20e54"
+  },
+  "oeuvres/rouleaux-herculanum.jpg": {
+    "origine": "86f46f8a53fa563f9f67128b4bce9cc071c72a44aebd4d6775fb868e4a03e023",
+    "copie": "86f46f8a53fa563f9f67128b4bce9cc071c72a44aebd4d6775fb868e4a03e023"
+  },
+  "oeuvres/smartphone.jpg": {
+    "origine": "860e3889001343a7069d7df58963f77210fe823f8efa988f6903011bfe6d522c",
+    "copie": "860e3889001343a7069d7df58963f77210fe823f8efa988f6903011bfe6d522c"
+  },
+  "oeuvres/sonde-parker.jpg": {
+    "origine": "34df233173eb76cb22a2074996acd948a5fd351b920054c2c962700c2eb4ac63",
+    "copie": "34df233173eb76cb22a2074996acd948a5fd351b920054c2c962700c2eb4ac63"
+  },
+  "oeuvres/spoutnik.jpg": {
+    "origine": "6c87c2a768f8ddc3083fd2e0a45d6b548e21ceeb80ab3c68275c66f3db0f6fb5",
+    "copie": "6c87c2a768f8ddc3083fd2e0a45d6b548e21ceeb80ab3c68275c66f3db0f6fb5"
+  },
+  "oeuvres/teleportation.jpg": {
+    "origine": "566025286243272fda177460e339ddb4a3d72d5d549aeea0e9d1c83e67b20805",
+    "copie": "566025286243272fda177460e339ddb4a3d72d5d549aeea0e9d1c83e67b20805"
+  },
+  "oeuvres/telescope-hubble.jpg": {
+    "origine": "72630cc25a8f891ff5547df898e0e03fda112082ac701cb83434966072059c0b",
+    "copie": "72630cc25a8f891ff5547df898e0e03fda112082ac701cb83434966072059c0b"
+  },
+  "oeuvres/telescope-james-webb.jpg": {
+    "origine": "d2ed3ac3f85911b7711b77d23f88988418d791d15f76922346314c12815f8eae",
+    "copie": "d2ed3ac3f85911b7711b77d23f88988418d791d15f76922346314c12815f8eae"
+  },
+  "oeuvres/therapie-car-t.jpg": {
+    "origine": "6dadeca4ef5a89e1ac253ce2f6c3c288624c795398a78946c6e89f073c5f1749",
+    "copie": "6dadeca4ef5a89e1ac253ce2f6c3c288624c795398a78946c6e89f073c5f1749"
+  },
+  "oeuvres/therapie-sur-mesure.jpg": {
+    "origine": "5ff23f8210cb2367948f470f0d1b25d5ae53952f7b76e2c6a56e5d432631e411",
+    "copie": "5ff23f8210cb2367948f470f0d1b25d5ae53952f7b76e2c6a56e5d432631e411"
+  },
+  "oeuvres/tissus-imprimes.jpg": {
+    "origine": "d1279127ebd86c028f63b9acf6ba008c7887a68c78be68f4a93d4c90fde43be6",
+    "copie": "d1279127ebd86c028f63b9acf6ba008c7887a68c78be68f4a93d4c90fde43be6"
+  },
+  "oeuvres/traduction-langue-des-signes.jpg": {
+    "origine": "3a26d2b2bc77c9a0f9b34d22856de7b989205e3cbe2ac562e9ecd89bb2afa48b",
+    "copie": "3a26d2b2bc77c9a0f9b34d22856de7b989205e3cbe2ac562e9ecd89bb2afa48b"
+  },
+  "oeuvres/train-a-hydrogene.jpg": {
+    "origine": "971f9afc34a30be5efe29f44552f1c1534e2cc92b87c1dffd6fbf0bd5dadd904",
+    "copie": "971f9afc34a30be5efe29f44552f1c1534e2cc92b87c1dffd6fbf0bd5dadd904"
+  },
+  "oeuvres/traite-haute-mer.jpg": {
+    "origine": "619d44a42c2b04c48f1f96c799c3042c5ae164402a62f53ffd87c016438cca2e",
+    "copie": "619d44a42c2b04c48f1f96c799c3042c5ae164402a62f53ffd87c016438cca2e"
+  },
+  "oeuvres/traversee-bleriot.jpg": {
+    "origine": "c238ae12ff274eab5e4873d74517d97a8b0b37a17cd1ec66df3adedc6ce2d244",
+    "copie": "c238ae12ff274eab5e4873d74517d97a8b0b37a17cd1ec66df3adedc6ce2d244"
+  },
+  "oeuvres/traversee-flyboard.jpg": {
+    "origine": "a549aa935186e2a0c907574cb0e1eeabc31958582b9f64a08e5b38a2faf9adc5",
+    "copie": "a549aa935186e2a0c907574cb0e1eeabc31958582b9f64a08e5b38a2faf9adc5"
+  },
+  "oeuvres/trouver-un-reparateur.jpg": {
+    "origine": "734bda73d6f5e3fe4890cd82a30752e79fe3a8b4b0621f15b2540e6f6722ee8c",
+    "copie": "734bda73d6f5e3fe4890cd82a30752e79fe3a8b4b0621f15b2540e6f6722ee8c"
+  },
+  "oeuvres/tunnel-du-gothard.jpg": {
+    "origine": "5f2b040a6543615c3f001b1f26b6b1b9cbf1db4cb7371832b13a7ae464f26eef",
+    "copie": "5f2b040a6543615c3f001b1f26b6b1b9cbf1db4cb7371832b13a7ae464f26eef"
+  },
+  "oeuvres/vaccin-ebola.jpg": {
+    "origine": "487b4a79706635669296e1fe1efada115e6be40df01baca4a26cf81990ba080a",
+    "copie": "487b4a79706635669296e1fe1efada115e6be40df01baca4a26cf81990ba080a"
+  },
+  "oeuvres/vaccin-grippe-universel.jpg": {
+    "origine": "21916bf173fd225f7e90f708d5bfcdc5ba9b9bc0cd8e55d76f23c8ae75b54a1e",
+    "copie": "21916bf173fd225f7e90f708d5bfcdc5ba9b9bc0cd8e55d76f23c8ae75b54a1e"
+  },
+  "oeuvres/vaccin-paludisme.jpg": {
+    "origine": "d5fd428a72fca90e34012a1bceeff5225f0148d0b051d6b55c6bbd234e14f3eb",
+    "copie": "d5fd428a72fca90e34012a1bceeff5225f0148d0b051d6b55c6bbd234e14f3eb"
+  },
+  "oeuvres/vaccin-variole-jenner.jpg": {
+    "origine": "01f104f4148343c68473f7fba89bfe8149f30c1c1b498dd77df72b120ad446c3",
+    "copie": "01f104f4148343c68473f7fba89bfe8149f30c1c1b498dd77df72b120ad446c3"
+  },
+  "oeuvres/vaccins-arn.jpg": {
+    "origine": "b76e2445d868d5795486294113ca2783a0a20c7e77c8a121819ff4b19d616b75",
+    "copie": "b76e2445d868d5795486294113ca2783a0a20c7e77c8a121819ff4b19d616b75"
+  },
+  "oeuvres/variole-eradiquee.jpg": {
+    "origine": "ddafc55cd4f65c09fba5eae84b547b76b19a2445b3f9f3605c9064a3f55efd2a",
+    "copie": "ddafc55cd4f65c09fba5eae84b547b76b19a2445b3f9f3605c9064a3f55efd2a"
+  },
+  "oeuvres/ver-de-guinee-eradique.jpg": {
+    "origine": "249a26123ae5f4f4d50a24a8c3a4e0d09603c300689155123d6596120737f704",
+    "copie": "249a26123ae5f4f4d50a24a8c3a4e0d09603c300689155123d6596120737f704"
+  },
+  "oeuvres/viande-cultivee.jpg": {
+    "origine": "92bee8f80fbb73c1f6fd884cb8c73151109b53fe1c82f52197f66acd7736dd63",
+    "copie": "92bee8f80fbb73c1f6fd884cb8c73151109b53fe1c82f52197f66acd7736dd63"
+  },
+  "oeuvres/visiophone.jpg": {
+    "origine": "33e4b4b2720854f81d03dd1134b8fe8a0ddffa5cecf2a9bd1a0bcbc1643c4323",
+    "copie": "33e4b4b2720854f81d03dd1134b8fe8a0ddffa5cecf2a9bd1a0bcbc1643c4323"
+  },
+  "oeuvres/voile-solaire-ikaros.jpg": {
+    "origine": "350ee827635606028a101156790be7e5c446aa8b0c4cbbb384a86cdeb1e7e179",
+    "copie": "350ee827635606028a101156790be7e5c446aa8b0c4cbbb384a86cdeb1e7e179"
+  },
+  "oeuvres/voiture-sans-conducteur.jpg": {
+    "origine": "2cd6d511b15f76fd04e164747f44b3ea511a30e69f0912e033e85582e75c6541",
+    "copie": "2cd6d511b15f76fd04e164747f44b3ea511a30e69f0912e033e85582e75c6541"
+  },
+  "oeuvres/voiture-volante.jpg": {
+    "origine": "43a6fdf15f031bc231595fdd488ff820703d49794d4fac59c17d81bef9596e3d",
+    "copie": "43a6fdf15f031bc231595fdd488ff820703d49794d4fac59c17d81bef9596e3d"
+  },
+  "oeuvres/voix-retrouvee.jpg": {
+    "origine": "6143a397c92f618c8d7b30ad43094b6f50195beccedec7ebd21782aa1f687fab",
+    "copie": "6143a397c92f618c8d7b30ad43094b6f50195beccedec7ebd21782aa1f687fab"
+  },
+  "oeuvres/voyager-1-interstellaire.jpg": {
+    "origine": "335ec74c3c47e4f91d6ea1874f4e4e3d1cbc646382c74f4103e90580f45bd655",
+    "copie": "335ec74c3c47e4f91d6ea1874f4e4e3d1cbc646382c74f4103e90580f45bd655"
+  },
+  "oeuvres/watson-jeopardy.jpg": {
+    "origine": "1af8e900f1255afddb6dc052de7dd26ca6a0b0be62ed43d64f65e27613a243dd",
+    "copie": "1af8e900f1255afddb6dc052de7dd26ca6a0b0be62ed43d64f65e27613a243dd"
+  },
+  "salles/climat.jpg": {
+    "origine": "7154a75d3ccb17c9b9f6fea8ec956f37236cc9d92a658a703cd2b2ac8ec21e73",
+    "copie": "7154a75d3ccb17c9b9f6fea8ec956f37236cc9d92a658a703cd2b2ac8ec21e73"
+  },
+  "salles/espace.jpg": {
+    "origine": "f8a94c9d700b34ead0c68c3753b47143aa311a943a2d016031a739f6af6aefab",
+    "copie": "621898059b1aa680d0845acab0c2f5617649fc4472313b51f97fd09de1cd9563"
+  },
+  "salles/insolite.jpg": {
+    "origine": "951298eb0b5962716f9b706d4fc64c8567dd9862e02dc7a2554fdb3aad80ddd3",
+    "copie": "951298eb0b5962716f9b706d4fc64c8567dd9862e02dc7a2554fdb3aad80ddd3"
+  },
+  "salles/numerique.jpg": {
+    "origine": "cc227d2f99e457cfbb85a696e6160a5aadbbaff0e1a78fbf907522451fcbf3d4",
+    "copie": "cc227d2f99e457cfbb85a696e6160a5aadbbaff0e1a78fbf907522451fcbf3d4"
+  },
+  "salles/sante.jpg": {
+    "origine": "7ceb8a8a9115a12af0fd191f9a4fe78633a9b6517517285d0ec5916ec659fb06",
+    "copie": "9605fc3ff00d14e8f349276031ae84a5e93b0a35d45744ba6a8e1b1b33f4b60b"
+  },
+  "salles/science-fiction.jpg": {
+    "origine": "92e406557cfe138229643fc0a6636f644b84a2e3d97ff3208248a98f1bddd1c4",
+    "copie": "92e406557cfe138229643fc0a6636f644b84a2e3d97ff3208248a98f1bddd1c4"
+  },
+  "salles/societe.jpg": {
+    "origine": "d9627e0710c3d64c597070f05a461e7a82d00858ce35db10fcb621c4b10dad4e",
+    "copie": "d9627e0710c3d64c597070f05a461e7a82d00858ce35db10fcb621c4b10dad4e"
+  }
 }

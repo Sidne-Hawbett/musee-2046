@@ -1,6 +1,7 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useMusee } from '../stores/musee.js';
-import { anneesTexte, epoqueDeLAnnee, graduation, regler, station, useEpoque } from '../stores/epoque.js';
+import { anneesTexte, epoqueDeLAnnee, graduation, rangDe, regler, station, useEpoque } from '../stores/epoque.js';
 
 const PAS_MOLETTE = 350; // ms entre deux époques à la molette
 const DUREE_DEFILEMENT = 700; // ms de défilement des années pendant un voyage
@@ -21,7 +22,9 @@ function Cadran({ epoques, variante }) {
   const id = useEpoque((s) => s.id);
   const anneeReglee = useEpoque((s) => s.annee);
   const courante = epoques.find((e) => e.id === id) ?? epoques[0];
-  const { min, fin, max, hors } = graduation(epoques);
+  const { crans, fin, hors } = graduation(epoques);
+  const oeuvres = useMusee((s) => s.oeuvres);
+  const annees = useMusee((s) => s.annees);
   const calee = anneeReglee != null && epoqueDeLAnnee(epoques, anneeReglee).id === id
     ? anneeReglee
     : station(epoques, courante);
@@ -95,8 +98,15 @@ function Cadran({ epoques, variante }) {
   const sous = epoqueDeLAnnee(epoques, valeur);
   const compteur = defile ?? valeur;
   const lecture = hors && compteur > fin ? '∅' : String(compteur);
-  const pour = (annee) => ((annee - min) / (max - min)) * 100;
-  const borne = (p) => Math.min(100, Math.max(0, p));
+  const dernierCran = crans.length - 1;
+  const place = (rang) => Math.min(100, Math.max(0, (rang / dernierCran) * 100));
+  const pour = (annee) => place(rangDe(crans, annee));
+
+  // L'année sur laquelle le cadran est arrêté : son titre et ses œuvres.
+  const duMoment = valeur > fin ? [] : oeuvres.filter((o) => o.annee === valeur);
+  const titreAnnee = annees.find((a) => a.annee === valeur)?.titre
+    ?? (duMoment.length === 1 ? duMoment[0].titre : '');
+  const compte = `${duMoment.length} œuvre${duMoment.length > 1 ? 's' : ''}`;
 
   function valider(annee) {
     derniere.current = annee;
@@ -117,7 +127,7 @@ function Cadran({ epoques, variante }) {
     sauter(e.key === 'PageUp' ? 1 : -1);
   }
 
-  // En glissant, l'aiguille suit ; en lâchant, elle se cale sur la station la plus proche.
+  // En glissant, l'aiguille suit ; en lâchant, elle s'arrête sur l'année atteinte.
   function saisir() {
     glisse.current = true;
     const lacher = () => {
@@ -126,7 +136,7 @@ function Cadran({ epoques, variante }) {
       // Laisse au navigateur le temps de livrer la dernière valeur du curseur.
       setTimeout(() => {
         glisse.current = false;
-        allerA(epoqueDeLAnnee(epoques, derniere.current));
+        valider(derniere.current);
       }, 0);
     };
     window.addEventListener('pointerup', lacher);
@@ -134,7 +144,7 @@ function Cadran({ epoques, variante }) {
   }
 
   function changer(e) {
-    const annee = Number(e.target.value);
+    const annee = crans[Number(e.target.value)];
     if (glisse.current) {
       derniere.current = annee;
       setValeur(annee);
@@ -173,16 +183,16 @@ function Cadran({ epoques, variante }) {
     };
   }, [variante]);
 
-  const reperes = [];
-  for (let a = min; a <= fin; a += 1) if ((a - min) % 10 === 0 && (!hors || fin - a > 2)) reperes.push(a);
+  const reperes = crans.filter((a, i) => i === 0 || (a >= 2006 && a <= fin - 3 && (a - 2006) % 10 === 0));
 
   const cadran = (
     <section id={idPanneau} className="cadran" aria-label="Cadran du temps" hidden={!ouvert}>
       <div className="cadran-bande" ref={bande}>
         <div className="cadran-echelle" aria-hidden="true">
           {epoques.map((e) => {
-            const gauche = borne(pour(e.debut == null ? max - 0.5 : e.debut - 0.5));
-            const droite = borne(pour(e.debut == null ? max : e.fin + 0.5));
+            const rangs = crans.flatMap((a, i) => (epoqueDeLAnnee(epoques, a).id === e.id ? [i] : []));
+            const gauche = place(rangs[0] - 0.5);
+            const droite = place(rangs.at(-1) + 0.5);
             return (
               <span
                 key={e.id}
@@ -193,7 +203,7 @@ function Cadran({ epoques, variante }) {
               </span>
             );
           })}
-          <span className="cadran-traits" style={{ '--annees': max - min }} />
+          <span className="cadran-traits" style={{ '--annees': dernierCran }} />
           {reperes.map((a) => <span key={a} className="cadran-repere" style={{ left: `${pour(a)}%` }}>{a}</span>)}
           {hors && <span className="cadran-repere" style={{ left: '100%' }}>∅</span>}
           <span className="cadran-aiguille" style={{ left: `${pour(valeur)}%` }} />
@@ -201,17 +211,29 @@ function Cadran({ epoques, variante }) {
         <input
           type="range"
           className="cadran-molette"
-          min={min}
-          max={max}
+          min={0}
+          max={dernierCran}
           step={1}
-          value={valeur}
+          value={rangDe(crans, valeur)}
           aria-label="Cadran du temps : régler l'année"
-          aria-valuetext={hors && valeur > fin ? `${hors.nom}, sans date` : `${valeur}, ${sous.nom}`}
+          aria-valuetext={hors && valeur > fin
+            ? `${hors.nom}, sans date`
+            : `${valeur}, ${sous.nom}${titreAnnee ? `. ${titreAnnee}, ${compte}` : ''}`}
           onChange={changer}
           onKeyDown={touche}
           onPointerDown={saisir}
         />
       </div>
+
+      {duMoment.length > 0 && (
+        <div className="cadran-annee">
+          <p><strong>{valeur}</strong> {titreAnnee} <span>· {compte}</span></p>
+          <p className="cadran-annee-liens">
+            <Link to={`/frise#annee-${valeur}`} onClick={() => setOuvert(false)}>Voir dans la frise</Link>
+            <Link to={`/visite/${duMoment[0].salle}/${duMoment[0].id}`} onClick={() => setOuvert(false)}>Visiter</Link>
+          </p>
+        </div>
+      )}
 
       <ul ref={liste} className="liste-nue cadran-epoques" aria-label="Époques">
         {epoques.map((e) => (

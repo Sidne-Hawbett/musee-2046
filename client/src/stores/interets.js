@@ -30,6 +30,12 @@ export const prioritaires = (liste, choisies) => [
   ...liste.filter((s) => !choisies.includes(s.id)),
 ];
 
+// « nombre » œuvres prises à intervalles réguliers dans une liste rangée par année.
+function repartir(liste, nombre) {
+  if (liste.length <= nombre) return liste;
+  return Array.from({ length: nombre }, (_, i) => liste[Math.round((i * (liste.length - 1)) / Math.max(1, nombre - 1))]);
+}
+
 // Visite guidée : œuvres des salles choisies (en alternant les salles, 10 au maximum),
 // complétées par la visite standard si moins de 8 ; sinon visite standard.
 export function composerVisite(oeuvres, choisies) {
@@ -37,7 +43,9 @@ export function composerVisite(oeuvres, choisies) {
   const avecGuide = (o) => ({ ...o, guide: o.visite?.commentaire ?? o.narration ?? '' });
   if (!choisies.length) return defaut.map(avecGuide);
 
-  const parSalle = choisies.map((id) => oeuvresDeSalle(oeuvres, id)).filter((l) => l.length);
+  // Dans chaque salle choisie, des œuvres réparties de la plus ancienne à la plus lointaine.
+  const quota = Math.ceil(10 / choisies.length);
+  const parSalle = choisies.map((id) => repartir(oeuvresDeSalle(oeuvres, id), quota)).filter((l) => l.length);
   const retenues = [];
   for (let rang = 0; retenues.length < 10 && parSalle.some((l) => l[rang]); rang++) {
     for (const liste of parSalle) {

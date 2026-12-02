@@ -6,11 +6,9 @@ const lire = (fichier) =>
 
 export const salles = lire('salles.json');
 export const epoques = lire('epoques.json');
+export const annees = lire('annees.json');
 
-// La narration du Voyageur est séparée des fiches : le contenu reste modifiable sans toucher au code.
+// Introduction et mot de la fin du Voyageur ; le récit de chaque œuvre est dans sa fiche.
 export const narration = lire('narration.json');
 
-export const oeuvres = lire('oeuvres.json').map((o) => ({
-  ...o,
-  narration: narration.oeuvres[o.id] ?? null,
-}));
+export const oeuvres = lire('oeuvres.json');

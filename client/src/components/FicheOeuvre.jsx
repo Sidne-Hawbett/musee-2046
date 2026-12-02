@@ -1,6 +1,6 @@
 import { useId } from 'react';
 import { Link } from 'react-router-dom';
-import { anneeTexte, LIBELLES_TYPE, useSalle } from '../stores/musee.js';
+import { anneeTexte, LIBELLES_TYPE, trouverOeuvre, useMusee, useSalle } from '../stores/musee.js';
 import { effacementActif, useReglages } from '../stores/reglages.js';
 import { segmentsOeuvre, texteAffiche } from '../utils/lecture.js';
 import Planche from './Planche.jsx';
@@ -10,6 +10,10 @@ import LectureAudio from './LectureAudio.jsx';
 // Composant unique de fiche, utilisé pour toutes les œuvres (page Œuvre et visite immersive).
 export default function FicheOeuvre({ oeuvre, niveauTitre = 1, commentaire = '', avecPlanche = false, restauration = false }) {
   const salle = useSalle(oeuvre.salle);
+  const oeuvres = useMusee((s) => s.oeuvres);
+  const lier = (ids) => ids.map((i) => trouverOeuvre(oeuvres, i)).filter(Boolean);
+  const suites = lier(oeuvre.meneA?.oeuvres ?? []);
+  const [avant] = lier(oeuvre.suiteDe ? [oeuvre.suiteDe] : []);
   const narrateur = useReglages((s) => s.r.narrateur);
   const facileALire = useReglages((s) => s.r.facileALire);
   const effacement = useReglages(effacementActif);
@@ -59,6 +63,20 @@ export default function FicheOeuvre({ oeuvre, niveauTitre = 1, commentaire = '',
           </SousTitre>
           <p>{oeuvre.origine2026}</p>
         </section>
+      )}
+
+      {suites.length > 0 && (
+        <section className="fiche-bloc" aria-labelledby={`${id}-suites`}>
+          <SousTitre id={`${id}-suites`}>Ce que cela a préparé</SousTitre>
+          <p>{oeuvre.meneA.note}</p>
+          <ul>
+            {suites.map((o) => <li key={o.id}><Link to={`/oeuvres/${o.id}`}>{o.titre}</Link> ({anneeTexte(o)})</li>)}
+          </ul>
+        </section>
+      )}
+
+      {avant && (
+        <p>Dans le prolongement de <Link to={`/oeuvres/${avant.id}`}>{avant.titre}</Link> ({anneeTexte(avant)}).</p>
       )}
 
       {oeuvre.type === 'futur' && (

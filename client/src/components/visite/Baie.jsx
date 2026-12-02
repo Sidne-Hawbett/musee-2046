@@ -28,7 +28,7 @@ export function BaieEntree({ salle, active }) {
 }
 
 // Une baie par œuvre : l'image, sans cadre ni cartel (le titre est dans la barre du bas).
-export function BaieOeuvre({ oeuvre, couleur, position, active, effacee, restauration, libelle, interactive, onCadre, onFocusCadre }) {
+export function BaieOeuvre({ oeuvre, couleur, position, active, proche = true, effacee, restauration, libelle, interactive, onCadre, onFocusCadre }) {
   const photo = usePhoto(oeuvre);
   return (
     <div className={`baie${active ? ' baie-active' : ''}`}>
@@ -44,7 +44,9 @@ export function BaieOeuvre({ oeuvre, couleur, position, active, effacee, restaur
           onClick={onCadre}
           onFocus={(e) => e.currentTarget.matches(':focus-visible') && onFocusCadre()}
         >
-          <Planche oeuvre={oeuvre} couleur={couleur} effacee={effacee} restauration={restauration} decorative />
+          {proche
+            ? <Planche oeuvre={oeuvre} couleur={couleur} effacee={effacee} restauration={restauration} decorative />
+            : <span className="planche" />}
         </button>
         <span id={`desc-${oeuvre.id}`} hidden>{photo?.alt ?? altSansPhoto(oeuvre)}</span>
       </div>

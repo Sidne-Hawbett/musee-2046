@@ -1,6 +1,6 @@
 import Database from 'better-sqlite3';
 import { fileURLToPath } from 'node:url';
-import { salles, oeuvres, narration, epoques } from './data/index.js';
+import { salles, oeuvres, narration, epoques, annees } from './data/index.js';
 
 // SQLite est le magasin de données du musée. Les fichiers JSON de data/ restent la source de
 // vérité du contenu : les tables « salles » et « oeuvres » sont reconstruites à chaque
@@ -22,6 +22,12 @@ const reconstruire = db.transaction(() => {
     DROP TABLE IF EXISTS oeuvres;
     DROP TABLE IF EXISTS salles;
     DROP TABLE IF EXISTS epoques;
+    DROP TABLE IF EXISTS annees;
+    CREATE TABLE annees (
+      annee   INTEGER PRIMARY KEY,
+      titre   TEXT NOT NULL,
+      oeuvres TEXT NOT NULL
+    );
     CREATE TABLE epoques (
       id       TEXT PRIMARY KEY,
       ordre    INTEGER NOT NULL,
@@ -29,6 +35,10 @@ const reconstruire = db.transaction(() => {
       debut    INTEGER,
       fin      INTEGER,
       accroche TEXT NOT NULL,
+      comprimee INTEGER NOT NULL,
+      intro    TEXT,
+      chiffres TEXT,
+      narration TEXT,
       theme    TEXT NOT NULL,
       image    TEXT
     );
@@ -57,16 +67,31 @@ const reconstruire = db.transaction(() => {
       sources     TEXT NOT NULL,
       visite      TEXT,
       narration   TEXT,
+      suite_de    TEXT,
+      mene_a      TEXT,
       image       TEXT
     );
   `);
 
   const ajouterEpoque = db.prepare(`
-    INSERT INTO epoques (id, ordre, nom, debut, fin, accroche, theme, image)
-    VALUES (@id, @ordre, @nom, @debut, @fin, @accroche, @theme, @image)
+    INSERT INTO epoques (id, ordre, nom, debut, fin, accroche, comprimee, intro, chiffres, narration, theme, image)
+    VALUES (@id, @ordre, @nom, @debut, @fin, @accroche, @comprimee, @intro, @chiffres, @narration, @theme, @image)
   `);
-  const image = (x) => (x.image ? JSON.stringify(x.image) : null);
-  epoques.forEach((e, ordre) => ajouterEpoque.run({ ...e, ordre, theme: JSON.stringify(e.theme), image: image(e) }));
+  const json = (x) => (x ? JSON.stringify(x) : null);
+  const image = (x) => json(x.image);
+  epoques.forEach((e, ordre) => ajouterEpoque.run({
+    ...e,
+    ordre,
+    comprimee: e.comprimee ? 1 : 0,
+    intro: e.intro ?? null,
+    chiffres: json(e.chiffres),
+    narration: e.narration ?? null,
+    theme: JSON.stringify(e.theme),
+    image: image(e),
+  }));
+
+  const ajouterAnnee = db.prepare('INSERT INTO annees (annee, titre, oeuvres) VALUES (@annee, @titre, @oeuvres)');
+  for (const a of annees) ajouterAnnee.run({ ...a, oeuvres: JSON.stringify(a.oeuvres) });
 
   const ajouterSalle = db.prepare(`
     INSERT INTO salles (id, ordre, nom, sous_titre, description, emoji, couleur, speciale, image)
@@ -75,8 +100,8 @@ const reconstruire = db.transaction(() => {
   salles.forEach((s, ordre) => ajouterSalle.run({ ...s, ordre, speciale: s.speciale ? 1 : 0, image: image(s) }));
 
   const ajouterOeuvre = db.prepare(`
-    INSERT INTO oeuvres (id, titre, annee, salle, type, emoji, alt, texte, facile, origine2026, sources, visite, narration, image)
-    VALUES (@id, @titre, @annee, @salle, @type, @emoji, @alt, @texte, @facile, @origine2026, @sources, @visite, @narration, @image)
+    INSERT INTO oeuvres (id, titre, annee, salle, type, emoji, alt, texte, facile, origine2026, sources, visite, narration, suite_de, mene_a, image)
+    VALUES (@id, @titre, @annee, @salle, @type, @emoji, @alt, @texte, @facile, @origine2026, @sources, @visite, @narration, @suiteDe, @meneA, @image)
   `);
   for (const o of oeuvres) {
     ajouterOeuvre.run({
@@ -87,7 +112,9 @@ const reconstruire = db.transaction(() => {
       sources: JSON.stringify(o.sources),
       visite: o.visite ? JSON.stringify(o.visite) : null,
       narration: o.narration ?? null,
-      image: o.image ? JSON.stringify(o.image) : null,
+      suiteDe: o.suite_de ?? null,
+      meneA: json(o.meneA),
+      image: image(o),
     });
   }
 });
@@ -98,13 +125,14 @@ const SALLES = `
          (SELECT COUNT(*) FROM oeuvres o WHERE o.salle = s.id) AS nombreOeuvres
   FROM salles s ORDER BY s.ordre
 `;
-const COLONNES = 'id, titre, annee, salle, type, emoji, alt, texte, facile, origine2026, sources, visite, narration, image';
+const COLONNES = 'id, titre, annee, salle, type, emoji, alt, texte, facile, origine2026, sources, visite, narration, suite_de, mene_a, image';
 // Tri chronologique ; les œuvres « jamais » (sans année) vont à la fin, et à année égale
 // l'ordre d'insertion (celui du fichier JSON) est conservé.
 const TRI = 'ORDER BY annee IS NULL, annee, rowid';
 
 const requetes = {
-  epoques: db.prepare('SELECT id, nom, debut, fin, accroche, theme, image FROM epoques ORDER BY ordre'),
+  epoques: db.prepare('SELECT id, nom, debut, fin, accroche, comprimee, intro, chiffres, narration, theme, image FROM epoques ORDER BY ordre'),
+  annees: db.prepare('SELECT annee, titre, oeuvres FROM annees ORDER BY annee'),
   salles: db.prepare(SALLES),
   oeuvres: db.prepare(`SELECT ${COLONNES} FROM oeuvres ${TRI}`),
   oeuvresDeSalle: db.prepare(`SELECT ${COLONNES} FROM oeuvres WHERE salle = ? ${TRI}`),
@@ -117,9 +145,11 @@ const requetes = {
 };
 
 // Une ligne de la table redevient l'objet JSON servi par l'API.
-function versOeuvre({ sources, visite, narration: recit, image, ...ligne }) {
+function versOeuvre({ sources, visite, narration: recit, suite_de: suiteDe, mene_a: meneA, image, ...ligne }) {
   return {
     ...ligne,
+    ...(suiteDe ? { suiteDe } : {}),
+    ...(meneA ? { meneA: JSON.parse(meneA) } : {}),
     sources: JSON.parse(sources),
     ...(visite ? { visite: JSON.parse(visite) } : {}),
     narration: recit,
@@ -130,7 +160,15 @@ function versOeuvre({ sources, visite, narration: recit, image, ...ligne }) {
 const avecImage = ({ image, ...ligne }) => (image ? { ...ligne, image: JSON.parse(image) } : ligne);
 
 export const lireEpoques = () =>
-  requetes.epoques.all().map((e) => avecImage({ ...e, theme: JSON.parse(e.theme) }));
+  requetes.epoques.all().map(({ comprimee, chiffres, theme, ...e }) => avecImage({
+    ...e,
+    comprimee: Boolean(comprimee),
+    chiffres: chiffres ? JSON.parse(chiffres) : [],
+    theme: JSON.parse(theme),
+  }));
+
+export const lireAnnees = () =>
+  requetes.annees.all().map((a) => ({ ...a, oeuvres: JSON.parse(a.oeuvres) }));
 
 export const lireSalles = () =>
   requetes.salles.all().map((s) => avecImage({ ...s, speciale: Boolean(s.speciale) }));

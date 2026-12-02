@@ -1,7 +1,8 @@
 # Musée 2046
 
 Musée virtuel et accessible des réussites de l'Humanité entre 2006 et 2046, réalisé pendant la
-Nuit de l'Info 2026 (20ᵉ édition).
+Nuit de l'Info 2026 (20ᵉ édition). Il compte **111 œuvres** : 98 de 2006 à 2046 (dont trois
+rêves sans date) et 13 jalons d'avant 2006, l'époque des « origines ».
 
 > Une IA nous a projetés en 2046. De retour en 2026, nous devons exposer ce que nous avons vu
 > avant que nos souvenirs du futur ne s'effacent.
@@ -27,7 +28,7 @@ avec proxy vers l'API).
 | ID | Fonction | État |
 |----|----------|------|
 | F1 | Accueil, visite libre (immersive) ou guidée | ✅ |
-| F2 | Frise 2006–2046 (réel / futur) | ✅ |
+| F2 | Frise année par année (origines / réel / futur) | ✅ |
 | F3 | 7 salles, présentées en grandes photos | ✅ |
 | F4 | Fiche œuvre (origine 2026 + sources) | ✅ |
 | F5 | Panneau d'accessibilité | ✅ |
@@ -61,12 +62,16 @@ La visite guidée (`/visite-guidee`) réutilise la même galerie sur un parcours
 composé selon les centres d'intérêt choisis.
 
 **Le Voyageur**, personne revenue de 2046, raconte un souvenir par œuvre
-(`server/data/narration.json`), lu par la synthèse vocale du navigateur.
+(champ `narration` de chaque œuvre ; introduction et fin dans `server/data/narration.json`),
+lu par la synthèse vocale du navigateur. Dans les grandes salles (jusqu'à 27 œuvres), la liste
+« Aller à une œuvre » du bouton « Salles » évite de tout parcourir, et seules les œuvres
+voisines de la caméra chargent leur image.
 
 ## Le cadran du temps
 
 Une ligne fine en bas de chaque page et de la galerie indique l'année ; « Changer d'époque »
-déplie le cadran, qui règle l'époque du musée :
+déplie le cadran, qui règle l'époque du musée : Les origines (1796–2005, segment comprimé aux
+seules années qui ont une œuvre),
 L'ère du smartphone (2006–2015), Aujourd'hui (2016–2026, par défaut), La transition
 (2027–2036), L'horizon (2037–2046) et Hors du temps (les rêves sans date).
 
@@ -74,6 +79,8 @@ L'ère du smartphone (2006–2015), Aujourd'hui (2016–2026, par défaut), La t
   mise en page ne bouge pas.
 - Choisir une époque met en évidence sa plage sur la frise, emmène la visite à sa première
   œuvre et préremplit la recherche.
+- Arrêté sur une année, le cadran en donne le titre (`server/data/annees.json`) et le nombre
+  d'œuvres, avec un lien vers la frise ou la visite.
 - Au clavier : `←` `→` avancent d'une année, `Page préc.` / `Page suiv.` d'une époque ; les
   époques sont aussi des boutons, et le changement est annoncé aux lecteurs d'écran.
 - Le contraste élevé et les thèmes « Clair » ou « Sombre » l'emportent sur l'époque. Aucun son.
@@ -86,18 +93,23 @@ L'ère du smartphone (2006–2015), Aujourd'hui (2016–2026, par défaut), La t
 - Chacun de ces effets a son interrupteur et se coupe en mouvement réduit et en contraste élevé.
 - Époques et couleurs sont décrites dans `server/data/epoques.json`.
 
-### Importer les photos préparées
+### Importer le contenu préparé
 
 ```bash
-npm run photos
+npm run contenu
 ```
 
-Le script (`scripts/importer-photos.js`) lit `contenu/` sans jamais l'écrire, copie les photos
-dans `client/public/images/` et recopie les crédits dans `server/data/*.json`. On peut le
-relancer à volonté : une photo remplacée à la main est conservée (`npm run photos -- --forcer`
-pour l'écraser). Seules les œuvres déjà au musée reçoivent une photo. Relancer ensuite le
-serveur. Une photo mal cadrée se corrige avec `image.cadrage` (valeur CSS `object-position`,
-par exemple `"50% 0%"`).
+Le script (`scripts/importer-contenu.js`) lit `contenu/` sans jamais l'écrire. Il construit
+`server/data/oeuvres.json` et `annees.json`, fusionne `epoques.json`, copie les photos dans
+`client/public/images/` et recopie leurs crédits. **Pour les œuvres venues de `contenu/`, c'est
+`contenu/` qui fait foi.** On peut le relancer à volonté : une photo remplacée à la main est
+conservée (`npm run contenu -- --forcer` pour l'écraser). Une copie de plus de 400 Ko est
+recompressée (sous Windows ; ailleurs elle est copiée telle quelle et signalée). Relancer ensuite
+le serveur. Une photo mal cadrée se corrige avec `image.cadrage` dans `oeuvres.json` (valeur CSS
+`object-position`, par exemple `"50% 0%"`).
+
+`contenu/` n'est pas versionné : le site se construit à partir de `server/data/` et
+`client/public/images/`.
 
 ### Photos de fond et décors de salle
 
@@ -153,7 +165,7 @@ Vérifié à la main à 375 × 812, 800 × 600, 1280 × 800 et 1366 × 768. Les 
 ## API
 
 - `GET /api/oeuvres` (filtre `?salle=`) · `GET /api/oeuvres/:id`
-- `GET /api/salles` · `GET /api/recit` · `GET /api/epoques`
+- `GET /api/salles` · `GET /api/recit` · `GET /api/epoques` · `GET /api/annees`
 - `GET /api/votes` · `POST /api/votes` (`{ "oeuvreId": "..." }`)
 
 ## Hébergement (Render)

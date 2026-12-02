@@ -28,14 +28,20 @@ export const dansEpoque = (oeuvre, e) =>
 
 export const anneesTexte = (e) => (e.debut == null ? 'sans date' : `${e.debut}–${e.fin}`);
 
-// Graduation du cadran : une position par année, plus une dernière pour « hors du temps ».
+// Graduation du cadran : un cran par année (seulement les années à œuvres pour une époque
+// comprimée), plus un dernier pour « hors du temps », noté comme l'année qui suit la fin.
 export function graduation(epoques) {
   const datees = epoques.filter((e) => e.debut != null);
-  const min = Math.min(...datees.map((e) => e.debut));
   const fin = Math.max(...datees.map((e) => e.fin));
   const hors = epoques.find((e) => e.debut == null);
-  return { min, fin, max: hors ? fin + 1 : fin, hors };
+  const crans = datees.flatMap((e) => e.arrets ?? Array.from({ length: e.fin - e.debut + 1 }, (_, i) => e.debut + i));
+  if (hors) crans.push(fin + 1);
+  return { crans, fin, hors };
 }
+
+// Rang du cran le plus proche d'une année.
+export const rangDe = (crans, annee) =>
+  crans.reduce((meilleur, a, i) => (Math.abs(a - annee) < Math.abs(crans[meilleur] - annee) ? i : meilleur), 0);
 
 export function epoqueDeLAnnee(epoques, annee) {
   const { fin, hors } = graduation(epoques);
@@ -44,8 +50,10 @@ export function epoqueDeLAnnee(epoques, annee) {
 }
 
 // Position « calée » d'une époque : le milieu de sa plage.
-export const station = (epoques, e) =>
-  e.debut == null ? graduation(epoques).max : Math.round((e.debut + e.fin) / 2);
+export function station(epoques, e) {
+  if (e.debut == null) return graduation(epoques).fin + 1;
+  return e.arrets ? e.arrets[Math.floor(e.arrets.length / 2)] : Math.round((e.debut + e.fin) / 2);
+}
 
 // Voyage dans le temps : le fond fonce vers l'avant (futur) ou recule (passé), la neige de
 // radio passe, les années défilent sur le cadran. Le texte n'est jamais touché.

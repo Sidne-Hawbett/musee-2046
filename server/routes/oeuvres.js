@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { lireOeuvres, lireOeuvre, lireSalles, lireRecit, lireEpoques } from '../db.js';
+import { lireOeuvres, lireOeuvre, lireSalles, lireRecit, lireEpoques, lireAnnees } from '../db.js';
 import { avecPhoto } from '../photos.js';
 
 const router = Router();
@@ -14,6 +14,11 @@ router.use((_req, res, next) => {
 // Récit d'introduction et mot de la fin, dits par le Voyageur.
 router.get('/recit', (_req, res) => {
   res.json(lireRecit());
+});
+
+// Un titre par année, de 2006 à 2046, avec les œuvres de cette année.
+router.get('/annees', (_req, res) => {
+  res.json(lireAnnees());
 });
 
 // Ces deux listes signalent les photos présentes sur le disque : pas de cache aveugle.

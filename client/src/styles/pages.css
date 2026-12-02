@@ -51,10 +51,11 @@
 .axe { margin: 3rem 0 0; }
 .axe-defilement { overflow-x: auto; padding-bottom: 0.5rem; }
 .axe-toile { display: flex; gap: 2.5rem; min-width: 62rem; padding: 0 1rem; }
-.axe-temps, .axe-jamais { position: relative; height: 12.5rem; }
+.axe-temps, .axe-jamais, .axe-origines { position: relative; height: 12.5rem; }
+.axe-origines { width: 12rem; flex: none; }
 .axe-temps { flex: 1; }
 .axe-jamais { width: 4.5rem; flex: none; }
-.axe-temps::after, .axe-jamais::after { content: ''; position: absolute; left: 0; right: 0; bottom: 2rem; border-top: 1px solid var(--texte); }
+.axe-temps::after, .axe-jamais::after, .axe-origines::after { content: ''; position: absolute; left: 0; right: 0; bottom: 2rem; border-top: 1px solid var(--texte); }
 .axe-toile ul li { position: absolute; bottom: calc(2.45rem + var(--rang) * 1.75rem); transform: translateX(-50%); }
 .point { display: block; width: 1.25rem; height: 1.25rem; border-radius: 50%; background: var(--texte); border: 3px solid var(--fond); transition: transform 0.15s ease; }
 .point:hover, .point:focus-visible { transform: scale(1.35); }
@@ -62,6 +63,15 @@
 .axe-reperes span { position: absolute; bottom: 0; transform: translateX(-50%); font-size: var(--t-petit); color: var(--texte-doux); font-variant-numeric: tabular-nums; }
 .axe-aujourdhui { position: absolute; top: 0; bottom: 2rem; border-left: 1px dashed var(--bordure); }
 .axe-aujourdhui span { position: absolute; top: 0; left: 0.5rem; white-space: nowrap; font-size: var(--t-petit); }
+.frise-annee { margin-top: 2.5rem; }
+.frise-annee h3 { font-size: var(--t-moyen); }
+.frise-annee h3 span { margin-right: 0.5rem; font-variant-numeric: tabular-nums; color: var(--accent); }
+.frise-annee:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+.chiffres { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1.5rem 2rem; margin: 2rem 0; padding: 0; list-style: none; }
+.chiffres li { display: flex; flex-direction: column; align-items: flex-start; gap: 0.25rem; padding-top: 0.75rem; border-top: 1px solid var(--filet); }
+.chiffres strong { font-size: var(--t-grand); line-height: 1.1; }
+.chiffres span { color: var(--texte-doux); }
+.chiffres em, .chiffres a { font-size: var(--t-petit); }
 .axe-lecture { min-height: 1.65em; max-width: none; margin: 0.5rem 0 0; font-size: var(--t-petit); color: var(--texte-doux); }
 :root.contraste-eleve .point { border-color: #000; background: #fff; }
 

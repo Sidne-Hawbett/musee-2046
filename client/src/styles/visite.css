@@ -164,6 +164,8 @@
   background: var(--fond);
   transition: opacity 0.4s ease;
 }
+.hud-aller select { width: 100%; max-width: 20rem; }
+.hud-panneau { max-height: calc(100svh - 8rem); overflow-y: auto; }
 .hud-titre { grid-area: titre; min-width: 0; }
 .hud-titre p { max-width: none; margin: 0; font-size: var(--t-moyen); font-weight: 600; letter-spacing: -0.015em; line-height: 1.2; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 .hud-titre span { font-size: var(--t-petit); color: var(--texte-doux); font-variant-numeric: tabular-nums; }
