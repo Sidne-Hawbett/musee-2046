@@ -136,7 +136,7 @@ A full-screen view like the reference screenshot, built **only with CSS and SVG*
   - `/visite-guidee` (no step) is a normal intro page that presents the Voyageur and shows the personalised selection.
   - The end screen shows the score and links to Quiz, Collection and Vote.
 
-## Phase 5: Pages
+## Phase 5: Pages ✅
 Port every page with the new design. Keep all features of F1–F13 and F15.
 
 - **Accueil**:

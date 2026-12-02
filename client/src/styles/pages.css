@@ -1,0 +1,246 @@
+/* ==========================================================================
+   Pages
+   ========================================================================== */
+
+/* --- Accueil : héros --------------------------------------------------------- */
+
+.heros { background: var(--marine); color: var(--marine-texte); border-bottom: 3px solid var(--oxblood); }
+.heros :focus-visible { outline-color: var(--marine-focus); }
+.heros-grille { display: grid; gap: clamp(2rem, 5vw, 4rem); align-items: center; padding-block: clamp(2.5rem, 6vw, 5rem); }
+@media (min-width: 62rem) { .heros-grille { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); } }
+.heros .surtitre { color: var(--marine-laiton); }
+.heros .chapeau { color: var(--marine-texte); }
+.heros-promesse { color: var(--marine-doux); margin-bottom: 1.75rem; }
+
+.miniature {
+  --cadre-l: 66cqw;
+  --baie: 100%;
+  --centre: 43%;
+  --sol: 81%;
+  --lambris: 13%;
+  --px: 0;
+  display: block;
+  container-type: inline-size;
+  position: relative;
+  width: 100%;
+  max-width: 38rem;
+  justify-self: center;
+  aspect-ratio: 1 / 0.94;
+  overflow: hidden;
+  border: 1px solid var(--marine-filet);
+  text-decoration: none;
+}
+.miniature > .baie { position: absolute; inset: 0; width: 100%; }
+.miniature > .baie::before { display: none; }
+.miniature .decor-parquet > div { background-position: calc(var(--px) * -40px * var(--parallaxe)) 0, 0 0; transition: background-position 0.3s ease; }
+.miniature .tableau { transform: translate(calc(-50% + var(--px) * -14px * var(--parallaxe)), -50%); transition: transform 0.3s ease; }
+.miniature .plaque { margin-top: 2.4cqw; padding: 1.2cqw 2.5cqw; }
+.miniature .plaque-titre { font-size: clamp(0.72rem, 3cqw, 0.95rem); }
+.miniature-legende {
+  position: absolute;
+  right: 0; bottom: 0;
+  display: flex; align-items: center; gap: 0.5rem;
+  padding: 0.55rem 0.9rem;
+  background: var(--accent);
+  color: var(--accent-texte);
+  font-size: 0.78rem; font-weight: 600; letter-spacing: 0.06em;
+}
+.miniature:hover .miniature-legende { background: var(--accent-hover); }
+.miniature:focus-visible { outline: 3px solid var(--marine-focus); outline-offset: 4px; }
+
+.bandeau { background: var(--fond-2); border-bottom: 1px solid var(--filet); }
+.bandeau-liste { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(50%, 11rem), 1fr)); margin-block: 0; }
+.bandeau-liste > div { display: flex; flex-direction: column-reverse; align-items: center; gap: 0.15rem; padding: 1.25rem 0.5rem; text-align: center; border-left: 1px solid var(--filet); }
+.bandeau-liste > div:first-child { border-left: 0; }
+.bandeau-liste dt { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--texte-doux); }
+.bandeau-liste dd { margin: 0; font-family: var(--serif); font-size: 1.9rem; font-weight: 600; line-height: 1.1; font-variant-numeric: lining-nums tabular-nums; }
+
+.recit { max-width: 52rem; margin-inline: auto; text-align: center; }
+.recit p { margin-inline: auto; }
+.recit .actions { justify-content: center; }
+.citation { margin: 0 0 1.5rem; padding: 1.75rem 0 0.75rem; border-block: 1px solid var(--filet); font-family: var(--serif); font-size: clamp(1.2rem, 1rem + 0.8vw, 1.6rem); font-style: italic; line-height: 1.5; }
+.citation-petite { font-size: 1.05rem; padding-top: 1rem; }
+
+.memoire { display: grid; gap: 1rem 3rem; border-top: 1px solid var(--filet); padding-top: 1.75rem; }
+@media (min-width: 52rem) { .memoire { grid-template-columns: 1fr 1.4fr; } }
+
+.carte-salle .planche { aspect-ratio: 5 / 3; }
+.carte-salle .cartel .discret { margin-bottom: 0.75rem; }
+.carte-salle .cartel-etat { margin-top: auto; }
+
+.choix-interets { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); gap: 0; border: 0; border-top: 1px solid var(--filet); margin: 0 0 1.25rem; padding: 0; min-width: 0; }
+.choix { display: flex; align-items: center; gap: 0.85rem; min-height: 3.5rem; padding: 0.75rem 0.9rem; border-bottom: 1px solid var(--filet); border-left: 5px solid var(--salle); cursor: pointer; font-family: var(--serif); font-size: 1.15rem; font-weight: 600; }
+.choix:hover { background: var(--fond-3); }
+.choix:has(input:checked) { background: var(--fond-3); box-shadow: inset 0 0 0 2px var(--accent); }
+.choix input { width: 1.25rem; height: 1.25rem; margin: 0; flex: none; }
+.statut-interets { min-height: 1.6em; margin: 0.75rem 0 0; font-weight: 600; }
+
+.pistes { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
+.pistes li { border-top: 3px solid var(--accent); padding-top: 1rem; }
+.pistes h3 a { color: var(--texte); }
+.apercu-frise { position: relative; display: block; height: 1.5rem; margin-inline: 4px; }
+.apercu-frise::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px solid var(--bordure); }
+.apercu-frise span { position: absolute; top: 50%; width: 8px; height: 8px; border-radius: 50%; transform: translate(-50%, -50%); box-shadow: 0 0 0 1px var(--fond); }
+
+/* --- Frise : axe chronologique --------------------------------------------------- */
+
+.axe { margin: 2.5rem 0 0; padding: 1.25rem clamp(0.75rem, 2vw, 1.5rem); background: var(--fond-2); border-block: 1px solid var(--filet); }
+.axe-defilement { overflow-x: auto; padding-bottom: 0.5rem; }
+.axe-toile { display: flex; gap: 2.5rem; min-width: 62rem; padding: 0 1rem; }
+.axe-temps, .axe-jamais { position: relative; height: 12.5rem; }
+.axe-temps { flex: 1; }
+.axe-jamais { width: 4.5rem; flex: none; border-left: 1px dashed var(--bordure); }
+.axe-temps::after, .axe-jamais::after { content: ''; position: absolute; left: 0; right: 0; bottom: 2rem; border-top: 2px solid var(--texte); }
+.axe-toile ul li { position: absolute; bottom: calc(2.45rem + var(--rang) * 1.75rem); transform: translateX(-50%); }
+.point { display: block; width: 1.35rem; height: 1.35rem; border-radius: 50%; background: var(--salle); border: 2px solid var(--fond-2); box-shadow: 0 0 0 1px var(--texte-doux); transition: transform 0.15s ease; }
+.point:hover, .point:focus-visible { transform: scale(1.3); }
+.point-pour-vous { box-shadow: 0 0 0 2px var(--fond-2), 0 0 0 5px var(--accent); position: relative; z-index: 1; }
+.axe-reperes span { position: absolute; bottom: 0; transform: translateX(-50%); font-size: 0.8rem; font-weight: 600; color: var(--texte-doux); font-variant-numeric: tabular-nums; }
+.axe-aujourdhui { position: absolute; top: 0; bottom: 2rem; border-left: 2px dashed var(--accent); }
+.axe-aujourdhui span { position: absolute; top: 0; left: 0.5rem; white-space: nowrap; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--lien); }
+.axe-lecture { min-height: 1.65em; max-width: none; margin: 0.5rem 0; font-family: var(--serif); font-size: 1.05rem; text-align: center; }
+.legende-salles { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.35rem 1.25rem; font-size: 0.82rem; }
+.legende-salles li { display: flex; align-items: center; gap: 0.45rem; }
+.legende-salles li::before { content: ''; width: 0.8rem; height: 0.8rem; border-radius: 50%; background: var(--salle); box-shadow: 0 0 0 1px var(--texte-doux); }
+
+/* --- Plan architectural ------------------------------------------------------------ */
+
+.plan { display: grid; gap: 4px; list-style: none; margin: 2rem 0 0; padding: 4px; background: var(--texte); }
+.piece, .couloir { position: relative; padding: 1.25rem 1.25rem 1.35rem; background: var(--fond-2); }
+.piece { display: flex; flex-direction: column; min-height: 13rem; box-shadow: inset 0 6px 0 var(--salle); }
+.piece h2 { font-size: 1.45rem; margin-bottom: 0.4rem; }
+.piece .surtitre { margin: 0.4rem 0 0.6rem; font-size: 0.66rem; }
+.piece-numero { margin: 0; font-family: var(--serif); font-size: 2.6rem; font-weight: 400; line-height: 1; color: var(--texte-doux); }
+.piece-compte { margin: auto 0 0.4rem; padding-top: 0.5rem; font-size: 0.85rem; font-weight: 600; }
+.piece-progression { display: block; height: 4px; background: var(--fond-3); }
+.piece-progression span { display: block; height: 100%; background: var(--accent); }
+.piece:hover, .couloir:hover { background: var(--fond-3); }
+.piece:has(.carte-lien:focus-visible), .couloir:has(.carte-lien:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; z-index: 1; }
+.couloir { text-align: center; background: repeating-linear-gradient(90deg, var(--fond) 0 78px, var(--fond-3) 78px 80px); }
+.couloir h2 { margin-bottom: 0.25rem; }
+.couloir p { margin: 0 auto; }
+@media (min-width: 40rem) and (max-width: 63.99rem) {
+  .plan { grid-template-columns: 1fr 1fr; }
+  .couloir { grid-column: 1 / -1; }
+}
+@media (min-width: 64rem) {
+  .plan { grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto auto auto; }
+  .piece-climat { grid-area: 1 / 1 / 2 / 5; }
+  .piece-sante { grid-area: 1 / 5 / 2 / 9; }
+  .piece-espace { grid-area: 1 / 9 / 2 / 13; }
+  .couloir { grid-area: 2 / 1 / 3 / 13; padding-block: 2.25rem; }
+  .piece-numerique { grid-area: 3 / 1 / 4 / 4; }
+  .piece-societe { grid-area: 3 / 4 / 4 / 7; }
+  .piece-insolite { grid-area: 3 / 7 / 4 / 10; }
+  .piece-science-fiction { grid-area: 3 / 10 / 4 / 13; }
+  .piece { min-height: 15rem; }
+  /* Les portes : une ouverture dans le mur qui donne sur le couloir */
+  .piece::after { content: ''; position: absolute; left: 50%; width: 3.5rem; height: 4px; transform: translateX(-50%); background: var(--fond-2); }
+  .piece-climat::after, .piece-sante::after, .piece-espace::after { bottom: -4px; }
+  .piece-numerique::after, .piece-societe::after, .piece-insolite::after, .piece-science-fiction::after { top: -4px; }
+}
+.encart { border-block: 1px solid var(--filet); padding-block: 1.5rem; text-align: center; }
+.encart h2 { font-size: 1.5rem; margin-bottom: 0.4rem; }
+.encart p { margin-inline: auto; margin-bottom: 0; }
+
+/* --- Salle ------------------------------------------------------------------------ */
+
+.bande-salle { padding-block: 1.75rem clamp(2.5rem, 5vw, 4rem); background: color-mix(in srgb, var(--salle) 55%, #0e1726); color: #fff; }
+.bande-salle .fil-ariane ol, .bande-salle .fil-ariane a { color: #f0ece4; }
+.bande-salle .surtitre { color: #f3ddb0; }
+.bande-salle .chapeau { color: #f5f0e6; }
+.bande-salle :focus-visible { outline-color: var(--marine-focus); }
+.bande-salle .bouton-principal { border-color: #f5f0e6; }
+:root.contraste-eleve .bande-salle { background: #000; border-bottom: 2px solid #fff; }
+
+/* --- Œuvre ------------------------------------------------------------------------- */
+
+.oeuvre { row-gap: 2.5rem; }
+@media (min-width: 60rem) {
+  .oeuvre > .oeuvre-visuel { grid-column: 1 / 7; align-self: start; position: sticky; top: 1.5rem; }
+  .oeuvre > .oeuvre-texte { grid-column: 7 / -1; }
+}
+.oeuvre-visuel .fiche-planche { margin: 0; border-width: 12px; box-shadow: 0 24px 40px rgb(8 12 22 / 0.28); }
+.oeuvre-cartel { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--filet); }
+.oeuvre-cartel p { margin: 0; }
+.oeuvre-cartel .surtitre { margin-bottom: 0.25rem; }
+.voisines { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.5rem; margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--filet); }
+.voisines a { max-width: 22rem; font-family: var(--serif); font-size: 1.15rem; font-weight: 600; color: var(--texte); }
+.voisines .surtitre { display: flex; align-items: center; gap: 0.35rem; margin-bottom: 0.25rem; }
+.voisine-suivante { margin-left: auto; text-align: right; }
+.voisine-suivante .surtitre { justify-content: flex-end; }
+
+/* --- Visite guidée : présentation ---------------------------------------------------- */
+
+.guide-intro { row-gap: 2.5rem; }
+@media (min-width: 60rem) {
+  .guide-intro > .guide-texte { grid-column: 1 / 7; }
+  .guide-intro > .guide-voyageur { grid-column: 8 / -1; }
+}
+.etapes { list-style: none; margin: 0; padding: 0; }
+.etapes li { display: grid; grid-template-columns: 5.5rem 2.5rem minmax(0, 1fr) auto; align-items: center; gap: 1rem; padding-block: 0.85rem; border-bottom: 1px solid var(--filet); }
+.etapes-vignette .planche-annee { display: none; }
+.etapes-numero { font-family: var(--serif); font-size: 1.3rem; color: var(--texte-doux); }
+.etapes .surtitre { margin-bottom: 0.15rem; font-size: 0.64rem; }
+.etapes a { font-family: var(--serif); font-size: 1.15rem; font-weight: 600; color: var(--texte); }
+@media (max-width: 34rem) {
+  .etapes li { grid-template-columns: 4rem minmax(0, 1fr); gap: 0.75rem; }
+  .etapes-numero, .etapes .cartel-annee { display: none; }
+}
+
+/* --- Recherche ------------------------------------------------------------------------ */
+
+.filtres { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); align-items: end; margin-top: 1.75rem; padding-block: 1.25rem; border-block: 1px solid var(--filet); }
+.filtres .bouton { min-height: 48px; }
+.resultats-compte { margin-block: 1.25rem 2rem; font-weight: 600; }
+
+/* --- Quiz ------------------------------------------------------------------------------ */
+
+.quiz { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--filet); }
+.quiz fieldset { border: 0; margin: 0 0 1.25rem; padding: 0; min-width: 0; }
+.quiz legend { margin-bottom: 1.25rem; padding: 0; font-family: var(--serif); font-size: 1.45rem; font-weight: 600; line-height: 1.35; }
+.reponse { display: flex; flex-wrap: wrap; align-items: center; gap: 0.85rem; min-height: 3.25rem; margin-bottom: 0.6rem; padding: 0.75rem 1rem; border: 1px solid var(--bordure); background: var(--fond-2); cursor: pointer; }
+.reponse:has(input:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.reponse input { width: 1.2rem; height: 1.2rem; margin: 0; flex: none; }
+.reponse-juste, .reponse-juste:has(input:checked) { border-color: var(--succes); box-shadow: inset 0 0 0 2px var(--succes); }
+.reponse-fausse, .reponse-fausse:has(input:checked) { border-color: var(--erreur); box-shadow: inset 0 0 0 2px var(--erreur); }
+.reponse-marque { margin-left: auto; font-size: 0.82rem; font-weight: 700; }
+.quiz-retour { padding: 0.9rem 1.1rem; border-left: 3px solid var(--accent); background: var(--fond-3); max-width: none; }
+
+/* --- Coup de cœur ------------------------------------------------------------------------ */
+
+.vote { display: flex; flex-direction: column; align-items: flex-start; gap: 0.85rem; margin-top: 2rem; padding-block: 1.5rem; border-block: 1px solid var(--filet); }
+.vote .champ { width: 100%; }
+.vote p { margin: 0; }
+.vote-retour { font-weight: 700; color: var(--succes); }
+.vote-retour:empty { display: none; }
+.vote-erreur { color: var(--erreur); }
+.classement { margin-bottom: 1.5rem; }
+.classement li { display: grid; grid-template-columns: 2rem minmax(0, 2fr) minmax(0, 1fr) 2.5rem; align-items: center; gap: 0.85rem; padding-block: 0.8rem; border-bottom: 1px solid var(--filet); }
+.classement-rang { font-family: var(--serif); font-size: 1.35rem; color: var(--texte-doux); }
+.classement-barre { height: 0.5rem; background: var(--fond-3); }
+.classement-barre span { display: block; height: 100%; background: var(--accent); transition: width 0.4s ease; }
+.classement-points { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+@media (max-width: 30rem) {
+  .classement li { grid-template-columns: 1.5rem minmax(0, 1fr) 2rem; }
+  .classement-barre { display: none; }
+}
+
+/* --- Pages de texte ------------------------------------------------------------------------- */
+
+.prose section { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--filet); }
+.prose li { max-width: 68ch; margin-bottom: 0.4rem; }
+.liste-sources > li { margin-bottom: 1.25rem; }
+.liste-sources h3 { font-size: 1.1rem; margin-bottom: 0.3rem; }
+.liste-sources ul { padding-left: 1.2rem; margin: 0; font-size: 0.95rem; }
+
+/* --- Salle secrète --------------------------------------------------------------------------- */
+
+.gateau { display: grid; grid-template-columns: repeat(auto-fill, minmax(4.5rem, 1fr)); gap: 0.6rem; margin-block: 2rem; }
+.bougie { display: flex; flex-direction: column; align-items: center; gap: 0.2rem; width: 100%; padding: 0.75rem 0 0.5rem; border: 1px solid var(--bordure); background: var(--fond-2); cursor: pointer; }
+.bougie-flamme { width: 0.7rem; height: 1.05rem; border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%; border: 1px dashed var(--bordure); }
+.bougie-corps { width: 0.5rem; height: 1.8rem; background: repeating-linear-gradient(135deg, #b08d57 0 3px, #f5f0e6 3px 6px); box-shadow: 0 0 0 1px var(--bordure); }
+.bougie-numero { font-family: var(--serif); font-size: 1rem; font-weight: 700; }
+.bougie[aria-pressed='true'] { border-color: var(--accent); background: var(--fond-3); box-shadow: inset 0 0 0 2px var(--accent); }
+.bougie[aria-pressed='true'] .bougie-flamme { border: 0; background: radial-gradient(circle at 50% 70%, #fff6d0, #ffb52e 55%, #d9531e); box-shadow: 0 0 14px 4px rgb(255 181 46 / 0.55); animation: vaciller 1.4s ease-in-out infinite alternate; }
+@keyframes vaciller { from { transform: scale(1) rotate(-3deg); } to { transform: scale(1.12, 0.94) rotate(3deg); } }
