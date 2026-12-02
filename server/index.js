@@ -6,10 +6,10 @@ import { fileURLToPath } from 'node:url';
 import { existsSync } from 'node:fs';
 import oeuvresRouter from './routes/oeuvres.js';
 import votesRouter from './routes/votes.js';
+import { PHOTOS } from './photos.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DIST = path.resolve(__dirname, '..', 'dist');
-const PHOTOS = path.resolve(__dirname, '..', 'client', 'public', 'images');
 const PORT = process.env.PORT || 3000;
 
 const app = express();

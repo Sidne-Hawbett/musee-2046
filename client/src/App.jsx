@@ -7,7 +7,9 @@ import Pied from './components/Pied.jsx';
 import PanneauReglages from './components/PanneauReglages.jsx';
 import MessageFinal from './components/MessageFinal.jsx';
 import CadranTemps from './components/CadranTemps.jsx';
-import { useEpoque } from './stores/epoque.js';
+import FondEpoque from './components/FondEpoque.jsx';
+import CreditFond from './components/CreditFond.jsx';
+import { useEpoque, useEpoqueCourante } from './stores/epoque.js';
 
 // Les routes immersives occupent tout l'écran, sans en-tête ni pied de page.
 const estImmersive = (chemin) => /^\/visite(\/|$)|^\/visite-guidee\/[^/]+/.test(chemin);
@@ -54,6 +56,9 @@ export default function App() {
   const vuePrecedente = useRef(vue);
   const immersive = estImmersive(pathname);
   const annonceEpoque = useEpoque((s) => s.annonce);
+  const epoque = useEpoqueCourante();
+  const idSalle = pathname.match(/^\/salles\/([^/]+)/)?.[1];
+  const salle = useMusee((s) => s.salles.find((x) => x.id === idSalle));
   useKonami();
 
   useEffect(() => {
@@ -80,6 +85,7 @@ export default function App() {
   return (
     <>
       <a href="#contenu" className="lien-evitement" onClick={allerAuContenu}>Aller au contenu</a>
+      {!immersive && <FondEpoque />}
       {!immersive && <Entete />}
 
       <main id="contenu" ref={principal} tabIndex={-1}>
@@ -95,6 +101,7 @@ export default function App() {
       </main>
 
       {!immersive && <Pied />}
+      {!immersive && <CreditFond epoque={epoque} salle={salle} />}
       {!immersive && <CadranTemps />}
       <p className="visuellement-cache" aria-live="polite" aria-atomic="true">{annonceEpoque}</p>
       <PanneauReglages />

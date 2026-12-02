@@ -29,7 +29,8 @@ const reconstruire = db.transaction(() => {
       debut    INTEGER,
       fin      INTEGER,
       accroche TEXT NOT NULL,
-      theme    TEXT NOT NULL
+      theme    TEXT NOT NULL,
+      image    TEXT
     );
     CREATE TABLE salles (
       id          TEXT PRIMARY KEY,
@@ -39,7 +40,8 @@ const reconstruire = db.transaction(() => {
       description TEXT NOT NULL,
       emoji       TEXT NOT NULL,
       couleur     TEXT NOT NULL,
-      speciale    INTEGER NOT NULL
+      speciale    INTEGER NOT NULL,
+      image       TEXT
     );
     CREATE TABLE oeuvres (
       id          TEXT PRIMARY KEY,
@@ -60,16 +62,17 @@ const reconstruire = db.transaction(() => {
   `);
 
   const ajouterEpoque = db.prepare(`
-    INSERT INTO epoques (id, ordre, nom, debut, fin, accroche, theme)
-    VALUES (@id, @ordre, @nom, @debut, @fin, @accroche, @theme)
+    INSERT INTO epoques (id, ordre, nom, debut, fin, accroche, theme, image)
+    VALUES (@id, @ordre, @nom, @debut, @fin, @accroche, @theme, @image)
   `);
-  epoques.forEach((e, ordre) => ajouterEpoque.run({ ...e, ordre, theme: JSON.stringify(e.theme) }));
+  const image = (x) => (x.image ? JSON.stringify(x.image) : null);
+  epoques.forEach((e, ordre) => ajouterEpoque.run({ ...e, ordre, theme: JSON.stringify(e.theme), image: image(e) }));
 
   const ajouterSalle = db.prepare(`
-    INSERT INTO salles (id, ordre, nom, sous_titre, description, emoji, couleur, speciale)
-    VALUES (@id, @ordre, @nom, @sousTitre, @description, @emoji, @couleur, @speciale)
+    INSERT INTO salles (id, ordre, nom, sous_titre, description, emoji, couleur, speciale, image)
+    VALUES (@id, @ordre, @nom, @sousTitre, @description, @emoji, @couleur, @speciale, @image)
   `);
-  salles.forEach((s, ordre) => ajouterSalle.run({ ...s, ordre, speciale: s.speciale ? 1 : 0 }));
+  salles.forEach((s, ordre) => ajouterSalle.run({ ...s, ordre, speciale: s.speciale ? 1 : 0, image: image(s) }));
 
   const ajouterOeuvre = db.prepare(`
     INSERT INTO oeuvres (id, titre, annee, salle, type, emoji, alt, texte, facile, origine2026, sources, visite, narration, image)
@@ -91,7 +94,7 @@ const reconstruire = db.transaction(() => {
 reconstruire();
 
 const SALLES = `
-  SELECT s.id, s.nom, s.sous_titre AS sousTitre, s.description, s.emoji, s.couleur, s.speciale,
+  SELECT s.id, s.nom, s.sous_titre AS sousTitre, s.description, s.emoji, s.couleur, s.speciale, s.image,
          (SELECT COUNT(*) FROM oeuvres o WHERE o.salle = s.id) AS nombreOeuvres
   FROM salles s ORDER BY s.ordre
 `;
@@ -101,7 +104,7 @@ const COLONNES = 'id, titre, annee, salle, type, emoji, alt, texte, facile, orig
 const TRI = 'ORDER BY annee IS NULL, annee, rowid';
 
 const requetes = {
-  epoques: db.prepare('SELECT id, nom, debut, fin, accroche, theme FROM epoques ORDER BY ordre'),
+  epoques: db.prepare('SELECT id, nom, debut, fin, accroche, theme, image FROM epoques ORDER BY ordre'),
   salles: db.prepare(SALLES),
   oeuvres: db.prepare(`SELECT ${COLONNES} FROM oeuvres ${TRI}`),
   oeuvresDeSalle: db.prepare(`SELECT ${COLONNES} FROM oeuvres WHERE salle = ? ${TRI}`),
@@ -124,10 +127,13 @@ function versOeuvre({ sources, visite, narration: recit, image, ...ligne }) {
   };
 }
 
-export const lireEpoques = () =>
-  requetes.epoques.all().map((e) => ({ ...e, theme: JSON.parse(e.theme) }));
+const avecImage = ({ image, ...ligne }) => (image ? { ...ligne, image: JSON.parse(image) } : ligne);
 
-export const lireSalles = () => requetes.salles.all().map((s) => ({ ...s, speciale: Boolean(s.speciale) }));
+export const lireEpoques = () =>
+  requetes.epoques.all().map((e) => avecImage({ ...e, theme: JSON.parse(e.theme) }));
+
+export const lireSalles = () =>
+  requetes.salles.all().map((s) => avecImage({ ...s, speciale: Boolean(s.speciale) }));
 
 export const lireOeuvres = (salle) =>
   (salle === undefined ? requetes.oeuvres.all() : requetes.oeuvresDeSalle.all(salle)).map(versOeuvre);

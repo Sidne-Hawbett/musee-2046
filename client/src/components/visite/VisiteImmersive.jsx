@@ -11,6 +11,7 @@ import Icone from '../Icone.jsx';
 import Scene from './Scene.jsx';
 import Tiroir from './Tiroir.jsx';
 import CadranTemps from '../CadranTemps.jsx';
+import CreditFond from '../CreditFond.jsx';
 
 const ZOOM_MIN = 0.8;
 const ZOOM_MAX = 1.6;
@@ -213,6 +214,8 @@ export default function VisiteImmersive({
           <Outil icone="reglages" libelle="Réglages" aria-haspopup="dialog" onClick={ouvrirReglages} />
         </div>
       </div>
+
+      {index === 0 && <CreditFond salle={salle} variante="visite" />}
 
       <div className="hud-bas" ref={bas}>
         {sousTitres && (

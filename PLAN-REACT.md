@@ -178,3 +178,4 @@ Port every page with the new design. Keep all features of F1–F13 and F15.
 - Short tuning transition (noise and scanlines, ~400 ms, never over text), off with reduced motion or high contrast, with a setting. No sound by default.
 - Choosing an era highlights and scrolls the frise, moves the tour to the era's first work, pre-filters search; announced in an aria-live region.
 - Check at 375 and 1280 px, keyboard only, every theme. Update README and CLAUDE.md. Never push.
+- Addition ✅: background photo per era (`client/public/images/epoques/<id>.jpg`) and optional room backdrops (`images/salles/<id>.jpg`), optional `image` credits in `epoques.json` / `salles.json`, veil keeping 4.5:1, crossfade, removed in contrast mode, credits on À propos and a « ⓘ Photo » toggle. Photos themselves still to be copied from `contenu/` once produced.

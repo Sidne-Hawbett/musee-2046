@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import { lireOeuvres, lireOeuvre, lireSalles, lireRecit, lireEpoques } from '../db.js';
+import { avecPhoto } from '../photos.js';
 
 const router = Router();
 const ID_VALIDE = /^[a-z0-9-]{1,60}$/;
@@ -15,12 +16,15 @@ router.get('/recit', (_req, res) => {
   res.json(lireRecit());
 });
 
+// Ces deux listes signalent les photos présentes sur le disque : pas de cache aveugle.
 router.get('/epoques', (_req, res) => {
-  res.json(lireEpoques());
+  res.set('Cache-Control', 'no-cache');
+  res.json(lireEpoques().map(avecPhoto('epoques')));
 });
 
 router.get('/salles', (_req, res) => {
-  res.json(lireSalles());
+  res.set('Cache-Control', 'no-cache');
+  res.json(lireSalles().map(avecPhoto('salles')));
 });
 
 router.get('/oeuvres', (req, res) => {

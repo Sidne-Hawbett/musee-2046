@@ -13,6 +13,7 @@ import './styles/composants.css';
 import './styles/visite.css';
 import './styles/pages.css';
 import './styles/epoques.css';
+import './styles/fonds.css';
 import './stores/reglages.js'; // applique les réglages avant le premier affichage
 import './stores/epoque.js'; // puis l'époque mémorisée
 import { routes } from './routes.jsx';

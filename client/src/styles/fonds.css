@@ -1,0 +1,117 @@
+/* ==========================================================================
+   Photos de décor : fond de l'époque, héros de l'accueil, salles. Toujours sous un voile
+   assez opaque pour que le texte garde 4,5:1, même sur une photo toute blanche ou toute noire.
+   Au centre (colonne de texte) : voile fort ; dans les marges des grands écrans : plus léger.
+   ========================================================================== */
+
+:root {
+  --voile: 88%;        /* couleurs claires : 86 % au minimum */
+  --voile-bord: 45%;
+  /* début et fin de la colonne de texte */
+  --colonne-debut: max(0px, 50% - var(--largeur) / 2);
+  --colonne-fin: min(100%, 50% + var(--largeur) / 2);
+}
+:root[data-theme='sombre'], :root[data-theme='auto'][data-epoque-theme='sombre'] { --voile: 80%; } /* 78 % au minimum */
+@media (prefers-color-scheme: dark) {
+  :root[data-theme='auto']:not([data-epoque-theme]) { --voile: 80%; }
+}
+
+.fond-epoque { position: fixed; z-index: -2; inset: 0; overflow: hidden; pointer-events: none; }
+.fond-couche {
+  --fort: color-mix(in srgb, var(--fond) var(--voile), transparent);
+  --leger: color-mix(in srgb, var(--fond) var(--voile-bord), transparent);
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, var(--leger) 0, var(--fort) var(--colonne-debut), var(--fort) var(--colonne-fin), var(--leger) 100%),
+    var(--image) center / cover no-repeat;
+  animation: fond-entre 0.6s ease both;
+}
+.fond-couche-sort { animation: fond-sort 0.6s ease both; }
+@keyframes fond-entre { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fond-sort { from { opacity: 1; } to { opacity: 0; } }
+:root.mouvement-reduit .fond-couche { animation: none; }
+:root.mouvement-reduit .fond-couche-sort { display: none; }
+
+/* Les noms de salle en couleur sont renforcés quand une photo passe dessous. */
+:root.avec-fond .surtitre-salle {
+  color: color-mix(in srgb, var(--salle, var(--accent)) calc(var(--salle-part) * 0.68), var(--salle-melange));
+}
+
+/* --- Héros de l'accueil : la même photo, sous un voile marine (77 % au minimum) ----- */
+
+:root.avec-fond .heros {
+  --fort: color-mix(in srgb, var(--marine) 82%, transparent);
+  --leger: color-mix(in srgb, var(--marine) 50%, transparent);
+  background:
+    linear-gradient(90deg, var(--leger) 0, var(--fort) var(--colonne-debut), var(--fort) var(--colonne-fin), var(--leger) 100%) fixed,
+    var(--fond-photo) center / cover no-repeat fixed,
+    var(--marine);
+}
+
+/* --- En-tête d'une salle (85 % au minimum) ----------------------------------------- */
+
+.bande-salle.bande-photo {
+  --base: color-mix(in srgb, var(--salle) 55%, #0e1726);
+  --fort: color-mix(in srgb, var(--base) 88%, transparent);
+  --leger: color-mix(in srgb, var(--base) 50%, transparent);
+  background:
+    linear-gradient(90deg, var(--leger) 0, var(--fort) var(--colonne-debut), var(--fort) var(--colonne-fin), var(--leger) 100%),
+    var(--image) center / cover no-repeat,
+    var(--base);
+}
+
+/* --- Derrière la baie d'entrée, dans la visite (70 % au minimum) -------------------- */
+
+.baie-decor {
+  position: absolute;
+  left: 2%; right: 2%;
+  top: var(--hud-haut);
+  height: calc(var(--sol) - var(--lambris) - var(--hud-haut));
+  background:
+    linear-gradient(rgb(7 11 20 / 0.76), rgb(7 11 20 / 0.76)),
+    var(--image) center / cover no-repeat;
+  /* les bords fondent dans le mur, sombre lui aussi */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  pointer-events: none;
+}
+
+/* --- Bouton « ⓘ Photo » ------------------------------------------------------------ */
+
+.credit-fond { display: flex; flex-direction: column; gap: 0.35rem; pointer-events: none; }
+.credit-fond-page { position: fixed; z-index: 25; right: 0.5rem; bottom: calc(var(--cadran-h, 0px) + 0.5rem); align-items: flex-end; }
+.credit-fond-visite { position: absolute; z-index: 5; left: 0.5rem; bottom: var(--hud-bas); align-items: flex-start; }
+.credit-fond > * { pointer-events: auto; }
+.credit-fond button {
+  min-height: 32px;
+  padding: 0.2rem 0.65rem;
+  border: 1px solid var(--bordure);
+  border-radius: 999px;
+  background: var(--fond-2);
+  color: var(--texte);
+  font-size: min(0.78rem, 16px);
+  font-weight: 600;
+  cursor: pointer;
+}
+.credit-fond-volet {
+  max-width: min(22rem, calc(100vw - 1rem));
+  max-height: 40vh;
+  overflow: auto;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--bordure);
+  background: var(--fond-2);
+  color: var(--texte);
+  overflow-wrap: anywhere;
+}
+.credit-fond-volet[hidden] { display: none; }
+.credit-fond-volet .credit-photo { margin: 0; color: var(--texte); }
+.credit-fond-volet .credit-photo a { color: var(--lien); }
+.credit-fond-volet .credit-photo + .credit-photo { margin-top: 0.4rem; }
+.visite .credit-fond :focus-visible { outline-color: var(--marine-focus); }
+.visite .credit-fond-volet :focus-visible { outline-color: var(--focus); }
+
+/* --- Contraste élevé et impression : aucune photo de décor -------------------------- */
+
+:root.contraste-eleve .fond-epoque, :root.contraste-eleve .baie-decor { display: none; }
+@media print { .fond-epoque, .baie-decor, .credit-fond { display: none; } }

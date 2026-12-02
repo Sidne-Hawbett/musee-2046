@@ -1,6 +1,6 @@
 import { anneeTexte } from '../../stores/musee.js';
 import Planche from '../Planche.jsx';
-import { usePhoto } from '../../utils/photo.js';
+import { useDecor, usePhoto } from '../../utils/photo.js';
 
 // Éléments du mur d'une galerie, partagés par la visite immersive et la miniature de l'accueil.
 
@@ -25,9 +25,12 @@ const Eclairage = () => (
 
 // Baie 0 : le nom de la salle « peint » sur le mur. Décoratif : le texte réel est dans l'interface.
 export function BaieEntree({ salle, numero, active }) {
+  const decor = useDecor(salle);
   return (
     <div className={`baie baie-entree${active ? ' baie-active' : ''}`} aria-hidden="true">
       <Eclairage />
+      {/* Posé sur l'éclairage : les faisceaux n'éclaircissent pas la photo sous le texte. */}
+      {decor && <div className="baie-decor" style={{ '--image': `url("${decor}")` }} />}
       <div className="tableau">
         <p className="peint-numero">Salle {String(numero).padStart(2, '0')}</p>
         <p className="peint-nom">{salle.nom}</p>

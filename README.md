@@ -74,6 +74,21 @@ L'ère du smartphone (2006–2015), Aujourd'hui (2016–2026, par défaut), La t
   contraste élevé. Aucun son.
 - Époques et couleurs sont décrites dans `server/data/epoques.json`.
 
+### Photos de fond et décors de salle
+
+Facultatifs : sans eux, le musée garde la couleur de l'époque ou de la salle.
+
+| Dossier | Nom du fichier | Où elle apparaît |
+|---------|----------------|------------------|
+| `client/public/images/epoques/` | `<id de l'époque>.jpg` | fond des pages |
+| `client/public/images/salles/` | `<id de la salle>.jpg` | en-tête de la salle, entrée dans la visite |
+
+**Remplacer une photo : déposer un fichier du même nom et recharger la page.** Le crédit se
+renseigne dans le champ `image` (`credit`, `licence`, `source`) de `epoques.json` ou
+`salles.json`, puis on relance le serveur ; il s'affiche sur la page « À propos » et derrière
+le bouton « ⓘ Photo ». Un voile garde le texte à 4,5:1 au moins, et le thème « Contraste »
+retire les photos.
+
 ## Choix techniques
 
 - **Interface** : React + Vite, React Router (une URL par salle et par œuvre),

@@ -1,11 +1,20 @@
 import { Link } from 'react-router-dom';
 import { anneeTexte, useMusee } from '../stores/musee.js';
 import { useTitre } from '../hooks/useTitre.js';
+import { LigneCredit } from '../components/CreditPhoto.jsx';
+import { aUnCredit } from '../utils/photo.js';
 
 export default function APropos() {
   useTitre('À propos');
   const etat = useMusee((s) => s.etat);
   const oeuvres = useMusee((s) => s.oeuvres);
+  const epoques = useMusee((s) => s.epoques);
+  const salles = useMusee((s) => s.salles);
+  // Crédits des photos de décor présentes, même quand le contraste élevé les masque.
+  const decors = [
+    ...epoques.map((e) => ({ ...e, cle: `epoque-${e.id}`, prefixe: `Époque « ${e.nom} »` })),
+    ...salles.map((s) => ({ ...s, cle: `salle-${s.id}`, prefixe: `Salle ${s.nom}` })),
+  ].filter((d) => d.photo && aUnCredit(d));
 
   return (
     <div className="conteneur page etroit prose">
@@ -40,6 +49,17 @@ export default function APropos() {
           cités que par leur titre, sans reprendre d'images ni de personnages.
         </p>
       </section>
+
+      {decors.length > 0 && (
+        <section aria-labelledby="decors">
+          <h2 id="decors">Photos de fond</h2>
+          <ul className="liste-nue">
+            {decors.map((d) => (
+              <li key={d.cle}><LigneCredit image={d.image} prefixe={d.prefixe} /></li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <section aria-labelledby="sources">
         <h2 id="sources">Sources des œuvres</h2>

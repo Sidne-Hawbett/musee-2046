@@ -1,6 +1,7 @@
 import { Link, useParams } from 'react-router-dom';
 import { oeuvresDeSalle, useMusee, useSalle } from '../stores/musee.js';
 import { useTitre } from '../hooks/useTitre.js';
+import { useDecor } from '../utils/photo.js';
 import CarteOeuvre from '../components/CarteOeuvre.jsx';
 
 export default function Salle() {
@@ -9,6 +10,7 @@ export default function Salle() {
   const salles = useMusee((s) => s.salles);
   const oeuvres = useMusee((s) => s.oeuvres);
   const salle = useSalle(id);
+  const decor = useDecor(salle);
   useTitre(salle ? `Salle ${salle.nom}` : 'Salle');
 
   if (etat !== 'pret') return <p className="etat-chargement" role="status">Chargement de la salle…</p>;
@@ -24,7 +26,10 @@ export default function Salle() {
 
   return (
     <>
-      <header className="bande-salle" style={{ '--salle': salle.couleur }}>
+      <header
+        className={`bande-salle${decor ? ' bande-photo' : ''}`}
+        style={{ '--salle': salle.couleur, ...(decor ? { '--image': `url("${decor}")` } : {}) }}
+      >
         <div className="conteneur">
           <nav className="fil-ariane" aria-label="Fil d'Ariane">
             <ol>
