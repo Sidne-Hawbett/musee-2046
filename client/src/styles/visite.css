@@ -1,0 +1,510 @@
+/* ==========================================================================
+   Visite immersive : la galerie (scène) et son interface. Tout en CSS et SVG.
+   ========================================================================== */
+
+/* --- Galerie : variables partagées avec la miniature de l'accueil ----------- */
+
+.galerie {
+  --mur: color-mix(in srgb, var(--salle) 44%, #0e1726);
+  --mur-sombre: color-mix(in srgb, var(--salle) 22%, #070b14);
+  position: relative;
+}
+
+.decor, .decor > div { position: absolute; pointer-events: none; }
+.decor { inset: 0; }
+.decor-mur {
+  left: -60vw; right: -60vw; top: -60vh;
+  height: calc(var(--sol) + 60vh);
+  background:
+    radial-gradient(ellipse 45% 38% at 50% 68%, rgb(255 244 222 / 0.1), transparent 100%),
+    linear-gradient(to bottom, var(--mur-sombre) 40vh, var(--mur) calc(60vh + var(--centre)), var(--mur) 100%);
+}
+.decor-lambris {
+  left: -60vw; right: -60vw;
+  top: calc(var(--sol) - var(--lambris));
+  height: var(--lambris);
+  background:
+    linear-gradient(to bottom, rgb(255 235 205 / 0.08), transparent 40%),
+    var(--mur-sombre);
+  border-top: 2px solid rgb(176 141 87 / 0.75);
+  /* cimaise, puis plinthe */
+  box-shadow: 0 -5px 0 -1px rgb(0 0 0 / 0.28), inset 0 -12px 0 #0b0a0d, inset 0 -13px 0 rgb(176 141 87 / 0.35);
+}
+.decor-sol {
+  left: -60vw; right: -60vw;
+  top: var(--sol); bottom: -60vh;
+  background: linear-gradient(to bottom, #35261d, #160f0d 22vh, #07060a 55vh);
+}
+.decor-parquet {
+  left: -30vw; right: -30vw;
+  top: var(--sol); bottom: -60vh;
+  overflow: hidden;
+  perspective: 420px;
+  perspective-origin: 50% 0;
+}
+.decor-parquet > div {
+  position: absolute;
+  left: -60%; width: 220%; top: 0; height: 160%;
+  transform-origin: 50% 0;
+  transform: rotateX(58deg);
+  background:
+    repeating-linear-gradient(90deg, rgb(255 222 180 / 0.13) 0 2px, transparent 2px 96px),
+    repeating-linear-gradient(0deg, rgb(0 0 0 / 0.22) 0 1px, transparent 1px 64px);
+  background-position: calc((var(--index, 0) * var(--baie) * -0.35 + var(--glisse, 0px) * 0.35) * var(--parallaxe, 0)) 0, 0 0;
+  mask-image: linear-gradient(to bottom, #000, transparent 75%);
+  -webkit-mask-image: linear-gradient(to bottom, #000, transparent 75%);
+  transition: background-position 0.9s cubic-bezier(0.65, 0, 0.25, 1);
+}
+
+/* --- Baies -------------------------------------------------------------------- */
+
+.baie { position: relative; flex: none; width: var(--baie); height: 100%; }
+/* Joint vertical entre deux travées */
+.baie::before {
+  content: '';
+  position: absolute;
+  left: 0; top: -60vh;
+  height: calc(var(--sol) + 60vh - var(--lambris));
+  width: 1px;
+  background: rgb(0 0 0 / 0.3);
+  box-shadow: 1px 0 0 rgb(255 255 255 / 0.05);
+}
+
+.eclairage { position: absolute; inset: 0; pointer-events: none; }
+.eclairage > span { position: absolute; left: 50%; transform: translateX(-50%); }
+.eclairage-cone {
+  top: 0;
+  width: calc(var(--cadre-l) * 1.55);
+  height: var(--sol);
+  background: linear-gradient(to bottom, rgb(255 236 204 / 0.17), rgb(255 236 204 / 0.04) 70%, transparent);
+  clip-path: polygon(44% 0, 56% 0, 100% 100%, 0 100%);
+  opacity: 0.55;
+  transition: opacity 0.8s ease;
+}
+.eclairage-halo {
+  top: calc(var(--centre) - var(--cadre-l) * 0.75);
+  width: calc(var(--cadre-l) * 1.5);
+  height: calc(var(--cadre-l) * 1.25);
+  background: radial-gradient(ellipse at 50% 42%, rgb(255 238 208 / 0.22), transparent 66%);
+  opacity: 0.5;
+  transition: opacity 0.8s ease;
+}
+.eclairage-rampe {
+  top: 0;
+  width: calc(var(--cadre-l) * 0.2);
+  height: 5px;
+  background: linear-gradient(90deg, transparent, #f4dcae, transparent);
+  box-shadow: 0 2px 18px 3px rgb(255 226 176 / 0.4);
+}
+.baie-active .eclairage-cone, .baie-active .eclairage-halo { opacity: 1; }
+
+.reflet {
+  position: absolute;
+  left: 50%; top: var(--sol);
+  width: var(--cadre-l);
+  height: 22%;
+  transform: translateX(-50%);
+  background: linear-gradient(to bottom, rgb(255 236 204 / 0.14), transparent 80%);
+  clip-path: polygon(4% 0, 96% 0, 100% 100%, 0 100%);
+  pointer-events: none;
+}
+
+.tableau {
+  position: absolute;
+  left: 50%; top: var(--centre);
+  width: var(--cadre-l);
+  transform: translate(-50%, -50%);
+}
+
+.cadre { display: block; width: 100%; padding: 0; margin: 0; border: 0; background: none; cursor: pointer; }
+.cadre:disabled { cursor: default; }
+.cadre:focus-visible { outline: 3px solid var(--marine-focus); outline-offset: 6px; }
+.cadre-bois {
+  position: relative;
+  display: block;
+  padding: calc(var(--cadre-l) * 0.026);
+  background: linear-gradient(145deg, #3a281b, #130d09 48%, #2a1c12);
+  box-shadow:
+    inset 0 0 0 1px rgb(214 185 133 / 0.55),
+    inset 0 0 0 calc(var(--cadre-l) * 0.009) rgb(0 0 0 / 0.35),
+    0 calc(var(--cadre-l) * 0.06) calc(var(--cadre-l) * 0.09) rgb(0 0 0 / 0.55),
+    0 6px 10px rgb(0 0 0 / 0.4);
+}
+.cadre-bois::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgb(5 8 16 / 0.42);
+  pointer-events: none;
+  transition: background-color 0.8s ease;
+}
+.baie-active .cadre-bois::after, .cadre:hover .cadre-bois::after, .miniature .cadre-bois::after { background: transparent; }
+.cadre-passe {
+  display: block;
+  padding: calc(var(--cadre-l) * 0.042);
+  background: #f3eee2;
+  box-shadow: inset 0 0 0 1px #b08d57, inset 0 3px 12px rgb(0 0 0 / 0.22);
+}
+.cadre-passe .planche { box-shadow: 0 0 0 1px rgb(0 0 0 / 0.35); }
+
+.plaque {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 0 0.75rem;
+  width: fit-content;
+  max-width: 92%;
+  margin: 0.9rem auto 0;
+  padding: 0.4rem 1.1rem;
+  background: linear-gradient(#fbf8f1, #ebe4d4);
+  color: #1b1f27;
+  line-height: 1.35;
+  text-align: center;
+  box-shadow: 0 6px 14px rgb(0 0 0 / 0.4), inset 0 0 0 1px rgb(176 141 87 / 0.6);
+}
+.plaque-titre { font-family: var(--serif); font-size: 0.95rem; font-weight: 600; }
+.plaque-annee { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em; color: #6f5329; }
+
+/* Nom de la salle peint sur le mur */
+.baie-entree .tableau { text-align: center; color: #f5f0e6; width: min(var(--cadre-l), 92%); }
+.baie-entree p { margin: 0 auto; }
+.peint-numero { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.34em; text-transform: uppercase; color: #e0c797; }
+.peint-nom {
+  margin-block: 0.6rem 1rem !important;
+  font-family: var(--serif);
+  font-size: calc(var(--cadre-l) * 0.125);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  text-shadow: 0 2px 18px rgb(0 0 0 / 0.35);
+}
+.peint-sous-titre {
+  display: inline-block;
+  padding-top: 0.9rem;
+  border-top: 1px solid rgb(224 199 151 / 0.8);
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: calc(var(--cadre-l) * 0.042);
+  min-width: 40%;
+}
+
+/* --- Plein écran de la visite -------------------------------------------------- */
+
+.visite {
+  --hud-haut: 1.75rem;
+  --libre: calc(100vh - var(--hud-haut) - var(--hud-bas));
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  overflow: clip;
+  background: #0b101c;
+  color: var(--marine-texte);
+}
+@supports (height: 100dvh) {
+  .visite { --libre: calc(100dvh - var(--hud-haut) - var(--hud-bas)); }
+}
+.visite :focus-visible { outline-color: var(--marine-focus); }
+.tiroir :focus-visible { outline-color: var(--focus); }
+
+.scene { position: absolute; inset: 0; overflow: hidden; overflow: clip; touch-action: pan-y pinch-zoom; cursor: grab; user-select: none; -webkit-user-select: none; }
+.scene-glisse { cursor: grabbing; }
+
+.camera {
+  --cadre-l: max(9rem, min(74vw, calc((var(--libre) - 5rem) * 1.24), 40rem));
+  --baie: calc(var(--cadre-l) + clamp(3.5rem, 14vw, 13rem));
+  --centre: calc(var(--hud-haut) + var(--libre) / 2);
+  --sol: min(79vh, calc(var(--hud-haut) + var(--libre) + 1.5rem));
+  --lambris: 11vh;
+  position: absolute;
+  inset: 0;
+  transform: scale(var(--zoom));
+  transform-origin: 50% var(--centre);
+  transition: transform 0.45s ease;
+}
+.piste {
+  position: absolute;
+  top: 0; bottom: 0; left: 50%;
+  display: flex;
+  transform: translateX(calc((var(--index) + 0.5) * var(--baie) * -1 + var(--glisse)));
+  transition: transform 0.9s cubic-bezier(0.65, 0, 0.25, 1);
+  animation: entrer-salle 0.7s ease both;
+}
+.scene-glisse .piste, .scene-glisse .decor-parquet > div { transition: none; }
+@keyframes entrer-salle { from { opacity: 0; } to { opacity: 1; } }
+
+/* --- Interface : menu des salles ------------------------------------------------ */
+
+.hud-menu { position: absolute; z-index: 3; left: 1rem; top: 1rem; width: 15.5rem; max-width: calc(100vw - 2rem); }
+.hud-menu-bouton { display: none; }
+.hud-carte {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - var(--hud-bas) - 1.5rem);
+  max-height: max(12rem, calc(100dvh - var(--hud-bas) - 1.5rem));
+  overflow: auto;
+  box-shadow: 0 18px 40px rgb(0 0 0 / 0.45);
+}
+.hud-logo {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.9rem 1rem;
+  background: #f5f0e6;
+  color: #16233a;
+  text-align: center;
+  text-decoration: none;
+  border-bottom: 3px solid #8c2a2a;
+}
+.hud-logo .logo-nom { font-size: 1.25rem; }
+.hud-logo .logo-devise { font-size: 0.56rem; letter-spacing: 0.16em; }
+.hud-carte nav { flex: none; }
+.hud-salle {
+  display: block;
+  padding: 0.58rem 0.9rem;
+  background: rgb(34 52 90 / 0.95);
+  border: 1px solid rgb(245 240 230 / 0.35);
+  border-top: 0;
+  color: #f5f0e6;
+  font-size: 0.82rem;
+  font-weight: 500;
+  line-height: 1.35;
+  text-decoration: none;
+}
+.hud-salle:hover { background: #31497a; text-decoration: none; }
+.hud-salle[aria-current] { background: #f5f0e6; color: #16233a; font-weight: 700; }
+.hud-carte .hud-salle:focus-visible { outline-offset: -4px; }
+.hud-carte .hud-salle[aria-current]:focus-visible { outline-color: #1b4fd6; }
+.hud-texte {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.65rem 0.75rem;
+  background: rgb(10 16 30 / 0.94);
+  color: #f5f0e6;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* --- Interface : boutons ronds --------------------------------------------------- */
+
+.rond {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 3rem; height: 3rem;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgb(245 240 230 / 0.35);
+  background: rgb(10 15 28 / 0.82);
+  color: #f5f0e6;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+.rond:hover { background: #22345a; }
+.rond[aria-pressed='true'] { background: #f5f0e6; color: #16233a; }
+.rond[aria-disabled='true'] { opacity: 0.45; cursor: default; }
+.rond-nav { width: 3.5rem; height: 3.5rem; border: 2px solid #f5f0e6; }
+.rond-fermer { width: 3.5rem; height: 3.5rem; background: #8c2a2a; border: 2px solid #f5f0e6; color: #fff; }
+.rond-fermer:hover { background: #a3342f; color: #fff; }
+
+/* Info-bulle au survol et au clavier */
+.rond[data-libelle]::after {
+  content: attr(data-libelle);
+  position: absolute;
+  right: calc(100% + 0.6rem);
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 0.3rem 0.65rem;
+  background: #0a0f1c;
+  color: #f5f0e6;
+  font: 600 0.75rem/1.4 var(--sans);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+}
+.rond[data-libelle]:hover::after, .rond[data-libelle]:focus-visible::after { opacity: 1; }
+.hud-ronds .rond[data-libelle]::after { right: 50%; top: auto; bottom: calc(100% + 0.5rem); transform: translateX(50%); }
+.hud-ronds .rond:last-child[data-libelle]::after { right: 0; transform: none; }
+
+.hud-outils { position: absolute; z-index: 2; right: 1rem; top: 1rem; bottom: var(--hud-bas); display: flex; flex-direction: column; align-items: flex-end; pointer-events: none; }
+.hud-outils .rond { pointer-events: auto; }
+.hud-outils-colonne { display: flex; flex-direction: column; gap: 0.65rem; margin-block: auto; }
+
+/* --- Interface : sous-titres et barre de titre ------------------------------------ */
+
+.hud-bas {
+  position: absolute;
+  z-index: 2;
+  left: 1rem; right: 1rem; bottom: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  pointer-events: none;
+}
+.hud-bas > *, .hud-rangee > * { pointer-events: auto; }
+.legende {
+  display: flex;
+  align-self: center;
+  width: min(100%, 52rem);
+  height: 7.25rem;
+  overflow: auto;
+  padding: 0.7rem 1.25rem;
+  background: rgb(8 12 23 / 0.86);
+  border-top: 1px solid rgb(214 185 133 / 0.7);
+  text-align: center;
+}
+.legende p { margin: auto; max-width: none; font-size: 0.93rem; line-height: 1.5; }
+.legende .surtitre { color: #d6b985; font-size: 0.64rem; margin-bottom: 0.25rem; }
+.hud-rangee { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 0.75rem; pointer-events: none; }
+.hud-barre { display: flex; align-items: stretch; flex: 0 1 44rem; min-width: min(100%, 20rem); min-height: 4.5rem; box-shadow: 0 14px 34px rgb(0 0 0 / 0.45); }
+.monogramme {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 4.5rem;
+  background: #0e1726;
+  border: 1px solid rgb(214 185 133 / 0.55);
+  font-family: var(--serif);
+  font-size: 1.7rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.monogramme small { margin-top: 0.15rem; font-family: var(--sans); font-size: 0.58rem; letter-spacing: 0.24em; color: #d6b985; }
+.barre-titre { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; padding: 0.5rem 1.1rem; background: #8c2a2a; color: #fff; }
+.barre-titre .surtitre { margin: 0 0 0.15rem; color: #f6dcd6; font-size: 0.63rem; }
+.barre-titre p {
+  margin: 0;
+  max-width: none;
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.2;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.zoom { display: flex; flex: none; background: #05070d; }
+.zoom button { display: grid; place-items: center; width: 3rem; border: 0; border-left: 1px solid rgb(245 240 230 / 0.2); background: transparent; color: #fff; cursor: pointer; }
+.zoom button:hover { background: #22345a; }
+.zoom button[aria-disabled='true'] { opacity: 0.4; cursor: default; }
+.zoom button:focus-visible { outline-offset: -4px; }
+.hud-ronds { display: flex; align-items: center; gap: 0.65rem; margin-left: auto; }
+
+/* --- Tiroir : la fiche ------------------------------------------------------------- */
+
+.tiroir {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(34rem, 100vw);
+  height: 100%;
+  max-height: 100%;
+  max-width: 100vw;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-left: 4px solid var(--accent);
+  background: var(--fond);
+  color: var(--texte);
+  overflow: auto;
+}
+.tiroir[open] { animation: glisser-tiroir 0.35s ease both; }
+.tiroir::backdrop { background: rgb(6 10 18 / 0.55); }
+.tiroir-interieur { padding: 0 clamp(1.1rem, 4vw, 2.25rem) 2.5rem; }
+.tiroir-entete { position: sticky; top: 0; z-index: 2; display: flex; justify-content: flex-end; padding-block: 1rem 0.75rem; background: var(--fond); }
+@keyframes glisser-tiroir { from { transform: translateX(100%); } to { transform: none; } }
+
+/* --- Écrans plein cadre (attente, fin de visite) ------------------------------------ */
+
+.ecran-visite {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  overflow: auto;
+  padding: 1.5rem 1rem 6rem;
+  background:
+    radial-gradient(ellipse at 50% 0, rgb(255 236 204 / 0.18), transparent 60%),
+    linear-gradient(#22345a, #0b101c);
+}
+.ecran-carte { margin: auto; width: min(40rem, 100%); padding: clamp(1.5rem, 5vw, 3rem); background: var(--fond); color: var(--texte); border-top: 4px solid var(--accent); box-shadow: 0 30px 70px rgb(0 0 0 / 0.5); text-align: center; }
+.ecran-carte p { margin-inline: auto; }
+.ecran-carte .actions { justify-content: center; }
+.ecran-fermer { position: fixed; right: 1rem; bottom: 1rem; }
+
+/* --- Écrans étroits ------------------------------------------------------------------ */
+
+@media (max-width: 47.99rem) {
+  .visite { --hud-haut: 4.5rem; }
+  .camera { --cadre-l: max(9rem, min(80vw, calc((var(--libre) - 6rem) * 1.24))); --baie: calc(var(--cadre-l) + 18vw); --lambris: 8vh; }
+
+  .hud-menu { left: 0.75rem; top: 0.75rem; width: auto; }
+  .hud-menu-bouton {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    height: 2.75rem; padding: 0 0.8rem;
+    background: #f5f0e6; color: #16233a;
+    border: 0; border-bottom: 3px solid #8c2a2a;
+    font-size: 0.82rem; font-weight: 700; cursor: pointer;
+  }
+  .hud-carte { display: none; margin-top: 0.5rem; width: min(17rem, calc(100vw - 1.5rem)); max-height: calc(100vh - 5rem); max-height: calc(100dvh - 5rem); }
+  .hud-menu-ouvert { z-index: 5; }
+  .hud-menu-ouvert .hud-carte { display: flex; }
+
+  .hud-outils { right: 0.75rem; left: auto; top: 0.75rem; bottom: auto; flex-direction: row-reverse; gap: 0.3rem; }
+  .hud-outils-colonne { flex-direction: row; gap: 0.3rem; margin: 0; }
+  .hud-outils .rond { width: 2.75rem; height: 2.75rem; }
+  .hud-outils .rond[data-libelle]::after { right: 0; top: calc(100% + 0.4rem); transform: none; }
+
+  .hud-bas { left: 0.75rem; right: 0.75rem; bottom: 0.75rem; gap: 0.5rem; }
+  .legende { height: 7.5rem; max-height: 22vh; padding: 0.6rem 0.8rem; }
+  .legende p { font-size: 0.86rem; }
+  .hud-rangee { gap: 0.5rem; }
+  .hud-barre { flex: 1 1 100%; min-width: 0; }
+  .monogramme { display: none; }
+  .barre-titre { padding-inline: 0.85rem; }
+  .barre-titre p { font-size: 1rem; }
+  .zoom button { width: 2.75rem; }
+}
+/* Très étroit : les outils passent sous le bouton des salles */
+@media (max-width: 22.49rem) {
+  .visite { --hud-haut: 7.5rem; }
+  .hud-outils { top: 4rem; }
+}
+/* Écrans bas (téléphone couché) */
+@media (max-height: 30rem) {
+  .visite { --hud-haut: 0.5rem; }
+  .legende { height: 3.75rem; }
+  .hud-barre { min-height: 3.25rem; }
+}
+
+/* --- Contraste élevé : mur noir, contours blancs, aucun projecteur -------------------- */
+
+:root.contraste-eleve .galerie { --mur: #000; --mur-sombre: #000; }
+:root.contraste-eleve .visite, :root.contraste-eleve .ecran-visite { background: #000; }
+:root.contraste-eleve .eclairage, :root.contraste-eleve .reflet, :root.contraste-eleve .decor-parquet { display: none; }
+:root.contraste-eleve .decor-mur, :root.contraste-eleve .decor-sol, :root.contraste-eleve .decor-lambris { background: #000; box-shadow: none; }
+:root.contraste-eleve .decor-lambris, :root.contraste-eleve .decor-sol { border-top: 2px solid #fff; }
+:root.contraste-eleve .baie::before { display: none; }
+:root.contraste-eleve .cadre-bois { background: #000; box-shadow: 0 0 0 3px #fff; }
+:root.contraste-eleve .cadre-bois::after { display: none; }
+:root.contraste-eleve .cadre-passe { background: #000; box-shadow: none; }
+:root.contraste-eleve .plaque { background: #000; color: #fff; box-shadow: 0 0 0 2px #fff; }
+:root.contraste-eleve .plaque-annee, :root.contraste-eleve .peint-numero, :root.contraste-eleve .legende .surtitre { color: #ff0; }
+:root.contraste-eleve .legende { background: #000; border: 2px solid #fff; }
+:root.contraste-eleve .hud-logo, :root.contraste-eleve .hud-menu-bouton { background: #000; color: #fff; border: 2px solid #fff; }
+:root.contraste-eleve .hud-salle, :root.contraste-eleve .hud-texte { background: #000; border-color: #fff; color: #fff; }
+:root.contraste-eleve .hud-texte { border: 1px solid #fff; }
+:root.contraste-eleve .hud-salle[aria-current] { background: #ff0; color: #000; }
+:root.contraste-eleve .rond, :root.contraste-eleve .monogramme, :root.contraste-eleve .zoom { background: #000; border: 2px solid #fff; color: #fff; }
+:root.contraste-eleve .rond[aria-pressed='true'], :root.contraste-eleve .rond-fermer { background: #ff0; color: #000; }
+:root.contraste-eleve .barre-titre { background: #000; border: 2px solid #ff0; }
+:root.contraste-eleve .barre-titre .surtitre { color: #ff0; }

@@ -99,7 +99,7 @@ Professional museum look. **Avoid**:
   - `FicheOeuvre`: port of `FicheOeuvre.vue`
   - `JaugeMemoire`
 
-## Phase 4: Immersive tour (the centerpiece), `/visite/:salle?/:oeuvre?`
+## Phase 4: Immersive tour (the centerpiece), `/visite/:salle?/:oeuvre?` ✅
 A full-screen view like the reference screenshot, built **only with CSS and SVG**.
 
 - **Scene**: a long gallery wall that the camera pans along.

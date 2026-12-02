@@ -10,6 +10,7 @@ import './styles/tokens.css';
 import './styles/base.css';
 import './styles/planche.css';
 import './styles/composants.css';
+import './styles/visite.css';
 import './stores/reglages.js'; // applique les réglages avant le premier affichage
 import { routes } from './routes.jsx';
 
