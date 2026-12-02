@@ -3,11 +3,10 @@ import { anneeTexte } from '../../stores/musee.js';
 import { useMemoire } from '../../stores/memoire.js';
 import { effacementActif, parallaxeActive, useReglages } from '../../stores/reglages.js';
 import { BaieEntree, BaieOeuvre, Decor } from './Baie.jsx';
-import AnneesGeantes from '../AnneesGeantes.jsx';
 
 // La scène : un long mur que la caméra longe. Tout est en CSS et SVG.
 export default function Scene({
-  salle, numeroSalle, oeuvres, index, zoom, restauree,
+  salle, oeuvres, index, zoom, restauree,
   interactive, onChoisir, onOuvrir, onPrecedent, onSuivant,
 }) {
   const visitees = useMemoire((s) => s.visitees);
@@ -81,10 +80,9 @@ export default function Scene({
         }}
       >
         <Decor />
-        <AnneesGeantes mur />
         {/* La clé évite un long travelling quand on change de salle */}
         <div className="piste" key={salle.id}>
-          <BaieEntree salle={salle} numero={numeroSalle} active={index === 0} />
+          <BaieEntree salle={salle} active={index === 0} />
           {oeuvres.map((o, i) => {
             const position = i + 1;
             const visitee = visitees.has(o.id);

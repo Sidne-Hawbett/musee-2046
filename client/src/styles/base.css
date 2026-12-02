@@ -11,7 +11,7 @@ body {
   background: var(--fond);
   color: var(--texte);
   font-family: var(--sans);
-  font-size: 1rem;
+  font-size: var(--t-corps);
   line-height: var(--interligne);
   letter-spacing: var(--espacement-lettres);
   overflow-wrap: break-word;
@@ -20,20 +20,18 @@ body {
 img, svg { max-width: 100%; }
 
 h1, h2, h3, h4 {
-  font-family: var(--serif);
-  font-optical-sizing: auto;
   font-weight: 600;
-  line-height: 1.14;
-  letter-spacing: -0.012em;
-  margin: 0 0 0.6em;
+  line-height: 1.08;
+  letter-spacing: var(--serrage);
+  margin: 0 0 0.5em;
   text-wrap: balance;
 }
-h1 { font-size: clamp(2.1rem, 1.4rem + 3vw, 3.6rem); line-height: 1.06; }
-h2 { font-size: clamp(1.6rem, 1.3rem + 1.4vw, 2.35rem); }
-h3 { font-size: 1.3rem; }
-p { margin: 0 0 1em; max-width: 68ch; }
+h1 { font-size: var(--t-titre); line-height: 1.02; }
+h2 { font-size: var(--t-grand); }
+h3 { font-size: var(--t-moyen); letter-spacing: -0.015em; }
+p { margin: 0 0 1em; max-width: 66ch; }
 
-a { color: var(--lien); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
 
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
@@ -68,88 +66,90 @@ button { font: inherit; color: inherit; }
   margin-inline: auto;
   padding-inline: var(--gouttiere);
 }
-.etroit { max-width: 52rem; }
+.etroit { max-width: calc(46rem + 2 * var(--gouttiere)); margin-inline: max(0px, calc((100% - var(--largeur) - 2 * var(--gouttiere)) / 2)) auto; }
 
-.grille-12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(1rem, 2.5vw, 2rem); }
+.grille-12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(1rem, 2vw, 1.5rem); }
 .grille-12 > * { grid-column: 1 / -1; }
 
-.page { padding-block: clamp(2rem, 5vw, 4rem) clamp(3rem, 7vw, 6rem); }
+.page { padding-block: clamp(2.5rem, 5vw, 4.5rem) clamp(4rem, 8vw, 7rem); }
 
-.section { margin-top: clamp(2.5rem, 6vw, 5rem); }
-.section-titre { border-top: 1px solid var(--filet); padding-top: 1.25rem; margin-bottom: 1.75rem; }
-.section-titre h2 { margin: 0; }
-.section-titre p { margin: 0.5rem 0 0; color: var(--texte-doux); }
+.section { margin-top: clamp(4rem, 9vw, 7.5rem); }
+.section-titre { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 2rem; margin-bottom: 2rem; }
+.section-titre h2, .section-titre p { margin: 0; }
+.section-titre .jauge { flex-wrap: nowrap; }
+.section-titre .jauge-piste { width: 10rem; }
+.page:has(> .fil-ariane:first-child) { padding-top: 1.5rem; }
+.section-titre p { color: var(--texte-doux); }
 
 /* --- Textes ----------------------------------------------------------------- */
 
-.surtitre {
-  display: block;
-  font-family: var(--sans);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--laiton-texte);
-  margin: 0 0 0.75rem;
-}
-.surtitre-salle { color: color-mix(in srgb, var(--salle, var(--accent)) var(--salle-part), var(--salle-melange)); }
+/* Petite mention : au plus une par écran. */
+.surtitre { display: block; font-size: var(--t-petit); font-weight: 500; color: var(--texte-doux); margin: 0 0 0.5rem; }
+.chapeau { font-size: var(--t-moyen); line-height: 1.4; letter-spacing: -0.01em; color: var(--texte-doux); max-width: 44ch; }
+.discret { color: var(--texte-doux); font-size: var(--t-petit); }
 
-.chapeau {
-  font-family: var(--serif);
-  font-size: clamp(1.15rem, 1rem + 0.5vw, 1.4rem);
-  line-height: 1.55;
-  color: var(--texte-doux);
-}
-.discret { color: var(--texte-doux); font-size: 0.92rem; }
-
-/* --- Boutons ----------------------------------------------------------------- */
+/* --- Boutons ------------------------------------------------------------------
+   Un seul bouton plein par écran (.bouton-principal). Tout le reste est un lien en texte. */
 
 .bouton {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.55em;
+  gap: 0.5em;
   min-height: 44px;
-  padding: 0.65em 1.35em;
-  border: 1px solid var(--bordure);
+  padding: 0.5em 0;
+  border: 0;
   border-radius: var(--rayon);
   background: transparent;
-  color: var(--texte);
-  font: 600 0.92rem/1.3 var(--sans);
-  letter-spacing: 0.02em;
+  color: inherit;
+  font: 600 var(--t-corps)/1.3 var(--sans);
+  letter-spacing: var(--espacement-lettres);
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.35em;
+  cursor: pointer;
+}
+.bouton:hover { text-decoration-thickness: 2px; }
+.bouton:disabled, .bouton[aria-disabled='true'] { opacity: 0.55; cursor: not-allowed; }
+.bouton-principal {
+  min-height: 52px;
+  padding: 0.75em 1.6em;
+  background: var(--accent);
+  color: var(--accent-texte);
   text-align: center;
   text-decoration: none;
-  cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
-.bouton:hover { border-color: var(--texte); background: var(--fond-3); text-decoration: none; }
-.bouton:disabled, .bouton[aria-disabled='true'] { opacity: 0.55; cursor: not-allowed; }
-.bouton-principal { background: var(--accent); border-color: var(--accent); color: var(--accent-texte); }
-.bouton-principal:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
-.bouton-petit { min-height: 36px; padding: 0.4em 0.95em; font-size: 0.85rem; }
-/* Sur fond marine */
-.bouton-clair { border-color: var(--marine-doux); color: var(--marine-texte); }
-.bouton-clair:hover { background: rgb(255 255 255 / 0.1); border-color: var(--marine-texte); }
-:root.contraste-eleve .bouton { border-width: 2px; }
+.bouton-principal:hover { background: var(--accent-hover); color: var(--accent-texte); }
+.bouton-petit { min-height: 40px; font-size: var(--t-petit); }
+.bouton-principal.bouton-petit { min-height: 40px; padding: 0.5em 1.1em; }
+:root.contraste-eleve .bouton-principal { border: 2px solid var(--accent); }
 
-.lien-bouton { background: none; border: 0; padding: 0; color: var(--lien); text-decoration: underline; cursor: pointer; }
+.lien-bouton { background: none; border: 0; padding: 0; color: inherit; text-decoration: underline; cursor: pointer; }
 
-.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+/* Lien suivi d'une flèche */
+.lien-fleche { display: inline-flex; align-items: center; gap: 0.5em; min-height: 44px; font-weight: 600; }
+.lien-fleche .icone { transition: transform 0.2s ease; }
+.lien-fleche:hover .icone { transform: translateX(4px); }
+
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; align-items: center; }
 
 /* --- Formulaires ------------------------------------------------------------- */
 
-.champ { display: flex; flex-direction: column; gap: 0.35rem; }
-.champ label { font-weight: 600; font-size: 0.9rem; }
+.champ { display: flex; flex-direction: column; gap: 0.25rem; }
+.champ label { font-size: var(--t-petit); color: var(--texte-doux); }
 input[type='search'], select {
   width: 100%;
-  min-height: 48px;
-  padding: 0.55rem 0.8rem;
-  border: 1px solid var(--bordure);
-  border-radius: var(--rayon);
-  background: var(--fond-2);
+  min-height: 52px;
+  padding: 0.5rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--bordure);
+  border-radius: 0;
+  background: transparent;
   color: var(--texte);
   font: inherit;
 }
+select option, select optgroup { background: var(--fond-2); color: var(--texte); }
 input[type='radio'], input[type='checkbox'] { accent-color: var(--accent); }
 
 /* --- Navigation secondaire --------------------------------------------------- */
@@ -157,10 +157,9 @@ input[type='radio'], input[type='checkbox'] { accent-color: var(--accent); }
 .fil-ariane ol {
   display: flex; flex-wrap: wrap; gap: 0.25rem 0.6rem;
   list-style: none; padding: 0; margin: 0 0 2rem;
-  font-size: 0.85rem; color: var(--texte-doux);
+  font-size: var(--t-petit); color: var(--texte-doux);
 }
-.fil-ariane li + li::before { content: '/'; margin-right: 0.6rem; color: var(--brass); }
-.fil-ariane a { color: var(--texte-doux); }
+.fil-ariane li + li::before { content: '/'; margin-right: 0.6rem; }
 
 .liste-nue { list-style: none; padding: 0; margin: 0; }
 

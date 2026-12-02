@@ -19,7 +19,6 @@ export default function MessageFinal() {
   return (
     <dialog ref={dialogue} className="dialogue dialogue-final" aria-labelledby="titre-final" onClose={marquerVu}>
       <div className="dialogue-interieur">
-        <p className="surtitre">Mémoire restaurée à 100 %</p>
         <h2 id="titre-final">Nos souvenirs du futur sont sauvés !</h2>
         <p>
           Grâce à vous, les 40 ans de réussites de l'Humanité ne s'effaceront pas. En 2046, l'IA

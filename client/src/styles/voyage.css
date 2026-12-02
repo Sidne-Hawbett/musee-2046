@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Voyage dans le temps (800 ms), années géantes et écran de démarrage.
+   Voyage dans le temps (800 ms), millésimes géants et écran de démarrage.
    Tout reste derrière le texte ; rien n'est flouté.
    ========================================================================== */
 
@@ -13,101 +13,44 @@
 @keyframes part-futur { from { transform: none; } to { transform: scale(1.35); } }
 @keyframes arrive-passe { from { transform: scale(1.35); } to { transform: none; } }
 @keyframes part-passe { from { transform: none; } to { transform: scale(0.86); } }
-
-/* Stries radiales, faites d'un simple dégradé */
-.voyage-stries { display: none; }
-:root.voyage .voyage-stries, :root.voyage .decor::before {
-  content: '';
-  display: block;
-  position: absolute;
-  inset: -20%;
-  pointer-events: none;
-  background: repeating-conic-gradient(from 0deg at 50% 50%,
-    transparent 0deg 4deg, color-mix(in srgb, var(--teinte-stries) 24%, transparent) 4.4deg, transparent 5.1deg 11deg,
-    color-mix(in srgb, var(--teinte-stries) 14%, transparent) 11.3deg, transparent 11.7deg 17deg);
-  -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent 12%, #000 55%);
-  mask-image: radial-gradient(circle at 50% 50%, transparent 12%, #000 55%);
-  animation: stries-futur 0.8s ease-out both;
-}
-.voyage-stries { --teinte-stries: var(--accent); }
-.decor::before { --teinte-stries: #f5f0e6; z-index: 1; }
-:root.voyage[data-voyage='passe'] .voyage-stries, :root.voyage[data-voyage='passe'] .decor::before { animation-name: stries-passe; }
-@keyframes stries-futur {
-  0% { opacity: 0; transform: scale(0.7); }
-  35% { opacity: 1; }
-  100% { opacity: 0; transform: scale(1.35); }
-}
-@keyframes stries-passe {
-  0% { opacity: 0; transform: scale(1.35); }
-  35% { opacity: 1; }
-  100% { opacity: 0; transform: scale(0.7); }
-}
 :root.voyage .cadran-aiguille { transition: left 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
 
-/* --- Années géantes ------------------------------------------------------------ */
+/* --- Millésimes géants, en bas de la grande photo ------------------------------ */
 
 .annees-geantes {
-  position: fixed;
-  z-index: -1;
-  left: 0; right: 0;
-  bottom: calc(var(--cadran-h, 0px) + 1vh);
+  position: absolute;
+  z-index: 0;
+  left: var(--gouttiere); right: 0;
+  bottom: -0.12em;
   max-width: none;
   margin: 0;
   overflow: hidden;
-  font-family: var(--serif);
-  font-size: min(19vw, 40vh);
-  font-weight: 600;
+  font-size: min(14vw, 20vh);
+  font-weight: 700;
   line-height: 1;
-  letter-spacing: -0.03em;
-  text-align: center;
+  letter-spacing: -0.05em;
   white-space: nowrap;
-  font-variant-numeric: lining-nums;
-  color: color-mix(in srgb, var(--texte) 4.5%, transparent);
+  font-variant-numeric: tabular-nums;
+  color: rgb(255 255 255 / 0.6);
   pointer-events: none;
   user-select: none;
-}
-/* Sur une photo voilée, les chiffres tirent vers la couleur du fond : le contraste du texte
-   ne peut qu'y gagner. */
-:root.avec-fond .annees-geantes { color: color-mix(in srgb, var(--fond) 55%, transparent); }
-
-/* Dans la galerie : peintes sur le mur du fond, avec un léger décalage de profondeur. */
-.annees-geantes.annees-mur {
-  position: absolute;
-  z-index: 0;
-  bottom: auto;
-  top: 0.5rem;               /* au-dessus du nom de la salle peint sur le mur */
-  font-size: min(15vw, 19vh);
-  color: rgb(245 240 230 / 0.055);
-  transform: translateX(calc((var(--index, 0) * var(--baie) * -0.07 + var(--glisse, 0px) * 0.07) * var(--parallaxe, 0)));
-  transition: transform 0.9s cubic-bezier(0.65, 0, 0.25, 1);
 }
 
 /* --- Écran de démarrage -------------------------------------------------------- */
 
-.demarrage {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 1.25rem;
-  min-height: 70vh;
-  padding: 2rem 1rem;
-  /* lignes de balayage immobiles : une texture, pas un clignotement */
-  background: repeating-linear-gradient(0deg, rgb(255 255 255 / 0.035) 0 1px, transparent 1px 4px), var(--marine);
-  color: var(--marine-texte);
-  text-align: center;
-}
+.demarrage { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.5rem; min-height: 70vh; padding: 2rem 1rem; background: var(--fond); color: var(--texte); text-align: center; }
 .demarrage-superpose { position: fixed; z-index: 28; inset: 0 0 var(--cadran-h, 0px) 0; min-height: 0; }
-.demarrage p { margin: 0; font-family: var(--serif); font-size: 1.15rem; }
+.demarrage p { margin: 0; font-size: var(--t-petit); color: var(--texte-doux); }
 .demarrage-appareil { width: min(26rem, 100%); }
-.demarrage-annee { display: block; margin-bottom: 0.75rem; font-family: var(--serif); font-size: min(3.5rem, 18vw); font-weight: 600; line-height: 1; color: var(--marine-laiton); font-variant-numeric: tabular-nums lining-nums; }
-.demarrage-bande { position: relative; height: 3rem; overflow: hidden; border: 1px solid var(--marine-filet); }
-.demarrage-traits { position: absolute; inset: 0.7rem 1px; background: repeating-linear-gradient(90deg, var(--marine-doux) 0 1px, transparent 1px calc((100% - 1px) / 40)); opacity: 0.6; }
+.demarrage-annee { display: block; margin-bottom: 1rem; font-size: min(6rem, 24vw); font-weight: 600; line-height: 1; letter-spacing: var(--serrage); font-variant-numeric: tabular-nums; }
+.demarrage-bande { position: relative; height: 1.5rem; overflow: hidden; }
+.demarrage-traits { position: absolute; inset: 0.5rem 1px; background: repeating-linear-gradient(90deg, var(--bordure) 0 1px, transparent 1px calc((100% - 1px) / 40)); }
 .demarrage-course { position: absolute; top: 0; bottom: 0; left: 1px; width: calc(100% - 4px); transform: translateX(50%); }
-.demarrage-course span { position: absolute; top: 0; bottom: 0; left: 0; width: 2px; background: var(--marine-laiton); box-shadow: 0 0 10px var(--marine-laiton); }
-.demarrage-bornes { display: flex; justify-content: space-between; margin-top: 0.35rem; font-size: 0.75rem; color: var(--marine-doux); }
-:root.contraste-eleve .demarrage { background: #000; }
-:root.contraste-eleve .demarrage-course span { box-shadow: none; }
+.demarrage-course span { position: absolute; top: 0; bottom: 0; left: 0; width: 2px; background: var(--accent); }
+.demarrage-bornes { display: flex; justify-content: space-between; margin-top: 0.5rem; font-size: 0.8125rem; color: var(--texte-doux); }
 
-:root.contraste-eleve .annees-geantes, :root.contraste-eleve .voyage-stries { display: none; }
+/* Sur petit écran, les millésimes passent au-dessus du bouton « Crédit photo ». */
+@media (max-width: 40rem) { .annees-geantes { bottom: 2.25rem; } }
+
+:root.contraste-eleve .annees-geantes { display: none; }
 @media print { .annees-geantes { display: none; } }

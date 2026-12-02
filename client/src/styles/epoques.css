@@ -1,253 +1,115 @@
 /* ==========================================================================
-   Le cadran du temps : habillage des époques, barre « bande radio », syntonisation
+   Le cadran du temps : l'époque donne l'accent, puis une ligne fine qui se déplie
+   en « bande radio ».
    ========================================================================== */
 
-/* --- Habillage : uniquement en couleurs automatiques, jamais en contraste élevé.
-   Un choix « Clair », « Sombre » ou « Contraste » du visiteur l'emporte. ------- */
-
-:root[data-epoque-theme][data-theme='auto']:not(.contraste-eleve) {
-  --fond: var(--ep-fond);
-  --fond-2: var(--ep-fond-2);
-  --fond-3: color-mix(in srgb, var(--ep-texte) 7%, var(--ep-fond));
-  --texte: var(--ep-texte);
-  --texte-doux: var(--ep-texte-doux);
-  --filet: color-mix(in srgb, var(--ep-ligne) 65%, transparent);
-  --bordure: color-mix(in srgb, var(--ep-texte) 55%, var(--ep-fond));
-  --accent: var(--ep-accent);
-  --accent-hover: color-mix(in srgb, var(--ep-accent) 82%, var(--ep-texte));
-  --accent-texte: var(--ep-accent-texte);
-  --lien: var(--ep-accent);
-  --laiton-texte: var(--ep-accent);
-  --marine: var(--ep-nuit);
-  --marine-2: color-mix(in srgb, var(--ep-nuit) 90%, #ffffff);
-  --marine-3: color-mix(in srgb, var(--ep-nuit) 80%, #ffffff);
-  --marine-laiton: var(--ep-nuit-accent);
-}
-:root[data-epoque-theme='clair'][data-theme='auto']:not(.contraste-eleve) {
-  --focus: #1b4fd6;
-  --succes: #17603d;
-  --erreur: #971f19;
-  --salle-part: 78%;
-  --salle-melange: #000000;
-  color-scheme: light;
-}
-:root[data-epoque-theme='sombre'][data-theme='auto']:not(.contraste-eleve) {
-  --focus: #ffd866;
-  --succes: #8fdcb0;
-  --erreur: #ffaaa2;
-  --salle-part: 42%;
-  --salle-melange: #ffffff;
-  color-scheme: dark;
-}
-
-/* --- Textures : très légères, derrière le texte ------------------------------ */
-
-:root[data-texture][data-theme='auto']:not(.contraste-eleve) body { background-attachment: fixed; }
-:root[data-texture='brillant'][data-theme='auto']:not(.contraste-eleve) body {
-  background-image: linear-gradient(115deg, rgb(255 255 255 / 0.75), transparent 32%, rgb(130 160 205 / 0.12) 58%, transparent 80%);
-}
-:root[data-texture='grille'][data-theme='auto']:not(.contraste-eleve) body {
-  background-image:
-    repeating-linear-gradient(0deg, rgb(10 102 80 / 0.05) 0 1px, transparent 1px 32px),
-    repeating-linear-gradient(90deg, rgb(10 102 80 / 0.05) 0 1px, transparent 1px 32px);
-}
-:root[data-texture='halo'][data-theme='auto']:not(.contraste-eleve) body {
-  background-image:
-    radial-gradient(ellipse 70% 55% at 85% 0, rgb(98 211 222 / 0.11), transparent 100%),
-    radial-gradient(ellipse 60% 50% at 0 100%, rgb(224 194 126 / 0.08), transparent 100%);
-}
-:root[data-texture='grain'][data-theme='auto']:not(.contraste-eleve) body {
-  background-image:
-    radial-gradient(ellipse 90% 70% at 50% 35%, transparent 40%, rgb(0 0 0 / 0.55)),
-    repeating-radial-gradient(circle at 0 0, rgb(255 255 255 / 0.035) 0 1px, transparent 1px 3px);
+/* L'accent de l'époque : uniquement en couleurs automatiques et claires. Un choix
+   « Clair », « Sombre » ou « Contraste » du visiteur l'emporte. */
+@media (prefers-color-scheme: light) {
+  :root[data-epoque-theme][data-theme='auto']:not(.contraste-eleve) {
+    --accent: var(--ep-accent);
+    --accent-hover: color-mix(in srgb, var(--ep-accent) 82%, #000000);
+    --accent-texte: var(--ep-accent-texte);
+  }
 }
 
 /* --- Sur la frise : la plage réglée ------------------------------------------- */
 
-.frise-epoque { margin-top: 1.5rem; margin-bottom: -1rem; }
-.axe-epoque { position: absolute; top: 1.4rem; bottom: 2rem; background: color-mix(in srgb, var(--accent) 12%, transparent); border-top: 3px solid var(--accent); }
-.axe-jamais-reglee { background: color-mix(in srgb, var(--accent) 12%, transparent); }
-.point.point-hors-epoque { opacity: 0.32; }
+.axe-epoque { position: absolute; top: 0; bottom: 2rem; background: var(--fond-3); border-top: 2px solid var(--accent); }
+.axe-jamais-reglee { background: var(--fond-3); }
+.point.point-hors-epoque { opacity: 0.3; }
 .point.point-hors-epoque:hover, .point.point-hors-epoque:focus-visible { opacity: 1; }
 :root.contraste-eleve .axe-epoque, :root.contraste-eleve .axe-jamais-reglee { background: #333; }
 :root.contraste-eleve .point.point-hors-epoque { opacity: 1; background: #000; box-shadow: 0 0 0 1px #fff; }
 
-/* --- La barre ----------------------------------------------------------------- */
+/* --- La ligne du temps ---------------------------------------------------------- */
 
 body { padding-bottom: var(--cadran-h, 0px); }
 html { scroll-padding-bottom: calc(var(--cadran-h, 0px) + 0.5rem); }
 
-.cadran {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 0.4rem 0.9rem;
-  padding: 0.35rem 0.9rem;
-  background: var(--marine);
-  color: var(--marine-texte);
-  border-top: 2px solid var(--accent);
-}
-.cadran-page { position: fixed; z-index: 30; left: 0; right: 0; bottom: 0; }
-/* Dans la visite : un afficheur compact ; le cadran complet se déplie au-dessus de la rangée */
-.cadran-bloc { display: flex; flex: none; align-self: stretch; }
+.cadran-bloc { position: relative; background: var(--fond); color: var(--texte); }
+.cadran-bloc-page { position: fixed; z-index: 30; left: 0; right: 0; bottom: 0; }
+/* Le bouton : une ligne qui situe l'année, et l'année en clair */
 .cadran-resume {
-  display: grid;
-  grid-template-columns: auto auto;
-  grid-template-rows: auto auto;
-  align-content: center;
-  justify-items: start;
-  column-gap: 0.6rem;
-  min-height: 3rem;
-  max-width: min(14rem, 42vw);
-  padding: 0.35rem 0.8rem;
-  border: 1px solid rgb(214 185 133 / 0.55);
-  background: var(--marine);
-  color: var(--marine-texte);
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.6rem var(--gouttiere) 0.45rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: var(--t-petit);
+  line-height: 1.3;
   text-align: left;
   cursor: pointer;
 }
-.cadran-resume:focus-visible { outline-color: var(--marine-focus); }
-.cadran-resume-annee { font-family: var(--serif); font-size: min(1.25rem, 28px); font-weight: 600; line-height: 1.1; color: var(--marine-laiton); font-variant-numeric: tabular-nums lining-nums; }
-.cadran-resume-nom { grid-column: 1; max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: min(0.72rem, 16px); font-weight: 600; }
-.cadran-resume-signe { grid-column: 2; grid-row: 1 / span 2; align-self: center; color: var(--marine-laiton); }
-.cadran-visite {
+.cadran-resume:focus-visible { outline-offset: -3px; }
+.cadran-ligne { position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--filet); }
+.cadran-ligne > span { position: absolute; top: -1px; width: 2.5rem; height: 3px; margin-left: -1.25rem; background: var(--accent); transition: left 0.5s ease; }
+.cadran-resume-annee { font-weight: 700; font-variant-numeric: tabular-nums; }
+.cadran-resume-nom { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--texte-doux); }
+.cadran-resume-action { margin-left: auto; flex: none; text-decoration: underline; text-underline-offset: 0.3em; }
+
+/* Le cadran déplié, au-dessus de la ligne */
+.cadran {
   position: absolute;
   z-index: 6;
   left: 0; right: 0;
-  bottom: calc(100% + 0.5rem);
-  width: min(100%, 64rem);
-  margin-inline: auto;
+  bottom: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+  padding: 1.25rem var(--gouttiere);
+  background: var(--fond);
+  color: var(--texte);
+  border-top: 1px solid var(--texte);
   pointer-events: auto;
-  border: 1px solid var(--marine-filet);
-  border-top: 2px solid var(--accent);
-  box-shadow: 0 18px 40px rgb(0 0 0 / 0.5);
 }
 .cadran[hidden] { display: none; }
-:root.contraste-eleve .cadran-resume { background: #000; border: 2px solid #fff; }
-.cadran :focus-visible { outline-color: var(--marine-focus); }
 
-.cadran-lecture {
-  min-width: 3.2em;
-  margin: 0;
-  font-family: var(--serif);
-  font-size: min(1.35rem, 26px);
-  font-weight: 600;
-  line-height: 1;
-  text-align: center;
-  color: var(--marine-laiton);
-  font-variant-numeric: tabular-nums lining-nums;
-}
-
-.cadran-bande {
-  position: relative;
-  height: 46px;
-  isolation: isolate;
-  background: linear-gradient(rgb(255 255 255 / 0.07), rgb(255 255 255 / 0.02));
-  border: 1px solid var(--marine-filet);
-  touch-action: none;
-}
+.cadran-bande { position: relative; height: 46px; isolation: isolate; touch-action: none; }
 .cadran-echelle { position: absolute; inset: 0 13px; pointer-events: none; }
-.cadran-plage { position: absolute; top: 0; height: 17px; overflow: hidden; border-left: 1px solid var(--marine-filet); }
-.cadran-plage > span { display: block; padding-inline: 4px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 10px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; line-height: 17px; color: var(--marine-doux); }
-.cadran-plage-active { background: rgb(255 255 255 / 0.12); }
-.cadran-plage-active > span { color: var(--marine-texte); }
+.cadran-plage { position: absolute; top: 0; height: 17px; overflow: hidden; }
+.cadran-plage > span { display: block; padding-right: 8px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 11px; line-height: 17px; color: var(--texte-doux); }
+.cadran-plage-active > span { color: var(--texte); font-weight: 700; }
 .cadran-traits {
   position: absolute;
-  left: 0; right: -1px; top: 19px;
-  height: 10px;
-  background: repeating-linear-gradient(90deg, var(--marine-doux) 0 1px, transparent 1px calc((100% - 1px) / var(--annees)));
-  opacity: 0.65;
+  left: 0; right: -1px; top: 20px;
+  height: 8px;
+  background: repeating-linear-gradient(90deg, var(--bordure) 0 1px, transparent 1px calc((100% - 1px) / var(--annees)));
 }
-.cadran-repere { position: absolute; bottom: 1px; transform: translateX(-50%); font-size: 10px; line-height: 1.3; font-variant-numeric: tabular-nums; color: var(--marine-doux); }
-.cadran-aiguille { position: absolute; top: 2px; bottom: 2px; width: 2px; margin-left: -1px; background: var(--marine-laiton); box-shadow: 0 0 8px var(--marine-laiton); transition: left 0.25s ease; }
+.cadran-repere { position: absolute; bottom: 0; transform: translateX(-50%); font-size: 11px; line-height: 1.3; font-variant-numeric: tabular-nums; color: var(--texte-doux); }
+.cadran-aiguille { position: absolute; top: 18px; height: 12px; width: 2px; margin-left: -1px; background: var(--accent); transition: left 0.25s ease; }
 
 /* Le curseur natif, transparent : seul son bouton rond reste visible */
 .cadran-molette { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; background: transparent; -webkit-appearance: none; appearance: none; cursor: grab; }
 .cadran-molette:active { cursor: grabbing; }
 .cadran-molette::-webkit-slider-runnable-track { height: 100%; background: transparent; }
 .cadran-molette::-moz-range-track { background: transparent; }
-.cadran-molette::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  width: 26px; height: 26px;
-  margin-top: 9px;
-  border-radius: 50%;
-  border: 2px solid var(--marine-laiton);
-  background: radial-gradient(circle at 35% 30%, rgb(255 255 255 / 0.55), transparent 45%), color-mix(in srgb, var(--marine-3) 80%, transparent);
-  box-shadow: 0 2px 6px rgb(0 0 0 / 0.5);
-}
-.cadran-molette::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--marine-laiton); background: color-mix(in srgb, var(--marine-3) 80%, transparent); }
+.cadran-molette::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; margin-top: 11px; border-radius: 50%; border: 2px solid var(--accent); background: transparent; }
+.cadran-molette::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--accent); background: transparent; }
 
-.cadran-epoques { display: flex; gap: 0.25rem; margin: 0; overflow-x: auto; scrollbar-width: thin; }
+.cadran-epoques { display: flex; gap: 1.75rem; margin: 0; overflow-x: auto; scrollbar-width: thin; }
 .cadran-epoques li { flex: none; }
-.cadran-epoques button {
-  min-height: 32px;
-  padding: 0.25rem 0.6rem;
-  border: 1px solid var(--marine-filet);
-  background: transparent;
-  color: var(--marine-texte);
-  font-size: min(0.76rem, 15px);
-  font-weight: 600;
-  white-space: nowrap;
-  cursor: pointer;
-}
-.cadran-epoques button:hover { background: var(--marine-3); }
+.cadran-epoques button { min-height: 36px; padding: 0.25rem 0; border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--texte-doux); font-size: var(--t-petit); font-weight: 600; white-space: nowrap; cursor: pointer; }
+.cadran-epoques button:hover { color: var(--texte); }
 .cadran-epoques button:focus-visible { outline-offset: -3px; }
-.cadran-epoques button[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: var(--accent-texte); }
+.cadran-epoques button[aria-pressed='true'] { color: var(--texte); border-bottom-color: var(--accent); }
 
-@media (max-width: 74rem) {
-  .cadran { grid-template-columns: auto minmax(0, 1fr); }
-  .cadran-epoques { grid-column: 1 / -1; }
-}
 @media (max-width: 47.99rem) {
-  .cadran { gap: 0.3rem 0.5rem; padding: 0.3rem 0.5rem; }
   .cadran-plage > span { display: none; }
-  .cadran-bande { height: 38px; }
-  .cadran-plage { height: 100%; }
-  .cadran-traits { top: 9px; }
-  .cadran-molette::-webkit-slider-thumb { margin-top: 6px; }
+  .cadran-resume-action { display: none; }
 }
-/* Texte agrandi sur petit écran : la barre de titre se passe du surtitre */
-@media (max-width: 47.99rem) {
-  :root.texte-grand .visite .barre-titre .surtitre { display: none; }
-}
-/* Écrans bas mais assez larges : une seule ligne */
-@media (max-height: 30rem) and (min-width: 48rem) {
-  .cadran { grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr); padding-block: 0.2rem; }
-  .cadran-epoques { grid-column: auto; }
-}
-/* Très peu de hauteur (fort zoom) : la barre n'est plus fixe, pour ne pas manger l'écran */
+/* Très peu de hauteur (fort zoom) : la ligne n'est plus fixe, pour ne pas manger l'écran */
 @media (max-height: 22rem) {
-  .cadran-page { position: static; }
+  .cadran-bloc-page { position: relative; }
+  .cadran-bloc-page .cadran { position: static; }
   body { padding-bottom: 0; }
   html { scroll-padding-bottom: 0; }
 }
 
-:root.contraste-eleve .cadran-bande { border: 2px solid #fff; background: #000; }
-:root.contraste-eleve .cadran-plage-active { background: #333; }
-:root.contraste-eleve .cadran-aiguille { box-shadow: none; }
-:root.mouvement-reduit .cadran-aiguille { transition: none; }
-
-/* --- Syntonisation : neige et lignes pendant le voyage, toujours derrière le texte --- */
-
-:root.syntonise body::after,
-:root.syntonise .cadran-bande::before,
-:root.syntonise .decor::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-image:
-    repeating-linear-gradient(0deg, rgb(128 128 128 / 0.35) 0 1px, transparent 1px 4px),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
-  animation: syntoniser 0.8s steps(9, end) both;
-}
-:root.syntonise body::after { position: fixed; z-index: -1; }
-:root.syntonise .cadran-bande::before { z-index: -1; }
-
-@keyframes syntoniser {
-  0% { opacity: 0; background-position: 0 0, 0 0; }
-  15% { opacity: 1; background-position: 0 7px, 43px -61px; }
-  45% { opacity: 0.8; background-position: 0 -5px, -77px 29px; }
-  70% { opacity: 0.6; background-position: 0 11px, 19px 83px; }
-  100% { opacity: 0; background-position: 0 0, 0 0; }
-}
+:root.contraste-eleve .cadran-bloc-page, :root.contraste-eleve .cadran { border-top: 2px solid #fff; }
+:root.mouvement-reduit .cadran-aiguille, :root.mouvement-reduit .cadran-ligne > span { transition: none; }

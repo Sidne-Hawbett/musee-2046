@@ -12,7 +12,6 @@ export default function VingtAns() {
 
   return (
     <div className="conteneur page etroit">
-      <p className="surtitre">Salle secrète</p>
       <h1>20 ans de Nuit de l'Info</h1>
       <p className="chapeau">
         Une nuit par an, des étudiants codent jusqu'au matin. Vingt éditions, ça fait vingt nuits

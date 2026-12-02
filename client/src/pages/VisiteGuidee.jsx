@@ -6,7 +6,7 @@ import { useInterets, useNomsInterets, useVisite } from '../stores/interets.js';
 import { useTitre } from '../hooks/useTitre.js';
 import VisiteImmersive from '../components/visite/VisiteImmersive.jsx';
 import EcranVisite from '../components/visite/EcranVisite.jsx';
-import LectureAudio from '../components/LectureAudio.jsx';
+import Icone from '../components/Icone.jsx';
 import Planche from '../components/Planche.jsx';
 
 // Visite guidée : /visite-guidee (présentation), puis /visite-guidee/:etape dans la galerie.
@@ -73,44 +73,23 @@ export default function VisiteGuidee() {
 }
 
 function Presentation({ etapes }) {
-  const recit = useMusee((s) => s.recit);
   const salles = useMusee((s) => s.salles);
   const interesse = useInterets((s) => s.salles.length > 0);
   const noms = useNomsInterets();
 
   return (
     <div className="conteneur page">
-      <div className="grille-12 guide-intro">
-        <div className="guide-texte">
-          <p className="surtitre">Visite guidée</p>
-          <h1>Je suis Archi, votre guide virtuel</h1>
-          <p className="chapeau">
-            Je vous emmène à travers {etapes.length} œuvres choisies, de 2006 à 2046, avec un
-            petit commentaire pour chacune. Utilisez les boutons « Suivant » et « Précédent »,
-            ou les flèches du clavier.
-          </p>
-          {interesse && (
-            <p>
-              <strong>★ Visite composée pour vous : {noms.join(', ')}.</strong>{' '}
-              <Link to="/#interets">Modifier mes centres d'intérêt</Link>
-            </p>
-          )}
-          <p>Durée : environ 10 minutes. Chaque œuvre visitée restaure un souvenir.</p>
-          <p className="actions">
-            <Link to="/visite-guidee/1" className="bouton bouton-principal">Commencer la visite</Link>
-            <Link to="/visite" className="bouton">Visiter librement</Link>
-          </p>
-        </div>
-        {recit.intro.length > 0 && (
-          <aside className="guide-voyageur" aria-labelledby="titre-voyageur">
-            <h2 id="titre-voyageur" className="surtitre">Le Voyageur raconte</h2>
-            <blockquote className="citation citation-petite">
-              {recit.intro.map((p) => <p key={p}>{p}</p>)}
-            </blockquote>
-            <LectureAudio segments={recit.intro} libelle="Écouter le Voyageur" />
-          </aside>
-        )}
-      </div>
+      <h1>Visite guidée par Archi</h1>
+      <p className="chapeau">{etapes.length} œuvres commentées, environ 10 minutes.</p>
+      {interesse && (
+        <p>
+          Composée pour vous : {noms.join(', ')}. <Link to="/salles#interets">Modifier</Link>
+        </p>
+      )}
+      <p className="actions">
+        <Link to="/visite-guidee/1" className="bouton bouton-principal">Commencer la visite</Link>
+        <Link to="/visite" className="lien-fleche">Visiter librement <Icone nom="fleche" taille={18} /></Link>
+      </p>
 
       <section className="section" aria-labelledby="titre-selection">
         <div className="section-titre">
@@ -120,14 +99,10 @@ function Presentation({ etapes }) {
           {etapes.map((o, i) => {
             const salle = trouverSalle(salles, o.salle);
             return (
-              <li key={o.id} style={{ '--salle': salle?.couleur }}>
+              <li key={o.id}>
                 <span className="etapes-vignette"><Planche oeuvre={o} couleur={salle?.couleur} decorative /></span>
-                <span className="etapes-numero">{String(i + 1).padStart(2, '0')}</span>
-                <span>
-                  <span className="surtitre surtitre-salle">{salle?.nom}</span>
-                  <Link to={`/visite-guidee/${i + 1}`}>{o.titre}</Link>
-                </span>
-                <span className="cartel-annee">{o.annee ?? 'Jamais'}</span>
+                <Link to={`/visite-guidee/${i + 1}`}>{o.titre}</Link>
+                <span className="etapes-annee">{o.annee ?? 'Jamais'}</span>
               </li>
             );
           })}
@@ -141,15 +116,13 @@ function Fin() {
   const { nombre, total, pourcentage } = useProgression();
   return (
     <EcranVisite>
-      <p className="surtitre">Visite guidée</p>
       <h1>Visite terminée !</h1>
       <p className="chapeau">
         Vous avez restauré {nombre} souvenirs sur {total} ({pourcentage} %).
       </p>
-      <p>Que voulez-vous faire maintenant ?</p>
       <div className="actions">
         <Link to="/quiz" className="bouton bouton-principal">Faire le quiz de sortie</Link>
-        <Link to="/frise" className="bouton">Explorer la collection librement</Link>
+        <Link to="/frise" className="bouton">Explorer la collection</Link>
         <Link to="/coup-de-coeur" className="bouton">Voter pour mon œuvre préférée</Link>
       </div>
     </EcranVisite>

@@ -3,6 +3,7 @@ import { anneeTexte, useMusee } from '../stores/musee.js';
 import { useTitre } from '../hooks/useTitre.js';
 import { LigneCredit } from '../components/CreditPhoto.jsx';
 import { aUnCredit } from '../utils/photo.js';
+import LectureAudio from '../components/LectureAudio.jsx';
 
 export default function APropos() {
   useTitre('À propos');
@@ -10,6 +11,7 @@ export default function APropos() {
   const oeuvres = useMusee((s) => s.oeuvres);
   const epoques = useMusee((s) => s.epoques);
   const salles = useMusee((s) => s.salles);
+  const recit = useMusee((s) => s.recit);
   // Crédits des photos de décor présentes, même quand le contraste élevé les masque.
   const decors = [
     ...epoques.map((e) => ({ ...e, cle: `epoque-${e.id}`, prefixe: `Époque « ${e.nom} »` })),
@@ -18,7 +20,6 @@ export default function APropos() {
 
   return (
     <div className="conteneur page etroit prose">
-      <p className="surtitre">Le musée</p>
       <h1>À propos du Musée 2046</h1>
 
       <section aria-labelledby="concept">
@@ -32,6 +33,27 @@ export default function APropos() {
           Notre parti pris : le futur exposé est une <strong>anticipation plausible</strong>, pas
           de la science-fiction de cinéma. Chaque invention de 2046 part d'une technologie réelle
           de 2026, citée avec sa source. Les années du futur, elles, sont fictives.
+        </p>
+      </section>
+
+      {recit.intro.length > 0 && (
+        <section aria-labelledby="recit">
+          <h2 id="recit">Le récit du Voyageur</h2>
+          <blockquote>{recit.intro.map((p) => <p key={p}>{p}</p>)}</blockquote>
+          <LectureAudio segments={recit.intro} libelle="Écouter le Voyageur" />
+        </section>
+      )}
+
+      <section aria-labelledby="visite">
+        <h2 id="visite">Comment visiter</h2>
+        <p>
+          Les œuvres que vous n'avez pas encore ouvertes apparaissent en sépia. Les ouvrir les
+          restaure et fait monter la jauge de mémoire jusqu'à 100 %.
+        </p>
+        <p>
+          La ligne en bas d'écran règle l'époque du musée, de 2006 à 2046 : elle change la photo
+          d'accueil et l'accent, emmène la visite à la première œuvre de l'époque et préremplit la
+          recherche.
         </p>
       </section>
 

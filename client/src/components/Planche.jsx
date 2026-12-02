@@ -3,10 +3,10 @@ import { composer, HAUTEUR, LARGEUR } from '../utils/art.js';
 import { altSansPhoto, signalerPhotoAbsente, usePhoto } from '../utils/photo.js';
 
 // Planche d'une œuvre : sa photo si elle en a une, sinon une composition SVG générée ;
-// dans les deux cas, le millésime en grands chiffres et un format fixe 4/3.
-// « effacee » met uniquement l'image en sépia avec du grain ; le millésime et le texte ne
-// changent pas. « restauration » rejoue une fois le retour des couleurs.
-export default function Planche({ oeuvre, couleur, effacee = false, restauration = false, decorative = false, sansAnnee = false }) {
+// format fixe 4/3, sans rien d'écrit par-dessus.
+// « effacee » met uniquement l'image en sépia avec du grain ; le texte ne change pas.
+// « restauration » rejoue une fois le retour des couleurs.
+export default function Planche({ oeuvre, couleur, effacee = false, restauration = false, decorative = false }) {
   const { motif, formes } = useMemo(() => composer(oeuvre, couleur), [oeuvre, couleur]);
   const photo = usePhoto(oeuvre);
   const classes = ['planche', effacee && 'planche-effacee', restauration && 'planche-restauration']
@@ -41,7 +41,6 @@ export default function Planche({ oeuvre, couleur, effacee = false, restauration
         </svg>
       )}
       {(effacee || restauration) && <span className="planche-grain" aria-hidden="true" />}
-      {!sansAnnee &&<span className="planche-annee" aria-hidden="true">{oeuvre.annee ?? '∅'}</span>}
     </span>
   );
 }

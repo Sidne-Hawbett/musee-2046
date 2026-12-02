@@ -28,7 +28,7 @@ avec proxy vers l'API).
 |----|----------|------|
 | F1 | Accueil, visite libre (immersive) ou guidée | ✅ |
 | F2 | Frise 2006–2046 (réel / futur) | ✅ |
-| F3 | 7 salles et plan du musée | ✅ |
+| F3 | 7 salles, présentées en grandes photos | ✅ |
 | F4 | Fiche œuvre (origine 2026 + sources) | ✅ |
 | F5 | Panneau d'accessibilité | ✅ |
 | F6 | Visite guidée (10 œuvres, Suivant / Précédent) | ✅ |
@@ -39,19 +39,21 @@ avec proxy vers l'API).
 | F11 | Quiz de sortie (5 questions) | ✅ |
 | F12 | Vote du public (SQLite, 1 vote/min) | ✅ |
 | F13 | Easter egg 20 ans (code Konami ↑↑↓↓←→←→BA, ou fin de jauge) | ✅ |
-| F15 | Centres d'intérêt (accueil, plan, frise, visite guidée composée) | ✅ |
+| F15 | Centres d'intérêt (page des salles, frise, visite guidée composée) | ✅ |
 | F14 | Version anglaise | ⏳ non fait |
 
 ## Visite immersive
 
 `/visite` ouvre une galerie plein écran, dessinée en CSS et SVG (aucune librairie 3D) :
 
-- on avance d'œuvre en œuvre avec les boutons ronds, la souris, le doigt ou le clavier ;
-- menu des salles repliable (ouvert d'office seulement à partir de 1100 × 900 px), titre et
-  zoom en bas, plein écran, lecture audio, fiche complète dans un volet ;
-- sous-titres sur deux lignes au plus, avec « Lire la suite » vers le volet ;
-- le cadran du temps y est réduit à l'année et à l'époque ; il se déplie au clic ou au focus
-  clavier ;
+- on avance d'œuvre en œuvre avec les flèches, la souris, le doigt ou le clavier ;
+- interface minimale : bandeau fin (nom du musée, salle, « Salles », fermer), titre et année
+  en bas, fiche complète dans un volet ;
+- les commandes s'effacent après 3 s d'inactivité et reviennent au moindre geste ; elles
+  restent affichées pour qui navigue au clavier, avec le focus à l'intérieur, en mouvement
+  réduit ou avec le réglage « Garder les commandes visibles » ;
+- sous-titres masqués par défaut (bouton « Sous-titres »), deux lignes au plus avec
+  « Lire la suite » vers le volet ;
 - clavier : `←` `→` pour avancer, `+` `−` pour zoomer, `F` pour la fiche, `Échap` pour refermer ;
 - chaque salle a aussi une « version texte » classique (`/salles/:id`).
 
@@ -63,21 +65,23 @@ composé selon les centres d'intérêt choisis.
 
 ## Le cadran du temps
 
-Une bande de radio, en bas de chaque page et dans la galerie, règle l'époque du musée :
+Une ligne fine en bas de chaque page et de la galerie indique l'année ; « Changer d'époque »
+déplie le cadran, qui règle l'époque du musée :
 L'ère du smartphone (2006–2015), Aujourd'hui (2016–2026, par défaut), La transition
 (2027–2036), L'horizon (2037–2046) et Hors du temps (les rêves sans date).
 
-- Chaque époque change couleurs, texture et accents ; la mise en page ne bouge pas.
+- Chaque époque change la photo d'accueil et la couleur d'accent (thème « Automatique » sur un
+  appareil en mode clair) ; la mise en page ne bouge pas.
 - Choisir une époque met en évidence sa plage sur la frise, emmène la visite à sa première
   œuvre et préremplit la recherche.
 - Au clavier : `←` `→` avancent d'une année, `Page préc.` / `Page suiv.` d'une époque ; les
   époques sont aussi des boutons, et le changement est annoncé aux lecteurs d'écran.
 - Le contraste élevé et les thèmes « Clair » ou « Sombre » l'emportent sur l'époque. Aucun son.
-- **Voyage dans le temps** (0,8 s) : le fond fonce vers le futur ou recule vers le passé, avec
-  des stries et la neige de radio, et les années défilent sur le cadran. En mouvement réduit,
-  l'échange est immédiat avec un fondu très court. Le texte n'est jamais flouté.
-- Les millésimes de l'époque sont peints en filigrane derrière les pages et au fond de la
-  galerie ; la photo de fond dérive très lentement.
+- **Voyage dans le temps** (0,8 s) : la photo avance vers le futur ou recule vers le passé et
+  les années défilent. En mouvement réduit, l'échange est immédiat avec un fondu très court.
+  Le texte n'est jamais flouté.
+- Les millésimes de l'époque s'inscrivent au bas de la photo d'accueil, qui dérive très
+  lentement.
 - Pendant le chargement, un écran « machine à remonter le temps » (400 ms au minimum).
 - Chacun de ces effets a son interrupteur et se coupe en mouvement réduit et en contraste élevé.
 - Époques et couleurs sont décrites dans `server/data/epoques.json`.
@@ -101,14 +105,21 @@ Facultatifs : sans eux, le musée garde la couleur de l'époque ou de la salle.
 
 | Dossier | Nom du fichier | Où elle apparaît |
 |---------|----------------|------------------|
-| `client/public/images/epoques/` | `<id de l'époque>.jpg` | fond des pages |
+| `client/public/images/epoques/` | `<id de l'époque>.jpg` | grande photo de l'accueil |
 | `client/public/images/salles/` | `<id de la salle>.jpg` | en-tête de la salle, entrée dans la visite |
 
 **Remplacer une photo : déposer un fichier du même nom et recharger la page.** Le crédit se
 renseigne dans le champ `image` (`credit`, `licence`, `source`) de `epoques.json` ou
 `salles.json`, puis on relance le serveur ; il s'affiche sur la page « À propos » et derrière
-le bouton « ⓘ Photo ». Un voile garde le texte à 4,5:1 au moins, et le thème « Contraste »
-retire les photos.
+le bouton « Crédit photo ». Les titres sont placés hors des photos, et le thème « Contraste »
+retire les photos de décor.
+
+## Direction artistique
+
+Inspirée du Centre Pompidou : fond blanc, encre presque noire, un seul accent (bleu, ou la
+couleur de l'époque), angles droits, un seul bouton plein par écran. Les photos portent la
+couleur. Police Inter (l'UniversNext du Centre Pompidou est sous licence), serif réservé aux
+citations du Voyageur.
 
 ## Choix techniques
 
@@ -135,7 +146,7 @@ audio, navigation au clavier. Les effets (souvenirs en sépia, parallaxe, voyage
 fond en mouvement, années géantes, écran de démarrage) ont chacun leur interrupteur, se coupent
 en mouvement réduit et en contraste élevé, et ne touchent jamais le texte.
 
-Vérifié à la main à 375, 768 et 1280 px de large. Les audits Lighthouse, WAVE et NVDA restent
+Vérifié à la main à 375 × 812, 800 × 600, 1280 × 800 et 1366 × 768. Les audits Lighthouse, WAVE et NVDA restent
 à faire.
 
 ## API

@@ -59,7 +59,6 @@ export default function Recherche() {
 
   return (
     <div className="conteneur page">
-      <p className="surtitre">La collection</p>
       <h1>Rechercher une œuvre</h1>
 
       <form className="filtres" role="search" onSubmit={(e) => e.preventDefault()}>

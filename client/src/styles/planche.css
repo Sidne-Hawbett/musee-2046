@@ -4,69 +4,29 @@
   width: 100%;
   aspect-ratio: 4 / 3;
   overflow: hidden;
-  background: var(--navy-800);
-  container-type: inline-size;
+  background: var(--fond-4);
   isolation: isolate;
 }
 .planche-dessin { display: block; width: 100%; height: 100%; }
 .planche-photo { object-fit: cover; }
-.planche-photo ~ .planche-annee { text-shadow: 0 0 0.6em rgb(8 12 22 / 0.85); }
-.credit-photo { margin: 0.5rem 0 0; max-width: none; font-size: 0.8rem; color: var(--texte-doux); overflow-wrap: anywhere; }
+.credit-photo { margin: 0.5rem 0 0; max-width: none; font-size: 0.8125rem; color: var(--texte-doux); overflow-wrap: anywhere; }
 .credit-photo a { color: inherit; text-decoration: underline; }
-.planche::after {
-  content: '';
-  position: absolute;
-  inset: 45% 0 0 0;
-  background: linear-gradient(to top, rgb(8 12 22 / 0.72), transparent);
-  pointer-events: none;
-}
-.planche-annee {
-  position: absolute;
-  z-index: 1;
-  left: 4.5cqw;
-  bottom: 2.5cqw;
-  color: #f5f0e6;
-  font-family: var(--serif);
-  font-size: 14cqw;
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: -0.02em;
-  font-variant-numeric: lining-nums;
-}
 
 /* Souvenir effacé : seule l'image vire au sépia, avec un grain de vieille pellicule.
-   Le millésime et tout le texte restent intacts. */
+   Tout le texte reste intact. */
 .planche-dessin { transition: filter 0.6s ease; }
 .planche-effacee .planche-dessin { filter: sepia(0.92) saturate(0.75) contrast(0.9) brightness(0.96); }
 .planche-grain {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background:
-    radial-gradient(ellipse 80% 80% at 50% 45%, transparent 45%, rgb(40 24 8 / 0.55)),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='.38'/%3E%3C/svg%3E");
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='.38'/%3E%3C/svg%3E");
 }
 
 .planche-restauration .planche-dessin { animation: restaurer 1.4s ease-out 0.25s both; }
 .planche-restauration .planche-grain { animation: dissiper 1.4s ease-out 0.25s both; }
-.planche-restauration::before {
-  content: '';
-  position: absolute;
-  z-index: 1;
-  left: 0; right: 0; top: -16%;
-  height: 16%;
-  background: linear-gradient(180deg, transparent, rgb(245 240 230 / 0.55), transparent);
-  pointer-events: none;
-  animation: balayer 1.4s ease-in-out 0.25s both;
-}
 @keyframes restaurer {
   from { filter: sepia(0.92) saturate(0.75) contrast(0.9) brightness(0.96); }
   to { filter: sepia(0) saturate(1) contrast(1) brightness(1); }
 }
 @keyframes dissiper { from { opacity: 1; } to { opacity: 0; } }
-@keyframes balayer {
-  0% { top: -16%; opacity: 0; }
-  10% { opacity: 1; }
-  100% { top: 100%; opacity: 0; }
-}
-:root.mouvement-reduit .planche-restauration::before { display: none; }

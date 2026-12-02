@@ -13,7 +13,8 @@ export const DEFAUTS = {
   facileALire: false,
   narrateur: true, // voix du Voyageur : narration immersive avant la fiche
   couloir3d: true, // effet de profondeur (parallaxe) dans la galerie
-  sousTitres: true, // bandeau de sous-titres de la visite immersive
+  legendes: false, // sous-titres de la visite immersive (bouton « Sous-titres »)
+  commandesVisibles: null, // null : seulement pour qui navigue au clavier
   transitionEpoque: true, // voyage dans le temps au changement d'époque
   fondAnime: true, // mouvement lent de la photo de fond
   anneesGeantes: true, // millésimes de l'époque en filigrane

@@ -3,7 +3,7 @@ import { aUnCredit, useDecor } from '../utils/photo.js';
 import { LigneCredit } from './CreditPhoto.jsx';
 
 /*
- * Petit bouton « ⓘ Photo » dans un coin : les crédits des photos de décor affichées.
+ * Petit bouton « Crédit photo » dans un coin : les crédits des photos de décor affichées.
  * Rien s'il n'y a pas de photo, ou rien à créditer.
  */
 export default function CreditFond({ epoque, salle, variante = 'page' }) {
@@ -36,8 +36,7 @@ export default function CreditFond({ epoque, salle, variante = 'page' }) {
         {credits.map((c) => <LigneCredit key={c.cle} image={c.image} prefixe={c.prefixe} />)}
       </div>
       <button ref={bouton} type="button" aria-expanded={ouvert} aria-controls={id} onClick={() => setOuvert((o) => !o)}>
-        <span aria-hidden="true">ⓘ </span>Photo
-        <span className="visuellement-cache"> de fond : crédits</span>
+        Crédit photo
       </button>
     </div>
   );

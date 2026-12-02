@@ -5,6 +5,7 @@ import {
 } from '../stores/reglages.js';
 import { useMemoire } from '../stores/memoire.js';
 import { useInterface } from '../stores/interface.js';
+import { useClavier } from '../hooks/useClavier.js';
 import Icone from './Icone.jsx';
 
 const TAILLES = [100, 125, 150, 175];
@@ -29,6 +30,7 @@ export default function PanneauReglages() {
   const ouvert = useInterface((s) => s.reglagesOuverts);
   const fermer = useInterface((s) => s.fermerReglages);
   const etat = useReglages();
+  const clavier = useClavier();
   const { r } = etat;
   const dialogue = useRef(null);
   const declencheur = useRef(null);
@@ -102,7 +104,15 @@ export default function PanneauReglages() {
           <Case cle="policeLisible">Police plus lisible (adaptée à la dyslexie)</Case>
           <Case cle="interligne">Espacer les lignes</Case>
           <Case cle="facileALire">Mode « facile à lire » : phrases courtes, mots simples</Case>
-          <Case cle="sousTitres">Sous-titres dans la visite immersive</Case>
+          <Case cle="legendes">Sous-titres dans la visite immersive</Case>
+          <label className="option">
+            <input
+              type="checkbox"
+              checked={r.commandesVisibles ?? clavier}
+              onChange={(e) => changerReglage('commandesVisibles', e.target.checked)}
+            />
+            <span>Garder les commandes visibles dans la visite (coché d'office au clavier ; conseillé avec un lecteur d'écran)</span>
+          </label>
         </fieldset>
 
         <fieldset>
@@ -118,9 +128,9 @@ export default function PanneauReglages() {
               L'effet de profondeur est automatiquement coupé en contraste élevé ou quand les animations sont réduites.
             </p>
           )}
-          <Case cle="transitionEpoque">Voyage dans le temps au changement d'époque (réglage radio, zoom, années qui défilent)</Case>
-          <Case cle="fondAnime">Photo de fond en mouvement lent</Case>
-          <Case cle="anneesGeantes">Années géantes en filigrane</Case>
+          <Case cle="transitionEpoque">Voyage dans le temps au changement d'époque (zoom de la photo, années qui défilent)</Case>
+          <Case cle="fondAnime">Photo d'accueil en mouvement lent</Case>
+          <Case cle="anneesGeantes">Années géantes sur la photo d'accueil</Case>
           <Case cle="demarrageAnime">Écran de démarrage animé</Case>
           {(mouvementReduitEffectif(etat) || contrasteEffectif(etat)) && (
             <p className="discret">Ces quatre effets sont coupés en contraste élevé ou quand les animations sont réduites.</p>

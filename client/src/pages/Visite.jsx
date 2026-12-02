@@ -86,7 +86,7 @@ export default function Visite() {
       salle={salle}
       oeuvres={liste}
       index={index}
-      surtitreBarre={index ? `${salle.nom} · ${index}/${liste.length}` : `${salle.nom} · Entrée`}
+      surtitreBarre={`${index} / ${liste.length}`}
       onPrecedent={precedent}
       onSuivant={suivant}
       onChoisir={(i) => aller(salle.id, liste[i - 1]?.id)}

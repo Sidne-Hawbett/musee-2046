@@ -80,16 +80,7 @@ function Axe({ oeuvres, salles, choisies, epoque }) {
           </div>
         </div>
       </div>
-      <p className="axe-lecture" aria-hidden="true">{survol ?? 'Chaque point est une œuvre : survolez-le ou ouvrez-le.'}</p>
-      <figcaption>
-        <ul className="liste-nue legende-salles">
-          {salles.map((s) => (
-            <li key={s.id} style={{ '--salle': s.couleur }}>
-              {s.nom}{choisies.includes(s.id) && ' ★'}
-            </li>
-          ))}
-        </ul>
-      </figcaption>
+      <figcaption className="axe-lecture" aria-hidden="true">{survol ?? 'Chaque point est une œuvre.'}</figcaption>
     </figure>
   );
 }
@@ -113,17 +104,13 @@ export default function Frise() {
 
   return (
     <div className="conteneur page">
-      <p className="surtitre">La collection</p>
       <h1>Frise 2006–2046</h1>
-      <p className="chapeau">
-        Le couloir central du musée. À gauche de 2026, la réalité vérifiée et sourcée. Après
-        2026, un futur plausible : chaque invention part d'une technologie qui existe déjà.
-      </p>
+      <p className="chapeau">Le réel jusqu'en 2026, puis un futur plausible.</p>
 
       {choisies.length > 0 && (
         <p>
-          <strong>★ Mises en avant pour vous : {noms.join(', ')}.</strong>{' '}
-          <Link to="/#interets">Modifier mes centres d'intérêt</Link>
+          Pour vous : {noms.join(', ')}.{' '}
+          <Link to="/salles#interets">Modifier</Link>
         </p>
       )}
 
@@ -133,15 +120,15 @@ export default function Frise() {
         <>
           {epoque && (
             <p className="frise-epoque">
-              <strong>Cadran réglé sur « {epoque.nom} » ({anneesTexte(epoque)}).</strong> {epoque.accroche}
+              <strong>{epoque.nom}, {anneesTexte(epoque)}.</strong>
             </p>
           )}
           <Axe oeuvres={oeuvres} salles={salles} choisies={choisies} epoque={epoque} />
           {PERIODES.map((p) => (
             <section key={p.type} className="section" aria-labelledby={`titre-${p.type}`}>
               <div className="section-titre">
-                <p className="surtitre">{p.repere}</p>
                 <h2 id={`titre-${p.type}`}>{p.titre}</h2>
+                <p>{p.repere}</p>
               </div>
               <ol className="grille-cartes">
                 {oeuvres.filter((o) => o.type === p.type).map((o) => (

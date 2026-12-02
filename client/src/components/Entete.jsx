@@ -1,22 +1,21 @@
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useInterface } from '../stores/interface.js';
-import JaugeMemoire from './JaugeMemoire.jsx';
 import Icone from './Icone.jsx';
 import Logo from './Logo.jsx';
 
 const LIENS = [
-  { to: '/visite', texte: 'Visiter', exact: true },
+  { to: '/visite', texte: 'Visite', exact: true },
   { to: '/visite-guidee', texte: 'Visite guidée' },
-  { to: '/frise', texte: 'Collection' },
   { to: '/salles', texte: 'Salles' },
+  { to: '/frise', texte: 'Collection' },
   { to: '/recherche', texte: 'Rechercher' },
-  { to: '/quiz', texte: 'Quiz' },
-  { to: '/coup-de-coeur', texte: 'Coup de cœur' },
 ];
+// Dans le menu des petits écrans, tout est à portée.
+const LIENS_MENU = [...LIENS, { to: '/quiz', texte: 'Quiz' }, { to: '/coup-de-coeur', texte: 'Coup de cœur' }];
 
-const Liens = () => (
+const Liens = ({ liens }) => (
   <ul>
-    {LIENS.map((l) => (
+    {liens.map((l) => (
       <li key={l.to}>
         <NavLink to={l.to} end={l.exact}>{l.texte}</NavLink>
       </li>
@@ -32,33 +31,28 @@ export default function Entete() {
     <header className="entete">
       <div className="conteneur entete-haut">
         <Link to="/" className="entete-accueil"><Logo /></Link>
-        <div className="entete-outils">
-          <JaugeMemoire compacte />
-          <button type="button" className="bouton bouton-petit entete-reglages" onClick={ouvrirReglages}>
-            <Icone nom="accessibilite" taille={18} /> <span>Accessibilité</span>
-          </button>
-          <Link to="/visite" className="bouton bouton-principal bouton-petit entete-entrer">Entrer dans le musée</Link>
-          {/* La clé referme le menu à chaque changement de page */}
-          <details
-            key={pathname}
-            className="menu"
-            onKeyDown={(e) => {
-              if (e.key !== 'Escape') return;
-              e.currentTarget.open = false;
-              e.currentTarget.querySelector('summary').focus();
-            }}
-          >
-            <summary className="bouton bouton-petit"><Icone nom="menu" taille={18} /> Menu</summary>
-            <nav aria-label="Navigation principale (menu)">
-              <Liens />
-              <Link to="/visite" className="bouton bouton-principal">Entrer dans le musée</Link>
-            </nav>
-          </details>
-        </div>
+        <nav className="entete-nav" aria-label="Navigation principale">
+          <Liens liens={LIENS} />
+        </nav>
+        <button type="button" className="entete-reglages" aria-haspopup="dialog" onClick={ouvrirReglages}>
+          Accessibilité
+        </button>
+        {/* La clé referme le menu à chaque changement de page */}
+        <details
+          key={pathname}
+          className="menu"
+          onKeyDown={(e) => {
+            if (e.key !== 'Escape') return;
+            e.currentTarget.open = false;
+            e.currentTarget.querySelector('summary').focus();
+          }}
+        >
+          <summary><Icone nom="menu" taille={18} /> Menu</summary>
+          <nav aria-label="Navigation principale (menu)">
+            <Liens liens={LIENS_MENU} />
+          </nav>
+        </details>
       </div>
-      <nav className="entete-nav" aria-label="Navigation principale">
-        <div className="conteneur"><Liens /></div>
-      </nav>
     </header>
   );
 }

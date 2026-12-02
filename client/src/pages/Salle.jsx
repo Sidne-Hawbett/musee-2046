@@ -3,11 +3,11 @@ import { oeuvresDeSalle, useMusee, useSalle } from '../stores/musee.js';
 import { useTitre } from '../hooks/useTitre.js';
 import { useDecor } from '../utils/photo.js';
 import CarteOeuvre from '../components/CarteOeuvre.jsx';
+import CreditFond from '../components/CreditFond.jsx';
 
 export default function Salle() {
   const { id } = useParams();
   const etat = useMusee((s) => s.etat);
-  const salles = useMusee((s) => s.salles);
   const oeuvres = useMusee((s) => s.oeuvres);
   const salle = useSalle(id);
   const decor = useDecor(salle);
@@ -19,31 +19,32 @@ export default function Salle() {
     return (
       <div className="conteneur page etroit">
         <h1>Salle introuvable</h1>
-        <p>Cette salle n'existe pas. <Link to="/salles">Retour au plan du musée</Link></p>
+        <p>Cette salle n'existe pas. <Link to="/salles">Retour aux salles</Link></p>
       </div>
     );
   }
 
   return (
     <>
-      <header
-        className={`bande-salle${decor ? ' bande-photo' : ''}`}
-        style={{ '--salle': salle.couleur, ...(decor ? { '--image': `url("${decor}")` } : {}) }}
-      >
-        <div className="conteneur">
+      <header className="affiche-salle">
+        {decor && (
+          <div className="affiche-photo">
+            <div className="affiche-image" style={{ '--image': `url("${decor}")` }} aria-hidden="true" />
+            <CreditFond salle={salle} />
+          </div>
+        )}
+        <div className="conteneur affiche-texte">
           <nav className="fil-ariane" aria-label="Fil d'Ariane">
             <ol>
-              <li><Link to="/">Accueil</Link></li>
-              <li><Link to="/salles">Plan du musée</Link></li>
+              <li><Link to="/salles">Salles</Link></li>
               <li aria-current="page">{salle.nom}</li>
             </ol>
           </nav>
-          <p className="surtitre">
-            Salle {String(salles.indexOf(salle) + 1).padStart(2, '0')} · {salle.speciale ? 'Salle spéciale' : 'Salle thématique'}
-          </p>
           <h1>{salle.nom}</h1>
-          <p className="chapeau">{salle.description}</p>
-          <Link to={`/visite/${salle.id}`} className="bouton bouton-principal">Entrer dans la salle</Link>
+          <div>
+            <p className="chapeau">{salle.sousTitre}</p>
+            <Link to={`/visite/${salle.id}`} className="bouton bouton-principal">Entrer dans la salle</Link>
+          </div>
         </div>
       </header>
 
@@ -54,6 +55,7 @@ export default function Salle() {
             <li key={o.id}><CarteOeuvre oeuvre={o} /></li>
           ))}
         </ul>
+        <p className="section chapeau">{salle.description}</p>
       </div>
     </>
   );

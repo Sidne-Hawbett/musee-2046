@@ -4,7 +4,6 @@ export default function Accessibilite() {
   useTitre("Déclaration d'accessibilité");
   return (
     <div className="conteneur page etroit prose">
-      <p className="surtitre">Le musée</p>
       <h1>Déclaration d'accessibilité</h1>
       <p className="chapeau">
         Le Musée 2046 vise le niveau AA des WCAG 2.1 (équivalent du RGAA). Il est{' '}
@@ -23,6 +22,7 @@ export default function Accessibilite() {
           <li>Lecture à voix haute des fiches (synthèse vocale du navigateur) et mode « facile à lire ».</li>
           <li>L'effet « souvenirs qui s'effacent » ne touche jamais le texte, et se coupe dans les réglages, en contraste élevé et avec les animations réduites.</li>
           <li>Annonce du changement de page aux lecteurs d'écran.</li>
+          <li>Dans la visite, les commandes s'effacent après quelques secondes sans geste et reviennent au moindre mouvement. Elles restent affichées au clavier, avec les animations réduites, ou avec le réglage « Garder les commandes visibles ».</li>
         </ul>
       </section>
 

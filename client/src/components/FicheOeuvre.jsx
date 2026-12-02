@@ -18,7 +18,7 @@ export default function FicheOeuvre({ oeuvre, niveauTitre = 1, commentaire = '',
   const SousTitre = `h${niveauTitre + 1}`;
 
   return (
-    <article className="fiche" style={{ '--salle': salle?.couleur }}>
+    <article className="fiche">
       {avecPlanche && (
         <div className="fiche-planche">
           <Planche oeuvre={oeuvre} couleur={salle?.couleur} restauration={restauration && effacement} />
@@ -26,13 +26,11 @@ export default function FicheOeuvre({ oeuvre, niveauTitre = 1, commentaire = '',
       )}
       {avecPlanche && <CreditPhoto oeuvre={oeuvre} />}
 
-      <p className="fiche-meta">
-        {salle && <Link to={`/salles/${salle.id}`} className="surtitre surtitre-salle">{salle.nom}</Link>}
-        <span className="cartel-annee">{anneeTexte(oeuvre)}</span>
-        <span className="etiquette">{LIBELLES_TYPE[oeuvre.type]}</span>
-      </p>
-
       <Titre className="fiche-titre">{oeuvre.titre}</Titre>
+      <p className="fiche-meta">
+        {anneeTexte(oeuvre)} · {LIBELLES_TYPE[oeuvre.type]}
+        {salle && <> · <Link to={`/salles/${salle.id}`}>{salle.nom}</Link></>}
+      </p>
 
       {commentaire && (
         <p className="fiche-guide">
@@ -41,6 +39,18 @@ export default function FicheOeuvre({ oeuvre, niveauTitre = 1, commentaire = '',
       )}
 
       <p className="fiche-texte">{texteAffiche(oeuvre, facileALire)}</p>
+
+      <LectureAudio
+        segments={segmentsOeuvre(oeuvre, { narrateur, facileALire })}
+        libelle={narrateur ? 'Écouter le Voyageur' : 'Écouter cette fiche'}
+      />
+
+      {oeuvre.narration && (
+        <blockquote className="fiche-souvenir">
+          <p className="surtitre">Le souvenir du Voyageur</p>
+          <p>« {oeuvre.narration} »</p>
+        </blockquote>
+      )}
 
       {oeuvre.origine2026 && (
         <section className="fiche-bloc" aria-labelledby={`${id}-origine`}>
@@ -51,20 +61,15 @@ export default function FicheOeuvre({ oeuvre, niveauTitre = 1, commentaire = '',
         </section>
       )}
 
-      {oeuvre.narration && (
-        <blockquote className="fiche-souvenir">
-          <p className="surtitre">Le souvenir du Voyageur</p>
-          <p>« {oeuvre.narration} »</p>
-        </blockquote>
+      {oeuvre.type === 'futur' && (
+        <p className="discret">
+          L'année et le contenu de cette œuvre sont imaginés : une anticipation plausible,
+          pas une prévision.
+        </p>
       )}
 
-      <LectureAudio
-        segments={segmentsOeuvre(oeuvre, { narrateur, facileALire })}
-        libelle={narrateur ? 'Écouter le Voyageur' : 'Écouter cette fiche'}
-      />
-
-      <section className="fiche-bloc fiche-sources" aria-labelledby={`${id}-sources`}>
-        <SousTitre id={`${id}-sources`}>Sources</SousTitre>
+      <details className="fiche-bloc fiche-sources">
+        <summary>Sources ({oeuvre.sources.length})</summary>
         <ul>
           {oeuvre.sources.map((s) => (
             <li key={s.url}>
@@ -74,13 +79,7 @@ export default function FicheOeuvre({ oeuvre, niveauTitre = 1, commentaire = '',
             </li>
           ))}
         </ul>
-        {oeuvre.type === 'futur' && (
-          <p className="discret">
-            L'année et le contenu de cette œuvre sont imaginés : une anticipation plausible,
-            pas une prévision.
-          </p>
-        )}
-      </section>
+      </details>
     </article>
   );
 }

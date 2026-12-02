@@ -66,12 +66,8 @@ export default function CoupDeCoeur() {
 
   return (
     <div className="conteneur page etroit">
-      <p className="surtitre">La voix des visiteurs</p>
       <h1>Coup de cœur du public</h1>
-      <p className="chapeau">
-        Quelle est votre œuvre préférée ? Un vote par minute et par visiteur, sans compte et sans
-        aucune donnée personnelle.
-      </p>
+      <p className="chapeau">Un vote par minute, sans compte.</p>
 
       <form className="vote" onSubmit={voter}>
         <div className="champ">

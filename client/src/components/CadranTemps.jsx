@@ -7,9 +7,9 @@ const DUREE_DEFILEMENT = 700; // ms de défilement des années pendant un voyage
 
 /*
  * Le cadran du temps, façon bande radio : un vrai <input type="range"> (flèches = une année,
- * Page préc./suiv. = une époque) et, à côté, la liste des époques en boutons.
- * variante « page » : barre fixe en bas d'écran ; « visite » : un simple afficheur (année et
- * époque) dans l'interface de la galerie, qui déplie le cadran au clic ou au focus clavier.
+ * Page préc./suiv. = une époque) et la liste des époques. Replié, c'est une simple ligne avec
+ * l'année ; il se déplie au clic ou au focus clavier.
+ * variante « page » : ligne fixe en bas d'écran ; « visite » : sous la barre de la galerie.
  */
 export default function CadranTemps({ variante = 'page' }) {
   const epoques = useMusee((s) => s.epoques);
@@ -28,7 +28,6 @@ function Cadran({ epoques, variante }) {
   const [valeur, setValeur] = useState(calee);
   const glisse = useRef(false);
   const derniere = useRef(calee);
-  const barre = useRef(null);
   const bande = useRef(null);
 
   useEffect(() => {
@@ -36,8 +35,6 @@ function Cadran({ epoques, variante }) {
     derniere.current = calee;
   }, [calee]);
 
-  // Dans la visite, le cadran est replié.
-  const compact = variante === 'visite';
   const [ouvert, setOuvert] = useState(false);
   const bloc = useRef(null);
   const bascule = useRef(null);
@@ -162,14 +159,14 @@ function Cadran({ epoques, variante }) {
     return () => element.removeEventListener('wheel', molette);
   }, []);
 
-  // La barre fixe réserve sa hauteur en bas de page pour ne rien masquer.
+  // La ligne fixe réserve sa hauteur en bas de page pour ne rien masquer.
   useLayoutEffect(() => {
     if (variante !== 'page') return undefined;
     const racine = document.documentElement;
-    const mesurer = () => racine.style.setProperty('--cadran-h', `${barre.current.offsetHeight}px`);
+    const mesurer = () => racine.style.setProperty('--cadran-h', `${bascule.current.offsetHeight}px`);
     mesurer();
     const observateur = new ResizeObserver(mesurer);
-    observateur.observe(barre.current);
+    observateur.observe(bascule.current);
     return () => {
       observateur.disconnect();
       racine.style.removeProperty('--cadran-h');
@@ -180,15 +177,7 @@ function Cadran({ epoques, variante }) {
   for (let a = min; a <= fin; a += 1) if ((a - min) % 10 === 0 && (!hors || fin - a > 2)) reperes.push(a);
 
   const cadran = (
-    <section
-      ref={barre}
-      id={idPanneau}
-      className={`cadran cadran-${variante}`}
-      aria-label="Cadran du temps"
-      hidden={compact && !ouvert}
-    >
-      <p className="cadran-lecture" aria-hidden="true">{lecture}</p>
-
+    <section id={idPanneau} className="cadran" aria-label="Cadran du temps" hidden={!ouvert}>
       <div className="cadran-bande" ref={bande}>
         <div className="cadran-echelle" aria-hidden="true">
           {epoques.map((e) => {
@@ -237,12 +226,10 @@ function Cadran({ epoques, variante }) {
     </section>
   );
 
-  if (!compact) return cadran;
-
   return (
     <div
       ref={bloc}
-      className="cadran-bloc"
+      className={`cadran-bloc cadran-bloc-${variante}`}
       onKeyDown={toucheBloc}
       onBlur={(e) => e.relatedTarget && !bloc.current.contains(e.relatedTarget) && setOuvert(false)}
     >
@@ -255,10 +242,11 @@ function Cadran({ epoques, variante }) {
         onFocus={focusBascule}
         onClick={() => setOuvert((o) => !o)}
       >
+        <span className="cadran-ligne" aria-hidden="true"><span style={{ left: `${pour(valeur)}%` }} /></span>
         <span className="visuellement-cache">Cadran du temps : </span>
         <span className="cadran-resume-annee">{lecture}</span>
         <span className="cadran-resume-nom">{courante.nom}</span>
-        <span className="cadran-resume-signe" aria-hidden="true">{ouvert ? '▾' : '▴'}</span>
+        <span className="cadran-resume-action">{ouvert ? 'Fermer' : 'Changer d\'époque'}</span>
       </button>
       {cadran}
     </div>

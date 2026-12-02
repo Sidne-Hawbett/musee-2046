@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { anneeTexte, LIBELLES_TYPE, oeuvresDeSalle, useMusee, useOeuvre, useSalle } from '../stores/musee.js';
+import { oeuvresDeSalle, useMusee, useOeuvre, useSalle } from '../stores/musee.js';
 import { useMemoire } from '../stores/memoire.js';
 import { effacementActif, useReglages } from '../stores/reglages.js';
 import { useTitre } from '../hooks/useTitre.js';
@@ -28,11 +28,10 @@ function Page({ oeuvre }) {
   const suivante = liste[i + 1];
 
   return (
-    <div className="conteneur page" style={{ '--salle': salle?.couleur }}>
+    <div className="conteneur page">
       <nav className="fil-ariane" aria-label="Fil d'Ariane">
         <ol>
-          <li><Link to="/">Accueil</Link></li>
-          <li><Link to="/salles">Plan du musée</Link></li>
+          <li><Link to="/salles">Salles</Link></li>
           {salle && <li><Link to={`/salles/${salle.id}`}>{salle.nom}</Link></li>}
           <li aria-current="page">{oeuvre.titre}</li>
         </ol>
@@ -44,18 +43,12 @@ function Page({ oeuvre }) {
             <Planche oeuvre={oeuvre} couleur={salle?.couleur} restauration={premiere && effacement} />
           </div>
           <CreditPhoto oeuvre={oeuvre} />
-          <div className="oeuvre-cartel">
-            <p>
-              <span className="surtitre surtitre-salle">{salle?.nom} · {i + 1}/{liste.length}</span>
-              <span className="cartel-annee">{anneeTexte(oeuvre)}</span> · {LIBELLES_TYPE[oeuvre.type]}
-            </p>
-            <Link to={`/visite/${oeuvre.salle}/${oeuvre.id}`} className="bouton bouton-principal">
-              Voir dans la salle <Icone nom="fleche" taille={18} />
-            </Link>
-          </div>
         </div>
         <div className="oeuvre-texte">
           <FicheOeuvre oeuvre={oeuvre} />
+          <p className="oeuvre-action">
+            <Link to={`/visite/${oeuvre.salle}/${oeuvre.id}`} className="bouton bouton-principal">Voir dans la salle</Link>
+          </p>
         </div>
       </div>
 

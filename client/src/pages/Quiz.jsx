@@ -69,7 +69,6 @@ export default function Quiz() {
 
   return (
     <div className="conteneur page etroit">
-      <p className="surtitre">Avant de partir</p>
       <h1>Quiz de sortie</h1>
 
       {!fini ? (
