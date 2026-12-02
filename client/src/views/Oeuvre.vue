@@ -1,5 +1,5 @@
 <script setup>
-import { computed, watchEffect } from 'vue';
+import { computed, watchEffect, watch, ref } from 'vue';
 import { useMuseeStore } from '../stores/musee.js';
 import { useMemoireStore } from '../stores/memoire.js';
 import { definirTitre } from '../router.js';
@@ -11,6 +11,16 @@ const memoire = useMemoireStore();
 
 const oeuvre = computed(() => musee.oeuvre(props.id));
 const salle = computed(() => (oeuvre.value ? musee.salle(oeuvre.value.salle) : null));
+
+// Première ouverture ? On le note avant de restaurer, pour animer la restauration.
+const premiereOuverture = ref(false);
+watch(
+  () => [props.id, musee.etat],
+  () => {
+    premiereOuverture.value = musee.etat === 'pret' && !memoire.estVisitee(props.id);
+  },
+  { immediate: true, flush: 'sync' },
+);
 
 // Ouvrir une fiche restaure le souvenir.
 watchEffect(() => {
@@ -43,7 +53,7 @@ const voisines = computed(() => {
         </ol>
       </nav>
 
-      <FicheOeuvre :oeuvre="oeuvre" />
+      <FicheOeuvre :key="oeuvre.id" :oeuvre="oeuvre" :restauration="premiereOuverture" />
 
       <nav class="voisines" aria-label="Œuvres de la même salle">
         <RouterLink v-if="voisines.prec" :to="`/oeuvres/${voisines.prec.id}`" class="bouton">

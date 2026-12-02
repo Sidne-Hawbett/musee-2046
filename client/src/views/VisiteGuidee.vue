@@ -3,6 +3,7 @@ import { computed, watchEffect } from 'vue';
 import { useRouter } from 'vue-router';
 import { useMuseeStore } from '../stores/musee.js';
 import { useMemoireStore } from '../stores/memoire.js';
+import { useInteretsStore } from '../stores/interets.js';
 import { definirTitre } from '../router.js';
 import FicheOeuvre from '../components/FicheOeuvre.vue';
 
@@ -10,8 +11,10 @@ const props = defineProps({ etape: { type: String, default: undefined } });
 const musee = useMuseeStore();
 const memoire = useMemoireStore();
 const router = useRouter();
+const interets = useInteretsStore();
 
-const etapes = computed(() => musee.visiteGuidee);
+// Visite composée selon les centres d'intérêt (F15), sinon visite standard.
+const etapes = computed(() => interets.visite);
 const numero = computed(() => {
   const n = parseInt(props.etape, 10);
   return Number.isInteger(n) ? n : 0;
@@ -48,6 +51,10 @@ function aller(n) {
         petit commentaire pour chacune. Utilisez les boutons « Suivant » et « Précédent »,
         ou les flèches du clavier.
       </p>
+      <p v-if="interets.actif" class="perso">
+        ★ Visite composée pour vous : {{ interets.noms.join(', ') }}.
+        <RouterLink to="/">Modifier mes centres d'intérêt</RouterLink>
+      </p>
       <p>Durée : environ 10 minutes. Chaque œuvre visitée restaure un souvenir.</p>
       <button type="button" class="bouton bouton-principal" @click="aller(1)">Commencer la visite</button>
     </section>
@@ -59,7 +66,7 @@ function aller(n) {
         <progress :max="etapes.length" :value="numero" aria-label="Avancement de la visite"></progress>
       </div>
 
-      <FicheOeuvre :oeuvre="courante" :commentaire="courante.visite.commentaire" :niveau-titre="1" />
+      <FicheOeuvre :oeuvre="courante" :commentaire="courante.guide" :niveau-titre="1" />
 
       <nav class="navigation" aria-label="Étapes de la visite">
         <button
@@ -103,6 +110,7 @@ function aller(n) {
 <style scoped>
 .intro { max-width: 44rem; margin-inline: auto; text-align: center; }
 .intro p { margin-inline: auto; }
+.perso { font-weight: 700; }
 .guide { font-size: 3.5rem; line-height: 1; margin-bottom: 0.5rem; }
 .progression { margin-bottom: 1.5rem; }
 .etape { font-weight: 800; margin: 0 0 0.4rem; }

@@ -91,7 +91,22 @@ const themes = [
       </fieldset>
 
       <fieldset>
+        <legend>Voix</legend>
+        <label class="option">
+          <input v-model="reglages.r.narrateur" type="checkbox" />
+          <span>Voix du Voyageur : un court souvenir raconté avant chaque fiche (sinon, lecture simple)</span>
+        </label>
+      </fieldset>
+
+      <fieldset>
         <legend>Animations et effets</legend>
+        <label class="option">
+          <input v-model="reglages.r.couloir3d" type="checkbox" />
+          <span>Décor 3D animé sur l'accueil</span>
+        </label>
+        <p v-if="reglages.r.couloir3d && !reglages.couloir3dActif" class="aide">
+          Le décor 3D est automatiquement coupé en contraste élevé ou quand les animations sont réduites.
+        </p>
         <label class="option">
           <input v-model="reglages.r.mouvementReduit" type="checkbox" />
           <span>Réduire les animations</span>

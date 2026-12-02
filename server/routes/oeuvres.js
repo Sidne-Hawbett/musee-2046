@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { oeuvres, salles } from '../data/index.js';
+import { oeuvres, salles, narration } from '../data/index.js';
 
 const router = Router();
 const ID_VALIDE = /^[a-z0-9-]{1,60}$/;
@@ -8,6 +8,11 @@ const ID_VALIDE = /^[a-z0-9-]{1,60}$/;
 router.use((_req, res, next) => {
   res.set('Cache-Control', 'public, max-age=300');
   next();
+});
+
+// Récit d'introduction et mot de la fin, dits par le Voyageur.
+router.get('/recit', (_req, res) => {
+  res.json({ intro: narration.intro, fin: narration.fin });
 });
 
 router.get('/salles', (_req, res) => {

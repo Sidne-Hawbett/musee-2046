@@ -5,6 +5,7 @@ import { ref, computed } from 'vue';
 export const useMuseeStore = defineStore('musee', () => {
   const oeuvres = ref([]);
   const salles = ref([]);
+  const recit = ref({ intro: [], fin: '' });
   const etat = ref('vide'); // vide | chargement | pret | erreur
   let promesse = null;
 
@@ -20,10 +21,15 @@ export const useMuseeStore = defineStore('musee', () => {
         if (!r.ok) throw new Error(r.statusText);
         return r.json();
       }),
+      fetch('/api/recit').then((r) => {
+        if (!r.ok) throw new Error(r.statusText);
+        return r.json();
+      }),
     ])
-      .then(([o, s]) => {
+      .then(([o, s, rc]) => {
         oeuvres.value = o;
         salles.value = s;
+        recit.value = rc;
         etat.value = 'pret';
       })
       .catch(() => {
@@ -44,7 +50,7 @@ export const useMuseeStore = defineStore('musee', () => {
     oeuvres.value.filter((o) => o.visite).sort((a, b) => a.visite.ordre - b.visite.ordre),
   );
 
-  return { oeuvres, salles, etat, charger, oeuvre, salle, oeuvresDeSalle, visiteGuidee };
+  return { oeuvres, salles, recit, etat, charger, oeuvre, salle, oeuvresDeSalle, visiteGuidee };
 });
 
 export const LIBELLES_TYPE = {

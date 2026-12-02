@@ -68,7 +68,11 @@ onBeforeUnmount(() => window.removeEventListener('keydown', surTouche));
       <p>Le serveur du musée ne répond pas. Vérifiez votre connexion puis réessayez.</p>
       <button class="bouton bouton-principal" type="button" @click="musee.charger()">Réessayer</button>
     </div>
-    <RouterView v-else />
+    <RouterView v-else v-slot="{ Component, route: r }">
+      <Transition name="page" mode="out-in">
+        <component :is="Component" :key="r.path" />
+      </Transition>
+    </RouterView>
   </main>
 
   <SitePied />

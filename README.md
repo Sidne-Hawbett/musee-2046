@@ -39,7 +39,18 @@ avec proxy vers l'API).
 | F11 | Quiz de sortie (5 questions) | ✅ |
 | F12 | Vote du public (SQLite, 1 vote/min) | ✅ |
 | F13 | Easter egg 20 ans (code Konami ↑↑↓↓←→←→BA, ou fin de jauge) | ✅ |
+| F15 | Centres d'intérêt (accueil, plan, frise, visite guidée composée) | ✅ |
 | F14 | Version anglaise | ⏳ non fait |
+
+### Ambiance (hors cahier des charges initial)
+
+- **Le Voyageur** : narrateur, personne revenue de 2046, avec un souvenir par œuvre
+  (`server/data/narration.json`) lu à voix haute par la synthèse vocale du navigateur.
+- **Couloir du temps 3D** sur l'accueil (CSS 3D, une seule boucle d'animation, sans librairie),
+  inclinaison 3D des cartes, apparitions au défilement, transitions entre pages,
+  animation de restauration d'un souvenir.
+- Tout se coupe avec « Réduire les animations », le contraste élevé ou
+  `prefers-reduced-motion`.
 
 ## Choix techniques
 

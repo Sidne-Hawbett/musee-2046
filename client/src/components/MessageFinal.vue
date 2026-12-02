@@ -2,8 +2,11 @@
 import { ref, onMounted } from 'vue';
 import { useRouter } from 'vue-router';
 import { useMemoireStore } from '../stores/memoire.js';
+import { useMuseeStore } from '../stores/musee.js';
+import LectureAudio from './LectureAudio.vue';
 
 const memoire = useMemoireStore();
+const musee = useMuseeStore();
 const router = useRouter();
 const dialogue = ref(null);
 
@@ -31,6 +34,7 @@ function allerSalleSecrete() {
       est partie d'une idée de 2026. La prochaine pourrait être la vôtre. »
     </blockquote>
     <p>Une salle secrète vient de s'ouvrir…</p>
+    <LectureAudio :segments="[musee.recit.fin]" libelle="Écouter le Voyageur" />
     <div class="actions">
       <button type="button" class="bouton bouton-principal" @click="allerSalleSecrete">
         Entrer dans la salle secrète

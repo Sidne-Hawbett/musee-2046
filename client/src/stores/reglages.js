@@ -12,6 +12,8 @@ const DEFAUTS = {
   mouvementReduit: false,
   effacement: true, // effet « souvenirs qui s'effacent »
   facileALire: false,
+  narrateur: true, // voix du Voyageur : narration immersive avant la fiche
+  couloir3d: true, // décor en 3D de l'accueil
 };
 
 // Réglages d'accessibilité : ils ne font que changer des attributs sur <html>,
@@ -38,6 +40,11 @@ export const useReglagesStore = defineStore('reglages', () => {
     () => r.effacement && !mouvementReduitEffectif.value && !contrasteEffectif.value,
   );
 
+  // Le décor 3D est coupé si l'on réduit les animations ou en contraste élevé.
+  const couloir3dActif = computed(
+    () => r.couloir3d && !mouvementReduitEffectif.value && !contrasteEffectif.value,
+  );
+
   watchEffect(() => {
     const html = document.documentElement;
     html.style.fontSize = `${r.taille}%`;
@@ -54,6 +61,6 @@ export const useReglagesStore = defineStore('reglages', () => {
 
   return {
     r, systemeMouvementReduit, mouvementReduitEffectif, contrasteEffectif,
-    effacementActif, reinitialiser,
+    effacementActif, couloir3dActif, reinitialiser,
   };
 });

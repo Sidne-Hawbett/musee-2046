@@ -3,6 +3,7 @@ import { computed } from 'vue';
 import { useMuseeStore, LIBELLES_TYPE, anneeTexte } from '../stores/musee.js';
 import { useMemoireStore } from '../stores/memoire.js';
 import { useReglagesStore } from '../stores/reglages.js';
+import { useInteretsStore } from '../stores/interets.js';
 import IllustrationOeuvre from './IllustrationOeuvre.vue';
 
 const props = defineProps({ oeuvre: { type: Object, required: true } });
@@ -10,7 +11,11 @@ const props = defineProps({ oeuvre: { type: Object, required: true } });
 const musee = useMuseeStore();
 const memoire = useMemoireStore();
 const reglages = useReglagesStore();
+const interets = useInteretsStore();
 
+// Mise en avant (F15) : l'œuvre appartient à une salle choisie. Texte « Pour vous » + bordure,
+// jamais la couleur seule.
+const pourVous = computed(() => interets.estChoisie(props.oeuvre.salle));
 const salle = computed(() => musee.salle(props.oeuvre.salle));
 const visitee = computed(() => memoire.estVisitee(props.oeuvre.id));
 // Œuvre « effacée » : non visitée et effet actif. Seule l'illustration est brouillée ;
@@ -19,7 +24,7 @@ const effacee = computed(() => !visitee.value && reglages.effacementActif);
 </script>
 
 <template>
-  <article class="carte" :class="{ effacee }">
+  <article v-incline class="carte" :class="{ effacee, 'pour-vous': pourVous }">
     <div class="vignette">
       <IllustrationOeuvre :oeuvre="oeuvre" :couleur="salle?.couleur" decorative />
       <span v-if="effacee" class="glitch" aria-hidden="true"></span>
@@ -31,11 +36,12 @@ const effacee = computed(() => !visitee.value && reglages.effacementActif);
       </p>
       <h3>
         <RouterLink :to="`/oeuvres/${oeuvre.id}`" class="lien-carte">
-          {{ oeuvre.titre }}<span v-if="effacee" class="visuellement-cache"> (souvenir à restaurer)</span>
+          {{ oeuvre.titre }}<span v-if="pourVous" class="visuellement-cache"> (dans vos centres d'intérêt)</span><span v-if="effacee" class="visuellement-cache"> (souvenir à restaurer)</span>
           <span v-else-if="visitee" class="visuellement-cache"> (déjà visitée)</span>
         </RouterLink>
       </h3>
       <p class="etat" aria-hidden="true">
+        <template v-if="pourVous">★ Pour vous · </template>
         <template v-if="visitee">✔ Restaurée</template>
         <template v-else-if="effacee">◌ Souvenir effacé</template>
         <template v-else>◌ À découvrir</template>
@@ -72,6 +78,7 @@ h3 { margin: 0; font-size: 1.1rem; }
 /* Souvenir effacé : l'illustration est floue et « glitchée », jamais le texte */
 .effacee .vignette > :first-child { filter: blur(5px) saturate(0.5) contrast(1.1); transform: scale(1.03); }
 .effacee { border-style: dashed; }
+.pour-vous { border-color: var(--accent); border-width: 2px; box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent), var(--ombre); }
 .glitch {
   position: absolute;
   inset: 0.6rem 0.6rem 0;
