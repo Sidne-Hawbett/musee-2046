@@ -47,8 +47,11 @@ avec proxy vers l'API).
 `/visite` ouvre une galerie plein écran, dessinée en CSS et SVG (aucune librairie 3D) :
 
 - on avance d'œuvre en œuvre avec les boutons ronds, la souris, le doigt ou le clavier ;
-- menu des salles à gauche, titre et zoom en bas, plein écran, sous-titres, lecture audio,
-  fiche complète dans un volet ;
+- menu des salles repliable (ouvert d'office seulement à partir de 1100 × 900 px), titre et
+  zoom en bas, plein écran, lecture audio, fiche complète dans un volet ;
+- sous-titres sur deux lignes au plus, avec « Lire la suite » vers le volet ;
+- le cadran du temps y est réduit à l'année et à l'époque ; il se déplie au clic ou au focus
+  clavier ;
 - clavier : `←` `→` pour avancer, `+` `−` pour zoomer, `F` pour la fiche, `Échap` pour refermer ;
 - chaque salle a aussi une « version texte » classique (`/salles/:id`).
 

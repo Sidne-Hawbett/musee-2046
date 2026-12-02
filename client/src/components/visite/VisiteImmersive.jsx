@@ -43,6 +43,45 @@ function Outil({ icone, libelle, ...reste }) {
   );
 }
 
+// Sous-titres : deux lignes au plus ; « lire la suite » ouvre la fiche quand le texte dépasse.
+function Legende({ etiquette, texte, onSuite }) {
+  const contenu = useRef(null);
+  const [coupe, setCoupe] = useState(false);
+  useLayoutEffect(() => {
+    const element = contenu.current;
+    const mesurer = () => setCoupe(element.scrollHeight > element.clientHeight + 1);
+    mesurer();
+    const observateur = new ResizeObserver(mesurer);
+    observateur.observe(element);
+    return () => observateur.disconnect();
+  }, [texte]);
+
+  return (
+    <div className="legende" role="region" aria-label="Texte des sous-titres">
+      <span className="surtitre">{etiquette}</span>
+      <p ref={contenu}>{texte}</p>
+      {coupe && (
+        <button type="button" className="legende-suite" aria-haspopup="dialog" onClick={onSuite}>
+          Lire la suite
+        </button>
+      )}
+    </div>
+  );
+}
+
+// Le panneau des salles n'est déplié d'office que sur un grand écran.
+const GRAND_ECRAN = '(min-width: 1100px) and (min-height: 900px)';
+function useGrandEcran() {
+  const [grand, setGrand] = useState(() => window.matchMedia(GRAND_ECRAN).matches);
+  useEffect(() => {
+    const requete = window.matchMedia(GRAND_ECRAN);
+    const suivre = () => setGrand(requete.matches);
+    requete.addEventListener('change', suivre);
+    return () => requete.removeEventListener('change', suivre);
+  }, []);
+  return grand;
+}
+
 /*
  * Interface de la visite immersive, commune à la visite libre et à la visite guidée.
  * index : 0 = entrée de la salle, puis 1 à n pour les œuvres.
@@ -59,7 +98,9 @@ export default function VisiteImmersive({
   const { pathname } = useLocation();
   const [zoom, setZoom] = useState(1);
   const [tiroir, setTiroir] = useState(false);
-  const [menu, setMenu] = useState(false);
+  const grandEcran = useGrandEcran();
+  const [choixMenu, setMenu] = useState(null); // null : selon la taille de l'écran
+  const menu = choixMenu ?? grandEcran;
   const [restauree, setRestauree] = useState(null);
   const [hauteurBas, setHauteurBas] = useState(220);
   const bas = useRef(null);
@@ -79,7 +120,10 @@ export default function VisiteImmersive({
     memoire.visiter(oeuvre.id);
   }, [oeuvre]);
 
-  useEffect(() => setMenu(false), [pathname]);
+  // Sur un écran réduit, se déplacer referme le panneau.
+  useEffect(() => {
+    if (!grandEcran) setMenu(null);
+  }, [pathname, grandEcran]);
 
   // La scène se dimensionne d'après la place laissée par le bandeau du bas.
   useLayoutEffect(() => {
@@ -142,7 +186,7 @@ export default function VisiteImmersive({
           className="hud-menu-bouton"
           aria-expanded={menu}
           aria-controls="menu-salles"
-          onClick={() => setMenu((m) => !m)}
+          onClick={() => setMenu(!menu)}
         >
           <Icone nom="menu" taille={18} /> Salles
         </button>
@@ -160,7 +204,7 @@ export default function VisiteImmersive({
                     replace
                     className="hud-salle"
                     aria-current={s.id === salle.id ? 'true' : undefined}
-                    onClick={() => setMenu(false)}
+                    onClick={() => !grandEcran && setMenu(false)}
                   >
                     {s.nom}
                   </Link>
@@ -218,15 +262,7 @@ export default function VisiteImmersive({
       {index === 0 && <CreditFond salle={salle} variante="visite" />}
 
       <div className="hud-bas" ref={bas}>
-        {sousTitres && (
-          <div className="legende" role="region" aria-label="Texte des sous-titres" tabIndex={0}>
-            <p>
-              <span className="surtitre">{legende.etiquette}</span>
-              {legende.texte}
-            </p>
-          </div>
-        )}
-        <CadranTemps variante="visite" />
+        {sousTitres && <Legende etiquette={legende.etiquette} texte={legende.texte} onSuite={() => setTiroir(true)} />}
         <div className="hud-rangee">
           <div className="hud-barre">
             <span className="monogramme" aria-hidden="true">M<small>2046</small></span>
@@ -244,6 +280,7 @@ export default function VisiteImmersive({
               <span className="visuellement-cache" role="status">Zoom {Math.round(zoom * 100)} %</span>
             </div>
           </div>
+          <CadranTemps variante="visite" />
           <nav className="hud-ronds" aria-label="Déplacement dans la visite">
             <Link to="/" className="rond rond-fermer" aria-label="Quitter la visite" data-libelle="Quitter la visite">
               <Icone nom="fermer" taille={22} />

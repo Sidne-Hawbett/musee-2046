@@ -88,7 +88,42 @@ html { scroll-padding-bottom: calc(var(--cadran-h, 0px) + 0.5rem); }
   border-top: 2px solid var(--accent);
 }
 .cadran-page { position: fixed; z-index: 30; left: 0; right: 0; bottom: 0; }
-.cadran-visite { align-self: center; width: min(100%, 64rem); pointer-events: auto; border: 1px solid var(--marine-filet); border-top: 2px solid var(--accent); }
+/* Dans la visite : un afficheur compact ; le cadran complet se déplie au-dessus de la rangée */
+.cadran-bloc { display: flex; flex: none; align-self: stretch; }
+.cadran-resume {
+  display: grid;
+  grid-template-columns: auto auto;
+  grid-template-rows: auto auto;
+  align-content: center;
+  justify-items: start;
+  column-gap: 0.6rem;
+  min-height: 3rem;
+  max-width: min(14rem, 42vw);
+  padding: 0.35rem 0.8rem;
+  border: 1px solid rgb(214 185 133 / 0.55);
+  background: var(--marine);
+  color: var(--marine-texte);
+  text-align: left;
+  cursor: pointer;
+}
+.cadran-resume:focus-visible { outline-color: var(--marine-focus); }
+.cadran-resume-annee { font-family: var(--serif); font-size: min(1.25rem, 28px); font-weight: 600; line-height: 1.1; color: var(--marine-laiton); font-variant-numeric: tabular-nums lining-nums; }
+.cadran-resume-nom { grid-column: 1; max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: min(0.72rem, 16px); font-weight: 600; }
+.cadran-resume-signe { grid-column: 2; grid-row: 1 / span 2; align-self: center; color: var(--marine-laiton); }
+.cadran-visite {
+  position: absolute;
+  z-index: 6;
+  left: 0; right: 0;
+  bottom: calc(100% + 0.5rem);
+  width: min(100%, 64rem);
+  margin-inline: auto;
+  pointer-events: auto;
+  border: 1px solid var(--marine-filet);
+  border-top: 2px solid var(--accent);
+  box-shadow: 0 18px 40px rgb(0 0 0 / 0.5);
+}
+.cadran[hidden] { display: none; }
+:root.contraste-eleve .cadran-resume { background: #000; border: 2px solid #fff; }
 .cadran :focus-visible { outline-color: var(--marine-focus); }
 
 .cadran-lecture {
@@ -171,11 +206,8 @@ html { scroll-padding-bottom: calc(var(--cadran-h, 0px) + 0.5rem); }
   .cadran-traits { top: 9px; }
   .cadran-molette::-webkit-slider-thumb { margin-top: 6px; }
 }
-/* Texte agrandi sur petit écran : dans la galerie, il ne reste que la liste des époques,
-   pour laisser voir la scène. */
+/* Texte agrandi sur petit écran : la barre de titre se passe du surtitre */
 @media (max-width: 47.99rem) {
-  :root.texte-grand .cadran-visite .cadran-lecture, :root.texte-grand .cadran-visite .cadran-bande { display: none; }
-  :root.texte-grand .visite .legende { max-height: 17vh; }
   :root.texte-grand .visite .barre-titre .surtitre { display: none; }
 }
 /* Écrans bas mais assez larges : une seule ligne */

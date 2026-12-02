@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { useMusee } from '../stores/musee.js';
 import { anneesTexte, epoqueDeLAnnee, graduation, regler, station, useEpoque } from '../stores/epoque.js';
 
@@ -8,7 +8,8 @@ const DUREE_DEFILEMENT = 700; // ms de défilement des années pendant un voyage
 /*
  * Le cadran du temps, façon bande radio : un vrai <input type="range"> (flèches = une année,
  * Page préc./suiv. = une époque) et, à côté, la liste des époques en boutons.
- * variante « page » : barre fixe en bas d'écran ; « visite » : posée dans l'interface de la galerie.
+ * variante « page » : barre fixe en bas d'écran ; « visite » : un simple afficheur (année et
+ * époque) dans l'interface de la galerie, qui déplie le cadran au clic ou au focus clavier.
  */
 export default function CadranTemps({ variante = 'page' }) {
   const epoques = useMusee((s) => s.epoques);
@@ -35,6 +36,37 @@ function Cadran({ epoques, variante }) {
     derniere.current = calee;
   }, [calee]);
 
+  // Dans la visite, le cadran est replié.
+  const compact = variante === 'visite';
+  const [ouvert, setOuvert] = useState(false);
+  const bloc = useRef(null);
+  const bascule = useRef(null);
+  const sansDeplier = useRef(false);
+  const idPanneau = useId();
+
+  useEffect(() => {
+    if (!ouvert) return undefined;
+    const ailleurs = (e) => !bloc.current.contains(e.target) && setOuvert(false);
+    document.addEventListener('pointerdown', ailleurs);
+    return () => document.removeEventListener('pointerdown', ailleurs);
+  }, [ouvert]);
+
+  function focusBascule(e) {
+    if (!sansDeplier.current && e.target.matches(':focus-visible')) setOuvert(true);
+    sansDeplier.current = false;
+  }
+
+  function toucheBloc(e) {
+    if (e.key !== 'Escape' || !ouvert) return;
+    e.preventDefault();
+    e.stopPropagation(); // Échap ne replie que le cadran
+    setOuvert(false);
+    if (document.activeElement !== bascule.current) {
+      sansDeplier.current = true;
+      bascule.current.focus();
+    }
+  }
+
   // Sur écran étroit la liste défile : l'époque active reste visible.
   const liste = useRef(null);
   useEffect(() => {
@@ -43,7 +75,7 @@ function Cadran({ epoques, variante }) {
     if (!bouton) return;
     const gauche = bouton.offsetLeft - cadre.offsetLeft - (cadre.clientWidth - bouton.offsetWidth) / 2;
     cadre.scrollLeft = Math.max(0, gauche);
-  }, [id]);
+  }, [id, ouvert]);
 
   // Pendant un voyage, le compteur défile de l'ancienne année à la nouvelle.
   const voyage = useEpoque((s) => s.voyage);
@@ -147,8 +179,14 @@ function Cadran({ epoques, variante }) {
   const reperes = [];
   for (let a = min; a <= fin; a += 1) if ((a - min) % 10 === 0 && (!hors || fin - a > 2)) reperes.push(a);
 
-  return (
-    <section ref={barre} className={`cadran cadran-${variante}`} aria-label="Cadran du temps">
+  const cadran = (
+    <section
+      ref={barre}
+      id={idPanneau}
+      className={`cadran cadran-${variante}`}
+      aria-label="Cadran du temps"
+      hidden={compact && !ouvert}
+    >
       <p className="cadran-lecture" aria-hidden="true">{lecture}</p>
 
       <div className="cadran-bande" ref={bande}>
@@ -197,5 +235,32 @@ function Cadran({ epoques, variante }) {
         ))}
       </ul>
     </section>
+  );
+
+  if (!compact) return cadran;
+
+  return (
+    <div
+      ref={bloc}
+      className="cadran-bloc"
+      onKeyDown={toucheBloc}
+      onBlur={(e) => e.relatedTarget && !bloc.current.contains(e.relatedTarget) && setOuvert(false)}
+    >
+      <button
+        ref={bascule}
+        type="button"
+        className="cadran-resume"
+        aria-expanded={ouvert}
+        aria-controls={idPanneau}
+        onFocus={focusBascule}
+        onClick={() => setOuvert((o) => !o)}
+      >
+        <span className="visuellement-cache">Cadran du temps : </span>
+        <span className="cadran-resume-annee">{lecture}</span>
+        <span className="cadran-resume-nom">{courante.nom}</span>
+        <span className="cadran-resume-signe" aria-hidden="true">{ouvert ? '▾' : '▴'}</span>
+      </button>
+      {cadran}
+    </div>
   );
 }
