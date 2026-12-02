@@ -30,7 +30,7 @@ export default function Tiroir({ ouvert, onFermer, oeuvre, salle, commentaire })
             </button>
           </div>
           {oeuvre ? (
-            <FicheOeuvre key={oeuvre.id} oeuvre={oeuvre} commentaire={commentaire} niveauTitre={2} />
+            <FicheOeuvre key={oeuvre.id} oeuvre={oeuvre} commentaire={commentaire} niveauTitre={2} avecPlanche />
           ) : (
             <div style={{ '--salle': salle.couleur }}>
               <p className="surtitre surtitre-salle">{salle.speciale ? 'Salle spéciale' : 'Salle thématique'}</p>

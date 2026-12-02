@@ -34,10 +34,10 @@ export default function APropos() {
       <section aria-labelledby="images">
         <h2 id="images">Images</h2>
         <p>
-          Les illustrations sont créées par l'équipe (compositions géométriques dessinées en SVG
-          dans le navigateur) : aucune image protégée par le droit d'auteur n'est utilisée, ce qui
-          allège aussi le poids des pages. Les films ne sont cités que par leur titre, sans
-          reprendre d'images ni de personnages.
+          Les photos affichées sont libres de droits et créditées sous chaque fiche, avec leur
+          licence et leur source. Les œuvres sans photo sont illustrées par une composition
+          géométrique créée par l'équipe, dessinée en SVG dans le navigateur. Les films ne sont
+          cités que par leur titre, sans reprendre d'images ni de personnages.
         </p>
       </section>
 

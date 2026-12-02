@@ -6,6 +6,7 @@ import { effacementActif, useReglages } from '../stores/reglages.js';
 import { useTitre } from '../hooks/useTitre.js';
 import FicheOeuvre from '../components/FicheOeuvre.jsx';
 import Planche from '../components/Planche.jsx';
+import CreditPhoto from '../components/CreditPhoto.jsx';
 import Icone from '../components/Icone.jsx';
 
 function Page({ oeuvre }) {
@@ -42,6 +43,7 @@ function Page({ oeuvre }) {
           <div className="fiche-planche">
             <Planche oeuvre={oeuvre} couleur={salle?.couleur} restauration={premiere && effacement} />
           </div>
+          <CreditPhoto oeuvre={oeuvre} />
           <div className="oeuvre-cartel">
             <p>
               <span className="surtitre surtitre-salle">{salle?.nom} · {i + 1}/{liste.length}</span>

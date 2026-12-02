@@ -9,6 +9,7 @@ import votesRouter from './routes/votes.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DIST = path.resolve(__dirname, '..', 'dist');
+const PHOTOS = path.resolve(__dirname, '..', 'client', 'public', 'images');
 const PORT = process.env.PORT || 3000;
 
 const app = express();
@@ -34,6 +35,11 @@ app.use(express.json({ limit: '1kb' }));
 app.use('/api', oeuvresRouter);
 app.use('/api/votes', votesRouter);
 app.use('/api', (_req, res) => res.status(404).json({ erreur: 'Ressource introuvable' }));
+
+// Photos des œuvres, lues directement dans le dossier source : remplacer un fichier suffit,
+// sans recompiler. Le navigateur revalide à chaque fois ; une photo absente répond 404.
+app.use('/images', express.static(PHOTOS, { maxAge: 0 }));
+app.use('/images', (_req, res) => res.status(404).end());
 
 if (existsSync(DIST)) {
   // Fichiers avec empreinte (assets/) : cache long. index.html : jamais en cache.

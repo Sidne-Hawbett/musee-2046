@@ -9,6 +9,10 @@
   isolation: isolate;
 }
 .planche-dessin { display: block; width: 100%; height: 100%; }
+.planche-photo { object-fit: cover; }
+.planche-photo ~ .planche-annee { text-shadow: 0 0 0.6em rgb(8 12 22 / 0.85); }
+.credit-photo { margin: 0.5rem 0 0; max-width: none; font-size: 0.8rem; color: var(--texte-doux); overflow-wrap: anywhere; }
+.credit-photo a { color: inherit; text-decoration: underline; }
 .planche::after {
   content: '';
   position: absolute;

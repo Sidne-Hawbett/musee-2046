@@ -67,9 +67,11 @@ composé selon les centres d'intérêt choisis.
 - **Données** : SQLite via `better-sqlite3` (`server/data/musee.db`, créée au démarrage).
   Les salles et les œuvres y sont rechargées à chaque démarrage depuis
   `server/data/*.json`, modifiables sans toucher au code ; les votes sont conservés.
-- **Éco-conception** : trois polices servies par le site (aucun service tiers), aucune image à
-  télécharger (compositions SVG calculées dans le navigateur), pages chargées à la demande,
-  pas de vidéo.
+- **Photos** : facultatives, libres de droits et créditées, dans
+  `client/public/images/oeuvres/` (mode d'emploi dans ce dossier). Remplacer un fichier suffit,
+  sans recompiler. Une œuvre sans photo reçoit une composition SVG calculée dans le navigateur.
+- **Éco-conception** : trois polices servies par le site (aucun service tiers), photos chargées
+  seulement à l'approche de l'écran, pages chargées à la demande, pas de vidéo.
 - **Vie privée** : aucun compte, aucun cookie, aucune donnée personnelle, aucune saisie libre
   enregistrée.
 

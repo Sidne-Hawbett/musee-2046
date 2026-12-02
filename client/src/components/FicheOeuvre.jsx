@@ -4,6 +4,7 @@ import { anneeTexte, LIBELLES_TYPE, useSalle } from '../stores/musee.js';
 import { effacementActif, useReglages } from '../stores/reglages.js';
 import { segmentsOeuvre, texteAffiche } from '../utils/lecture.js';
 import Planche from './Planche.jsx';
+import CreditPhoto from './CreditPhoto.jsx';
 import LectureAudio from './LectureAudio.jsx';
 
 // Composant unique de fiche, utilisé pour toutes les œuvres (page Œuvre et visite immersive).
@@ -23,6 +24,7 @@ export default function FicheOeuvre({ oeuvre, niveauTitre = 1, commentaire = '',
           <Planche oeuvre={oeuvre} couleur={salle?.couleur} restauration={restauration && effacement} />
         </div>
       )}
+      {avecPlanche && <CreditPhoto oeuvre={oeuvre} />}
 
       <p className="fiche-meta">
         {salle && <Link to={`/salles/${salle.id}`} className="surtitre surtitre-salle">{salle.nom}</Link>}

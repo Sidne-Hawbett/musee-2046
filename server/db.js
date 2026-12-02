@@ -44,7 +44,8 @@ const reconstruire = db.transaction(() => {
       origine2026 TEXT,
       sources     TEXT NOT NULL,
       visite      TEXT,
-      narration   TEXT
+      narration   TEXT,
+      image       TEXT
     );
   `);
 
@@ -55,8 +56,8 @@ const reconstruire = db.transaction(() => {
   salles.forEach((s, ordre) => ajouterSalle.run({ ...s, ordre, speciale: s.speciale ? 1 : 0 }));
 
   const ajouterOeuvre = db.prepare(`
-    INSERT INTO oeuvres (id, titre, annee, salle, type, emoji, alt, texte, facile, origine2026, sources, visite, narration)
-    VALUES (@id, @titre, @annee, @salle, @type, @emoji, @alt, @texte, @facile, @origine2026, @sources, @visite, @narration)
+    INSERT INTO oeuvres (id, titre, annee, salle, type, emoji, alt, texte, facile, origine2026, sources, visite, narration, image)
+    VALUES (@id, @titre, @annee, @salle, @type, @emoji, @alt, @texte, @facile, @origine2026, @sources, @visite, @narration, @image)
   `);
   for (const o of oeuvres) {
     ajouterOeuvre.run({
@@ -67,6 +68,7 @@ const reconstruire = db.transaction(() => {
       sources: JSON.stringify(o.sources),
       visite: o.visite ? JSON.stringify(o.visite) : null,
       narration: o.narration ?? null,
+      image: o.image ? JSON.stringify(o.image) : null,
     });
   }
 });
@@ -77,7 +79,7 @@ const SALLES = `
          (SELECT COUNT(*) FROM oeuvres o WHERE o.salle = s.id) AS nombreOeuvres
   FROM salles s ORDER BY s.ordre
 `;
-const COLONNES = 'id, titre, annee, salle, type, emoji, alt, texte, facile, origine2026, sources, visite, narration';
+const COLONNES = 'id, titre, annee, salle, type, emoji, alt, texte, facile, origine2026, sources, visite, narration, image';
 // Tri chronologique ; les œuvres « jamais » (sans année) vont à la fin, et à année égale
 // l'ordre d'insertion (celui du fichier JSON) est conservé.
 const TRI = 'ORDER BY annee IS NULL, annee, rowid';
@@ -95,12 +97,13 @@ const requetes = {
 };
 
 // Une ligne de la table redevient l'objet JSON servi par l'API.
-function versOeuvre({ sources, visite, narration: recit, ...ligne }) {
+function versOeuvre({ sources, visite, narration: recit, image, ...ligne }) {
   return {
     ...ligne,
     sources: JSON.parse(sources),
     ...(visite ? { visite: JSON.parse(visite) } : {}),
     narration: recit,
+    ...(image ? { image: JSON.parse(image) } : {}),
   };
 }
 

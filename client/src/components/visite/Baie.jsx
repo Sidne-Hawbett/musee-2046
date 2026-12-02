@@ -1,5 +1,6 @@
 import { anneeTexte } from '../../stores/musee.js';
 import Planche from '../Planche.jsx';
+import { usePhoto } from '../../utils/photo.js';
 
 // Éléments du mur d'une galerie, partagés par la visite immersive et la miniature de l'accueil.
 
@@ -48,6 +49,7 @@ function Cadre({ oeuvre, couleur, effacee, restauration, decoratif }) {
 
 // Une baie par œuvre : cadre, passe-partout, planche et plaque en texte réel.
 export function BaieOeuvre({ oeuvre, couleur, position, active, effacee, restauration, libelle, interactive, onCadre, onFocusCadre, statique }) {
+  const photo = usePhoto(oeuvre);
   return (
     <div className={`baie${active ? ' baie-active' : ''}`}>
       <Eclairage />
@@ -76,7 +78,7 @@ export function BaieOeuvre({ oeuvre, couleur, position, active, effacee, restaur
           <span className="plaque-titre">{oeuvre.titre}</span>
           <span className="plaque-annee">{anneeTexte(oeuvre)}</span>
         </p>
-        {!statique && <span id={`desc-${oeuvre.id}`} hidden>{oeuvre.alt}</span>}
+        {!statique && <span id={`desc-${oeuvre.id}`} hidden>{photo?.alt ?? oeuvre.alt}</span>}
       </div>
     </div>
   );
