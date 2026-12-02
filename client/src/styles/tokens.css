@@ -1,0 +1,141 @@
+/* ==========================================================================
+   Musée 2046 — jetons du système de design
+   Thèmes : data-theme = auto | clair | sombre | contraste sur <html>.
+   La classe .contraste-eleve est posée aussi quand « auto » rencontre un appareil
+   qui demande un contraste renforcé.
+   ========================================================================== */
+
+:root {
+  /* Palette de la maison */
+  --navy-900: #0e1726;
+  --navy-800: #16233a;
+  --navy-700: #22345a;
+  --oxblood: #8c2a2a;
+  --oxblood-hover: #a3342f;
+  --paper: #f5f0e6;
+  --paper-2: #fbf8f1;
+  --encre: #1b1f27;
+  --encre-douce: #5a5f6b;
+  --brass: #b08d57;
+
+  /* Rôles — thème clair */
+  --fond: var(--paper);
+  --fond-2: var(--paper-2);
+  --fond-3: #ece5d6;
+  --texte: var(--encre);
+  --texte-doux: #50545f;
+  --filet: color-mix(in srgb, var(--brass) 55%, transparent);
+  --bordure: #7c7568;                 /* contours de champs : 3:1 au moins */
+  --lien: var(--oxblood);
+  --laiton-texte: #6f5329;            /* surtitres sur fond clair */
+  --accent: var(--oxblood);
+  --accent-hover: var(--oxblood-hover);
+  --accent-texte: #ffffff;
+  --focus: #1b4fd6;
+  --succes: #1d6b45;
+  --erreur: #a1231c;
+
+  /* Surfaces marine (héros, pied de page, visite) : identiques en clair et en sombre */
+  --marine: var(--navy-900);
+  --marine-2: var(--navy-800);
+  --marine-3: var(--navy-700);
+  --marine-texte: var(--paper);
+  --marine-doux: #c3c9d8;
+  --marine-laiton: #d6b985;
+  --marine-filet: rgb(245 240 230 / 0.22);
+  --marine-focus: #ffd866;
+
+  /* Couleur de salle utilisée en texte : assombrie sur fond clair, éclaircie sur fond sombre */
+  --salle-part: 88%;
+  --salle-melange: #000000;
+
+  /* Typographie */
+  --serif: 'Source Serif 4 Variable', 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --sans: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --interligne: 1.65;
+  --espacement-lettres: normal;
+
+  /* Mise en page */
+  --largeur: 75rem;
+  --gouttiere: clamp(1rem, 4vw, 2.5rem);
+  --rayon: 2px;
+
+  color-scheme: light;
+}
+
+:root[data-theme='sombre'] {
+  --fond: #101827;
+  --fond-2: var(--navy-800);
+  --fond-3: #1d2c47;
+  --texte: #f2ede2;
+  --texte-doux: #c0c6d4;
+  --filet: color-mix(in srgb, var(--brass) 45%, transparent);
+  --bordure: #8791a8;
+  --lien: #f2aea2;
+  --laiton-texte: #d6b985;
+  --focus: #ffd866;
+  --succes: #8fdcb0;
+  --erreur: #ffaaa2;
+  --salle-part: 42%;
+  --salle-melange: #ffffff;
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-theme='auto'] {
+    --fond: #101827;
+    --fond-2: var(--navy-800);
+    --fond-3: #1d2c47;
+    --texte: #f2ede2;
+    --texte-doux: #c0c6d4;
+    --filet: color-mix(in srgb, var(--brass) 45%, transparent);
+    --bordure: #8791a8;
+    --lien: #f2aea2;
+    --laiton-texte: #d6b985;
+    --focus: #ffd866;
+    --succes: #8fdcb0;
+    --erreur: #ffaaa2;
+    --salle-part: 42%;
+    --salle-melange: #ffffff;
+    color-scheme: dark;
+  }
+}
+
+/* Contraste élevé : noir, blanc et jaune. Le sélecteur doublé l'emporte sur « auto sombre ». */
+:root.contraste-eleve.contraste-eleve {
+  --fond: #000000;
+  --fond-2: #000000;
+  --fond-3: #141414;
+  --texte: #ffffff;
+  --texte-doux: #ffffff;
+  --filet: #ffffff;
+  --bordure: #ffffff;
+  --lien: #ffff00;
+  --laiton-texte: #ffff00;
+  --accent: #ffff00;
+  --accent-hover: #ffffff;
+  --accent-texte: #000000;
+  --focus: #00ffff;
+  --succes: #7dffb0;
+  --erreur: #ffb3ab;
+  --marine: #000000;
+  --marine-2: #000000;
+  --marine-3: #000000;
+  --marine-texte: #ffffff;
+  --marine-doux: #ffffff;
+  --marine-laiton: #ffff00;
+  --marine-filet: #ffffff;
+  --marine-focus: #00ffff;
+  --salle-part: 0%;
+  --salle-melange: #ffffff;
+  color-scheme: dark;
+}
+
+/* Police lisible : Atkinson Hyperlegible partout */
+:root.police-lisible {
+  --serif: 'Atkinson Hyperlegible', Verdana, sans-serif;
+  --sans: 'Atkinson Hyperlegible', Verdana, sans-serif;
+  --espacement-lettres: 0.02em;
+}
+:root.interligne { --interligne: 1.95; }
+:root.interligne p { word-spacing: 0.12em; }

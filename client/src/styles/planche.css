@@ -1,0 +1,57 @@
+.planche {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--navy-800);
+  container-type: inline-size;
+  isolation: isolate;
+}
+.planche-dessin { display: block; width: 100%; height: 100%; }
+.planche::after {
+  content: '';
+  position: absolute;
+  inset: 45% 0 0 0;
+  background: linear-gradient(to top, rgb(8 12 22 / 0.72), transparent);
+  pointer-events: none;
+}
+.planche-annee {
+  position: absolute;
+  z-index: 1;
+  left: 4.5cqw;
+  bottom: 2.5cqw;
+  color: #f5f0e6;
+  font-family: var(--serif);
+  font-size: 14cqw;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: lining-nums;
+}
+
+/* Souvenir effacé : seul le dessin se brouille */
+.planche-dessin { transition: filter 0.6s ease, transform 0.6s ease; }
+.planche-effacee .planche-dessin { filter: blur(3.5cqw) saturate(0.4); transform: scale(1.14); }
+
+.planche-restauration .planche-dessin { animation: restaurer 1.8s ease-out 0.25s both; }
+.planche-restauration::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  left: 0; right: 0; top: -16%;
+  height: 16%;
+  background: linear-gradient(180deg, transparent, rgb(245 240 230 / 0.55), transparent);
+  pointer-events: none;
+  animation: balayer 1.8s ease-in-out 0.25s both;
+}
+@keyframes restaurer {
+  from { filter: blur(3.5cqw) saturate(0.4); transform: scale(1.14); }
+  to { filter: none; transform: none; }
+}
+@keyframes balayer {
+  0% { top: -16%; opacity: 0; }
+  10% { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+:root.mouvement-reduit .planche-restauration::before { display: none; }

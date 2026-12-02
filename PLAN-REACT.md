@@ -39,7 +39,7 @@ Work **phase by phase**. At the end of each phase: run `npm run build`, fix any 
 - Remove `votesStore.js` and its memory fallback.
 - Check: `curl` every route.
 
-## Phase 2: Design system
+## Phase 2: Design system ✅
 Professional museum look. **Avoid**:
 - emoji as visuals (an emoji may stay only in the hidden data)
 - rainbow gradients and glowing pills
