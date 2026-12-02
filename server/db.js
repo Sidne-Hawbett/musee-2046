@@ -1,6 +1,6 @@
 import Database from 'better-sqlite3';
 import { fileURLToPath } from 'node:url';
-import { salles, oeuvres, narration } from './data/index.js';
+import { salles, oeuvres, narration, epoques } from './data/index.js';
 
 // SQLite est le magasin de données du musée. Les fichiers JSON de data/ restent la source de
 // vérité du contenu : les tables « salles » et « oeuvres » sont reconstruites à chaque
@@ -21,6 +21,16 @@ const reconstruire = db.transaction(() => {
   db.exec(`
     DROP TABLE IF EXISTS oeuvres;
     DROP TABLE IF EXISTS salles;
+    DROP TABLE IF EXISTS epoques;
+    CREATE TABLE epoques (
+      id       TEXT PRIMARY KEY,
+      ordre    INTEGER NOT NULL,
+      nom      TEXT NOT NULL,
+      debut    INTEGER,
+      fin      INTEGER,
+      accroche TEXT NOT NULL,
+      theme    TEXT NOT NULL
+    );
     CREATE TABLE salles (
       id          TEXT PRIMARY KEY,
       ordre       INTEGER NOT NULL,
@@ -48,6 +58,12 @@ const reconstruire = db.transaction(() => {
       image       TEXT
     );
   `);
+
+  const ajouterEpoque = db.prepare(`
+    INSERT INTO epoques (id, ordre, nom, debut, fin, accroche, theme)
+    VALUES (@id, @ordre, @nom, @debut, @fin, @accroche, @theme)
+  `);
+  epoques.forEach((e, ordre) => ajouterEpoque.run({ ...e, ordre, theme: JSON.stringify(e.theme) }));
 
   const ajouterSalle = db.prepare(`
     INSERT INTO salles (id, ordre, nom, sous_titre, description, emoji, couleur, speciale)
@@ -85,6 +101,7 @@ const COLONNES = 'id, titre, annee, salle, type, emoji, alt, texte, facile, orig
 const TRI = 'ORDER BY annee IS NULL, annee, rowid';
 
 const requetes = {
+  epoques: db.prepare('SELECT id, nom, debut, fin, accroche, theme FROM epoques ORDER BY ordre'),
   salles: db.prepare(SALLES),
   oeuvres: db.prepare(`SELECT ${COLONNES} FROM oeuvres ${TRI}`),
   oeuvresDeSalle: db.prepare(`SELECT ${COLONNES} FROM oeuvres WHERE salle = ? ${TRI}`),
@@ -106,6 +123,9 @@ function versOeuvre({ sources, visite, narration: recit, image, ...ligne }) {
     ...(image ? { image: JSON.parse(image) } : {}),
   };
 }
+
+export const lireEpoques = () =>
+  requetes.epoques.all().map((e) => ({ ...e, theme: JSON.parse(e.theme) }));
 
 export const lireSalles = () => requetes.salles.all().map((s) => ({ ...s, speciale: Boolean(s.speciale) }));
 

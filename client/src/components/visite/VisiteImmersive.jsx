@@ -10,6 +10,7 @@ import { usePhoto } from '../../utils/photo.js';
 import Icone from '../Icone.jsx';
 import Scene from './Scene.jsx';
 import Tiroir from './Tiroir.jsx';
+import CadranTemps from '../CadranTemps.jsx';
 
 const ZOOM_MIN = 0.8;
 const ZOOM_MAX = 1.6;
@@ -222,6 +223,7 @@ export default function VisiteImmersive({
             </p>
           </div>
         )}
+        <CadranTemps variante="visite" />
         <div className="hud-rangee">
           <div className="hud-barre">
             <span className="monogramme" aria-hidden="true">M<small>2046</small></span>

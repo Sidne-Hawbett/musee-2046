@@ -1,4 +1,5 @@
-import { useCallback } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
+import { dansEpoque, useEpoque } from '../stores/epoque.js';
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
 import { oeuvresDeSalle, trouverOeuvre, trouverSalle, useMusee } from '../stores/musee.js';
 import { prioritaires, useInterets } from '../stores/interets.js';
@@ -7,6 +8,13 @@ import VisiteImmersive from '../components/visite/VisiteImmersive.jsx';
 import EcranVisite from '../components/visite/EcranVisite.jsx';
 
 const chemin = (salle, oeuvre) => `/visite/${salle}${oeuvre ? `/${oeuvre}` : ''}`;
+
+// Première œuvre de l'époque réglée sur le cadran (rien tant qu'on ne l'a pas touché).
+function premiereOeuvre(oeuvres) {
+  const { choisie, id } = useEpoque.getState();
+  const epoque = choisie && useMusee.getState().epoques.find((e) => e.id === id);
+  return epoque ? oeuvres.find((o) => dansEpoque(o, epoque)) : undefined;
+}
 
 // Visite libre : /visite/:salle?/:oeuvre?
 export default function Visite() {
@@ -40,9 +48,23 @@ export default function Visite() {
     return aller(avant.id, oeuvresDeSalle(oeuvres, avant.id).at(-1)?.id);
   }, [aller, index, liste, salle, salles, rang, oeuvres]);
 
+  // Changer d'époque sur le cadran emmène la visite à sa première œuvre.
+  const version = useEpoque((s) => s.version);
+  const versionVue = useRef(version);
+  useEffect(() => {
+    if (versionVue.current === version) return;
+    versionVue.current = version;
+    const premiere = premiereOeuvre(oeuvres);
+    if (premiere) aller(premiere.salle, premiere.id);
+  }, [version, oeuvres, aller]);
+
   if (etat !== 'pret') return <EcranVisite><p role="status">Ouverture de la galerie…</p></EcranVisite>;
 
-  if (!idSalle) return <Navigate to={chemin(prioritaires(salles, choisies)[0].id)} replace />;
+  if (!idSalle) {
+    const premiere = premiereOeuvre(oeuvres);
+    const cible = premiere ? chemin(premiere.salle, premiere.id) : chemin(prioritaires(salles, choisies)[0].id);
+    return <Navigate to={cible} replace />;
+  }
 
   if (!salle) {
     return (

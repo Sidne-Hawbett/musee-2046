@@ -14,6 +14,7 @@ export const DEFAUTS = {
   narrateur: true, // voix du Voyageur : narration immersive avant la fiche
   couloir3d: true, // effet de profondeur (parallaxe) dans la galerie
   sousTitres: true, // bandeau de sous-titres de la visite immersive
+  transitionEpoque: true, // neige de radio au changement d'époque
 };
 
 const mq = (requete) => window.matchMedia(requete);

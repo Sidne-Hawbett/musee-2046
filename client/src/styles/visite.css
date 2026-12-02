@@ -5,7 +5,7 @@
 /* --- Galerie : variables partagées avec la miniature de l'accueil ----------- */
 
 .galerie {
-  --mur: color-mix(in srgb, var(--salle) 44%, #0e1726);
+  --mur: color-mix(in srgb, var(--salle) 44%, var(--marine));
   --mur-sombre: color-mix(in srgb, var(--salle) 22%, #070b14);
   position: relative;
 }
@@ -199,7 +199,7 @@
   inset: 0;
   overflow: hidden;
   overflow: clip;
-  background: #0b101c;
+  background: var(--marine);
   color: var(--marine-texte);
 }
 @supports (height: 100dvh) {
@@ -256,7 +256,7 @@
   color: #16233a;
   text-align: center;
   text-decoration: none;
-  border-bottom: 3px solid #8c2a2a;
+  border-bottom: 3px solid var(--accent);
 }
 .hud-logo .logo-nom { font-size: 1.25rem; }
 .hud-logo .logo-devise { font-size: 0.56rem; letter-spacing: 0.16em; }
@@ -264,7 +264,7 @@
 .hud-salle {
   display: block;
   padding: 0.58rem 0.9rem;
-  background: rgb(34 52 90 / 0.95);
+  background: color-mix(in srgb, var(--marine-3) 95%, transparent);
   border: 1px solid rgb(245 240 230 / 0.35);
   border-top: 0;
   color: #f5f0e6;
@@ -308,12 +308,12 @@
   text-decoration: none;
   transition: background-color 0.15s ease;
 }
-.rond:hover { background: #22345a; }
+.rond:hover { background: var(--marine-3); }
 .rond[aria-pressed='true'] { background: #f5f0e6; color: #16233a; }
 .rond[aria-disabled='true'] { opacity: 0.45; cursor: default; }
 .rond-nav { width: min(3.5rem, 64px); height: min(3.5rem, 64px); border: 2px solid #f5f0e6; }
-.rond-fermer { width: min(3.5rem, 64px); height: min(3.5rem, 64px); background: #8c2a2a; border: 2px solid #f5f0e6; color: #fff; }
-.rond-fermer:hover { background: #a3342f; color: #fff; }
+.rond-fermer { width: min(3.5rem, 64px); height: min(3.5rem, 64px); background: var(--accent); border: 2px solid #f5f0e6; color: var(--accent-texte); }
+.rond-fermer:hover { background: var(--accent-hover); color: var(--accent-texte); }
 
 /* Info-bulle au survol et au clavier */
 .rond[data-libelle]::after {
@@ -373,7 +373,7 @@
   justify-content: center;
   flex: none;
   width: 4.5rem;
-  background: #0e1726;
+  background: var(--marine);
   border: 1px solid rgb(214 185 133 / 0.55);
   font-family: var(--serif);
   font-size: 1.7rem;
@@ -381,8 +381,8 @@
   line-height: 1;
 }
 .monogramme small { margin-top: 0.15rem; font-family: var(--sans); font-size: 0.58rem; letter-spacing: 0.24em; color: #d6b985; }
-.barre-titre { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; padding: 0.5rem 1.1rem; background: #8c2a2a; color: #fff; }
-.barre-titre .surtitre { margin: 0 0 0.15rem; color: #f6dcd6; font-size: 0.63rem; }
+.barre-titre { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; padding: 0.5rem 1.1rem; background: var(--accent); color: var(--accent-texte); }
+.barre-titre .surtitre { margin: 0 0 0.15rem; color: var(--accent-texte); font-size: 0.63rem; }
 .barre-titre p {
   margin: 0;
   max-width: none;
@@ -397,7 +397,7 @@
 }
 .zoom { display: flex; flex: none; background: #05070d; }
 .zoom button { display: grid; place-items: center; width: 3rem; border: 0; border-left: 1px solid rgb(245 240 230 / 0.2); background: transparent; color: #fff; cursor: pointer; }
-.zoom button:hover { background: #22345a; }
+.zoom button:hover { background: var(--marine-3); }
 .zoom button[aria-disabled='true'] { opacity: 0.4; cursor: default; }
 .zoom button:focus-visible { outline-offset: -4px; }
 .hud-ronds { display: flex; align-items: center; gap: 0.65rem; margin-left: auto; }
@@ -439,15 +439,15 @@
   inset: 0;
   display: grid;
   overflow: auto;
-  padding: 1.5rem 1rem 6rem;
+  padding: 1.5rem 1rem calc(var(--cadran-h, 0px) + 6rem);
   background:
     radial-gradient(ellipse at 50% 0, rgb(255 236 204 / 0.18), transparent 60%),
-    linear-gradient(#22345a, #0b101c);
+    linear-gradient(var(--marine-3), var(--marine));
 }
 .ecran-carte { margin: auto; width: min(40rem, 100%); padding: clamp(1.5rem, 5vw, 3rem); background: var(--fond); color: var(--texte); border-top: 4px solid var(--accent); box-shadow: 0 30px 70px rgb(0 0 0 / 0.5); text-align: center; }
 .ecran-carte p { margin-inline: auto; }
 .ecran-carte .actions { justify-content: center; }
-.ecran-fermer { position: fixed; right: 1rem; bottom: 1rem; }
+.ecran-fermer { position: fixed; right: 1rem; bottom: calc(var(--cadran-h, 0px) + 1rem); }
 
 /* --- Écrans étroits ------------------------------------------------------------------ */
 
@@ -460,7 +460,7 @@
     display: inline-flex; align-items: center; gap: 0.4rem;
     height: 2.75rem; padding: 0 0.8rem;
     background: #f5f0e6; color: #16233a;
-    border: 0; border-bottom: 3px solid #8c2a2a;
+    border: 0; border-bottom: 3px solid var(--accent);
     font-size: 0.82rem; font-weight: 700; cursor: pointer;
   }
   .hud-carte { display: none; margin-top: 0.5rem; width: min(17rem, calc(100vw - 1.5rem)); max-height: calc(100vh - 5rem); max-height: calc(100dvh - 5rem); }
@@ -519,5 +519,5 @@
 :root.contraste-eleve .hud-salle[aria-current] { background: #ff0; color: #000; }
 :root.contraste-eleve .rond, :root.contraste-eleve .monogramme, :root.contraste-eleve .zoom { background: #000; border: 2px solid #fff; color: #fff; }
 :root.contraste-eleve .rond[aria-pressed='true'], :root.contraste-eleve .rond-fermer { background: #ff0; color: #000; }
-:root.contraste-eleve .barre-titre { background: #000; border: 2px solid #ff0; }
+:root.contraste-eleve .barre-titre { background: #000; border: 2px solid #ff0; color: #fff; }
 :root.contraste-eleve .barre-titre .surtitre { color: #ff0; }

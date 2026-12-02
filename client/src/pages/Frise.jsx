@@ -1,4 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { anneesTexte, dansEpoque, useEpoque, useEpoqueCourante } from '../stores/epoque.js';
+import { mouvementReduitEffectif, useReglages } from '../stores/reglages.js';
 import { Link } from 'react-router-dom';
 import { anneeTexte, trouverSalle, useMusee } from '../stores/musee.js';
 import { useInterets, useNomsInterets } from '../stores/interets.js';
@@ -11,8 +13,21 @@ const REPERES = [2006, 2011, 2016, 2021, 2026, 2031, 2036, 2041, 2046];
 const position = (annee) => `${((annee - DEBUT) / (FIN - DEBUT)) * 100}%`;
 
 // Nuage de points : une œuvre = un point-lien, empilé par année, à la couleur de sa salle.
-function Axe({ oeuvres, salles, choisies }) {
+function Axe({ oeuvres, salles, choisies, epoque }) {
   const [survol, setSurvol] = useState(null);
+  const defilement = useRef(null);
+  const mouvementReduit = useReglages(mouvementReduitEffectif);
+
+  // L'axe défile jusqu'à la plage de l'époque réglée sur le cadran.
+  useEffect(() => {
+    const cadre = defilement.current;
+    if (!epoque || !cadre) return;
+    const temps = cadre.querySelector('.axe-temps');
+    const gauche = epoque.debut == null
+      ? cadre.scrollWidth
+      : temps.offsetLeft + temps.offsetWidth * ((epoque.debut - DEBUT) / (FIN - DEBUT)) - 24;
+    cadre.scrollTo({ left: Math.max(0, gauche), behavior: mouvementReduit ? 'auto' : 'smooth' });
+  }, [epoque, mouvementReduit]);
   const piles = new Map();
   const points = oeuvres.map((o) => {
     const colonne = o.annee ?? 'jamais';
@@ -28,7 +43,7 @@ function Axe({ oeuvres, salles, choisies }) {
       <li key={o.id} style={{ left: o.annee ? position(o.annee) : '50%', '--rang': rang, '--salle': salle?.couleur }}>
         <Link
           to={`/oeuvres/${o.id}`}
-          className={`point${pourVous ? ' point-pour-vous' : ''}`}
+          className={`point${pourVous ? ' point-pour-vous' : ''}${epoque && !dansEpoque(o, epoque) ? ' point-hors-epoque' : ''}`}
           aria-label={`${o.titre}, ${anneeTexte(o)}, salle ${salle?.nom}${pourVous ? ', dans vos centres d\'intérêt' : ''}`}
           onMouseEnter={montrer}
           onFocus={montrer}
@@ -41,9 +56,16 @@ function Axe({ oeuvres, salles, choisies }) {
 
   return (
     <figure className="axe">
-      <div className="axe-defilement" tabIndex={0} role="region" aria-label="Axe chronologique des œuvres, de 2006 à 2046">
+      <div ref={defilement} className="axe-defilement" tabIndex={0} role="region" aria-label="Axe chronologique des œuvres, de 2006 à 2046">
         <div className="axe-toile">
           <div className="axe-temps">
+            {epoque && epoque.debut != null && (
+              <span
+                className="axe-epoque"
+                style={{ left: position(epoque.debut), width: `${((epoque.fin - epoque.debut) / (FIN - DEBUT)) * 100}%` }}
+                aria-hidden="true"
+              />
+            )}
             <span className="axe-aujourdhui" style={{ left: position(2026) }} aria-hidden="true">
               <span>2026 · aujourd'hui</span>
             </span>
@@ -52,7 +74,7 @@ function Axe({ oeuvres, salles, choisies }) {
               {REPERES.map((a) => <span key={a} style={{ left: position(a) }}>{a}</span>)}
             </div>
           </div>
-          <div className="axe-jamais">
+          <div className={`axe-jamais${epoque && epoque.debut == null ? ' axe-jamais-reglee' : ''}`}>
             <ul className="liste-nue">{points.filter((p) => !p.o.annee).map(point)}</ul>
             <div className="axe-reperes" aria-hidden="true"><span style={{ left: '50%' }}>Jamais</span></div>
           </div>
@@ -85,6 +107,9 @@ export default function Frise() {
   const salles = useMusee((s) => s.salles);
   const choisies = useInterets((s) => s.salles);
   const noms = useNomsInterets();
+  const courante = useEpoqueCourante();
+  const reglee = useEpoque((s) => s.choisie);
+  const epoque = reglee ? courante : undefined;
 
   return (
     <div className="conteneur page">
@@ -106,7 +131,12 @@ export default function Frise() {
         <p className="etat-chargement" role="status">Chargement de la frise…</p>
       ) : (
         <>
-          <Axe oeuvres={oeuvres} salles={salles} choisies={choisies} />
+          {epoque && (
+            <p className="frise-epoque">
+              <strong>Cadran réglé sur « {epoque.nom} » ({anneesTexte(epoque)}).</strong> {epoque.accroche}
+            </p>
+          )}
+          <Axe oeuvres={oeuvres} salles={salles} choisies={choisies} epoque={epoque} />
           {PERIODES.map((p) => (
             <section key={p.type} className="section" aria-labelledby={`titre-${p.type}`}>
               <div className="section-titre">

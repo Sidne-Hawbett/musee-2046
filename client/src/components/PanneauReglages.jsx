@@ -90,6 +90,10 @@ export default function PanneauReglages() {
               <span>{t.t}</span>
             </label>
           ))}
+          <p className="discret">
+            En « Automatique », les couleurs suivent l'époque choisie sur le cadran du temps.
+            Les autres choix l'emportent sur l'époque.
+          </p>
         </fieldset>
 
         <fieldset>
@@ -113,6 +117,7 @@ export default function PanneauReglages() {
               L'effet de profondeur est automatiquement coupé en contraste élevé ou quand les animations sont réduites.
             </p>
           )}
+          <Case cle="transitionEpoque">Effet de réglage radio au changement d'époque</Case>
           <Case cle="mouvementReduit">Réduire les animations</Case>
           {etat.systemeMouvementReduit && (
             <p className="discret">Votre appareil demande déjà moins d'animations : nous le respectons.</p>

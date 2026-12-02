@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { anneesTexte, dansEpoque, useEpoque } from '../stores/epoque.js';
 import { useMusee } from '../stores/musee.js';
 import { useTitre } from '../hooks/useTitre.js';
 import CarteOeuvre from '../components/CarteOeuvre.jsx';
@@ -10,11 +11,10 @@ const PERIODES = {
   reel: (o) => o.type === 'reel',
   futur: (o) => o.type === 'futur',
   jamais: (o) => o.type === 'jamais',
-  '2006-2015': (o) => o.annee && o.annee >= 2006 && o.annee <= 2015,
-  '2016-2026': (o) => o.annee && o.annee >= 2016 && o.annee <= 2026,
-  '2027-2036': (o) => o.annee && o.annee >= 2027 && o.annee <= 2036,
-  '2037-2046': (o) => o.annee && o.annee >= 2037 && o.annee <= 2046,
 };
+
+// « Hors du temps » correspond au filtre « Jamais réalisé » ; les autres époques à leur plage.
+const periodeDe = (id) => (id === 'hors-du-temps' ? 'jamais' : id);
 
 export default function Recherche() {
   useTitre('Rechercher une œuvre');
@@ -23,12 +23,28 @@ export default function Recherche() {
   const salles = useMusee((s) => s.salles);
   const [requete, setRequete] = useState('');
   const [salle, setSalle] = useState('');
-  const [periode, setPeriode] = useState('');
+  const epoques = useMusee((s) => s.epoques);
+  const datees = epoques.filter((e) => e.debut != null);
+  // Le cadran du temps préremplit la période ; le visiteur reste libre de la changer.
+  const [periode, setPeriode] = useState(() => {
+    const { choisie, id } = useEpoque.getState();
+    return choisie ? periodeDe(id) : '';
+  });
+  const version = useEpoque((s) => s.version);
+  const versionVue = useRef(version);
+  useEffect(() => {
+    if (versionVue.current === version) return;
+    versionVue.current = version;
+    setPeriode(periodeDe(useEpoque.getState().id));
+  }, [version]);
 
   const q = normaliser(requete.trim());
   const resultats = oeuvres.filter((o) => {
     if (salle && o.salle !== salle) return false;
-    if (periode && !PERIODES[periode](o)) return false;
+    if (periode) {
+      const epoque = datees.find((e) => e.id === periode);
+      if (PERIODES[periode] ? !PERIODES[periode](o) : epoque && !dansEpoque(o, epoque)) return false;
+    }
     if (!q) return true;
     const botte = normaliser(`${o.titre} ${o.texte} ${o.origine2026 || ''} ${o.annee || ''}`);
     return q.split(/\s+/).every((mot) => botte.includes(mot));
@@ -67,11 +83,8 @@ export default function Recherche() {
               <option value="futur">Futur plausible (2026–2046)</option>
               <option value="jamais">Jamais réalisé</option>
             </optgroup>
-            <optgroup label="Par décennie">
-              <option value="2006-2015">2006–2015</option>
-              <option value="2016-2026">2016–2026</option>
-              <option value="2027-2036">2027–2036</option>
-              <option value="2037-2046">2037–2046</option>
+            <optgroup label="Par époque">
+              {datees.map((e) => <option key={e.id} value={e.id}>{anneesTexte(e)} · {e.nom}</option>)}
             </optgroup>
           </select>
         </div>

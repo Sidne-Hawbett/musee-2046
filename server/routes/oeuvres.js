@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { lireOeuvres, lireOeuvre, lireSalles, lireRecit } from '../db.js';
+import { lireOeuvres, lireOeuvre, lireSalles, lireRecit, lireEpoques } from '../db.js';
 
 const router = Router();
 const ID_VALIDE = /^[a-z0-9-]{1,60}$/;
@@ -13,6 +13,10 @@ router.use((_req, res, next) => {
 // Récit d'introduction et mot de la fin, dits par le Voyageur.
 router.get('/recit', (_req, res) => {
   res.json(lireRecit());
+});
+
+router.get('/epoques', (_req, res) => {
+  res.json(lireEpoques());
 });
 
 router.get('/salles', (_req, res) => {

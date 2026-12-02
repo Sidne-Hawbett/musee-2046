@@ -1,0 +1,102 @@
+[
+  {
+    "id": "2006-2015",
+    "nom": "L'ère du smartphone",
+    "debut": 2006,
+    "fin": 2015,
+    "accroche": "Le monde tient dans la poche, et tout brille.",
+    "theme": {
+      "mode": "clair",
+      "fond": "#e9eff6",
+      "fond-2": "#f8fbff",
+      "texte": "#101a2b",
+      "texte-doux": "#43506a",
+      "accent": "#1753ad",
+      "accent-texte": "#ffffff",
+      "ligne": "#a3b5cf",
+      "nuit": "#0c1c36",
+      "nuit-accent": "#9fd0ff",
+      "texture": "brillant"
+    }
+  },
+  {
+    "id": "2016-2026",
+    "nom": "Aujourd'hui",
+    "debut": 2016,
+    "fin": 2026,
+    "accroche": "Le musée tel qu'on le connaît, entre marine, bordeaux et parchemin.",
+    "theme": {
+      "mode": "clair",
+      "fond": "#f5f0e6",
+      "fond-2": "#fbf8f1",
+      "texte": "#1b1f27",
+      "texte-doux": "#50545f",
+      "accent": "#8c2a2a",
+      "accent-texte": "#ffffff",
+      "ligne": "#b08d57",
+      "nuit": "#0e1726",
+      "nuit-accent": "#d6b985",
+      "texture": "papier"
+    }
+  },
+  {
+    "id": "2027-2036",
+    "nom": "La transition",
+    "debut": 2027,
+    "fin": 2036,
+    "accroche": "Un futur clair et sobre, qui apprend à réparer.",
+    "theme": {
+      "mode": "clair",
+      "fond": "#ecf6f1",
+      "fond-2": "#fbfefc",
+      "texte": "#0f251e",
+      "texte-doux": "#3d574e",
+      "accent": "#0a6650",
+      "accent-texte": "#ffffff",
+      "ligne": "#98c4b3",
+      "nuit": "#082520",
+      "nuit-accent": "#8fe3c4",
+      "texture": "grille"
+    }
+  },
+  {
+    "id": "2037-2046",
+    "nom": "L'horizon",
+    "debut": 2037,
+    "fin": 2046,
+    "accroche": "La nuit est calme, quelques lumières montrent la suite.",
+    "theme": {
+      "mode": "sombre",
+      "fond": "#070c13",
+      "fond-2": "#0f1723",
+      "texte": "#ecf6fb",
+      "texte-doux": "#a8bccb",
+      "accent": "#62d3de",
+      "accent-texte": "#04161b",
+      "ligne": "#8c7644",
+      "nuit": "#03070c",
+      "nuit-accent": "#e0c27e",
+      "texture": "halo"
+    }
+  },
+  {
+    "id": "hors-du-temps",
+    "nom": "Hors du temps",
+    "debut": null,
+    "fin": null,
+    "accroche": "Les rêves qui n'ont pas de date, projetés dans le noir.",
+    "theme": {
+      "mode": "sombre",
+      "fond": "#0b090b",
+      "fond-2": "#161216",
+      "texte": "#f2ede4",
+      "texte-doux": "#bfb5a8",
+      "accent": "#e2b45f",
+      "accent-texte": "#191005",
+      "ligne": "#62564a",
+      "nuit": "#050405",
+      "nuit-accent": "#e2b45f",
+      "texture": "grain"
+    }
+  }
+]

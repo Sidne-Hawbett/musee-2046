@@ -13,13 +13,14 @@ export const useMusee = create((set) => ({
   oeuvres: [],
   salles: [],
   recit: { intro: [], fin: '' },
+  epoques: [],
   etat: 'vide', // vide | chargement | pret | erreur
 
   charger() {
     if (promesse) return promesse;
     set({ etat: 'chargement' });
-    promesse = Promise.all([json('/api/oeuvres'), json('/api/salles'), json('/api/recit')])
-      .then(([oeuvres, salles, recit]) => set({ oeuvres, salles, recit, etat: 'pret' }))
+    promesse = Promise.all([json('/api/oeuvres'), json('/api/salles'), json('/api/recit'), json('/api/epoques')])
+      .then(([oeuvres, salles, recit, epoques]) => set({ oeuvres, salles, recit, epoques, etat: 'pret' }))
       .catch(() => {
         promesse = null;
         set({ etat: 'erreur' });

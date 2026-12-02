@@ -164,3 +164,17 @@ Port every page with the new design. Keep all features of F1–F13 and F15.
 - Run Lighthouse accessibility from Chrome DevTools if possible, and note the score in the README.
 - Update the README (stack, launch, feature list) and CLAUDE.md (new structure, React).
 - Final local commit. Then **stop and report to the user** that the site is ready to test with `npm install && npm run build && npm start`. Do not push.
+
+## Photos (folded into Phases 1–4) ✅
+- Optional `image: { fichier, alt, credit, licence, source }` per œuvre (JSON column, returned by the API).
+- Files in `client/public/images/oeuvres/`, served directly so replacing one needs no rebuild.
+- Photo replaces the plate on the wall, cards and fiche, with a credit line; `Planche` is the fallback.
+
+## Phase 7: Le cadran du temps ✅ (sauf CLAUDE.md, à valider par l'utilisateur ; grésillement sonore optionnel non fait)
+- A radio-tuner style time dial to travel between eras. Each era changes colors, texture and accents of the whole site; the layout never changes.
+- Data: `server/data/epoques.json`, seeded into SQLite, served at `GET /api/epoques` (id, nom, debut, fin, accroche, theme tokens). Eras: 2006-2015 "L'ère du smartphone", 2016-2026 "Aujourd'hui" (default, current palette), 2027-2036 "La transition", 2037-2046 "L'horizon", `hors-du-temps`. Room left for a future `origines` era, no content.
+- `components/CadranTemps.jsx`: real range input, arrows = one year, PageUp/PageDown = one era, `aria-valuetext`, drag/click/scroll snap to eras, plus a visible list of era buttons. Slim fixed bar on every page; above the bottom bar in the tour. Era stored in `localStorage` (Zustand `epoque`).
+- Theming: `data-epoque` on `<html>`; contrast and explicit clair/sombre settings win. Every palette passes 4.5:1.
+- Short tuning transition (noise and scanlines, ~400 ms, never over text), off with reduced motion or high contrast, with a setting. No sound by default.
+- Choosing an era highlights and scrolls the frise, moves the tour to the era's first work, pre-filters search; announced in an aria-live region.
+- Check at 375 and 1280 px, keyboard only, every theme. Update README and CLAUDE.md. Never push.

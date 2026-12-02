@@ -6,6 +6,8 @@ import Entete from './components/Entete.jsx';
 import Pied from './components/Pied.jsx';
 import PanneauReglages from './components/PanneauReglages.jsx';
 import MessageFinal from './components/MessageFinal.jsx';
+import CadranTemps from './components/CadranTemps.jsx';
+import { useEpoque } from './stores/epoque.js';
 
 // Les routes immersives occupent tout l'écran, sans en-tête ni pied de page.
 const estImmersive = (chemin) => /^\/visite(\/|$)|^\/visite-guidee\/[^/]+/.test(chemin);
@@ -51,6 +53,7 @@ export default function App() {
   const vue = cleDeVue(pathname);
   const vuePrecedente = useRef(vue);
   const immersive = estImmersive(pathname);
+  const annonceEpoque = useEpoque((s) => s.annonce);
   useKonami();
 
   useEffect(() => {
@@ -92,6 +95,8 @@ export default function App() {
       </main>
 
       {!immersive && <Pied />}
+      {!immersive && <CadranTemps />}
+      <p className="visuellement-cache" aria-live="polite" aria-atomic="true">{annonceEpoque}</p>
       <PanneauReglages />
       {complete && !messageFinalVu && <MessageFinal />}
 

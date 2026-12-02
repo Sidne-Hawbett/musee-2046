@@ -58,10 +58,26 @@ composé selon les centres d'intérêt choisis.
 **Le Voyageur**, personne revenue de 2046, raconte un souvenir par œuvre
 (`server/data/narration.json`), lu par la synthèse vocale du navigateur.
 
+## Le cadran du temps
+
+Une bande de radio, en bas de chaque page et dans la galerie, règle l'époque du musée :
+L'ère du smartphone (2006–2015), Aujourd'hui (2016–2026, par défaut), La transition
+(2027–2036), L'horizon (2037–2046) et Hors du temps (les rêves sans date).
+
+- Chaque époque change couleurs, texture et accents ; la mise en page ne bouge pas.
+- Choisir une époque met en évidence sa plage sur la frise, emmène la visite à sa première
+  œuvre et préremplit la recherche.
+- Au clavier : `←` `→` avancent d'une année, `Page préc.` / `Page suiv.` d'une époque ; les
+  époques sont aussi des boutons, et le changement est annoncé aux lecteurs d'écran.
+- Le contraste élevé et les thèmes « Clair » ou « Sombre » l'emportent sur l'époque. La neige
+  de réglage (0,4 s, jamais sur le texte) se coupe dans les réglages, en mouvement réduit et en
+  contraste élevé. Aucun son.
+- Époques et couleurs sont décrites dans `server/data/epoques.json`.
+
 ## Choix techniques
 
 - **Interface** : React + Vite, React Router (une URL par salle et par œuvre),
-  Zustand (œuvres visitées et réglages, sauvegardés dans `localStorage`).
+  Zustand (œuvres visitées, réglages et époque, sauvegardés dans `localStorage`).
 - **Serveur** : Node.js + Express, helmet (en-têtes de sécurité), compression,
   express-rate-limit (un vote par visiteur et par minute).
 - **Données** : SQLite via `better-sqlite3` (`server/data/musee.db`, créée au démarrage).
@@ -88,7 +104,7 @@ Vérifié à la main à 375, 768 et 1280 px de large. Les audits Lighthouse, WAV
 ## API
 
 - `GET /api/oeuvres` (filtre `?salle=`) · `GET /api/oeuvres/:id`
-- `GET /api/salles` · `GET /api/recit`
+- `GET /api/salles` · `GET /api/recit` · `GET /api/epoques`
 - `GET /api/votes` · `POST /api/votes` (`{ "oeuvreId": "..." }`)
 
 ## Hébergement (Render)
