@@ -61,7 +61,7 @@ const musee = useMuseeStore();
     <section aria-labelledby="technique">
       <h2 id="technique">Sous le capot</h2>
       <p>
-        Vue 3, Vite, Pinia, Vue Router côté interface ; Node.js et Express côté serveur. Aucun
+        React, Vite, Zustand, React Router côté interface ; Node.js, Express et SQLite côté serveur. Aucun
         cookie, aucun compte, aucune donnée personnelle : seuls vos réglages et votre
         progression sont gardés dans votre navigateur. Code sous licence MIT.
       </p>

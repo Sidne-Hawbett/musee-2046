@@ -54,8 +54,8 @@ avec proxy vers l'API).
 
 ## Choix techniques
 
-- **Interface** : Vue 3 (Composition API) + Vite, Vue Router (une URL par salle et par œuvre),
-  Pinia (œuvres visitées et réglages, sauvegardés dans `localStorage`).
+- **Interface** : React + Vite, React Router (une URL par salle et par œuvre),
+  Zustand (œuvres visitées et réglages, sauvegardés dans `localStorage`).
 - **Serveur** : Node.js + Express, helmet (en-têtes de sécurité), compression,
   express-rate-limit (un vote par visiteur et par minute).
 - **Contenu** : `server/data/oeuvres.json` et `server/data/salles.json`, modifiables sans

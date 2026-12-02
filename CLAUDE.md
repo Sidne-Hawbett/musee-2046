@@ -7,7 +7,8 @@ la session : ajout de F15, comptes/Google exclus).
 
 ## Stack et lancement
 
-- Vue 3 (Composition API) + Vite + Vue Router + Pinia côté `client/` ; Node 20 + Express côté `server/`.
+- React + Vite + React Router (v7, mode librairie) + Zustand côté `client/` ; Node 20 + Express + SQLite
+  côté `server/`. Reconstruction depuis Vue en cours : voir `PLAN-REACT.md`.
 - Une commande : `npm install && npm run build && npm start` (http://localhost:3000).
 - Dev : `npm run dev:server` (API :3000) + `npm run dev:client` (Vite :5173, proxy `/api`).
 - Node n'est pas installé sur ce PC : une copie portable Node 20.18.1 est dans le scratchpad de la
