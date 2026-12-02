@@ -28,7 +28,7 @@ Work **phase by phase**. At the end of each phase: run `npm run build`, fix any 
 - `vite.config.js`: React plugin, same root, outDir and `/api` proxy as now. Entry: `client/index.html` → `src/main.jsx`, with `<div id="root">`.
 - Update the "Sous le capot" text in the README, CLAUDE.md and the À propos page to say React.
 
-## Phase 1: Server on SQLite
+## Phase 1: Server on SQLite ✅
 - New `server/db.js`: opens `server/data/musee.db` (add `server/data/*.db*` to `.gitignore`) with WAL mode.
 - Tables:
   - `salles`: `id`, `ordre`, `nom`, `sous_titre`, `description`, `emoji`, `couleur`, `speciale`

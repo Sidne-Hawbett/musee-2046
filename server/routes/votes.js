@@ -1,7 +1,6 @@
 import { Router } from 'express';
 import rateLimit from 'express-rate-limit';
-import { idsOeuvres } from '../data/index.js';
-import { ajouterVote, lireVotes } from '../votesStore.js';
+import { ajouterVote, lireVotes, oeuvreExiste } from '../db.js';
 
 const router = Router();
 
@@ -23,7 +22,7 @@ router.get('/', (_req, res) => {
 router.post('/', limiteVote, (req, res) => {
   const oeuvreId = req.body?.oeuvreId;
   // Validation stricte : uniquement un identifiant d'œuvre existant, aucun texte libre.
-  if (typeof oeuvreId !== 'string' || !idsOeuvres.has(oeuvreId)) {
+  if (typeof oeuvreId !== 'string' || !oeuvreExiste(oeuvreId)) {
     return res.status(400).json({ erreur: 'Œuvre inconnue' });
   }
   ajouterVote(oeuvreId);

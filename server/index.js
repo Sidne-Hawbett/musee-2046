@@ -42,7 +42,7 @@ if (existsSync(DIST)) {
     express.static(path.join(DIST, 'assets'), { immutable: true, maxAge: '1y' }),
   );
   app.use(express.static(DIST, { index: false, maxAge: '1h' }));
-  // Application monopage : toute autre URL renvoie index.html (Vue Router gère la suite).
+  // Application monopage : toute autre URL renvoie index.html (React Router gère la suite).
   app.get('*', (_req, res) => {
     res.set('Cache-Control', 'no-cache');
     res.sendFile(path.join(DIST, 'index.html'));
