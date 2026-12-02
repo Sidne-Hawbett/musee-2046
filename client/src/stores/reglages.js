@@ -19,6 +19,7 @@ export const DEFAUTS = {
   fondAnime: true, // mouvement lent de la photo de fond
   anneesGeantes: true, // millésimes de l'époque en filigrane
   demarrageAnime: true, // aiguille et années de l'écran de démarrage
+  ambiance: true, // ambiance des époques : photos étalonnées, cadres, carte d'entrée
 };
 
 const mq = (requete) => window.matchMedia(requete);
@@ -51,6 +52,8 @@ export const voyageActif = effet('transitionEpoque');
 export const fondAnimeActif = effet('fondAnime');
 export const anneesGeantesActives = effet('anneesGeantes');
 export const demarrageActif = effet('demarrageAnime');
+// L'ambiance reste en mouvement réduit (elle est alors immobile), jamais en contraste élevé.
+export const ambianceActive = (s) => s.r.ambiance && !contrasteEffectif(s);
 
 // Les réglages ne font que changer des attributs sur <html>, que le CSS traduit en variables.
 function appliquer(s) {
@@ -63,6 +66,7 @@ function appliquer(s) {
   html.classList.toggle('texte-grand', s.r.taille >= 140);
   html.classList.toggle('mouvement-reduit', mouvementReduitEffectif(s));
   html.classList.toggle('fond-anime', fondAnimeActif(s));
+  html.classList.toggle('ambiance', ambianceActive(s));
   ecrireStockage(CLE, s.r);
 }
 appliquer(useReglages.getState());

@@ -4,12 +4,14 @@ import { oeuvresDeSalle, useMusee, useOeuvre, useSalle } from '../stores/musee.j
 import { useMemoire } from '../stores/memoire.js';
 import { effacementActif, useReglages } from '../stores/reglages.js';
 import { useTitre } from '../hooks/useTitre.js';
+import { useEreVue } from '../stores/epoque.js';
 import FicheOeuvre from '../components/FicheOeuvre.jsx';
 import Planche from '../components/Planche.jsx';
 import CreditPhoto from '../components/CreditPhoto.jsx';
 import Icone from '../components/Icone.jsx';
 
 function Page({ oeuvre }) {
+  useEreVue(oeuvre);
   const salle = useSalle(oeuvre.salle);
   const oeuvres = useMusee((s) => s.oeuvres);
   const effacement = useReglages(effacementActif);

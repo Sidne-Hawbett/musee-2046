@@ -93,6 +93,26 @@ L'ère du smartphone (2006–2015), Aujourd'hui (2016–2026, par défaut), La t
 - Chacun de ces effets a son interrupteur et se coupe en mouvement réduit et en contraste élevé.
 - Époques et couleurs sont décrites dans `server/data/epoques.json`.
 
+### L'ambiance des époques
+
+Chaque époque a son identité, posée par `client/src/styles/ambiance.css` :
+
+| Époque | Photos | Signature |
+|--------|--------|-----------|
+| Les origines | tirage argentique, grain, rayures, vignettage | cadres dorés, papier d'archives, tenture, plaque de laiton au cadran |
+| 2006–2015 | chaud, saturé, halo d'objectif | cadres aluminium, reflets, cadran bombé |
+| Aujourd'hui | sans retouche (la référence) | un simple filet |
+| 2027–2036 | vert d'eau, lumière douce | bois clair, rais de soleil |
+| 2037–2046 | bleu froid, contraste fort, trame et reflet | panneaux lumineux, équerres, champ d'étoiles |
+| Hors du temps | deux tons, nuit et lilas | œuvres sans bord, lévitation et lueur |
+
+Chaque œuvre porte l'ambiance de **sa** époque (une salle les mélange) ; le fond, les murs et le
+cadran suivent l'œuvre regardée, sinon le cadran. En arrivant dans une autre époque, une carte
+l'annonce pendant deux secondes (un clic ou une touche la passe). Le réglage « Ambiance des
+époques » coupe tout ; le contraste élevé aussi ; en mouvement réduit, rien ne bouge. Le sépia
+des souvenirs effacés reste par-dessus. Les surfaces teintées ne s'appliquent qu'aux couleurs
+par défaut. Captures : [`docs/epoques/`](docs/epoques/).
+
 ### Importer le contenu préparé
 
 ```bash

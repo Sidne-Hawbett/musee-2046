@@ -1,5 +1,6 @@
 import { anneeTexte } from '../../stores/musee.js';
 import Planche from '../Planche.jsx';
+import { useEreDe } from '../../stores/epoque.js';
 import { altSansPhoto, useDecor, usePhoto } from '../../utils/photo.js';
 
 // Éléments de la galerie immersive : un mur nu, et les œuvres seules dessus.
@@ -7,6 +8,7 @@ import { altSansPhoto, useDecor, usePhoto } from '../../utils/photo.js';
 export function Decor() {
   return (
     <div className="decor" aria-hidden="true">
+      <div className="ambiance-decor" />
       <div className="decor-sol" />
       <div className="decor-parquet"><div /></div>
     </div>
@@ -18,7 +20,7 @@ export function BaieEntree({ salle, active }) {
   const decor = useDecor(salle);
   return (
     <div className={`baie baie-entree${active ? ' baie-active' : ''}`} aria-hidden="true">
-      {decor && <div className="baie-decor" style={{ '--image': `url("${decor}")` }} />}
+      {decor && <div className="baie-decor" style={{ '--image': `url("${decor}")` }}><div className="baie-decor-image" /></div>}
       <div className="tableau">
         <p className="peint-nom">{salle.nom}</p>
         <p className="peint-sous-titre">{salle.sousTitre}</p>
@@ -30,6 +32,7 @@ export function BaieEntree({ salle, active }) {
 // Une baie par œuvre : l'image, sans cadre ni cartel (le titre est dans la barre du bas).
 export function BaieOeuvre({ oeuvre, couleur, position, active, proche = true, effacee, restauration, libelle, interactive, onCadre, onFocusCadre }) {
   const photo = usePhoto(oeuvre);
+  const ere = useEreDe(oeuvre);
   return (
     <div className={`baie${active ? ' baie-active' : ''}`}>
       <div className="tableau">
@@ -46,7 +49,7 @@ export function BaieOeuvre({ oeuvre, couleur, position, active, proche = true, e
         >
           {proche
             ? <Planche oeuvre={oeuvre} couleur={couleur} effacee={effacee} restauration={restauration} decorative />
-            : <span className="planche" />}
+            : <span className="planche" data-ere={ere} />}
         </button>
         <span id={`desc-${oeuvre.id}`} hidden>{photo?.alt ?? altSansPhoto(oeuvre)}</span>
       </div>

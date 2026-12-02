@@ -1,0 +1,260 @@
+/* ==========================================================================
+   Ambiance des époques. Tout dépend de la classe .ambiance (réglage, coupé en
+   contraste élevé) et de data-epoque sur <html> ; chaque œuvre porte en plus la
+   sienne (data-ere). Trois couches : étalonnage des images, signature (cadres,
+   murs, cadran), carte d'entrée. Rien ne se pose sur un texte ; en mouvement
+   réduit, tout est immobile.
+   « Zones » étalonnées : .planche (œuvres), .fond-epoque, .affiche-salle
+   .affiche-photo, .baie-decor et .tuile-image (photos de fond et de salle).
+   ========================================================================== */
+
+:root {
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='.2'/%3E%3C/svg%3E");
+}
+
+/* ===== 1. Étalonnage des images ============================================== */
+
+/* Origines : tirage argentique, grain, rayures et vignettage */
+:root.ambiance .planche[data-ere='origines'],
+:root.ambiance[data-epoque='origines'] :is(.fond-epoque, .affiche-salle .affiche-photo, .baie-decor, .tuile-image) {
+  --grade: grayscale(1) sepia(0.3) contrast(1.08) brightness(1.02);
+  --v1:
+    linear-gradient(91deg, transparent 22.8%, rgb(255 248 230 / 0.5) 22.95%, transparent 23.1%),
+    linear-gradient(88.5deg, transparent 67.9%, rgb(255 248 230 / 0.38) 68%, transparent 68.12%),
+    linear-gradient(93deg, transparent 81.4%, rgb(30 20 8 / 0.35) 81.5%, transparent 81.62%),
+    var(--grain);
+  --v2: radial-gradient(ellipse at center, transparent 48%, rgb(30 18 5 / 0.66) 100%);
+}
+/* 2006–2015 : premiers capteurs numériques, chaud, saturé, un halo d'objectif */
+:root.ambiance .planche[data-ere='2006-2015'],
+:root.ambiance[data-epoque='2006-2015'] :is(.fond-epoque, .affiche-salle .affiche-photo, .baie-decor, .tuile-image) {
+  --grade: sepia(0.18) saturate(1.45) brightness(1.07) contrast(1.03);
+  --v1:
+    radial-gradient(circle at 84% 12%, rgb(255 236 200 / 0.75), rgb(255 190 110 / 0.28) 14%, transparent 36%),
+    radial-gradient(circle at 66% 34%, rgb(130 190 255 / 0.3) 0 3%, transparent 6%),
+    radial-gradient(ellipse at 40% 100%, rgb(255 170 90 / 0.3), transparent 60%);
+  --v1m: screen;
+}
+/* 2016–2026 : la référence, aucune retouche. */
+/* 2027–2036 : vert d'eau, lumière douce, ombres relevées */
+:root.ambiance .planche[data-ere='2027-2036'],
+:root.ambiance[data-epoque='2027-2036'] :is(.fond-epoque, .affiche-salle .affiche-photo, .baie-decor, .tuile-image) {
+  --grade: grayscale(0.65) sepia(0.36) hue-rotate(112deg) saturate(1.4) brightness(1.06) contrast(0.93);
+  --v1: linear-gradient(#0f2e26, #0f2e26);
+  --v1m: lighten;
+  --v2: linear-gradient(118deg, rgb(255 238 180 / 0.36), transparent 46%), linear-gradient(transparent 60%, rgb(120 235 195 / 0.14));
+  --v2m: screen;
+}
+/* 2037–2046 : bleu froid, contraste fort, reflet holographique et trame */
+:root.ambiance .planche[data-ere='2037-2046'],
+:root.ambiance[data-epoque='2037-2046'] :is(.fond-epoque, .affiche-salle .affiche-photo, .baie-decor, .tuile-image) {
+  --grade: grayscale(0.82) sepia(0.55) hue-rotate(162deg) saturate(1.65) contrast(1.2) brightness(0.99);
+  --v1:
+    repeating-linear-gradient(0deg, rgb(0 24 44 / 0.22) 0 1px, transparent 1px 4px),
+    linear-gradient(112deg, transparent 28%, rgb(90 240 255 / 0.2) 40%, rgb(190 140 255 / 0.17) 49%, transparent 62%);
+}
+/* Hors du temps : deux tons, une nuit profonde et un lilas lumineux */
+:root.ambiance .planche[data-ere='hors-du-temps'],
+:root.ambiance[data-epoque='hors-du-temps'] :is(.fond-epoque, .affiche-salle .affiche-photo, .baie-decor, .tuile-image) {
+  --grade: grayscale(1) contrast(1.22) brightness(1.1);
+  --v1: linear-gradient(160deg, #e2c8ff, #b995ff);
+  --v1m: multiply;
+  --v2: linear-gradient(#150b33, #150b33);
+  --v2m: screen;
+}
+
+/* :where garde cette r?gle plus faible que celles des souvenirs effac?s, juste apr?s. */
+:root.ambiance :where(.planche-dessin, .fond-image, .affiche-image, .baie-decor-image, .tuile-image > span:not(.planche)) { filter: var(--grade, none); }
+:root.ambiance .planche-effacee .planche-dessin { filter: var(--grade, brightness(1)) sepia(0.92) saturate(0.75) contrast(0.9) brightness(0.96); }
+:root.ambiance .planche-restauration .planche-dessin { filter: var(--grade, none); }
+
+.tuile-image { position: relative; isolation: isolate; }
+:root.ambiance .planche[data-ere]::before,
+:root.ambiance .planche[data-ere]::after,
+:root.ambiance :is(.fond-epoque, .affiche-salle .affiche-photo, .baie-decor, .tuile-image)::before,
+:root.ambiance :is(.fond-epoque, .affiche-salle .affiche-photo, .baie-decor, .tuile-image)::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+}
+:root.ambiance .planche[data-ere]::before,
+:root.ambiance :is(.fond-epoque, .affiche-salle .affiche-photo, .baie-decor, .tuile-image)::before { background: var(--v1, none); mix-blend-mode: var(--v1m, normal); }
+:root.ambiance .planche[data-ere]::after,
+:root.ambiance :is(.fond-epoque, .affiche-salle .affiche-photo, .baie-decor, .tuile-image)::after { background: var(--v2, none); mix-blend-mode: var(--v2m, normal); }
+:root.ambiance .planche:empty::before, :root.ambiance .planche:empty::after { content: none; }
+/* Un souvenir effacé reste d'abord sépia : l'étalonnage s'efface derrière lui. */
+:root.ambiance .planche-effacee[data-ere]::before { opacity: 0.35; }
+:root.ambiance .planche-effacee[data-ere='hors-du-temps']::after { opacity: 0.3; }
+
+/* ===== 2. Signatures : cadres autour des œuvres =============================== */
+
+:root.ambiance .planche[data-ere] { --k: 6px; }
+:root.ambiance .cadre .planche[data-ere] { --k: clamp(7px, 1.4vw, 18px); }
+:root.ambiance .fiche-planche .planche[data-ere] { --k: 12px; }
+:root.ambiance .etapes-vignette .planche[data-ere] { --k: 3px; }
+:root.ambiance .cadre { background: transparent; }
+
+/* Les matières servent aux cadres et à la carte d'entrée. */
+:root.ambiance [data-ere='origines'] { --matiere: linear-gradient(135deg, #f6e2a6, #9a7426 22%, #ebcd7e 41%, #7a581b 58%, #e3c373 76%, #8c681f); }
+:root.ambiance [data-ere='2006-2015'] { --matiere: linear-gradient(180deg, #fbfcfd, #98a3b1 46%, #e6ebf1 54%, #76818f); }
+:root.ambiance [data-ere='2027-2036'] { --matiere: repeating-linear-gradient(97deg, #e6cca0 0 19px, #d7b684 19px 21px, #ead4ac 21px 47px, #d0ac76 47px 48px, #e2c697 48px 73px); }
+:root.ambiance [data-ere='2037-2046'] { --matiere: linear-gradient(180deg, #f6feff, #bfe9f8 50%, #eefbff); }
+
+:root.ambiance .planche:is([data-ere='origines'], [data-ere='2006-2015'], [data-ere='2027-2036'], [data-ere='2037-2046']) {
+  border: var(--e) solid transparent;
+  background: linear-gradient(var(--fond-4), var(--fond-4)) padding-box, var(--matiere) border-box;
+}
+:root.ambiance .planche[data-ere='origines'] { --e: var(--k); box-shadow: 0 0 0 1px #4a340d, 0 0.6rem 1.4rem rgb(60 38 8 / 0.3); }
+:root.ambiance .planche[data-ere='origines']::after { box-shadow: inset 0 0 0 2px #3b2a0c, inset 0 0 0 4px rgb(255 224 148 / 0.55); }
+:root.ambiance .planche[data-ere='2006-2015'] { --e: max(2px, calc(var(--k) * 0.42)); box-shadow: 0 0 0 1px #6f7b89, 0 0.5rem 1.2rem rgb(30 50 80 / 0.22); }
+:root.ambiance .planche[data-ere='2006-2015']::after { background: linear-gradient(166deg, rgb(255 255 255 / 0.3), rgb(255 255 255 / 0.1) 40%, transparent 40.2%); }
+:root.ambiance .cadre .planche[data-ere='2006-2015'] { -webkit-box-reflect: below 3px linear-gradient(transparent calc(100% - 4.5rem), rgb(255 255 255 / 0.4)); }
+:root.ambiance .planche[data-ere='2016-2026'] { box-shadow: 0 0 0 1px rgb(20 20 20 / 0.22); }
+:root.ambiance .planche[data-ere='2027-2036'] { --e: calc(var(--k) * 0.85); box-shadow: 0 0 0 1px #a9824e, 0 0.8rem 1.6rem rgb(60 80 40 / 0.2); }
+:root.ambiance .planche[data-ere='2027-2036']::after { box-shadow: inset 0 0 0.6rem rgb(60 40 10 / 0.3); }
+:root.ambiance .planche[data-ere='2037-2046'] { --e: max(2px, calc(var(--k) * 0.5)); box-shadow: 0 0 0 1px #58bfe2, 0 0 1.8rem rgb(30 168 224 / 0.42); }
+/* Équerres d'affichage tête haute */
+:root.ambiance .planche[data-ere='2037-2046']::after {
+  --l: clamp(10px, 9%, 34px);
+  --c: linear-gradient(#7ff4ff, #7ff4ff);
+  inset: 7px;
+  background:
+    var(--c) left top / var(--l) 2px, var(--c) left top / 2px var(--l),
+    var(--c) right top / var(--l) 2px, var(--c) right top / 2px var(--l),
+    var(--c) left bottom / var(--l) 2px, var(--c) left bottom / 2px var(--l),
+    var(--c) right bottom / var(--l) 2px, var(--c) right bottom / 2px var(--l);
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 0 3px rgb(0 40 60 / 0.9));
+}
+/* Hors du temps : sans bord, en lévitation dans une lueur lente */
+:root.ambiance .planche[data-ere='hors-du-temps'] { box-shadow: 0 0 2.2rem 0.2rem rgb(150 105 255 / 0.45); }
+:root.ambiance:not(.mouvement-reduit) :is(.cadre, .fiche-planche) .planche[data-ere='hors-du-temps'] { animation: leviter 7s ease-in-out infinite alternate; }
+@keyframes leviter {
+  from { translate: 0 -5px; box-shadow: 0 0 1.6rem 0 rgb(150 105 255 / 0.35); }
+  to { translate: 0 6px; box-shadow: 0 0 3.6rem 0.6rem rgb(176 120 255 / 0.6); }
+}
+/* Sur la page d'une œuvre, le reflet de l'aluminium garde sa place sous le cadre. */
+:root.ambiance .fiche-planche .planche[data-ere='2006-2015'] { margin-bottom: 3rem; -webkit-box-reflect: below 3px linear-gradient(transparent calc(100% - 2.75rem), rgb(255 255 255 / 0.4)); }
+
+/* ===== 2. Signatures : surfaces, murs et lumière ============================== */
+
+/* Surfaces teintées, avec les couleurs par défaut seulement : « Clair » ou « Sombre » l'emportent.
+   L'accent suit alors l'époque à l'écran, pour rester lisible sur sa surface. */
+:root.ambiance[data-theme='auto']:not([data-epoque='2016-2026']) { --accent-hover: color-mix(in srgb, var(--accent) 82%, #000000); --accent-texte: #ffffff; }
+:root.ambiance[data-theme='auto'][data-epoque='origines'] { --accent: #7a4a1e; --fond: #f7f1e3; --fond-2: #fcf8ee; --fond-3: #ede3cd; --fond-4: #d9cbaf; --filet: #d9cbaf; --texte-doux: #52463a; }
+:root.ambiance[data-theme='auto'][data-epoque='2006-2015'] { --accent: #1753ad; --fond: #f8fbff; --fond-2: #ffffff; --fond-3: #e7eff9; --fond-4: #cddbec; --filet: #cddbec; }
+:root.ambiance[data-theme='auto'][data-epoque='2027-2036'] { --accent: #0a6650; --fond: #f5faf5; --fond-2: #fcfefb; --fond-3: #e4f0e6; --fond-4: #cbdfd0; --filet: #cbdfd0; --texte-doux: #46564c; }
+:root.ambiance[data-theme='auto'][data-epoque='2037-2046'] { --accent: #0b6b75; --fond: #eef7fb; --fond-2: #f8fdff; --fond-3: #d9ecf4; --fond-4: #bddae7; --filet: #bddae7; --texte-doux: #41535e; }
+:root.ambiance[data-theme='auto'][data-epoque='hors-du-temps'] { --accent: #8a5300; --fond: #f5f1fc; --fond-2: #fcfaff; --fond-3: #e8e0f6; --fond-4: #d5c9ec; --filet: #d5c9ec; --texte-doux: #4d465c; }
+:root.ambiance:not(.mouvement-reduit) body, :root.ambiance:not(.mouvement-reduit) .visite { transition: background-color 0.6s ease; }
+
+/* Le décor : derrière la page (.ambiance-fond) et sur le mur de la galerie (.ambiance-decor) */
+.ambiance-fond, .ambiance-decor { display: none; overflow: hidden; pointer-events: none; }
+.ambiance-fond { position: fixed; z-index: -1; inset: 0; }
+.ambiance-decor { inset: 0; }
+:root.ambiance :is(.ambiance-fond, .ambiance-decor) { display: block; }
+.ambiance-fond::before, .ambiance-fond::after, .ambiance-decor::before, .ambiance-decor::after { content: ''; position: absolute; inset: 0; }
+
+/* Papier d'archives ; au mur, une tenture à rayures et un spot chaud */
+:root.ambiance[data-epoque='origines'] :is(.ambiance-fond, .ambiance-decor) {
+  background: var(--grain), radial-gradient(ellipse at center, transparent 55%, rgb(122 84 30 / 0.2));
+}
+:root.ambiance[data-epoque='origines'] .ambiance-decor::before { background: repeating-linear-gradient(90deg, rgb(122 74 30 / 0.09) 0 2px, transparent 2px 26px, rgb(122 74 30 / 0.05) 26px 40px, transparent 40px 56px); }
+:root.ambiance[data-epoque='origines'] .ambiance-decor::after { background: radial-gradient(ellipse 52% 62% at 50% 36%, rgb(255 226 160 / 0.55), transparent 70%), radial-gradient(ellipse at 50% 40%, transparent 45%, rgb(80 50 14 / 0.28)); }
+/* Mur laqué blanc et rampe de lumière */
+:root.ambiance[data-epoque='2006-2015'] .ambiance-decor { background: linear-gradient(180deg, rgb(255 255 255 / 0.9), transparent 34%, transparent 70%, rgb(120 160 210 / 0.2)); }
+:root.ambiance[data-epoque='2006-2015'] .ambiance-fond { background: linear-gradient(180deg, rgb(150 190 240 / 0.18), transparent 40%); }
+/* Rais de soleil */
+:root.ambiance[data-epoque='2027-2036'] :is(.ambiance-fond, .ambiance-decor)::before {
+  inset: -20% -10%;
+  background:
+    linear-gradient(112deg, transparent 12%, rgb(255 214 110 / 0.34) 19%, transparent 27%, transparent 34%, rgb(255 226 140 / 0.24) 37%, transparent 42%, transparent 63%, rgb(255 214 110 / 0.3) 72%, transparent 83%),
+    radial-gradient(circle at 8% 4%, rgb(255 196 90 / 0.42), transparent 38%);
+}
+:root.ambiance:not(.mouvement-reduit)[data-epoque='2027-2036'] :is(.ambiance-fond, .ambiance-decor)::before { animation: soleil 18s ease-in-out infinite alternate; }
+@keyframes soleil { from { transform: translateX(-3%); opacity: 0.75; } to { transform: translateX(4%); opacity: 1; } }
+/* Champ d'étoiles ; au mur, de grands panneaux */
+:root.ambiance[data-epoque='2037-2046'] :is(.ambiance-fond, .ambiance-decor)::before {
+  --p: radial-gradient(circle, rgb(0 118 170 / 0.55) 0 1px, rgb(0 150 210 / 0.14) 2px, transparent 4px);
+  --q: radial-gradient(circle, rgb(0 140 200 / 0.4) 0 0.6px, transparent 1.6px);
+  background: var(--p) 12px 30px / 397px 331px, var(--p) 190px 240px / 311px 433px, var(--q) 40px 80px / 239px 281px, var(--q) 120px 10px / 457px 197px, var(--p) 300px 130px / 523px 389px;
+}
+:root.ambiance:not(.mouvement-reduit)[data-epoque='2037-2046'] :is(.ambiance-fond, .ambiance-decor)::before { animation: scintiller 4.5s ease-in-out infinite alternate; }
+@keyframes scintiller { from { opacity: 0.35; } to { opacity: 1; } }
+:root.ambiance[data-epoque='2037-2046'] .ambiance-fond::after { background: linear-gradient(180deg, rgb(0 140 200 / 0.13), transparent 35%); }
+:root.ambiance[data-epoque='2037-2046'] .ambiance-decor::after {
+  background:
+    repeating-linear-gradient(90deg, rgb(0 126 176 / 0.2) 0 1px, transparent 1px 180px),
+    repeating-linear-gradient(0deg, rgb(0 126 176 / 0.13) 0 1px, transparent 1px 130px),
+    radial-gradient(ellipse 60% 55% at 50% 42%, rgb(255 255 255 / 0.8), transparent 70%);
+}
+/* Hors du temps : deux lueurs qui respirent */
+:root.ambiance[data-epoque='hors-du-temps'] :is(.ambiance-fond, .ambiance-decor)::before {
+  background: radial-gradient(ellipse 50% 55% at 22% 24%, rgb(150 100 255 / 0.26), transparent 70%), radial-gradient(ellipse 55% 50% at 80% 70%, rgb(255 130 220 / 0.2), transparent 70%);
+}
+:root.ambiance:not(.mouvement-reduit)[data-epoque='hors-du-temps'] :is(.ambiance-fond, .ambiance-decor)::before { animation: scintiller 8s ease-in-out infinite alternate; }
+
+/* Les sols */
+:root.ambiance[data-theme='auto'][data-epoque='origines'] .decor-sol { background: #b99a6c; }
+:root.ambiance[data-theme='auto'][data-epoque='origines'] .decor-parquet > div { background-image: repeating-linear-gradient(90deg, #8d6c40 0 2px, transparent 2px 44px); }
+:root.ambiance[data-theme='auto'][data-epoque='2006-2015'] .decor-sol { background: linear-gradient(#aebfd6, #e7eff9 40%); }
+:root.ambiance[data-theme='auto'][data-epoque='2027-2036'] .decor-sol { background: #dcc9a2; }
+:root.ambiance[data-theme='auto'][data-epoque='2027-2036'] .decor-parquet > div { background-image: repeating-linear-gradient(90deg, #bfa474 0 2px, transparent 2px 120px); }
+:root.ambiance[data-theme='auto'][data-epoque='2037-2046'] .decor-sol { background: linear-gradient(#8fd8f2, #cfe7f1 12%, #bddae7); }
+:root.ambiance[data-theme='auto'][data-epoque='hors-du-temps'] .decor-parquet { display: none; }
+:root.ambiance[data-theme='auto'][data-epoque='hors-du-temps'] .decor-sol { background: radial-gradient(ellipse 40% 22% at 50% 0, rgb(150 105 255 / 0.4), transparent 70%); }
+
+/* ===== 2. Signatures : le cadran ============================================== */
+
+:root.ambiance:not([data-epoque='2016-2026']) :is(.cadran-resume-annee, .cadran-annee strong) { padding: 0 0.6rem; }
+:root.ambiance[data-epoque='origines'] :is(.cadran-resume-annee, .cadran-annee strong) {
+  background: linear-gradient(180deg, #f0dfaa, #cdab5b 52%, #e0c682);
+  color: #231703;
+  border: 1px solid #6e4f17;
+  box-shadow: inset 0 0 0 2px rgb(255 242 205 / 0.55), 0 1px 3px rgb(60 38 8 / 0.4);
+  font-family: var(--citation);
+}
+:root.ambiance[data-epoque='2006-2015'] :is(.cadran-resume-annee, .cadran-annee strong) {
+  background: linear-gradient(180deg, #ffffff, #e3eaf4 49%, #c9d5e6 50%, #dbe5f2);
+  color: #101a2b;
+  border: 1px solid #73839c;
+  border-radius: 7px;
+  box-shadow: inset 0 1px 0 #fff, 0 1px 3px rgb(20 40 80 / 0.35);
+}
+:root.ambiance[data-epoque='2006-2015'] .cadran-molette::-webkit-slider-thumb { background: radial-gradient(circle at 50% 28%, rgb(255 255 255 / 0.9), rgb(140 175 225 / 0.35) 60%); box-shadow: 0 2px 4px rgb(20 40 80 / 0.4); }
+:root.ambiance[data-epoque='2027-2036'] :is(.cadran-resume-annee, .cadran-annee strong) { background: #e8d4ac; color: #1d2a18; border-radius: 999px; }
+:root.ambiance[data-epoque='2037-2046'] :is(.cadran-resume-annee, .cadran-annee strong) { background: #04202c; color: #9beeff; border: 1px solid #35b8de; box-shadow: 0 0 0.7rem rgb(30 168 224 / 0.5); letter-spacing: 0.1em; }
+:root.ambiance[data-epoque='hors-du-temps'] :is(.cadran-resume-annee, .cadran-annee strong) { background: #170d35; color: #ebdcff; border-radius: 999px; box-shadow: 0 0 0.9rem rgb(150 105 255 / 0.65); }
+
+/* ===== 3. La carte d'entrée dans une époque ================================== */
+
+.carte-epoque-zone { position: fixed; z-index: 40; inset: 0 0 var(--cadran-h, 0px) 0; display: grid; place-items: center; padding: 1rem; pointer-events: none; }
+.carte-epoque {
+  width: min(38rem, 100%);
+  max-height: 100%;
+  overflow: auto;
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  border: 10px solid transparent;
+  background: linear-gradient(var(--fond), var(--fond)) padding-box, var(--matiere, linear-gradient(var(--texte), var(--texte))) border-box;
+  color: var(--texte);
+  text-align: center;
+  box-shadow: 0 0 0 100vmax rgb(10 8 16 / 0.38), 0 1.5rem 3rem rgb(0 0 0 / 0.3);
+  pointer-events: auto;
+  animation: carte-entre 0.3s ease both, carte-sort 0.4s ease 2s forwards;
+}
+.carte-epoque[data-ere='2016-2026'] { border-width: 1px; }
+.carte-epoque[data-ere='hors-du-temps'] { border-width: 0; box-shadow: 0 0 0 100vmax rgb(10 8 16 / 0.5), 0 0 4rem 0.5rem rgb(150 105 255 / 0.7); }
+.carte-epoque p { max-width: none; margin: 0; }
+.carte-epoque-annees { font-size: var(--t-moyen); font-variant-numeric: tabular-nums; color: var(--texte-doux); }
+.carte-epoque .carte-epoque-nom { margin-block: 0.25rem 0.75rem; font-size: clamp(2rem, 1rem + 5vw, 4rem); font-weight: 700; line-height: 1.02; letter-spacing: var(--serrage); text-wrap: balance; }
+.carte-epoque-accroche { font-size: var(--t-corps); text-wrap: balance; }
+.carte-epoque .carte-epoque-chiffre { display: grid; gap: 0.25rem; margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid var(--bordure); }
+.carte-epoque-chiffre strong { font-size: clamp(1.75rem, 1rem + 3vw, 2.75rem); line-height: 1.05; font-variant-numeric: tabular-nums; }
+.carte-epoque-chiffre span { font-size: var(--t-petit); color: var(--texte-doux); }
+@keyframes carte-entre { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: none; } }
+@keyframes carte-sort { from { opacity: 1; } to { opacity: 0; visibility: hidden; } }
+:root.mouvement-reduit .carte-epoque { animation: none; }
+
+@media print { .ambiance-fond, .carte-epoque-zone { display: none !important; } }

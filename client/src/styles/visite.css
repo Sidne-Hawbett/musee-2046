@@ -75,8 +75,8 @@
   width: var(--cadre-l);
   height: calc(var(--cadre-l) * 0.5);
   transform: translateX(-50%);
-  background: var(--image) center / cover no-repeat;
 }
+.baie-decor-image { position: absolute; inset: 0; background: var(--image) center / cover no-repeat; }
 .baie-entree .peint-nom, .baie-entree .peint-sous-titre { position: absolute; left: 50%; width: var(--cadre-l); transform: translateX(-50%); margin: 0; max-width: none; line-height: 1.1; }
 .baie-entree .peint-nom { top: calc(var(--centre) + var(--cadre-l) * 0.155); font-size: calc(var(--cadre-l) * 0.095); font-weight: 600; letter-spacing: var(--serrage); }
 .baie-entree .peint-sous-titre { top: calc(var(--centre) + var(--cadre-l) * 0.28); font-size: max(13px, calc(var(--cadre-l) * 0.033)); color: var(--texte-doux); }

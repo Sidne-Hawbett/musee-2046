@@ -14,6 +14,7 @@ import Scene from './Scene.jsx';
 import Tiroir from './Tiroir.jsx';
 import CadranTemps from '../CadranTemps.jsx';
 import CreditFond from '../CreditFond.jsx';
+import { useEreVue } from '../../stores/epoque.js';
 
 const ZOOM_MIN = 0.8;
 const ZOOM_MAX = 1.6;
@@ -104,6 +105,7 @@ export default function VisiteImmersive({
 
   const oeuvre = index > 0 ? oeuvres[index - 1] : null;
   const photo = usePhoto(oeuvre);
+  useEreVue(oeuvre);
 
   // Regarder une œuvre restaure le souvenir.
   useEffect(() => {

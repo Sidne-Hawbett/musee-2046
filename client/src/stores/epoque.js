@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { create } from 'zustand';
 import { lireStockage, ecrireStockage } from '../utils/stockage.js';
 import { useMusee } from './musee.js';
@@ -20,6 +21,7 @@ export const useEpoque = create(() => ({
   choisie: Boolean(memorise),
   version: 0, // augmente à chaque changement d'époque demandé par le visiteur
   annonce: '',
+  vue: null, // époque de l'œuvre regardée ; elle donne alors l'ambiance
   voyage: null, // dernier changement d'époque animé : { n, de, vers, sens, heure }
 }));
 
@@ -90,6 +92,7 @@ export function regler(epoque, annee) {
   useEpoque.setState({
     ...(avant.id !== epoque.id ? { voyage } : {}),
     id: epoque.id,
+    vue: null, // un réglage au cadran se voit tout de suite
     annee,
     theme: epoque.theme,
     choisie: true,
@@ -104,9 +107,9 @@ export function regler(epoque, annee) {
 
 // L'époque ne fait que poser des attributs et des variables sur <html> ; styles/epoques.css
 // décide quand les appliquer (les réglages de couleurs du visiteur l'emportent).
-function appliquer({ id, annee, theme, choisie }) {
+function appliquer({ id, vue, annee, theme, choisie }) {
   const html = document.documentElement;
-  html.dataset.epoque = id;
+  html.dataset.epoque = vue ?? id; // styles/ambiance.css
   const habiller = id !== EPOQUE_PAR_DEFAUT && theme;
   if (habiller) {
     html.dataset.epoqueTheme = theme.mode;
@@ -132,6 +135,20 @@ useMusee.subscribe(({ epoques }, avant) => {
   const e = epoques.find((x) => x.id === id) ?? epoques.find((x) => x.id === EPOQUE_PAR_DEFAUT);
   if (e) useEpoque.setState({ id: e.id, theme: e.theme });
 });
+
+// L'époque d'une œuvre (rien pour une image qui n'en est pas une).
+export const useEreDe = (oeuvre) =>
+  useMusee((s) => (oeuvre?.annee === undefined ? undefined : s.epoques.find((e) => dansEpoque(oeuvre, e))?.id));
+
+// Tant qu'une œuvre est regardée, l'ambiance du musée est celle de son époque.
+export function useEreVue(oeuvre) {
+  const ere = useEreDe(oeuvre);
+  useEffect(() => {
+    if (!ere) return undefined;
+    useEpoque.setState({ vue: ere });
+    return () => useEpoque.setState({ vue: null });
+  }, [ere]);
+}
 
 export function useEpoqueCourante() {
   const id = useEpoque((s) => s.id);

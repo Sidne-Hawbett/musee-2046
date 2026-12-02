@@ -14,10 +14,12 @@
 
 /* Souvenir effacé : seule l'image vire au sépia, avec un grain de vieille pellicule.
    Tout le texte reste intact. */
-.planche-dessin { transition: filter 0.6s ease; }
-.planche-effacee .planche-dessin { filter: sepia(0.92) saturate(0.75) contrast(0.9) brightness(0.96); }
+/* « --grade » est l'étalonnage de l'époque (ambiance.css) : le sépia vient par-dessus. */
+.planche-dessin { transition: filter 0.6s ease; filter: var(--grade, none); }
+.planche-effacee .planche-dessin { filter: var(--grade, brightness(1)) sepia(0.92) saturate(0.75) contrast(0.9) brightness(0.96); }
 .planche-grain {
   position: absolute;
+  z-index: 2;
   inset: 0;
   pointer-events: none;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='.38'/%3E%3C/svg%3E");
@@ -26,7 +28,7 @@
 .planche-restauration .planche-dessin { animation: restaurer 1.4s ease-out 0.25s both; }
 .planche-restauration .planche-grain { animation: dissiper 1.4s ease-out 0.25s both; }
 @keyframes restaurer {
-  from { filter: sepia(0.92) saturate(0.75) contrast(0.9) brightness(0.96); }
-  to { filter: sepia(0) saturate(1) contrast(1) brightness(1); }
+  from { filter: var(--grade, brightness(1)) sepia(0.92) saturate(0.75) contrast(0.9) brightness(0.96); }
+  to { filter: var(--grade, brightness(1)) sepia(0) saturate(1) contrast(1) brightness(1); }
 }
 @keyframes dissiper { from { opacity: 1; } to { opacity: 0; } }

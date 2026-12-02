@@ -123,6 +123,10 @@ export default function PanneauReglages() {
 
         <fieldset>
           <legend>Animations et effets</legend>
+          <Case cle="ambiance">Ambiance des époques : photos teintées, cadres, décors et carte d'entrée</Case>
+          {r.ambiance && contrasteEffectif(etat) && (
+            <p className="discret">L'ambiance est coupée en contraste élevé.</p>
+          )}
           <Case cle="couloir3d">Effet de profondeur (parallaxe) dans les galeries</Case>
           {r.couloir3d && !parallaxeActive(etat) && (
             <p className="discret">

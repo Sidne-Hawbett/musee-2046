@@ -9,6 +9,8 @@ import Pied from './components/Pied.jsx';
 import PanneauReglages from './components/PanneauReglages.jsx';
 import MessageFinal from './components/MessageFinal.jsx';
 import CadranTemps from './components/CadranTemps.jsx';
+import CarteEpoque from './components/CarteEpoque.jsx';
+import { ambianceActive, useReglages } from './stores/reglages.js';
 import { useEpoque } from './stores/epoque.js';
 
 // Les routes immersives occupent tout l'écran, sans en-tête ni pied de page.
@@ -56,6 +58,7 @@ export default function App() {
   const vuePrecedente = useRef(vue);
   const immersive = estImmersive(pathname);
   const annonceEpoque = useEpoque((s) => s.annonce);
+  const ambiance = useReglages(ambianceActive);
   useKonami();
   // Écran de démarrage : le temps du chargement, et au moins 400 ms pour éviter un clignotement.
   const demarrage = useAttente(etat === 'vide' || etat === 'chargement');
@@ -86,6 +89,7 @@ export default function App() {
   return (
     <>
       <a href="#contenu" className="lien-evitement" onClick={allerAuContenu}>Aller au contenu</a>
+      <div className="ambiance-fond" aria-hidden="true" />
       {!immersive && <Entete />}
 
       <main id="contenu" ref={principal} tabIndex={-1}>
@@ -105,7 +109,9 @@ export default function App() {
 
       {!immersive && <Pied />}
       {!immersive && <CadranTemps />}
-      <p className="visuellement-cache" aria-live="polite" aria-atomic="true">{annonceEpoque}</p>
+      {/* Avec l'ambiance, c'est la carte d'entrée qui annonce l'époque. */}
+      <p className="visuellement-cache" aria-live="polite" aria-atomic="true">{ambiance ? '' : annonceEpoque}</p>
+      <CarteEpoque />
       <PanneauReglages />
       {complete && !messageFinalVu && <MessageFinal />}
 

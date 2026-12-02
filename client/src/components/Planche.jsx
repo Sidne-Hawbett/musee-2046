@@ -1,4 +1,5 @@
 import { createElement, useMemo } from 'react';
+import { useEreDe } from '../stores/epoque.js';
 import { composer, HAUTEUR, LARGEUR } from '../utils/art.js';
 import { altSansPhoto, signalerPhotoAbsente, usePhoto } from '../utils/photo.js';
 
@@ -9,12 +10,13 @@ import { altSansPhoto, signalerPhotoAbsente, usePhoto } from '../utils/photo.js'
 export default function Planche({ oeuvre, couleur, effacee = false, restauration = false, decorative = false }) {
   const { motif, formes } = useMemo(() => composer(oeuvre, couleur), [oeuvre, couleur]);
   const photo = usePhoto(oeuvre);
+  const ere = useEreDe(oeuvre);
   const classes = ['planche', effacee && 'planche-effacee', restauration && 'planche-restauration']
     .filter(Boolean)
     .join(' ');
 
   return (
-    <span className={classes} data-motif={photo ? 'photo' : motif}>
+    <span className={classes} data-ere={ere} data-motif={photo ? 'photo' : motif}>
       {photo ? (
         <img
           className="planche-dessin planche-photo"

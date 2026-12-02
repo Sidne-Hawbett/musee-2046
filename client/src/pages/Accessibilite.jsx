@@ -21,6 +21,7 @@ export default function Accessibilite() {
           <li>Illustrations décrites par un texte alternatif ; informations jamais transmises par la couleur seule.</li>
           <li>Lecture à voix haute des fiches (synthèse vocale du navigateur) et mode « facile à lire ».</li>
           <li>L'effet « souvenirs qui s'effacent » ne touche jamais le texte, et se coupe dans les réglages, en contraste élevé et avec les animations réduites.</li>
+          <li>L'ambiance des époques (photos teintées, cadres, décors, carte d'entrée) ne se pose jamais sur un texte. Elle se coupe dans les réglages et en contraste élevé ; elle est immobile avec les animations réduites. La carte d'entrée est annoncée aux lecteurs d'écran et se passe d'un clic ou d'une touche.</li>
           <li>Annonce du changement de page aux lecteurs d'écran.</li>
           <li>Dans la visite, les commandes s'effacent après quelques secondes sans geste et reviennent au moindre mouvement. Elles restent affichées au clavier, avec les animations réduites, ou avec le réglage « Garder les commandes visibles ».</li>
         </ul>
