@@ -3,6 +3,7 @@ import { useMusee } from '../stores/musee.js';
 import { anneesTexte, epoqueDeLAnnee, graduation, regler, station, useEpoque } from '../stores/epoque.js';
 
 const PAS_MOLETTE = 350; // ms entre deux époques à la molette
+const DUREE_DEFILEMENT = 700; // ms de défilement des années pendant un voyage
 
 /*
  * Le cadran du temps, façon bande radio : un vrai <input type="range"> (flèches = une année,
@@ -44,8 +45,27 @@ function Cadran({ epoques, variante }) {
     cadre.scrollLeft = Math.max(0, gauche);
   }, [id]);
 
+  // Pendant un voyage, le compteur défile de l'ancienne année à la nouvelle.
+  const voyage = useEpoque((s) => s.voyage);
+  const [defile, setDefile] = useState(null);
+  useEffect(() => {
+    if (!voyage || performance.now() - voyage.heure > 200) return undefined;
+    let image;
+    const avancer = (maintenant) => {
+      const p = Math.min(1, Math.max(0, (maintenant - voyage.heure) / DUREE_DEFILEMENT));
+      setDefile(p < 1 ? Math.round(voyage.de + (voyage.vers - voyage.de) * (1 - (1 - p) ** 3)) : null);
+      if (p < 1) image = requestAnimationFrame(avancer);
+    };
+    image = requestAnimationFrame(avancer);
+    return () => {
+      cancelAnimationFrame(image);
+      setDefile(null);
+    };
+  }, [voyage]);
+
   const sous = epoqueDeLAnnee(epoques, valeur);
-  const lecture = hors && valeur > fin ? '∅' : String(valeur);
+  const compteur = defile ?? valeur;
+  const lecture = hors && compteur > fin ? '∅' : String(compteur);
   const pour = (annee) => ((annee - min) / (max - min)) * 100;
   const borne = (p) => Math.min(100, Math.max(0, p));
 

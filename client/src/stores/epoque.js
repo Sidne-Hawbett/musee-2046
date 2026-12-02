@@ -1,14 +1,14 @@
 import { create } from 'zustand';
 import { lireStockage, ecrireStockage } from '../utils/stockage.js';
 import { useMusee } from './musee.js';
-import { contrasteEffectif, mouvementReduitEffectif, useReglages } from './reglages.js';
+import { useReglages, voyageActif } from './reglages.js';
 
 // Époque choisie sur le cadran du temps. Elle change les couleurs et la texture de tout le
 // musée, jamais la mise en page. « choisie » reste faux tant qu'on n'a pas touché au cadran :
 // rien n'est alors filtré.
 const CLE = 'musee2046.epoque';
 export const EPOQUE_PAR_DEFAUT = '2016-2026';
-const DUREE_SYNTONISATION = 400;
+export const DUREE_VOYAGE = 800; // ms, comme dans styles/voyage.css
 const JETONS = ['fond', 'fond-2', 'texte', 'texte-doux', 'accent', 'accent-texte', 'ligne', 'nuit', 'nuit-accent'];
 
 const memorise = lireStockage(CLE, null);
@@ -20,6 +20,7 @@ export const useEpoque = create(() => ({
   choisie: Boolean(memorise),
   version: 0, // augmente à chaque changement d'époque demandé par le visiteur
   annonce: '',
+  voyage: null, // dernier changement d'époque animé : { n, de, vers, sens, heure }
 }));
 
 export const dansEpoque = (oeuvre, e) =>
@@ -46,23 +47,40 @@ export function epoqueDeLAnnee(epoques, annee) {
 export const station = (epoques, e) =>
   e.debut == null ? graduation(epoques).max : Math.round((e.debut + e.fin) / 2);
 
+// Voyage dans le temps : le fond fonce vers l'avant (futur) ou recule (passé), la neige de
+// radio passe, les années défilent sur le cadran. Le texte n'est jamais touché.
 let minuterie;
-function syntoniser() {
-  const reglages = useReglages.getState();
-  if (!reglages.r.transitionEpoque || mouvementReduitEffectif(reglages) || contrasteEffectif(reglages)) return;
+function voyager(sens) {
+  if (!voyageActif(useReglages.getState())) return false;
   const html = document.documentElement;
   clearTimeout(minuterie);
-  html.classList.remove('syntonise');
-  void html.offsetWidth; // relance l'animation si une autre est en cours
-  html.classList.add('syntonise');
-  minuterie = setTimeout(() => html.classList.remove('syntonise'), DUREE_SYNTONISATION);
+  html.classList.remove('syntonise', 'voyage');
+  void html.offsetWidth; // relance les animations si un voyage est en cours
+  html.dataset.voyage = sens;
+  html.classList.add('syntonise', 'voyage');
+  minuterie = setTimeout(() => {
+    html.classList.remove('syntonise', 'voyage');
+    delete html.dataset.voyage;
+  }, DUREE_VOYAGE);
+  return true;
 }
+
+let departs = 0;
 
 export function regler(epoque, annee) {
   const avant = useEpoque.getState();
   const change = avant.id !== epoque.id || !avant.choisie;
-  if (avant.id !== epoque.id) syntoniser();
+  let voyage = null;
+  if (avant.id !== epoque.id) {
+    const { epoques } = useMusee.getState();
+    const ancienne = epoques.find((e) => e.id === avant.id);
+    const de = avant.annee ?? (ancienne ? station(epoques, ancienne) : annee);
+    const sens = annee >= de ? 'futur' : 'passe';
+    departs += 1;
+    if (voyager(sens)) voyage = { n: departs, de, vers: annee, sens, heure: performance.now() };
+  }
   useEpoque.setState({
+    ...(avant.id !== epoque.id ? { voyage } : {}),
     id: epoque.id,
     annee,
     theme: epoque.theme,

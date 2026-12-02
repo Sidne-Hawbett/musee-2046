@@ -1,4 +1,5 @@
 import App from './App.jsx';
+import Demarrage from './components/Demarrage.jsx';
 import Accueil from './pages/Accueil.jsx';
 import Visite from './pages/Visite.jsx';
 import VisiteGuidee from './pages/VisiteGuidee.jsx';
@@ -11,7 +12,7 @@ export const routes = [
   {
     path: '/',
     Component: App,
-    HydrateFallback: () => <p className="etat-chargement" role="status">Ouverture du musée…</p>,
+    HydrateFallback: Demarrage,
     children: [
       { index: true, Component: Accueil },
       { path: 'visite/:salle?/:oeuvre?', Component: Visite },

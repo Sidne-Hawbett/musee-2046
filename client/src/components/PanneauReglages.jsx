@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import {
-  changerReglage, effacementActif, parallaxeActive, reinitialiserReglages, useReglages,
+  changerReglage, contrasteEffectif, effacementActif, mouvementReduitEffectif, parallaxeActive,
+  reinitialiserReglages, useReglages,
 } from '../stores/reglages.js';
 import { useMemoire } from '../stores/memoire.js';
 import { useInterface } from '../stores/interface.js';
@@ -48,7 +49,7 @@ export default function PanneauReglages() {
   }
 
   function oublierVisite() {
-    if (window.confirm('Effacer votre progression ? Toutes les œuvres redeviendront floues.')) {
+    if (window.confirm('Effacer votre progression ? Toutes les œuvres repasseront en sépia.')) {
       useMemoire.getState().reinitialiser();
     }
   }
@@ -117,12 +118,18 @@ export default function PanneauReglages() {
               L'effet de profondeur est automatiquement coupé en contraste élevé ou quand les animations sont réduites.
             </p>
           )}
-          <Case cle="transitionEpoque">Effet de réglage radio au changement d'époque</Case>
+          <Case cle="transitionEpoque">Voyage dans le temps au changement d'époque (réglage radio, zoom, années qui défilent)</Case>
+          <Case cle="fondAnime">Photo de fond en mouvement lent</Case>
+          <Case cle="anneesGeantes">Années géantes en filigrane</Case>
+          <Case cle="demarrageAnime">Écran de démarrage animé</Case>
+          {(mouvementReduitEffectif(etat) || contrasteEffectif(etat)) && (
+            <p className="discret">Ces quatre effets sont coupés en contraste élevé ou quand les animations sont réduites.</p>
+          )}
           <Case cle="mouvementReduit">Réduire les animations</Case>
           {etat.systemeMouvementReduit && (
             <p className="discret">Votre appareil demande déjà moins d'animations : nous le respectons.</p>
           )}
-          <Case cle="effacement">Effet « souvenirs qui s'effacent » (œuvres floues tant qu'elles ne sont pas visitées)</Case>
+          <Case cle="effacement">Effet « souvenirs qui s'effacent » (œuvres en sépia tant qu'elles ne sont pas visitées)</Case>
           {r.effacement && !effacementActif(etat) && (
             <p className="discret">
               L'effet est automatiquement coupé en contraste élevé ou quand les animations sont réduites.

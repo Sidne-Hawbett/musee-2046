@@ -160,8 +160,8 @@ export default function Accueil() {
           <h2 id="titre-memoire">Vos souvenirs s'effacent</h2>
           <div>
             <p>
-              Les œuvres que vous n'avez pas visitées apparaissent floues. Ouvrez-les pour les
-              restaurer et faire monter la jauge jusqu'à 100 %.
+              Les œuvres que vous n'avez pas visitées apparaissent en sépia, comme de vieilles
+              pellicules. Ouvrez-les pour les restaurer et faire monter la jauge jusqu'à 100 %.
             </p>
             <JaugeMemoire />
             {nombre === 0 && <p className="discret">Aucun souvenir restauré pour l'instant.</p>}

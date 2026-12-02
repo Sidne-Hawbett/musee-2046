@@ -14,7 +14,10 @@ export const DEFAUTS = {
   narrateur: true, // voix du Voyageur : narration immersive avant la fiche
   couloir3d: true, // effet de profondeur (parallaxe) dans la galerie
   sousTitres: true, // bandeau de sous-titres de la visite immersive
-  transitionEpoque: true, // neige de radio au changement d'époque
+  transitionEpoque: true, // voyage dans le temps au changement d'époque
+  fondAnime: true, // mouvement lent de la photo de fond
+  anneesGeantes: true, // millésimes de l'époque en filigrane
+  demarrageAnime: true, // aiguille et années de l'écran de démarrage
 };
 
 const mq = (requete) => window.matchMedia(requete);
@@ -40,6 +43,14 @@ export const contrasteEffectif = (s) => s.r.theme === 'contraste' || (s.r.theme 
 export const effacementActif = (s) => s.r.effacement && !mouvementReduitEffectif(s) && !contrasteEffectif(s);
 export const parallaxeActive = (s) => s.r.couloir3d && !mouvementReduitEffectif(s) && !contrasteEffectif(s);
 
+// Les effets du cadran suivent la même règle : leur interrupteur, et jamais en contraste élevé
+// ni en mouvement réduit.
+const effet = (cle) => (s) => s.r[cle] && !mouvementReduitEffectif(s) && !contrasteEffectif(s);
+export const voyageActif = effet('transitionEpoque');
+export const fondAnimeActif = effet('fondAnime');
+export const anneesGeantesActives = effet('anneesGeantes');
+export const demarrageActif = effet('demarrageAnime');
+
 // Les réglages ne font que changer des attributs sur <html>, que le CSS traduit en variables.
 function appliquer(s) {
   const html = document.documentElement;
@@ -50,6 +61,7 @@ function appliquer(s) {
   html.classList.toggle('interligne', s.r.interligne);
   html.classList.toggle('texte-grand', s.r.taille >= 140);
   html.classList.toggle('mouvement-reduit', mouvementReduitEffectif(s));
+  html.classList.toggle('fond-anime', fondAnimeActif(s));
   ecrireStockage(CLE, s.r);
 }
 appliquer(useReglages.getState());

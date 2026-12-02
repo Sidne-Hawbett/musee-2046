@@ -3,7 +3,7 @@ import { useEpoqueCourante } from '../stores/epoque.js';
 import { mouvementReduitEffectif, useReglages } from '../stores/reglages.js';
 import { signalerPhotoAbsente, useDecor } from '../utils/photo.js';
 
-const DUREE_FONDU = 600; // ms, comme dans styles/fonds.css
+const DUREE_FONDU = 800; // ms, comme dans styles/fonds.css et voyage.css
 
 /*
  * Photo de fond de l'époque, plein écran et purement décorative. Seule celle de l'époque en
@@ -18,10 +18,12 @@ export default function FondEpoque() {
 
   useEffect(() => {
     let annule = false;
+    // Sens du voyage en cours, noté avant que la photo ne soit chargée.
+    const sens = document.documentElement.dataset.voyage ?? null;
     const poser = (adresse) => {
       numero.current += 1;
       const cle = numero.current;
-      setCouches((c) => ((c.at(-1)?.src ?? null) === adresse ? c : [...c.slice(-1), { src: adresse, cle }]));
+      setCouches((c) => ((c.at(-1)?.src ?? null) === adresse ? c : [...c.slice(-1), { src: adresse, cle, sens }]));
     };
     if (!src) {
       poser(null);
@@ -41,7 +43,7 @@ export default function FondEpoque() {
   // La couche remplacée disparaît à la fin du fondu (tout de suite en mouvement réduit).
   useEffect(() => {
     if (couches.length < 2) return undefined;
-    const t = setTimeout(() => setCouches((c) => c.slice(-1)), reduit ? 0 : DUREE_FONDU);
+    const t = setTimeout(() => setCouches((c) => c.slice(-1)), reduit ? 250 : DUREE_FONDU);
     return () => clearTimeout(t);
   }, [couches, reduit]);
 
@@ -60,13 +62,23 @@ export default function FondEpoque() {
 
   return (
     <div className="fond-epoque" aria-hidden="true">
-      {couches.map((c, i) => c.src && (
-        <div
-          key={c.cle}
-          className={`fond-couche${i < couches.length - 1 ? ' fond-couche-sort' : ''}`}
-          style={{ '--image': `url("${c.src}")` }}
-        />
-      ))}
+      {couches.map((c, i) => {
+        if (!c.src) return null;
+        const sort = i < couches.length - 1;
+        const sens = couches.at(-1).sens; // la couche qui part suit le voyage de celle qui arrive
+        return (
+          <div
+            key={c.cle}
+            className={['fond-couche', sort && 'fond-couche-sort', sens && `${sort ? 'part' : 'arrive'}-${sens}`]
+              .filter(Boolean).join(' ')}
+            style={{ '--image': `url("${c.src}")` }}
+          >
+            <div className="fond-zoom"><div className="fond-image" /></div>
+            <div className="fond-voile" />
+          </div>
+        );
+      })}
+      <div className="voyage-stries" />
     </div>
   );
 }

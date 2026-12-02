@@ -195,7 +195,7 @@ html { scroll-padding-bottom: calc(var(--cadran-h, 0px) + 0.5rem); }
 :root.contraste-eleve .cadran-aiguille { box-shadow: none; }
 :root.mouvement-reduit .cadran-aiguille { transition: none; }
 
-/* --- Syntonisation : neige et lignes, 400 ms, toujours derrière le texte ------ */
+/* --- Syntonisation : neige et lignes pendant le voyage, toujours derrière le texte --- */
 
 :root.syntonise body::after,
 :root.syntonise .cadran-bande::before,
@@ -207,7 +207,7 @@ html { scroll-padding-bottom: calc(var(--cadran-h, 0px) + 0.5rem); }
   background-image:
     repeating-linear-gradient(0deg, rgb(128 128 128 / 0.35) 0 1px, transparent 1px 4px),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
-  animation: syntoniser 0.4s steps(7, end) both;
+  animation: syntoniser 0.8s steps(9, end) both;
 }
 :root.syntonise body::after { position: fixed; z-index: -1; }
 :root.syntonise .cadran-bande::before { z-index: -1; }

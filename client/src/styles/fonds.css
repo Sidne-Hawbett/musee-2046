@@ -17,21 +17,27 @@
 }
 
 .fond-epoque { position: fixed; z-index: -2; inset: 0; overflow: hidden; pointer-events: none; }
-.fond-couche {
+.fond-couche { position: absolute; inset: 0; animation: fond-entre 0.6s ease both; }
+.fond-couche-sort { animation: fond-sort 0.8s ease both; }
+.fond-zoom, .fond-image, .fond-voile { position: absolute; inset: 0; }
+.fond-image { background: var(--image) center / cover no-repeat; }
+/* Le voile ne bouge pas : seule la photo, dessous, est animée. */
+.fond-voile {
   --fort: color-mix(in srgb, var(--fond) var(--voile), transparent);
   --leger: color-mix(in srgb, var(--fond) var(--voile-bord), transparent);
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(90deg, var(--leger) 0, var(--fort) var(--colonne-debut), var(--fort) var(--colonne-fin), var(--leger) 100%),
-    var(--image) center / cover no-repeat;
-  animation: fond-entre 0.6s ease both;
+  background: linear-gradient(90deg, var(--leger) 0, var(--fort) var(--colonne-debut), var(--fort) var(--colonne-fin), var(--leger) 100%);
 }
-.fond-couche-sort { animation: fond-sort 0.6s ease both; }
 @keyframes fond-entre { from { opacity: 0; } to { opacity: 1; } }
 @keyframes fond-sort { from { opacity: 1; } to { opacity: 0; } }
-:root.mouvement-reduit .fond-couche { animation: none; }
-:root.mouvement-reduit .fond-couche-sort { display: none; }
+/* Animations réduites : échange immédiat et fondu très court. */
+:root.mouvement-reduit .fond-couche { animation-duration: 0.2s !important; }
+
+/* Mouvement très lent, par « transform » uniquement. */
+:root.fond-anime .fond-image { animation: deriver 36s ease-in-out infinite alternate; will-change: transform; }
+@keyframes deriver {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(-1.6%, -1.2%, 0) scale(1.08); }
+}
 
 /* Les noms de salle en couleur sont renforcés quand une photo passe dessous. */
 :root.avec-fond .surtitre-salle {

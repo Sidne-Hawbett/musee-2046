@@ -12,7 +12,7 @@ export default function CarteOeuvre({ oeuvre, niveau = 3 }) {
   const effacement = useReglages(effacementActif);
   // Mise en avant (F15) : texte « Pour vous » + bordure, jamais la couleur seule.
   const pourVous = useInterets((s) => s.salles.includes(oeuvre.salle));
-  // Seul le dessin d'une œuvre non visitée est brouillé ; titre et texte restent lisibles.
+  // Seul le dessin d'une œuvre non visitée est en sépia ; titre et texte restent lisibles.
   const effacee = !visitee && effacement;
   const Titre = `h${niveau}`;
 

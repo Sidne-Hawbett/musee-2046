@@ -1,5 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import { Outlet, ScrollRestoration, useLocation, useNavigate } from 'react-router-dom';
+import { Outlet, ScrollRestoration, useLocation, useNavigate, useNavigation } from 'react-router-dom';
+import AnneesGeantes from './components/AnneesGeantes.jsx';
+import Demarrage from './components/Demarrage.jsx';
+import { useAttente } from './hooks/useAttente.js';
 import { useMusee } from './stores/musee.js';
 import { useMemoire, useProgression } from './stores/memoire.js';
 import Entete from './components/Entete.jsx';
@@ -60,6 +63,10 @@ export default function App() {
   const idSalle = pathname.match(/^\/salles\/([^/]+)/)?.[1];
   const salle = useMusee((s) => s.salles.find((x) => x.id === idSalle));
   useKonami();
+  // Écran de démarrage : le temps du chargement, et au moins 400 ms pour éviter un clignotement.
+  const demarrage = useAttente(etat === 'vide' || etat === 'chargement');
+  // Pages chargées à la demande : seulement si l'attente se remarque.
+  const attentePage = useAttente(useNavigation().state === 'loading', 150);
 
   useEffect(() => {
     charger();
@@ -86,6 +93,7 @@ export default function App() {
     <>
       <a href="#contenu" className="lien-evitement" onClick={allerAuContenu}>Aller au contenu</a>
       {!immersive && <FondEpoque />}
+      {!immersive && <AnneesGeantes />}
       {!immersive && <Entete />}
 
       <main id="contenu" ref={principal} tabIndex={-1}>
@@ -95,9 +103,12 @@ export default function App() {
             <p>Le serveur du musée ne répond pas. Vérifiez votre connexion puis réessayez.</p>
             <button className="bouton bouton-principal" type="button" onClick={charger}>Réessayer</button>
           </div>
+        ) : demarrage ? (
+          <Demarrage />
         ) : (
           <Outlet />
         )}
+        {attentePage && <Demarrage superpose />}
       </main>
 
       {!immersive && <Pied />}
