@@ -44,9 +44,10 @@ export default function APropos() {
         <h2 id="images">Images</h2>
         <p>
           Les photos affichées sont libres de droits et créditées sous chaque fiche, avec leur
-          licence et leur source. Les œuvres sans photo sont illustrées par une composition
-          géométrique créée par l'équipe, dessinée en SVG dans le navigateur. Les films ne sont
-          cités que par leur titre, sans reprendre d'images ni de personnages.
+          licence et leur source ; certaines sont recadrées dans leur cadre. Une œuvre sans photo
+          est illustrée par une composition géométrique créée par l'équipe, dessinée en SVG dans
+          le navigateur. Les films ne sont cités que par leur titre, sans reprendre d'images
+          tirées de ces films.
         </p>
       </section>
 

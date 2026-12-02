@@ -1,6 +1,6 @@
 import { createElement, useMemo } from 'react';
 import { composer, HAUTEUR, LARGEUR } from '../utils/art.js';
-import { signalerPhotoAbsente, usePhoto } from '../utils/photo.js';
+import { altSansPhoto, signalerPhotoAbsente, usePhoto } from '../utils/photo.js';
 
 // Planche d'une œuvre : sa photo si elle en a une, sinon une composition SVG générée ;
 // dans les deux cas, le millésime en grands chiffres et un format fixe 4/3.
@@ -20,6 +20,7 @@ export default function Planche({ oeuvre, couleur, effacee = false, restauration
           className="planche-dessin planche-photo"
           src={photo.src}
           alt={decorative ? '' : photo.alt}
+          style={photo.cadrage ? { objectPosition: photo.cadrage } : undefined}
           width={LARGEUR}
           height={HAUTEUR}
           loading="lazy"
@@ -33,7 +34,8 @@ export default function Planche({ oeuvre, couleur, effacee = false, restauration
           viewBox={`0 0 ${LARGEUR} ${HAUTEUR}`}
           preserveAspectRatio="xMidYMid slice"
           focusable="false"
-          {...(decorative ? { 'aria-hidden': true } : { role: 'img', 'aria-label': oeuvre.alt })}
+          // Quand « alt » décrit une photo introuvable, la composition ne s'en réclame pas.
+          {...(decorative ? { 'aria-hidden': true } : { role: 'img', 'aria-label': altSansPhoto(oeuvre) })}
         >
           {formes.map(([balise, attributs], i) => createElement(balise, { key: i, ...attributs }))}
         </svg>

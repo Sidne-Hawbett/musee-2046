@@ -17,5 +17,8 @@ cadre recadre sinon).
 }
 ```
 
+- Pour **importer** les photos préparées dans `contenu/` : `npm run photos` (une photo remplacée
+  à la main est conservée). `"cadrage": "50% 0%"` dans `image` déplace le recadrage.
+
 Seules les photos **libres de droits et créditées** sont admises. Sans champ `image`, ou si le
 fichier manque, le musée affiche la composition générée.

@@ -6,7 +6,7 @@ import { changerReglage, useReglages } from '../../stores/reglages.js';
 import { useInterface } from '../../stores/interface.js';
 import { useParole, paroleDisponible } from '../../hooks/useParole.js';
 import { segmentsOeuvre } from '../../utils/lecture.js';
-import { usePhoto } from '../../utils/photo.js';
+import { altSansPhoto, usePhoto } from '../../utils/photo.js';
 import Icone from '../Icone.jsx';
 import Scene from './Scene.jsx';
 import Tiroir from './Tiroir.jsx';
@@ -122,7 +122,7 @@ export default function VisiteImmersive({
   let legende;
   if (commentaire) legende = { etiquette: 'Le guide dit', texte: commentaire };
   else if (oeuvre?.narration) legende = { etiquette: 'Le souvenir du Voyageur', texte: oeuvre.narration };
-  else if (oeuvre) legende = { etiquette: 'Description', texte: photo?.alt ?? oeuvre.alt };
+  else if (oeuvre) legende = { etiquette: 'Description', texte: photo?.alt ?? altSansPhoto(oeuvre) };
   else legende = { etiquette: 'Entrée de la salle', texte: salle.description };
 
   const titreBarre = oeuvre ? oeuvre.titre : salle.sousTitre;

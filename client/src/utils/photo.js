@@ -26,6 +26,11 @@ export function useDecor(element) {
 // Un décor a un crédit à montrer s'il est affiché et que son auteur ou sa licence sont connus.
 export const aUnCredit = (element) => Boolean(element?.image?.credit || element?.image?.licence);
 
+// Texte de remplacement d'une composition générée. Dès qu'une œuvre a une photo, son « alt »
+// la décrit : si le fichier manque, on ne prête pas cette description à la composition.
+export const altSansPhoto = (oeuvre) =>
+  (oeuvre.image ? `Composition abstraite illustrant « ${oeuvre.titre} ».` : oeuvre.alt);
+
 export function usePhoto(oeuvre) {
   const src = oeuvre?.image ? adresse(oeuvre) : null;
   const absente = useAbsentes((s) => s.adresses.has(src));

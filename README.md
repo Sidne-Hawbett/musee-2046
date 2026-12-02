@@ -79,6 +79,19 @@ L'ère du smartphone (2006–2015), Aujourd'hui (2016–2026, par défaut), La t
 - Chacun de ces effets a son interrupteur et se coupe en mouvement réduit et en contraste élevé.
 - Époques et couleurs sont décrites dans `server/data/epoques.json`.
 
+### Importer les photos préparées
+
+```bash
+npm run photos
+```
+
+Le script (`scripts/importer-photos.js`) lit `contenu/` sans jamais l'écrire, copie les photos
+dans `client/public/images/` et recopie les crédits dans `server/data/*.json`. On peut le
+relancer à volonté : une photo remplacée à la main est conservée (`npm run photos -- --forcer`
+pour l'écraser). Seules les œuvres déjà au musée reçoivent une photo. Relancer ensuite le
+serveur. Une photo mal cadrée se corrige avec `image.cadrage` (valeur CSS `object-position`,
+par exemple `"50% 0%"`).
+
 ### Photos de fond et décors de salle
 
 Facultatifs : sans eux, le musée garde la couleur de l'époque ou de la salle.

@@ -6,7 +6,7 @@
     "salle": "climat",
     "type": "reel",
     "emoji": "🌍",
-    "alt": "Illustration : la planète Terre, symbole de l'accord mondial sur le climat.",
+    "alt": "Photo : à la tribune de la COP21, Laurent Fabius abat le marteau qui marque l'adoption de l'accord, entouré de responsables qui applaudissent.",
     "texte": "Le 12 décembre 2015, lors de la COP21 à Paris, près de 200 pays adoptent le premier accord universel sur le climat. Objectif : contenir le réchauffement nettement sous 2 °C par rapport à l'ère préindustrielle, et tout faire pour le limiter à 1,5 °C. Chaque pays s'engage à publier un plan de réduction de ses émissions et à le renforcer tous les cinq ans. L'accord entre en vigueur dès novembre 2016.",
     "facile": "En 2015, presque tous les pays du monde se réunissent à Paris. Ils signent un accord. Ils promettent de limiter le réchauffement de la planète. Chaque pays doit polluer moins. Tous les cinq ans, il doit faire encore mieux.",
     "origine2026": null,
@@ -14,7 +14,14 @@
       { "titre": "Accord de Paris sur le climat — Wikipédia", "url": "https://fr.wikipedia.org/wiki/Accord_de_Paris_sur_le_climat" },
       { "titre": "The Paris Agreement — ONU Climat (CCNUCC)", "url": "https://unfccc.int/process-and-meetings/the-paris-agreement" }
     ],
-    "visite": { "ordre": 1, "commentaire": "Commençons par un moment où le monde entier s'est mis d'accord. En 2046, on considère cette signature comme le point de départ de la grande transition énergétique. Rien n'était gagné, mais pour la première fois, tout le monde visait le même cap." }
+    "visite": { "ordre": 1, "commentaire": "Commençons par un moment où le monde entier s'est mis d'accord. En 2046, on considère cette signature comme le point de départ de la grande transition énergétique. Rien n'était gagné, mais pour la première fois, tout le monde visait le même cap." },
+    "image": {
+      "fichier": "accord-de-paris.jpg",
+      "alt": "Photo : à la tribune de la COP21, Laurent Fabius abat le marteau qui marque l'adoption de l'accord, entouré de responsables qui applaudissent.",
+      "credit": "U.S. Department of State",
+      "licence": "Domaine public",
+      "source": "https://commons.wikimedia.org/wiki/File:French_Foreign_Minister_Fabius_Bangs_Down_the_Gavel_After_Representatives_of_196_Countries_Approved_a_Sweeping_Environmental_Agreement_at_COP21_in_Paris_(23408651520).jpg"
+    }
   },
   {
     "id": "ignition-fusion-nif",
@@ -23,14 +30,21 @@
     "salle": "climat",
     "type": "reel",
     "emoji": "🔆",
-    "alt": "Illustration : un soleil rayonnant, symbole de la fusion nucléaire.",
+    "alt": "Photo : un technicien en combinaison blanche à l'intérieur de la chambre d'expérience bleue du National Ignition Facility, près du porte-cible.",
     "texte": "Le 5 décembre 2022, au National Ignition Facility (Californie), 192 lasers frappent une capsule d'hydrogène plus petite qu'un grain de poivre. Pour la première fois, la réaction de fusion libère plus d'énergie (3,15 mégajoules) que celle apportée par les lasers (2,05 mégajoules). C'est « l'ignition », recherchée depuis soixante ans. Une centrale est encore loin, mais la preuve scientifique est faite.",
     "facile": "En 2022, des scientifiques américains utilisent des lasers très puissants. Ils recréent en tout petit ce qui se passe dans le Soleil : la fusion. Pour la première fois, la fusion produit plus d'énergie qu'on en a donné. C'est une étape historique.",
     "origine2026": null,
     "sources": [
       { "titre": "National Ignition Facility — Wikipédia", "url": "https://fr.wikipedia.org/wiki/National_Ignition_Facility" },
       { "titre": "Site officiel du NIF (Lawrence Livermore National Laboratory)", "url": "https://lasers.llnl.gov/" }
-    ]
+    ],
+    "image": {
+      "fichier": "ignition-fusion-nif.jpg",
+      "alt": "Photo : un technicien en combinaison blanche à l'intérieur de la chambre d'expérience bleue du National Ignition Facility, près du porte-cible.",
+      "credit": "Lawrence Livermore National Security",
+      "licence": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Worker_inside_the_target_chamber_of_the_National_Ignition_Facility.jpg"
+    }
   },
   {
     "id": "beton-capteur-co2",
@@ -39,14 +53,21 @@
     "salle": "climat",
     "type": "futur",
     "emoji": "🧱",
-    "alt": "Illustration : une brique, symbole du béton bas carbone.",
+    "alt": "Photo : un chantier où une longue pompe à béton coule les murs d'un bâtiment.",
     "texte": "En 2031, les chantiers utilisent un béton qui stocke du CO₂ au lieu d'en rejeter. Le gaz carbonique capté à la sortie des usines est injecté pendant le malaxage : il se transforme en minéral, piégé pour des siècles. La fabrication du ciment représentait environ 8 % des émissions mondiales en 2026. Changer sa recette, c'est agir à l'échelle de la planète.",
     "facile": "En 2031, on construit avec un nouveau béton. Ce béton garde en lui un gaz qui réchauffe la planète : le CO₂. Le gaz devient de la pierre. Les bâtiments aident donc à protéger le climat.",
     "origine2026": "Des bétons bas carbone et des procédés qui injectent du CO₂ dans le béton frais sont déjà testés sur de vrais chantiers en 2026.",
     "sources": [
       { "titre": "Ciment (impact environnemental) — Wikipédia", "url": "https://fr.wikipedia.org/wiki/Ciment" },
       { "titre": "CarbonCure, injection de CO₂ dans le béton", "url": "https://www.carboncure.com/" }
-    ]
+    ],
+    "image": {
+      "fichier": "beton-capteur-co2.jpg",
+      "alt": "Photo : un chantier où une longue pompe à béton coule les murs d'un bâtiment.",
+      "credit": "Steve Pivnick, U.S. Air Force",
+      "licence": "Domaine public",
+      "source": "https://commons.wikimedia.org/wiki/File:Construction_site_with_concrete_pump_truck.JPG"
+    }
   },
   {
     "id": "centrale-fusion",
@@ -55,7 +76,7 @@
     "salle": "climat",
     "type": "futur",
     "emoji": "⚡",
-    "alt": "Illustration : un éclair, symbole d'électricité produite par fusion.",
+    "alt": "Photo aérienne du chantier du réacteur expérimental ITER, à Cadarache, au milieu des collines boisées.",
     "texte": "En 2041, une centrale à fusion envoie pour la première fois de l'électricité sur le réseau. Comme le Soleil, elle fusionne des noyaux d'hydrogène : pas de CO₂, très peu de déchets à vie longue, aucun risque d'emballement. Il aura fallu des décennies de coopération internationale et les leçons du réacteur expérimental ITER pour passer de l'expérience de laboratoire à la prise électrique.",
     "facile": "En 2041, une centrale fonctionne comme le Soleil. Elle produit de l'électricité grâce à la fusion. Elle ne pollue pas l'air. Elle n'est pas dangereuse comme une explosion. Des pays du monde entier ont travaillé ensemble pour y arriver.",
     "origine2026": "En 2026, le réacteur expérimental ITER est en construction à Cadarache, en France, et le laboratoire NIF a démontré l'ignition en 2022. Des entreprises construisent aussi des prototypes.",
@@ -63,7 +84,14 @@
       { "titre": "ITER — site officiel", "url": "https://www.iter.org/" },
       { "titre": "ITER — Wikipédia", "url": "https://fr.wikipedia.org/wiki/ITER" }
     ],
-    "visite": { "ordre": 8, "commentaire": "Vous vous souvenez de l'ignition de 2022 ? Voici où elle a mené. Notez le mot « raccordée » : la fusion savait déjà fonctionner, le vrai défi était d'en faire une électricité fiable, tous les jours." }
+    "visite": { "ordre": 8, "commentaire": "Vous vous souvenez de l'ignition de 2022 ? Voici où elle a mené. Notez le mot « raccordée » : la fusion savait déjà fonctionner, le vrai défi était d'en faire une électricité fiable, tous les jours." },
+    "image": {
+      "fichier": "centrale-fusion.jpg",
+      "alt": "Photo aérienne du chantier du réacteur expérimental ITER, à Cadarache, au milieu des collines boisées.",
+      "credit": "Oak Ridge National Laboratory",
+      "licence": "CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:ITER_site_2018_aerial_view_(41809720041).jpg"
+    }
   },
   {
     "id": "crispr-cas9",
@@ -72,7 +100,7 @@
     "salle": "sante",
     "type": "reel",
     "emoji": "🧬",
-    "alt": "Illustration : une double hélice d'ADN.",
+    "alt": "Photos : portraits côte à côte d'Emmanuelle Charpentier et de Jennifer Doudna.",
     "texte": "En 2012, Emmanuelle Charpentier et Jennifer Doudna publient une méthode pour couper l'ADN à un endroit précis, inspirée du système de défense des bactéries : CRISPR-Cas9. Ces « ciseaux génétiques » rendent la modification du génome rapide et peu coûteuse. Elles reçoivent le prix Nobel de chimie 2020. En 2023, un premier traitement fondé sur CRISPR, contre la drépanocytose, est autorisé.",
     "facile": "En 2012, deux chercheuses inventent des « ciseaux » pour l'ADN. L'ADN, c'est le mode d'emploi de notre corps. Ces ciseaux peuvent corriger une erreur dans ce mode d'emploi. Ils servent déjà à soigner une maladie du sang.",
     "origine2026": null,
@@ -80,7 +108,14 @@
       { "titre": "CRISPR-Cas9 — Wikipédia", "url": "https://fr.wikipedia.org/wiki/CRISPR-Cas9" },
       { "titre": "Prix Nobel de chimie 2020 — nobelprize.org", "url": "https://www.nobelprize.org/prizes/chemistry/2020/summary/" }
     ],
-    "visite": { "ordre": 2, "commentaire": "Ce petit outil né dans des bactéries a ouvert une nouvelle médecine. Remarquez qu'il a fallu à peine onze ans entre la découverte et le premier patient soigné : c'est très rapide pour la recherche médicale." }
+    "visite": { "ordre": 2, "commentaire": "Ce petit outil né dans des bactéries a ouvert une nouvelle médecine. Remarquez qu'il a fallu à peine onze ans entre la découverte et le premier patient soigné : c'est très rapide pour la recherche médicale." },
+    "image": {
+      "fichier": "crispr-cas9.jpg",
+      "alt": "Photos : portraits côte à côte d'Emmanuelle Charpentier et de Jennifer Doudna.",
+      "credit": "Bianca Fioretti (Hallbauer & Fioretti) ; Duncan.Hull / The Royal Society",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Emmanuelle_Charpentier_and_Jennifer_Doudna.jpg"
+    }
   },
   {
     "id": "vaccins-arn",
@@ -89,7 +124,7 @@
     "salle": "sante",
     "type": "reel",
     "emoji": "💉",
-    "alt": "Illustration : une seringue de vaccin.",
+    "alt": "Photo : un soignant masqué présente un flacon du vaccin Pfizer-BioNTech contre la Covid-19.",
     "texte": "Fin 2020, les premiers vaccins à ARN messager contre la Covid-19 sont autorisés, moins d'un an après l'identification du virus. Le principe : donner à nos cellules la « recette » d'une protéine du virus, pour entraîner le système immunitaire sans risque d'infection. Ce succès repose sur trente ans de recherche, notamment celle de Katalin Karikó et Drew Weissman, prix Nobel de médecine 2023.",
     "facile": "En 2020, un nouveau type de vaccin arrive contre la Covid-19. Il apprend à notre corps à reconnaître le virus. Il a été prêt en moins d'un an. C'est le fruit de trente ans de recherche.",
     "origine2026": null,
@@ -97,7 +132,14 @@
       { "titre": "Vaccin à ARN — Wikipédia", "url": "https://fr.wikipedia.org/wiki/Vaccin_%C3%A0_ARN" },
       { "titre": "Prix Nobel de médecine 2023 — nobelprize.org", "url": "https://www.nobelprize.org/prizes/medicine/2023/summary/" }
     ],
-    "visite": { "ordre": 3, "commentaire": "Beaucoup de visiteurs de 2026 se souviennent de ce vaccin. Ce qu'on oublie souvent, c'est la patience derrière : Katalin Karikó a travaillé des années sans financement avant que tout le monde comprenne l'intérêt de son idée." }
+    "visite": { "ordre": 3, "commentaire": "Beaucoup de visiteurs de 2026 se souviennent de ce vaccin. Ce qu'on oublie souvent, c'est la patience derrière : Katalin Karikó a travaillé des années sans financement avant que tout le monde comprenne l'intérêt de son idée." },
+    "image": {
+      "fichier": "vaccins-arn.jpg",
+      "alt": "Photo : un soignant masqué présente un flacon du vaccin Pfizer-BioNTech contre la Covid-19.",
+      "credit": "U.S. Secretary of Defense (photo Lisa Ferdinando)",
+      "licence": "Domaine public",
+      "source": "https://commons.wikimedia.org/wiki/File:Pfizer-BioNTech_COVID-19_vaccine_(2020)_E.jpg"
+    }
   },
   {
     "id": "pont-digital",
@@ -106,13 +148,21 @@
     "salle": "sante",
     "type": "reel",
     "emoji": "🚶",
-    "alt": "Illustration : une personne qui marche.",
+    "alt": "Photo : un homme équipé d'un exosquelette marche avec une canne, soutenu par un thérapeute.",
     "texte": "En 2023, une équipe suisse (EPFL, CHUV) publie dans la revue Nature le cas d'un homme paralysé depuis un accident. Un implant posé sur son cerveau lit ses intentions de mouvement et les transmet sans fil à un stimulateur placé sur sa moelle épinière. Ce « pont digital » lui permet de remarcher, de monter des escaliers, et même de récupérer un peu de mobilité appareil éteint.",
     "facile": "En 2023, un homme paralysé remarche. Un appareil lit ce que son cerveau veut faire. Il envoie le message à ses jambes, sans fil. C'est comme un pont entre le cerveau et les jambes.",
     "origine2026": null,
     "sources": [
       { "titre": "Lorach et al., « Walking naturally after spinal cord injury using a brain–spine interface », Nature, 2023", "url": "https://www.nature.com/articles/s41586-023-06094-5" }
-    ]
+    ],
+    "image": {
+      "fichier": "pont-digital.jpg",
+      "alt": "Photo : un homme équipé d'un exosquelette marche avec une canne, soutenu par un thérapeute.",
+      "credit": "AriceEB",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:EksoNR.jpg",
+      "cadrage": "50% 8%"
+    }
   },
   {
     "id": "cancer-prise-de-sang",
@@ -121,14 +171,21 @@
     "salle": "sante",
     "type": "futur",
     "emoji": "🩸",
-    "alt": "Illustration : une goutte de sang, symbole du test sanguin.",
+    "alt": "Photo : une scientifique à lunettes de protection examine un tube de sang.",
     "texte": "En 2030, une simple prise de sang lors du bilan annuel permet de repérer plusieurs cancers avant les premiers symptômes. L'analyse détecte de minuscules fragments d'ADN tumoral qui circulent dans le sang. Plus un cancer est découvert tôt, plus il se soigne facilement : ce test change complètement le dépistage, et réduit le besoin d'examens lourds.",
     "facile": "En 2030, une petite prise de sang suffit pour chercher plusieurs cancers. On les trouve très tôt, avant d'être malade. Un cancer trouvé tôt se soigne beaucoup mieux.",
     "origine2026": "Les biopsies liquides existent en 2026 : elles servent déjà à suivre certains cancers, et des tests capables de repérer plusieurs cancers à la fois sont en essais cliniques.",
     "sources": [
       { "titre": "Biopsie liquide — Wikipédia", "url": "https://fr.wikipedia.org/wiki/Biopsie_liquide" }
     ],
-    "visite": { "ordre": 7, "commentaire": "Nous entrons dans le futur. Cette œuvre n'est pas de la magie : les biopsies liquides existaient déjà en 2026. Le progrès, ici, a surtout consisté à rendre le test fiable, bon marché et proposé à tout le monde." }
+    "visite": { "ordre": 7, "commentaire": "Nous entrons dans le futur. Cette œuvre n'est pas de la magie : les biopsies liquides existaient déjà en 2026. Le progrès, ici, a surtout consisté à rendre le test fiable, bon marché et proposé à tout le monde." },
+    "image": {
+      "fichier": "cancer-prise-de-sang.jpg",
+      "alt": "Photo : une scientifique à lunettes de protection examine un tube de sang.",
+      "credit": "National Eye Institute",
+      "licence": "CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Checking_Blood_Sample_(9955279835).jpg"
+    }
   },
   {
     "id": "vaccin-grippe-universel",
@@ -137,13 +194,20 @@
     "salle": "sante",
     "type": "futur",
     "emoji": "🛡️",
-    "alt": "Illustration : un bouclier, symbole de protection immunitaire.",
+    "alt": "Photo : un technicien médical désinfecte le bras d'une militaire avant sa vaccination contre la grippe.",
     "texte": "En 2033, un vaccin protège contre toutes les souches de grippe pendant plusieurs années. Au lieu de viser les parties du virus qui changent à chaque saison, il cible celles qui restent stables d'une souche à l'autre. Fini le vaccin à refaire chaque automne : les épidémies saisonnières reculent et le risque de pandémie grippale diminue fortement.",
     "facile": "En 2033, un seul vaccin protège contre toutes les grippes. Il marche plusieurs années. On n'a plus besoin de se faire vacciner chaque hiver.",
     "origine2026": "Des candidats vaccins universels contre la grippe, dont certains utilisent l'ARN messager, sont en essais cliniques en 2026.",
     "sources": [
       { "titre": "Universal flu vaccine — Wikipedia (en anglais)", "url": "https://en.wikipedia.org/wiki/Universal_flu_vaccine" }
-    ]
+    ],
+    "image": {
+      "fichier": "vaccin-grippe-universel.jpg",
+      "alt": "Photo : un technicien médical désinfecte le bras d'une militaire avant sa vaccination contre la grippe.",
+      "credit": "U.S. Air Force (photo Demi M. Ebert)",
+      "licence": "Domaine public",
+      "source": "https://commons.wikimedia.org/wiki/File:Spangdahlem_Airmen_roll_up_their_sleeves_for_readiness_during_annual_shot_drive_(9374876).jpg"
+    }
   },
   {
     "id": "image-trou-noir",
@@ -152,7 +216,7 @@
     "salle": "espace",
     "type": "reel",
     "emoji": "🌑",
-    "alt": "Illustration : un astre sombre, symbole du trou noir.",
+    "alt": "Image du trou noir de la galaxie M87 : un anneau orange et flou autour d'un centre sombre.",
     "texte": "Le 10 avril 2019, la collaboration Event Horizon Telescope dévoile la première image d'un trou noir, au cœur de la galaxie M87, à 55 millions d'années-lumière. Pour l'obtenir, huit radiotélescopes répartis sur la planète ont été synchronisés pour former un télescope virtuel de la taille de la Terre. On y voit l'ombre du trou noir entourée d'un anneau de matière brûlante.",
     "facile": "En 2019, on voit pour la première fois un trou noir en photo. Il est très, très loin. Pour le photographier, des télescopes du monde entier ont travaillé ensemble, comme un seul télescope géant.",
     "origine2026": null,
@@ -160,7 +224,14 @@
       { "titre": "Event Horizon Telescope — Wikipédia", "url": "https://fr.wikipedia.org/wiki/Event_Horizon_Telescope" },
       { "titre": "Event Horizon Telescope — site officiel", "url": "https://eventhorizontelescope.org/" }
     ],
-    "visite": { "ordre": 4, "commentaire": "Une photo floue et orange… et pourtant, une des images les plus importantes du siècle. Elle a confirmé ce qu'Einstein avait prédit cent ans plus tôt. Et elle prouve qu'en science, coopérer à l'échelle de la planète, ça marche." }
+    "visite": { "ordre": 4, "commentaire": "Une photo floue et orange… et pourtant, une des images les plus importantes du siècle. Elle a confirmé ce qu'Einstein avait prédit cent ans plus tôt. Et elle prouve qu'en science, coopérer à l'échelle de la planète, ça marche." },
+    "image": {
+      "fichier": "image-trou-noir.jpg",
+      "alt": "Image du trou noir de la galaxie M87 : un anneau orange et flou autour d'un centre sombre.",
+      "credit": "Event Horizon Telescope Collaboration",
+      "licence": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Black_hole_-_Messier_87_crop_max_res.jpg"
+    }
   },
   {
     "id": "telescope-james-webb",
@@ -169,14 +240,21 @@
     "salle": "espace",
     "type": "reel",
     "emoji": "🔭",
-    "alt": "Illustration : un télescope.",
+    "alt": "Photo : le grand miroir doré du télescope James-Webb dans la salle blanche de la NASA.",
     "texte": "Lancé le 25 décembre 2021 par une fusée Ariane 5 depuis la Guyane, le télescope spatial James-Webb observe l'Univers en infrarouge, à 1,5 million de kilomètres de la Terre. Son miroir de 6,5 mètres, déplié dans l'espace, capte la lumière des premières galaxies et analyse l'atmosphère de planètes lointaines. Ses premières images, en juillet 2022, ont fait le tour du monde.",
     "facile": "En 2021, une fusée européenne envoie un très grand télescope dans l'espace. Il voit des galaxies très anciennes. Il étudie aussi des planètes autour d'autres étoiles.",
     "origine2026": null,
     "sources": [
       { "titre": "Télescope spatial James-Webb — Wikipédia", "url": "https://fr.wikipedia.org/wiki/T%C3%A9lescope_spatial_James-Webb" },
       { "titre": "Webb — site de la NASA", "url": "https://webb.nasa.gov/" }
-    ]
+    ],
+    "image": {
+      "fichier": "telescope-james-webb.jpg",
+      "alt": "Photo : le grand miroir doré du télescope James-Webb dans la salle blanche de la NASA.",
+      "credit": "NASA / James Webb Space Telescope",
+      "licence": "CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Panorama_of_the_James_Webb_Space_Telescope_and_NASA_Goddard_Cleanroom_(26763884682).jpg"
+    }
   },
   {
     "id": "ingenuity-mars",
@@ -185,13 +263,20 @@
     "salle": "espace",
     "type": "reel",
     "emoji": "🚁",
-    "alt": "Illustration : un hélicoptère.",
+    "alt": "Photo : le petit hélicoptère Ingenuity posé sur le sol rocailleux et ocre de Mars.",
     "texte": "Le 19 avril 2021, le petit hélicoptère Ingenuity, qui pèse 1,8 kilo, décolle de Mars : c'est le premier vol motorisé et contrôlé sur une autre planète. L'atmosphère martienne est si fine que ses pales doivent tourner à environ 2 500 tours par minute. Prévu pour cinq vols d'essai, il en réalise 72 avant la fin de sa mission en janvier 2024.",
     "facile": "En 2021, un petit hélicoptère vole sur la planète Mars. C'est la première fois qu'un engin vole sur une autre planète. Il devait voler 5 fois. Il a volé 72 fois !",
     "origine2026": null,
     "sources": [
       { "titre": "Ingenuity (hélicoptère) — Wikipédia", "url": "https://fr.wikipedia.org/wiki/Ingenuity_(h%C3%A9licopt%C3%A8re)" }
-    ]
+    ],
+    "image": {
+      "fichier": "ingenuity-mars.jpg",
+      "alt": "Photo : le petit hélicoptère Ingenuity posé sur le sol rocailleux et ocre de Mars.",
+      "credit": "NASA/JPL-Caltech/ASU/Simeon Schmauß",
+      "licence": "CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:NASA%27s_Ingenuity_helicopter_on_Mars_by_Perseverance_Mastcam-Z,_Sol_768_(53475637956).jpg"
+    }
   },
   {
     "id": "nettoyage-debris",
@@ -200,14 +285,21 @@
     "salle": "espace",
     "type": "futur",
     "emoji": "🛰️",
-    "alt": "Illustration : un satellite.",
+    "alt": "Image calculée : la Terre entourée d'une couronne dense de points représentant les objets en orbite basse.",
     "texte": "En 2035, des « remorqueurs » spatiaux capturent les satellites hors service et les débris les plus dangereux, puis les font brûler dans l'atmosphère. L'orbite terrestre, encombrée par des millions de fragments, redevient plus sûre pour les satellites dont nous dépendons au quotidien : météo, GPS, télécommunications et observation du climat.",
     "facile": "Autour de la Terre, il y a beaucoup de déchets spatiaux. En 2035, des petits vaisseaux les attrapent. Ils les font brûler dans le ciel. L'espace devient plus propre et plus sûr.",
     "origine2026": "La mission ClearSpace-1, soutenue par l'Agence spatiale européenne, prépare la capture d'un objet en orbite pour démontrer cette technique.",
     "sources": [
       { "titre": "ClearSpace-1 — Wikipedia (en anglais)", "url": "https://en.wikipedia.org/wiki/ClearSpace-1" },
       { "titre": "Débris spatial — Wikipédia", "url": "https://fr.wikipedia.org/wiki/D%C3%A9bris_spatial" }
-    ]
+    ],
+    "image": {
+      "fichier": "nettoyage-debris.jpg",
+      "alt": "Image calculée : la Terre entourée d'une couronne dense de points représentant les objets en orbite basse.",
+      "credit": "NASA Orbital Debris Program Office",
+      "licence": "Domaine public",
+      "source": "https://commons.wikimedia.org/wiki/File:Space_Debris_Low_Earth_Orbit.png"
+    }
   },
   {
     "id": "base-lunaire",
@@ -216,7 +308,7 @@
     "salle": "espace",
     "type": "futur",
     "emoji": "🌕",
-    "alt": "Illustration : la pleine Lune.",
+    "alt": "Illustration d'artiste : des astronautes et des installations d'exploitation sur le sol de la Lune.",
     "texte": "En 2040, des astronautes de plusieurs pays se relaient dans une base permanente près du pôle Sud de la Lune. Ils extraient la glace d'eau cachée au fond des cratères pour boire, produire de l'oxygène et fabriquer du carburant. La base sert de laboratoire scientifique et d'étape pour préparer les futurs voyages habités vers Mars.",
     "facile": "En 2040, des astronautes vivent sur la Lune toute l'année. Ils utilisent la glace de la Lune pour avoir de l'eau et de l'air. Ils se préparent à aller un jour sur Mars.",
     "origine2026": "Le programme Artemis de la NASA et de ses partenaires, dont l'Europe, prépare le retour d'humains sur la Lune ; la mission Artemis I en a fait le tour en 2022.",
@@ -224,7 +316,14 @@
       { "titre": "Programme Artemis — Wikipédia", "url": "https://fr.wikipedia.org/wiki/Programme_Artemis" },
       { "titre": "Artemis — NASA", "url": "https://www.nasa.gov/artemis" }
     ],
-    "visite": { "ordre": 9, "commentaire": "Retenez cette idée : vivre sur la Lune, c'est surtout apprendre à utiliser ce qu'on trouve sur place. Ce savoir-faire sert aussi sur Terre, pour économiser l'eau et l'énergie." }
+    "visite": { "ordre": 9, "commentaire": "Retenez cette idée : vivre sur la Lune, c'est surtout apprendre à utiliser ce qu'on trouve sur place. Ce savoir-faire sert aussi sur Terre, pour économiser l'eau et l'énergie." },
+    "image": {
+      "fichier": "base-lunaire.jpg",
+      "alt": "Illustration d'artiste : des astronautes et des installations d'exploitation sur le sol de la Lune.",
+      "credit": "NASA/SAIC/Pat Rawlings",
+      "licence": "Domaine public",
+      "source": "https://commons.wikimedia.org/wiki/File:Mooncolony.jpg"
+    }
   },
   {
     "id": "smartphone",
@@ -233,7 +332,7 @@
     "salle": "numerique",
     "type": "reel",
     "emoji": "📱",
-    "alt": "Illustration : un smartphone.",
+    "alt": "Photo : le premier iPhone présenté sous une cloche de verre en 2007, entouré de visiteurs qui le photographient.",
     "texte": "Le 9 janvier 2007, Apple présente l'iPhone : un téléphone, un baladeur et un navigateur Internet réunis derrière un écran tactile. Ce n'est pas le premier smartphone, mais il popularise l'écran tactile multipoint puis, dès 2008, les boutiques d'applications. En quelques années, des milliards de personnes adoptent le smartphone, qui change notre façon de communiquer, de s'orienter et de s'informer.",
     "facile": "En 2007, un nouveau téléphone arrive : l'iPhone. On le contrôle avec les doigts sur l'écran. Il sert à téléphoner, écouter de la musique et aller sur Internet. Aujourd'hui, des milliards de personnes ont un smartphone.",
     "origine2026": null,
@@ -241,7 +340,14 @@
       { "titre": "iPhone — Wikipédia", "url": "https://fr.wikipedia.org/wiki/IPhone" },
       { "titre": "Smartphone — Wikipédia", "url": "https://fr.wikipedia.org/wiki/Smartphone" }
     ],
-    "visite": { "ordre": 5, "commentaire": "L'objet que vous tenez peut-être en main en ce moment ! Il fait partie de l'exposition parce qu'il a mis Internet dans la poche de presque toute l'Humanité. Mais il rappelle aussi qu'une invention a toujours des effets à surveiller." }
+    "visite": { "ordre": 5, "commentaire": "L'objet que vous tenez peut-être en main en ce moment ! Il fait partie de l'exposition parce qu'il a mis Internet dans la poche de presque toute l'Humanité. Mais il rappelle aussi qu'une invention a toujours des effets à surveiller." },
+    "image": {
+      "fichier": "smartphone.jpg",
+      "alt": "Photo : le premier iPhone présenté sous une cloche de verre en 2007, entouré de visiteurs qui le photographient.",
+      "credit": "ArnoldReinhold",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:First_iPhone_Macworld_2007_DSCF1286.agr.jpg"
+    }
   },
   {
     "id": "alphafold",
@@ -250,7 +356,7 @@
     "salle": "numerique",
     "type": "reel",
     "emoji": "🧪",
-    "alt": "Illustration : une éprouvette de laboratoire.",
+    "alt": "Photo : John Jumper et Demis Hassabis, créateurs d'AlphaFold, à la conférence de presse des Nobel 2024.",
     "texte": "En 2020, le programme d'intelligence artificielle AlphaFold 2, de DeepMind, prédit la forme 3D des protéines avec une précision proche des mesures de laboratoire, lors de la compétition CASP14. Un problème vieux de cinquante ans est en grande partie résolu. En 2022, plus de 200 millions de structures sont mises en libre accès. Ses créateurs partagent le prix Nobel de chimie 2024.",
     "facile": "Les protéines sont de toutes petites machines dans notre corps. Leur forme est très difficile à trouver. En 2020, une intelligence artificielle sait deviner cette forme. Cela aide à créer de nouveaux médicaments.",
     "origine2026": null,
@@ -258,7 +364,14 @@
       { "titre": "AlphaFold — Wikipédia", "url": "https://fr.wikipedia.org/wiki/AlphaFold" },
       { "titre": "Prix Nobel de chimie 2024 — nobelprize.org", "url": "https://www.nobelprize.org/prizes/chemistry/2024/summary/" }
     ],
-    "visite": { "ordre": 6, "commentaire": "Voici une IA qui ne bavarde pas : elle aide les chercheurs. Grâce à elle, des laboratoires du monde entier ont gagné des années de travail. Et ses résultats ont été partagés gratuitement, ce qui a tout changé." }
+    "visite": { "ordre": 6, "commentaire": "Voici une IA qui ne bavarde pas : elle aide les chercheurs. Grâce à elle, des laboratoires du monde entier ont gagné des années de travail. Et ses résultats ont été partagés gratuitement, ce qui a tout changé." },
+    "image": {
+      "fichier": "alphafold.jpg",
+      "alt": "Photo : John Jumper et Demis Hassabis, créateurs d'AlphaFold, à la conférence de presse des Nobel 2024.",
+      "credit": "Jennifer 8. Lee",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Demis_Hassabis_and_John_Jumper_at_2024_Nobel_Prize_Conference_4.jpg"
+    }
   },
   {
     "id": "traduction-langue-des-signes",
@@ -267,14 +380,21 @@
     "salle": "numerique",
     "type": "futur",
     "emoji": "🤟",
-    "alt": "Illustration : une main qui signe.",
+    "alt": "Photo : un interprète en langue des signes en train de signer devant un tableau.",
     "texte": "En 2032, des lunettes et des smartphones traduisent en direct la langue des signes en voix ou en sous-titres, et l'inverse grâce à un avatar qui signe. Les personnes sourdes échangent facilement avec tout le monde, à la mairie, chez le médecin ou au travail. La langue des signes française, reconnue par la loi en 2005, gagne en visibilité.",
     "facile": "En 2032, un téléphone peut traduire la langue des signes. Il transforme les signes en paroles. Il transforme aussi les paroles en signes. Les personnes sourdes parlent plus facilement avec tout le monde.",
     "origine2026": "En 2026, la vision par ordinateur suit déjà les mouvements des mains et du visage, et des prototypes de reconnaissance de la langue des signes existent, encore limités.",
     "sources": [
       { "titre": "Vision par ordinateur — Wikipédia", "url": "https://fr.wikipedia.org/wiki/Vision_par_ordinateur" },
       { "titre": "Langue des signes française — Wikipédia", "url": "https://fr.wikipedia.org/wiki/Langue_des_signes_fran%C3%A7aise" }
-    ]
+    ],
+    "image": {
+      "fichier": "traduction-langue-des-signes.jpg",
+      "alt": "Photo : un interprète en langue des signes en train de signer devant un tableau.",
+      "credit": "Uprising Man",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Ghanaian_sign_language_interpreter_working_at_University_of_Education_Winneba.jpg"
+    }
   },
   {
     "id": "datacenters-chauffage",
@@ -283,14 +403,21 @@
     "salle": "numerique",
     "type": "futur",
     "emoji": "♨️",
-    "alt": "Illustration : de la vapeur chaude, symbole de chaleur récupérée.",
+    "alt": "Photo : une longue allée blanche entre des armoires de serveurs.",
     "texte": "En 2029, la chaleur rejetée par les centres de données ne part plus dans l'air : elle alimente les réseaux de chauffage urbain, des piscines et des serres. Chaque serveur devient un petit radiateur utile. Les nouveaux centres doivent être construits là où leur chaleur peut servir, ce qui réduit à la fois le gaspillage et les factures des habitants.",
     "facile": "Les ordinateurs d'Internet chauffent beaucoup. En 2029, cette chaleur n'est plus perdue. Elle chauffe des maisons, des piscines et des serres.",
     "origine2026": "En 2026, des centres de données chauffent déjà des logements, des piscines et des bureaux, notamment en Europe du Nord et en France.",
     "sources": [
       { "titre": "Centre de données — Wikipédia", "url": "https://fr.wikipedia.org/wiki/Centre_de_donn%C3%A9es" },
       { "titre": "Réseau de chaleur — Wikipédia", "url": "https://fr.wikipedia.org/wiki/R%C3%A9seau_de_chaleur" }
-    ]
+    ],
+    "image": {
+      "fichier": "datacenters-chauffage.jpg",
+      "alt": "Photo : une longue allée blanche entre des armoires de serveurs.",
+      "credit": "PiDatacenters",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Racks_Amravati_Data_Center.jpg"
+    }
   },
   {
     "id": "nobel-microcredit",
@@ -299,14 +426,21 @@
     "salle": "societe",
     "type": "reel",
     "emoji": "🏅",
-    "alt": "Illustration : une médaille.",
+    "alt": "Portrait souriant de Muhammad Yunus.",
     "texte": "En 2006, le prix Nobel de la paix est décerné à Muhammad Yunus et à la Grameen Bank, la banque qu'il a fondée au Bangladesh. Leur idée : prêter de petites sommes à des personnes trop pauvres pour obtenir un crédit classique, en majorité des femmes, afin qu'elles lancent une activité. Le microcrédit s'est répandu dans le monde entier, avec des succès et des limites encore débattus.",
     "facile": "En 2006, Muhammad Yunus reçoit le prix Nobel de la paix. Il a créé une banque pour les personnes pauvres. Elle prête un peu d'argent pour créer un petit travail. Beaucoup de femmes en ont profité.",
     "origine2026": null,
     "sources": [
       { "titre": "Prix Nobel de la paix 2006 — nobelprize.org", "url": "https://www.nobelprize.org/prizes/peace/2006/summary/" },
       { "titre": "Microcrédit — Wikipédia", "url": "https://fr.wikipedia.org/wiki/Microcr%C3%A9dit" }
-    ]
+    ],
+    "image": {
+      "fichier": "nobel-microcredit.jpg",
+      "alt": "Portrait souriant de Muhammad Yunus.",
+      "credit": "University of Salford Press Office",
+      "licence": "CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Muhammad_Yunus_(cropped).jpg"
+    }
   },
   {
     "id": "vaccin-paludisme",
@@ -315,14 +449,21 @@
     "salle": "societe",
     "type": "reel",
     "emoji": "🦟",
-    "alt": "Illustration : un moustique, vecteur du paludisme.",
+    "alt": "Photo en gros plan : un moustique anophèle gorgé de sang sur la peau.",
     "texte": "Le 6 octobre 2021, l'Organisation mondiale de la santé recommande pour la première fois un vaccin contre le paludisme, le RTS,S, pour les enfants des régions les plus touchées. Cette maladie transmise par les moustiques tue chaque année plus de 600 000 personnes, surtout des enfants de moins de cinq ans en Afrique. En 2023, un second vaccin, le R21, est à son tour recommandé.",
     "facile": "Le paludisme est une maladie donnée par des moustiques. Elle tue beaucoup d'enfants en Afrique. En 2021, un premier vaccin est recommandé par l'Organisation mondiale de la santé.",
     "origine2026": null,
     "sources": [
       { "titre": "Communiqué de l'OMS du 6 octobre 2021", "url": "https://www.who.int/news/item/06-10-2021-who-recommends-groundbreaking-malaria-vaccine-for-children-at-risk" },
       { "titre": "Vaccin contre le paludisme — Wikipédia", "url": "https://fr.wikipedia.org/wiki/Vaccin_contre_le_paludisme" }
-    ]
+    ],
+    "image": {
+      "fichier": "vaccin-paludisme.jpg",
+      "alt": "Photo en gros plan : un moustique anophèle gorgé de sang sur la peau.",
+      "credit": "James Gathany / CDC",
+      "licence": "Domaine public",
+      "source": "https://commons.wikimedia.org/wiki/File:Anopheles_stephensi.jpeg"
+    }
   },
   {
     "id": "droit-a-la-reparation",
@@ -331,14 +472,21 @@
     "salle": "societe",
     "type": "futur",
     "emoji": "🔧",
-    "alt": "Illustration : une clé à molette.",
+    "alt": "Photo : un jeune homme répare un appareil électronique à une table d'atelier.",
     "texte": "En 2030, la loi impose que tout objet vendu soit réparable : pièces détachées disponibles pendant des années, notices de réparation publiques, vis plutôt que colle. Réparer devient plus simple et moins cher que jeter. Les déchets électroniques diminuent, les ressources sont préservées, et des milliers d'emplois de réparateurs se créent près de chez soi.",
     "facile": "En 2030, tous les objets doivent pouvoir être réparés. On trouve facilement les pièces. Réparer coûte moins cher que racheter. On jette beaucoup moins.",
     "origine2026": "La France a créé en 2021 un indice de réparabilité affiché sur certains appareils, et l'Union européenne a adopté en 2024 une directive sur le « droit à la réparation ».",
     "sources": [
       { "titre": "Indice de réparabilité — Wikipédia", "url": "https://fr.wikipedia.org/wiki/Indice_de_r%C3%A9parabilit%C3%A9" },
       { "titre": "Droit à la réparation — Wikipédia", "url": "https://fr.wikipedia.org/wiki/Droit_%C3%A0_la_r%C3%A9paration" }
-    ]
+    ],
+    "image": {
+      "fichier": "droit-a-la-reparation.jpg",
+      "alt": "Photo : un jeune homme répare un appareil électronique à une table d'atelier.",
+      "credit": "Redaktion NdW",
+      "licence": "CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Repair_Lab_(48115819418).jpg"
+    }
   },
   {
     "id": "fermes-verticales",
@@ -347,13 +495,20 @@
     "salle": "societe",
     "type": "futur",
     "emoji": "🥬",
-    "alt": "Illustration : une salade verte.",
+    "alt": "Photo : des étagères de salades sur plusieurs niveaux, éclairées par des rampes lumineuses.",
     "texte": "En 2037, chaque quartier a sa ferme verticale : des étages de cultures éclairées par des LED, sans pesticides, qui consomment beaucoup moins d'eau que les champs. Salades, herbes et fraises poussent à quelques rues des habitants, ce qui réduit le transport et les emballages. Les écoles y organisent des visites pour apprendre d'où vient ce que l'on mange.",
     "facile": "En 2037, dans chaque quartier, une ferme pousse dans un immeuble. Les légumes poussent sur plusieurs étages. Ils sont tout près des habitants. Ils utilisent peu d'eau.",
     "origine2026": "Des fermes verticales pilotes produisent déjà en 2026, mais leur consommation d'électricité reste un défi à relever.",
     "sources": [
       { "titre": "Ferme verticale — Wikipédia", "url": "https://fr.wikipedia.org/wiki/Ferme_verticale" }
-    ]
+    ],
+    "image": {
+      "fichier": "fermes-verticales.jpg",
+      "alt": "Photo : des étagères de salades sur plusieurs niveaux, éclairées par des rampes lumineuses.",
+      "credit": "iFarm.fi",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:IFarm.fi_Vertical_farm_Finland.jpg"
+    }
   },
   {
     "id": "chaussettes-appairees",
@@ -362,14 +517,22 @@
     "salle": "insolite",
     "type": "futur",
     "emoji": "🧦",
-    "alt": "Illustration : une paire de chaussettes.",
+    "alt": "Photo : une chaussette rose, seule, accrochée à une corde à linge.",
     "texte": "Lauréat imaginaire d'un concours d'inventeurs en 2028 : des chaussettes équipées d'une minuscule puce sans contact, résistante au lavage. À la sortie de la machine, votre téléphone retrouve chaque chaussette et vous indique sa jumelle. Le célèbre tiroir aux chaussettes orphelines disparaît enfin. Une invention modeste, mais qui fait gagner du temps… et sauve des chaussettes.",
     "facile": "En 2028, chaque chaussette a une toute petite puce. Le téléphone trouve où est l'autre chaussette de la paire. On ne perd plus jamais une chaussette !",
     "origine2026": "Les puces sans contact (NFC, RFID) existent en 2026, et certaines sont déjà intégrées dans des vêtements et des étiquettes lavables.",
     "sources": [
       { "titre": "Near-field communication — Wikipédia", "url": "https://fr.wikipedia.org/wiki/Near-field_communication" },
       { "titre": "Concours Lépine — Wikipédia", "url": "https://fr.wikipedia.org/wiki/Concours_L%C3%A9pine" }
-    ]
+    ],
+    "image": {
+      "fichier": "chaussettes-appairees.jpg",
+      "alt": "Photo : une chaussette rose, seule, accrochée à une corde à linge.",
+      "credit": "Gerry Dincher",
+      "licence": "CC BY-SA 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Behold_-_Flickr_-_Gerry_Dincher.jpg",
+      "cadrage": "50% 75%"
+    }
   },
   {
     "id": "parapluie-anti-vent",
@@ -378,13 +541,20 @@
     "salle": "insolite",
     "type": "futur",
     "emoji": "☂️",
-    "alt": "Illustration : un parapluie sous la pluie.",
+    "alt": "Photo : des parapluies retournés et abandonnés sur un trottoir après un typhon.",
     "texte": "Invention farfelue de 2034 : un parapluie qui s'oriente tout seul face au vent. De petits capteurs mesurent la direction des rafales, et des micromoteurs inclinent la toile pour qu'elle ne se retourne jamais. Le parapluie tordu abandonné dans une poubelle après la tempête appartient au passé, et la réparation de la toile est prévue dès la conception.",
     "facile": "En 2034, un parapluie se tourne tout seul face au vent. Il ne se retourne plus quand il y a une tempête. On le garde beaucoup plus longtemps.",
     "origine2026": "Les capteurs de mouvement et les micromoteurs sont présents en 2026 dans nos smartphones, nos drones et nos montres.",
     "sources": [
       { "titre": "Microsystème électromécanique — Wikipédia", "url": "https://fr.wikipedia.org/wiki/Microsyst%C3%A8me_%C3%A9lectrom%C3%A9canique" }
-    ]
+    ],
+    "image": {
+      "fichier": "parapluie-anti-vent.jpg",
+      "alt": "Photo : des parapluies retournés et abandonnés sur un trottoir après un typhon.",
+      "credit": "Colin et Sarah Northway",
+      "licence": "CC BY-SA 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Typhoon_Roke_(2011)_broken_umbrellas.png"
+    }
   },
   {
     "id": "visiophone",
@@ -393,14 +563,21 @@
     "salle": "science-fiction",
     "type": "reel",
     "emoji": "📹",
-    "alt": "Illustration : une caméra vidéo.",
+    "alt": "Photo : une femme assise dans un café sourit pendant un appel vidéo sur son téléphone.",
     "texte": "Dans le film « 2001, l'Odyssée de l'espace » (1968), un personnage appelle sa fille en vidéo depuis une station spatiale. La prédiction s'est réalisée : après Skype sur ordinateur, Apple lance FaceTime en 2010 et l'appel vidéo devient un geste banal sur smartphone. Pendant la pandémie de 2020, la visioconférence devient même indispensable pour travailler, étudier et garder le lien avec ses proches.",
     "facile": "Dans un vieux film de 1968, on se parle en vidéo. C'était de la science-fiction. En 2010, l'appel vidéo arrive sur les téléphones. Aujourd'hui, tout le monde peut le faire.",
     "origine2026": "Prédit par la science-fiction, devenu banal.",
     "sources": [
       { "titre": "Visiophone — Wikipédia", "url": "https://fr.wikipedia.org/wiki/Visiophone" },
       { "titre": "FaceTime — Wikipédia", "url": "https://fr.wikipedia.org/wiki/FaceTime" }
-    ]
+    ],
+    "image": {
+      "fichier": "visiophone.jpg",
+      "alt": "Photo : une femme assise dans un café sourit pendant un appel vidéo sur son téléphone.",
+      "credit": "Shixart1985",
+      "licence": "CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Woman_sitting_on_a_chair_in_a_cafe_using_her_smartphone_to_make_a_video_call.jpg"
+    }
   },
   {
     "id": "voiture-volante",
@@ -409,14 +586,21 @@
     "salle": "science-fiction",
     "type": "futur",
     "emoji": "🚖",
-    "alt": "Illustration : un taxi, symbole du taxi volant.",
+    "alt": "Photo : un aéronef électrique Joby à plusieurs rotors, posé sur une piste.",
     "texte": "Promise par la science-fiction, de « Retour vers le futur 2 » à « Blade Runner », la voiture volante arrive en 2038 sous une forme inattendue : des taxis-drones électriques et sans pilote, qui relient aéroports et centres-villes. Pas de voiture volante dans chaque garage, donc, mais un nouveau transport public, silencieux et partagé, réservé aux trajets où il est vraiment utile.",
     "facile": "Les films imaginaient des voitures qui volent. En 2038, il existe des taxis volants électriques. Ils n'ont pas de pilote. Ce ne sont pas des voitures pour chacun, mais des transports partagés.",
     "origine2026": "Des prototypes de taxis-drones électriques à décollage vertical (appelés eVTOL) volent déjà en essais en 2026.",
     "sources": [
       { "titre": "Voiture volante — Wikipédia", "url": "https://fr.wikipedia.org/wiki/Voiture_volante" },
       { "titre": "eVTOL — Wikipedia (en anglais)", "url": "https://en.wikipedia.org/wiki/EVTOL" }
-    ]
+    ],
+    "image": {
+      "fichier": "voiture-volante.jpg",
+      "alt": "Photo : un aéronef électrique Joby à plusieurs rotors, posé sur une piste.",
+      "credit": "U.S. Air Force (photo Harlan Huntington)",
+      "licence": "Domaine public",
+      "source": "https://commons.wikimedia.org/wiki/File:Joby_Aviation_S4_experimental_eVTOL_aircraft_at_Edwards_AFB.jpg"
+    }
   },
   {
     "id": "teleportation",
@@ -425,7 +609,7 @@
     "salle": "science-fiction",
     "type": "jamais",
     "emoji": "✨",
-    "alt": "Illustration : des étincelles, symbole de la téléportation.",
+    "alt": "Photo : reconstitution de la salle de téléportation de la série Star Trek.",
     "texte": "Dans la série « Star Trek », on se fait téléporter en un instant. En 2046, c'est toujours impossible pour un être humain : il faudrait décrire et transmettre chacun de nos milliards de milliards d'atomes. Les physiciens savent pourtant « téléporter » l'état quantique d'une particule, une prouesse liée au prix Nobel de physique 2022. Mais aucune matière ne voyage : seulement de l'information.",
     "facile": "Dans les films, on disparaît ici pour apparaître ailleurs. C'est la téléportation. Pour un humain, c'est toujours impossible. Les scientifiques savent seulement envoyer des informations entre de minuscules particules.",
     "origine2026": "Prédit par la science-fiction, toujours impossible. La téléportation quantique transfère de l'information entre particules, pas de la matière.",
@@ -433,7 +617,14 @@
       { "titre": "Téléportation quantique — Wikipédia", "url": "https://fr.wikipedia.org/wiki/T%C3%A9l%C3%A9portation_quantique" },
       { "titre": "Prix Nobel de physique 2022 — nobelprize.org", "url": "https://www.nobelprize.org/prizes/physics/2022/summary/" }
     ],
-    "visite": { "ordre": 10, "commentaire": "Pour finir, une œuvre qui n'existe pas ! Un musée honnête montre aussi ses limites. Toutes les prédictions ne se réalisent pas, et c'est très bien : cela nous rappelle de distinguer le possible du rêve. Merci de votre visite !" }
+    "visite": { "ordre": 10, "commentaire": "Pour finir, une œuvre qui n'existe pas ! Un musée honnête montre aussi ses limites. Toutes les prédictions ne se réalisent pas, et c'est très bien : cela nous rappelle de distinguer le possible du rêve. Merci de votre visite !" },
+    "image": {
+      "fichier": "teleportation.jpg",
+      "alt": "Photo : reconstitution de la salle de téléportation de la série Star Trek.",
+      "credit": "Mobilus In Mobili",
+      "licence": "CC BY-SA 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Transporter_Room.jpg"
+    }
   },
   {
     "id": "robot-conscient",
@@ -442,13 +633,21 @@
     "salle": "science-fiction",
     "type": "jamais",
     "emoji": "🤖",
-    "alt": "Illustration : un visage de robot.",
+    "alt": "Photo : le robot humanoïde Ameca, au visage gris, lève les yeux.",
     "texte": "Du film « Metropolis » (1927) à « I, Robot », la science-fiction imagine des robots qui pensent et ressentent. En 2046, les robots humanoïdes marchent, saisissent des objets et dialoguent grâce à l'intelligence artificielle, mais aucun n'est conscient : ils imitent la conversation sans rien éprouver. Et les scientifiques débattent toujours de la définition même de la conscience.",
     "facile": "Dans les films, des robots pensent et ont des sentiments. En 2046, les robots marchent et parlent. Mais ils ne ressentent rien. Ils ne sont pas conscients.",
     "origine2026": "Prédit par la science-fiction, toujours pas réalisé : les robots humanoïdes de 2026 n'ont aucune conscience.",
     "sources": [
       { "titre": "Robot humanoïde — Wikipédia", "url": "https://fr.wikipedia.org/wiki/Robot_humano%C3%AFde" },
       { "titre": "Conscience artificielle — Wikipédia", "url": "https://fr.wikipedia.org/wiki/Conscience_artificielle" }
-    ]
+    ],
+    "image": {
+      "fichier": "robot-conscient.jpg",
+      "alt": "Photo : le robot humanoïde Ameca, au visage gris, lève les yeux.",
+      "credit": "Willy Jackson",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Ameca_Generation_1.jpg",
+      "cadrage": "50% 0%"
+    }
   }
 ]

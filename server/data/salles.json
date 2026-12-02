@@ -6,7 +6,14 @@
     "description": "De l'Accord de Paris à la première centrale à fusion : comment l'Humanité a appris à produire de l'énergie sans dérégler le climat.",
     "emoji": "🌱",
     "couleur": "#1f7a4d",
-    "speciale": false
+    "speciale": false,
+    "image": {
+      "fichier": "climat.jpg",
+      "alt": "Photo : avant le lever du soleil, une mer de nuages bleus entre les montagnes sous un ciel rose.",
+      "credit": "Alpsdake",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Sea_of_clouds_from_Mount_Karamstsu.jpg"
+    }
   },
   {
     "id": "sante",
@@ -15,7 +22,14 @@
     "description": "Ciseaux génétiques, vaccins à ARN, implants qui font remarcher : quarante ans de progrès qui ont changé la médecine.",
     "emoji": "🩺",
     "couleur": "#b0304a",
-    "speciale": false
+    "speciale": false,
+    "image": {
+      "fichier": "sante.jpg",
+      "alt": "Image de microscope : une coupe de cervelet de souris, dont les neurones dessinent des rubans clairs sur fond noir.",
+      "credit": "Achinraj",
+      "licence": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Mouse_cerebellar_sclices_showing_Purkinje_neurons.jpg"
+    }
   },
   {
     "id": "espace",
@@ -24,7 +38,14 @@
     "description": "La première image d'un trou noir, un hélicoptère sur Mars, une base sur la Lune : l'Univers à portée de regard.",
     "emoji": "🪐",
     "couleur": "#3b4cc0",
-    "speciale": false
+    "speciale": false,
+    "image": {
+      "fichier": "espace.jpg",
+      "alt": "Photo panoramique : la Voie lactée forme une arche au-dessus de l'observatoire de Paranal, au Chili.",
+      "credit": "ESO/G. Brammer",
+      "licence": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:A_Milky_Arc_Over_Paranal.jpg"
+    }
   },
   {
     "id": "numerique",
@@ -33,7 +54,14 @@
     "description": "Du premier smartphone grand public aux IA qui traduisent la langue des signes : le numérique quand il rend service.",
     "emoji": "💡",
     "couleur": "#7a3fb0",
-    "speciale": false
+    "speciale": false,
+    "image": {
+      "fichier": "numerique.jpg",
+      "alt": "Photo abstraite : des traînées de lumière dorées traversent un flou bleu nuit.",
+      "credit": "A S M Jobaer",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Long-exposure_golden_light_trails_and_motion_blur_at_night,_Bangladesh.jpg"
+    }
   },
   {
     "id": "societe",
@@ -42,7 +70,14 @@
     "description": "Microcrédit, vaccin contre le paludisme, droit à la réparation : les réussites qui profitent au plus grand nombre.",
     "emoji": "🤝",
     "couleur": "#a8551c",
-    "speciale": false
+    "speciale": false,
+    "image": {
+      "fichier": "societe.jpg",
+      "alt": "Photo : au coucher du soleil, de petites silhouettes sur une plage face à une baie couverte de bateaux.",
+      "credit": "PattayaPatrol",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:DSC_8422_Golden_sunset_over_a_busy_bay_silhouettes_of_people_on_the_beach_and_boats_drifting_on_the_shimmering_water.jpg"
+    }
   },
   {
     "id": "insolite",
@@ -51,7 +86,14 @@
     "description": "Salle spéciale : les petites inventions farfelues mais bien pratiques, imaginées dans l'esprit du concours Lépine.",
     "emoji": "🎩",
     "couleur": "#8a6d00",
-    "speciale": true
+    "speciale": true,
+    "image": {
+      "fichier": "insolite.jpg",
+      "alt": "Photo : trois montgolfières sombres dans un ciel orangé, près d'un soleil bas.",
+      "credit": "Whit Welles",
+      "licence": "CC BY 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Balloons_Mara.jpg"
+    }
   },
   {
     "id": "science-fiction",
@@ -60,6 +102,13 @@
     "description": "Salle spéciale : ce que la science-fiction avait promis, ce qui est arrivé… et ce qui n'arrivera sans doute jamais.",
     "emoji": "🎬",
     "couleur": "#2f6f80",
-    "speciale": true
+    "speciale": true,
+    "image": {
+      "fichier": "science-fiction.jpg",
+      "alt": "Image composite et colorisée du rover Curiosity : un paysage de Mars aux teintes orangées et bleues, avec une partie du robot au premier plan.",
+      "credit": "NASA/JPL-Caltech",
+      "licence": "Domaine public",
+      "source": "https://commons.wikimedia.org/wiki/File:Curiosity_Sends_a_Postcard_From_Mount_Sharp%E2%80%99s_Boxwork_Region_(PIA26680).jpg"
+    }
   }
 ]

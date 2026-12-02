@@ -1,6 +1,6 @@
 import { anneeTexte } from '../../stores/musee.js';
 import Planche from '../Planche.jsx';
-import { useDecor, usePhoto } from '../../utils/photo.js';
+import { altSansPhoto, useDecor, usePhoto } from '../../utils/photo.js';
 
 // Éléments du mur d'une galerie, partagés par la visite immersive et la miniature de l'accueil.
 
@@ -81,7 +81,7 @@ export function BaieOeuvre({ oeuvre, couleur, position, active, effacee, restaur
           <span className="plaque-titre">{oeuvre.titre}</span>
           <span className="plaque-annee">{anneeTexte(oeuvre)}</span>
         </p>
-        {!statique && <span id={`desc-${oeuvre.id}`} hidden>{photo?.alt ?? oeuvre.alt}</span>}
+        {!statique && <span id={`desc-${oeuvre.id}`} hidden>{photo?.alt ?? altSansPhoto(oeuvre)}</span>}
       </div>
     </div>
   );
