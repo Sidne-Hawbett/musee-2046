@@ -3,14 +3,12 @@
    en « bande radio ».
    ========================================================================== */
 
-/* L'accent de l'époque : uniquement en couleurs automatiques et claires. Un choix
-   « Clair », « Sombre » ou « Contraste » du visiteur l'emporte. */
-@media (prefers-color-scheme: light) {
-  :root[data-epoque-theme][data-theme='auto']:not(.contraste-eleve) {
-    --accent: var(--ep-accent);
-    --accent-hover: color-mix(in srgb, var(--ep-accent) 82%, #000000);
-    --accent-texte: var(--ep-accent-texte);
-  }
+/* L'accent de l'époque : uniquement avec les couleurs par défaut. Un choix « Clair »,
+   « Sombre » ou « Contraste » du visiteur l'emporte. */
+:root[data-epoque-theme][data-theme='auto']:not(.contraste-eleve) {
+  --accent: var(--ep-accent);
+  --accent-hover: color-mix(in srgb, var(--ep-accent) 82%, #000000);
+  --accent-texte: var(--ep-accent-texte);
 }
 
 /* --- Sur la frise : la plage réglée ------------------------------------------- */

@@ -17,7 +17,7 @@ export default function Accessibilite() {
           <li>Navigation complète au clavier, lien d'évitement, focus toujours visible, pas de piège au clavier.</li>
           <li>Contrastes de texte d'au moins 4,5:1 dans les thèmes clair, sombre et contraste élevé.</li>
           <li>Panneau de réglages : taille du texte jusqu'à 175 %, trois thèmes de couleurs, police lisible, interlignes élargis, animations réduites.</li>
-          <li>Respect des réglages système (mouvement réduit, thème sombre, contraste renforcé).</li>
+          <li>Respect des réglages système (mouvement réduit, contraste renforcé) ; le thème sombre se choisit dans les réglages.</li>
           <li>Illustrations décrites par un texte alternatif ; informations jamais transmises par la couleur seule.</li>
           <li>Lecture à voix haute des fiches (synthèse vocale du navigateur) et mode « facile à lire ».</li>
           <li>L'effet « souvenirs qui s'effacent » ne touche jamais le texte, et se coupe dans les réglages, en contraste élevé et avec les animations réduites.</li>

@@ -70,8 +70,8 @@ déplie le cadran, qui règle l'époque du musée :
 L'ère du smartphone (2006–2015), Aujourd'hui (2016–2026, par défaut), La transition
 (2027–2036), L'horizon (2037–2046) et Hors du temps (les rêves sans date).
 
-- Chaque époque change la photo d'accueil et la couleur d'accent (thème « Automatique » sur un
-  appareil en mode clair) ; la mise en page ne bouge pas.
+- Chaque époque change la photo d'accueil et la couleur d'accent (couleurs par défaut) ; la
+  mise en page ne bouge pas.
 - Choisir une époque met en évidence sa plage sur la frise, emmène la visite à sa première
   œuvre et préremplit la recherche.
 - Au clavier : `←` `→` avancent d'une année, `Page préc.` / `Page suiv.` d'une époque ; les
@@ -140,7 +140,8 @@ citations du Voyageur.
 
 ## Accessibilité
 
-Thèmes clair, sombre et contraste élevé, texte jusqu'à 175 %, police lisible, interligne,
+Thème clair par défaut (même sur un appareil en mode sombre), thèmes sombre et contraste élevé
+au choix, texte jusqu'à 175 %, police lisible, interligne,
 réduction des animations (aussi suivie depuis le système), mode « facile à lire », lecture
 audio, navigation au clavier. Les effets (souvenirs en sépia, parallaxe, voyage dans le temps,
 fond en mouvement, années géantes, écran de démarrage) ont chacun leur interrupteur, se coupent

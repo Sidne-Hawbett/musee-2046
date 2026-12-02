@@ -63,24 +63,10 @@
   color-scheme: dark;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root[data-theme='auto'] {
-    --fond: #0d0d0d;
-    --fond-2: #161616;
-    --fond-3: #181818;
-    --fond-4: #262626;
-    --texte: #f4f4f2;
-    --texte-doux: #b6b5b1;
-    --filet: #333330;
-    --bordure: #8b8a86;
-    --focus: #ffffff;
-    --succes: #8fdcb0;
-    --erreur: #ffaaa2;
-    color-scheme: dark;
-  }
-}
+/* « auto » (par défaut) reste clair même sur un appareil en mode sombre : le sombre se
+   choisit dans les réglages. */
 
-/* Contraste élevé : noir, blanc et jaune. Le sélecteur doublé l'emporte sur « auto sombre ». */
+/* Contraste élevé : noir, blanc et jaune. Le sélecteur doublé l'emporte sur les thèmes. */
 :root.contraste-eleve.contraste-eleve {
   --fond: #000000;
   --fond-2: #000000;

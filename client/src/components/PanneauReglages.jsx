@@ -10,7 +10,7 @@ import Icone from './Icone.jsx';
 
 const TAILLES = [100, 125, 150, 175];
 const THEMES = [
-  { v: 'auto', t: 'Automatique (selon votre appareil)' },
+  { v: 'auto', t: 'Par défaut (clair, couleur de l\'époque)' },
   { v: 'clair', t: 'Clair' },
   { v: 'sombre', t: 'Sombre' },
   { v: 'contraste', t: 'Contraste élevé' },
@@ -94,8 +94,9 @@ export default function PanneauReglages() {
             </label>
           ))}
           <p className="discret">
-            En « Automatique », les couleurs suivent l'époque choisie sur le cadran du temps.
-            Les autres choix l'emportent sur l'époque.
+            Par défaut, la couleur d'accent suit l'époque choisie sur le cadran du temps, et le
+            contraste renforcé demandé par votre appareil est respecté. Les autres choix
+            l'emportent sur l'époque.
           </p>
         </fieldset>
 
