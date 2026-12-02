@@ -1,45 +1,45 @@
-import { defineStore } from 'pinia';
-import { ref, computed, watch } from 'vue';
-import { useMuseeStore } from './musee.js';
+import { create } from 'zustand';
 import { lireStockage, ecrireStockage } from '../utils/stockage.js';
+import { useMusee } from './musee.js';
 
 const CLE = 'musee2046.visitees';
+const CLE_FINAL = 'musee2046.final';
+
+const lues = lireStockage(CLE, []);
 
 // Mécanique « souvenirs qui s'effacent » : œuvres visitées et jauge de mémoire.
-export const useMemoireStore = defineStore('memoire', () => {
-  const musee = useMuseeStore();
-  const visitees = ref(new Set(lireStockage(CLE, [])));
-  const messageFinalVu = ref(lireStockage('musee2046.final', false));
+export const useMemoire = create((set, get) => ({
+  visitees: new Set(Array.isArray(lues) ? lues : []),
+  messageFinalVu: Boolean(lireStockage(CLE_FINAL, false)),
 
-  watch(visitees, (v) => ecrireStockage(CLE, [...v]), { deep: true });
-  watch(messageFinalVu, (v) => ecrireStockage('musee2046.final', v));
+  visiter(id) {
+    if (get().visitees.has(id)) return;
+    const visitees = new Set(get().visitees).add(id);
+    ecrireStockage(CLE, [...visitees]);
+    set({ visitees });
+  },
+  marquerMessageFinalVu() {
+    ecrireStockage(CLE_FINAL, true);
+    set({ messageFinalVu: true });
+  },
+  reinitialiser() {
+    ecrireStockage(CLE, []);
+    ecrireStockage(CLE_FINAL, false);
+    set({ visitees: new Set(), messageFinalVu: false });
+  },
+}));
 
-  const total = computed(() => musee.oeuvres.length);
-  const nombre = computed(
-    () => musee.oeuvres.filter((o) => visitees.value.has(o.id)).length,
-  );
-  const pourcentage = computed(() =>
-    total.value ? Math.round((nombre.value / total.value) * 100) : 0,
-  );
-  const complete = computed(() => total.value > 0 && nombre.value === total.value);
-
-  const estVisitee = (id) => visitees.value.has(id);
-
-  function visiter(id) {
-    if (!visitees.value.has(id)) {
-      const suivant = new Set(visitees.value);
-      suivant.add(id);
-      visitees.value = suivant;
-    }
-  }
-
-  function reinitialiser() {
-    visitees.value = new Set();
-    messageFinalVu.value = false;
-  }
-
+export function useProgression() {
+  const oeuvres = useMusee((s) => s.oeuvres);
+  const visitees = useMemoire((s) => s.visitees);
+  const total = oeuvres.length;
+  const nombre = oeuvres.filter((o) => visitees.has(o.id)).length;
   return {
-    visitees, nombre, total, pourcentage, complete, messageFinalVu,
-    estVisitee, visiter, reinitialiser,
+    total,
+    nombre,
+    pourcentage: total ? Math.round((nombre / total) * 100) : 0,
+    complete: total > 0 && nombre === total,
   };
-});
+}
+
+export const useEstVisitee = (id) => useMemoire((s) => s.visitees.has(id));

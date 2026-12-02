@@ -71,7 +71,7 @@ Professional museum look. **Avoid**:
 
 **Icons**: one small inline-SVG icon set (`components/Icone.jsx`): arrows, close, plus, minus, fullscreen, captions, audio, settings, text/fiche, menu.
 
-## Phase 3: App shell, state and shared components
+## Phase 3: App shell, state and shared components ✅
 - Zustand stores, ported one-to-one from the Pinia stores in `client/src/stores/`, with the same localStorage keys so existing progress is kept:
   - `musee`: loading the API data
   - `memoire`: visited works, gauge, final message

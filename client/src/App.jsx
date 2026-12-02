@@ -1,0 +1,102 @@
+import { useEffect, useRef, useState } from 'react';
+import { Outlet, ScrollRestoration, useLocation, useNavigate } from 'react-router-dom';
+import { useMusee } from './stores/musee.js';
+import { useMemoire, useProgression } from './stores/memoire.js';
+import Entete from './components/Entete.jsx';
+import Pied from './components/Pied.jsx';
+import PanneauReglages from './components/PanneauReglages.jsx';
+import MessageFinal from './components/MessageFinal.jsx';
+
+// Les routes immersives occupent tout l'écran, sans en-tête ni pied de page.
+const estImmersive = (chemin) => /^\/visite(\/|$)|^\/visite-guidee\/[^/]+/.test(chemin);
+
+// Se déplacer dans la visite ne change pas de « page » : le focus y reste en place.
+const cleDeVue = (chemin) => {
+  if (/^\/visite(\/|$)/.test(chemin)) return '/visite';
+  if (/^\/visite-guidee\/[^/]+/.test(chemin)) return '/visite-guidee/*';
+  return chemin;
+};
+
+const KONAMI = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
+
+// Easter egg : le code Konami mène à la salle secrète des 20 ans.
+function useKonami() {
+  const naviguer = useNavigate();
+  const aller = useRef(naviguer);
+  aller.current = naviguer;
+  useEffect(() => {
+    let position = 0;
+    function surTouche(e) {
+      if (e.target.closest?.('input, textarea, select, [contenteditable]')) return;
+      const touche = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+      position = touche === KONAMI[position] ? position + 1 : touche === KONAMI[0] ? 1 : 0;
+      if (position === KONAMI.length) {
+        position = 0;
+        aller.current('/vingt-ans');
+      }
+    }
+    window.addEventListener('keydown', surTouche);
+    return () => window.removeEventListener('keydown', surTouche);
+  }, []);
+}
+
+export default function App() {
+  const { pathname } = useLocation();
+  const etat = useMusee((s) => s.etat);
+  const charger = useMusee((s) => s.charger);
+  const { complete } = useProgression();
+  const messageFinalVu = useMemoire((s) => s.messageFinalVu);
+  const principal = useRef(null);
+  const [annonce, setAnnonce] = useState('');
+  const vue = cleDeVue(pathname);
+  const vuePrecedente = useRef(vue);
+  const immersive = estImmersive(pathname);
+  useKonami();
+
+  useEffect(() => {
+    charger();
+  }, [charger]);
+
+  // Changement de page : on annonce le nouveau titre aux lecteurs d'écran et on place
+  // le focus au début du contenu (sauf au tout premier chargement).
+  useEffect(() => {
+    if (vuePrecedente.current === vue) return undefined;
+    vuePrecedente.current = vue;
+    const t = setTimeout(() => {
+      setAnnonce(document.title);
+      principal.current?.focus({ preventScroll: true });
+    }, 80);
+    return () => clearTimeout(t);
+  }, [vue]);
+
+  function allerAuContenu(e) {
+    e.preventDefault();
+    principal.current?.focus();
+  }
+
+  return (
+    <>
+      <a href="#contenu" className="lien-evitement" onClick={allerAuContenu}>Aller au contenu</a>
+      {!immersive && <Entete />}
+
+      <main id="contenu" ref={principal} tabIndex={-1}>
+        {etat === 'erreur' ? (
+          <div className="conteneur page etroit" role="alert">
+            <h1>Les souvenirs n'ont pas pu être chargés</h1>
+            <p>Le serveur du musée ne répond pas. Vérifiez votre connexion puis réessayez.</p>
+            <button className="bouton bouton-principal" type="button" onClick={charger}>Réessayer</button>
+          </div>
+        ) : (
+          <Outlet />
+        )}
+      </main>
+
+      {!immersive && <Pied />}
+      <PanneauReglages />
+      {complete && !messageFinalVu && <MessageFinal />}
+
+      <p className="visuellement-cache" aria-live="polite" aria-atomic="true">{annonce}</p>
+      <ScrollRestoration getKey={(emplacement) => emplacement.key} />
+    </>
+  );
+}

@@ -1,0 +1,212 @@
+/* ==========================================================================
+   Coquille du site et composants partagés
+   ========================================================================== */
+
+#root { display: flex; flex-direction: column; min-height: 100vh; }
+main { display: block; flex: 1 0 auto; }
+
+/* --- Logo ------------------------------------------------------------------- */
+
+.logo { display: inline-flex; flex-direction: column; gap: 0.2rem; line-height: 1.1; }
+.logo-nom {
+  font-family: var(--serif);
+  font-size: 1.55rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.logo-devise {
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+/* --- En-tête ---------------------------------------------------------------- */
+
+.entete { background: var(--fond-2); border-bottom: 1px solid var(--filet); }
+.entete-haut {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding-block: 1.1rem;
+}
+.entete-accueil { color: var(--texte); text-decoration: none; }
+.entete-outils { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+.entete-nav { border-top: 1px solid var(--filet); }
+.entete-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 2rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.entete-nav a {
+  display: block;
+  padding: 0.85rem 0 0.7rem;
+  border-bottom: 3px solid transparent;
+  color: var(--texte);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.entete-nav a:hover { border-bottom-color: var(--brass); }
+.entete-nav a.active { border-bottom-color: var(--accent); color: var(--lien); }
+
+.menu { display: none; position: relative; }
+.menu summary { list-style: none; }
+.menu summary::-webkit-details-marker { display: none; }
+.menu nav {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 0.5rem);
+  z-index: 40;
+  width: min(18rem, calc(100vw - 2rem));
+  max-height: 75vh;
+  overflow: auto;
+  padding: 0.75rem 1rem 1rem;
+  background: var(--fond-2);
+  border: 1px solid var(--bordure);
+  box-shadow: 0 18px 40px rgb(8 12 22 / 0.25);
+}
+.menu ul { list-style: none; margin: 0 0 0.75rem; padding: 0; }
+.menu li { border-bottom: 1px solid var(--filet); }
+.menu li a { display: block; padding: 0.7rem 0; color: var(--texte); text-decoration: none; font-weight: 500; }
+.menu li a.active { color: var(--lien); font-weight: 700; }
+.menu nav .bouton { width: 100%; }
+.menu nav .bouton-principal { color: var(--accent-texte); }
+
+@media (max-width: 63.99rem) {
+  .entete-nav, .entete-entrer { display: none; }
+  .menu { display: block; }
+  .entete-haut { padding-block: 0.8rem; }
+  .logo-nom { font-size: 1.2rem; }
+}
+@media (max-width: 40rem) {
+  .logo-devise { display: none; }
+  .entete-reglages span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .entete .jauge-piste { display: none; }
+}
+
+/* --- Pied de page ------------------------------------------------------------ */
+
+.pied { background: var(--marine); color: var(--marine-texte); padding-block: 3.5rem 2rem; border-top: 3px solid var(--oxblood); }
+.pied a { color: var(--marine-texte); text-decoration: none; }
+.pied a:hover { text-decoration: underline; }
+.pied :focus-visible { outline-color: var(--marine-focus); }
+.pied-grille { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); }
+.pied .surtitre { color: var(--marine-laiton); font-family: var(--sans); margin-bottom: 1rem; }
+.pied li { margin-bottom: 0.55rem; font-size: 0.94rem; }
+.pied-credits { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--marine-filet); color: var(--marine-doux); font-size: 0.85rem; }
+.pied-credits p { margin-bottom: 0.4rem; max-width: none; }
+
+/* --- Jauge de mémoire --------------------------------------------------------- */
+
+.jauge { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.75rem; font-size: 0.85rem; }
+.jauge-libelle { color: var(--texte-doux); font-weight: 600; }
+.jauge-piste {
+  width: min(100%, 20rem);
+  height: 0.45rem;
+  background: var(--fond-3);
+  box-shadow: inset 0 0 0 1px var(--bordure);
+  overflow: hidden;
+}
+.jauge-remplissage { height: 100%; background: var(--accent); transition: width 0.6s ease; }
+.jauge-valeur { font-weight: 700; font-variant-numeric: tabular-nums; }
+.jauge-compacte .jauge-piste { width: 6rem; }
+.jauge-compacte .jauge-libelle { display: none; }
+@media (min-width: 72rem) { .jauge-compacte .jauge-libelle { display: inline; } }
+
+/* --- Cartes d'œuvres ----------------------------------------------------------- */
+
+.grille-cartes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16.5rem), 1fr));
+  gap: 2.5rem 1.75rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.grille-cartes > li { display: flex; }
+.carte { position: relative; display: flex; flex-direction: column; width: 100%; }
+.carte .planche { box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.2); }
+.carte:hover .cartel-titre a { text-decoration: underline; }
+.cartel { display: flex; flex-direction: column; flex: 1; padding-top: 0.9rem; border-bottom: 1px solid var(--filet); }
+.cartel .surtitre { margin-bottom: 0.4rem; }
+.cartel-titre { font-size: 1.25rem; margin-bottom: 0.6rem; }
+.carte-lien { color: var(--texte); text-decoration: none; }
+/* Toute la carte est cliquable, mais un seul lien reste dans l'ordre de tabulation */
+.carte-lien::after { content: ''; position: absolute; inset: 0; z-index: 2; }
+.carte-lien:focus-visible { outline: none; }
+.carte:has(.carte-lien:focus-visible) { outline: 3px solid var(--focus); outline-offset: 5px; }
+.cartel-meta { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin: auto 0 0.6rem; }
+.cartel-annee { font-family: var(--serif); font-size: 1.15rem; font-weight: 600; font-variant-numeric: lining-nums tabular-nums; }
+.etiquette {
+  display: inline-block;
+  padding: 0.18em 0.65em;
+  border: 1px solid var(--bordure);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.cartel-etat { display: flex; flex-wrap: wrap; gap: 0.25rem 0.9rem; margin: 0; padding: 0.55rem 0 0.8rem; border-top: 1px solid var(--filet); font-size: 0.8rem; color: var(--texte-doux); }
+.cartel-restaure { display: inline-flex; align-items: center; gap: 0.3rem; color: var(--succes); font-weight: 600; }
+.carte-pour-vous { outline: 2px solid var(--accent); outline-offset: 8px; }
+:root.contraste-eleve .carte .planche { box-shadow: 0 0 0 2px #fff; }
+
+/* --- Fiche d'une œuvre -------------------------------------------------------- */
+
+.fiche-planche { margin-bottom: 1.5rem; border: 8px solid #17110d; outline: 1px solid var(--brass); }
+.fiche-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; margin: 0 0 1rem; }
+.fiche-meta .surtitre { margin: 0; }
+.fiche-titre { margin-bottom: 1rem; }
+h2.fiche-titre { font-size: 1.85rem; }
+.fiche-texte { font-family: var(--serif); font-size: 1.2rem; line-height: var(--interligne); }
+.fiche-guide { border-left: 3px solid var(--accent); padding-left: 1rem; }
+.fiche-bloc { border-top: 1px solid var(--filet); padding-top: 1.1rem; margin-top: 1.5rem; }
+.fiche-bloc > :is(h2, h3) { font-size: 1.15rem; margin-bottom: 0.5rem; }
+.fiche-souvenir { margin: 1.5rem 0; padding: 1.1rem 0; border-block: 1px solid var(--filet); font-family: var(--serif); font-style: italic; font-size: 1.12rem; }
+.fiche-souvenir p { margin: 0; }
+.fiche-souvenir .surtitre { font-style: normal; margin-bottom: 0.5rem; }
+.fiche-sources ul { padding-left: 1.1rem; margin: 0 0 0.75rem; }
+.fiche-sources li { margin-bottom: 0.35rem; font-size: 0.95rem; }
+
+/* --- Dialogues ------------------------------------------------------------------ */
+
+.dialogue {
+  width: min(38rem, calc(100vw - 1.5rem));
+  max-height: calc(100vh - 1.5rem);
+  max-height: calc(100dvh - 1.5rem);
+  padding: 0;
+  background: var(--fond-2);
+  color: var(--texte);
+  border: 1px solid var(--bordure);
+  border-top: 4px solid var(--accent);
+  box-shadow: 0 30px 80px rgb(0 0 0 / 0.45);
+  overflow: auto;
+}
+.dialogue::backdrop { background: rgb(6 10 18 / 0.7); }
+.dialogue-interieur { padding: clamp(1.1rem, 4vw, 2rem); }
+.dialogue-entete { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: 0.75rem; }
+.dialogue-entete h2 { font-size: 1.6rem; margin: 0; }
+.dialogue-actions { margin-top: 1.5rem; justify-content: flex-end; }
+.dialogue fieldset { border: 0; border-top: 1px solid var(--filet); margin: 1.25rem 0 0; padding: 0.9rem 0 0; min-width: 0; }
+.dialogue legend { float: left; width: 100%; padding: 0; margin-bottom: 0.4rem; font-family: var(--serif); font-size: 1.15rem; font-weight: 600; }
+.dialogue legend + * { clear: both; }
+.option { display: flex; align-items: flex-start; gap: 0.7rem; padding: 0.4rem 0; cursor: pointer; }
+.option input { width: 1.2rem; height: 1.2rem; margin: 0.2em 0 0; flex: none; }
+.segments { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.segment { position: relative; cursor: pointer; }
+.segment input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.segment span { display: inline-block; min-width: 4.6rem; padding: 0.55rem 0.9rem; border: 1px solid var(--bordure); text-align: center; font-weight: 600; font-size: 0.9rem; }
+.segment input:checked + span { background: var(--accent); border-color: var(--accent); color: var(--accent-texte); }
+.segment input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 3px; }

@@ -1,57 +1,42 @@
-import { defineStore } from 'pinia';
-import { ref, computed } from 'vue';
+import { create } from 'zustand';
 
 // Contenu du musée, chargé une seule fois depuis l'API.
-export const useMuseeStore = defineStore('musee', () => {
-  const oeuvres = ref([]);
-  const salles = ref([]);
-  const recit = ref({ intro: [], fin: '' });
-  const etat = ref('vide'); // vide | chargement | pret | erreur
-  let promesse = null;
+let promesse = null;
 
-  function charger() {
+const json = (url) =>
+  fetch(url).then((r) => {
+    if (!r.ok) throw new Error(r.statusText);
+    return r.json();
+  });
+
+export const useMusee = create((set) => ({
+  oeuvres: [],
+  salles: [],
+  recit: { intro: [], fin: '' },
+  etat: 'vide', // vide | chargement | pret | erreur
+
+  charger() {
     if (promesse) return promesse;
-    etat.value = 'chargement';
-    promesse = Promise.all([
-      fetch('/api/oeuvres').then((r) => {
-        if (!r.ok) throw new Error(r.statusText);
-        return r.json();
-      }),
-      fetch('/api/salles').then((r) => {
-        if (!r.ok) throw new Error(r.statusText);
-        return r.json();
-      }),
-      fetch('/api/recit').then((r) => {
-        if (!r.ok) throw new Error(r.statusText);
-        return r.json();
-      }),
-    ])
-      .then(([o, s, rc]) => {
-        oeuvres.value = o;
-        salles.value = s;
-        recit.value = rc;
-        etat.value = 'pret';
-      })
+    set({ etat: 'chargement' });
+    promesse = Promise.all([json('/api/oeuvres'), json('/api/salles'), json('/api/recit')])
+      .then(([oeuvres, salles, recit]) => set({ oeuvres, salles, recit, etat: 'pret' }))
       .catch(() => {
-        etat.value = 'erreur';
         promesse = null;
+        set({ etat: 'erreur' });
       });
     return promesse;
-  }
+  },
+}));
 
-  const parId = computed(() => new Map(oeuvres.value.map((o) => [o.id, o])));
-  const salleParId = computed(() => new Map(salles.value.map((s) => [s.id, s])));
+export const trouverOeuvre = (oeuvres, id) => oeuvres.find((o) => o.id === id);
+export const trouverSalle = (salles, id) => salles.find((s) => s.id === id);
+export const oeuvresDeSalle = (oeuvres, id) => oeuvres.filter((o) => o.salle === id);
 
-  const oeuvre = (id) => parId.value.get(id);
-  const salle = (id) => salleParId.value.get(id);
-  const oeuvresDeSalle = (id) => oeuvres.value.filter((o) => o.salle === id);
+export const parcoursGuide = (oeuvres) =>
+  oeuvres.filter((o) => o.visite).sort((a, b) => a.visite.ordre - b.visite.ordre);
 
-  const visiteGuidee = computed(() =>
-    oeuvres.value.filter((o) => o.visite).sort((a, b) => a.visite.ordre - b.visite.ordre),
-  );
-
-  return { oeuvres, salles, recit, etat, charger, oeuvre, salle, oeuvresDeSalle, visiteGuidee };
-});
+export const useOeuvre = (id) => useMusee((s) => trouverOeuvre(s.oeuvres, id));
+export const useSalle = (id) => useMusee((s) => trouverSalle(s.salles, id));
 
 export const LIBELLES_TYPE = {
   reel: 'Réel',

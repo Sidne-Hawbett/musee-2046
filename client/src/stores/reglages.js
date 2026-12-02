@@ -1,10 +1,9 @@
-import { defineStore } from 'pinia';
-import { reactive, computed, watchEffect, ref } from 'vue';
+import { create } from 'zustand';
 import { lireStockage, ecrireStockage } from '../utils/stockage.js';
 
 const CLE = 'musee2046.reglages';
 
-const DEFAUTS = {
+export const DEFAUTS = {
   taille: 100, // % de la taille de texte
   theme: 'auto', // auto | clair | sombre | contraste
   policeLisible: false,
@@ -13,54 +12,43 @@ const DEFAUTS = {
   effacement: true, // effet « souvenirs qui s'effacent »
   facileALire: false,
   narrateur: true, // voix du Voyageur : narration immersive avant la fiche
-  couloir3d: true, // décor en 3D de l'accueil
+  couloir3d: true, // effet de profondeur (parallaxe) dans la galerie
+  sousTitres: true, // bandeau de sous-titres de la visite immersive
 };
 
-// Réglages d'accessibilité : ils ne font que changer des attributs sur <html>,
-// que le CSS traduit en variables.
-export const useReglagesStore = defineStore('reglages', () => {
-  const r = reactive({ ...DEFAUTS, ...lireStockage(CLE, {}) });
+const mq = (requete) => window.matchMedia(requete);
+const mqMouvement = mq('(prefers-reduced-motion: reduce)');
+const mqContraste = mq('(prefers-contrast: more)');
 
-  const mqMouvement = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const systemeMouvementReduit = ref(mqMouvement.matches);
-  mqMouvement.addEventListener?.('change', (e) => (systemeMouvementReduit.value = e.matches));
+export const useReglages = create(() => ({
+  r: { ...DEFAUTS, ...lireStockage(CLE, {}) },
+  systemeMouvementReduit: mqMouvement.matches,
+  systemeContraste: mqContraste.matches,
+}));
 
-  const mqContraste = window.matchMedia('(prefers-contrast: more)');
-  const systemeContraste = ref(mqContraste.matches);
-  mqContraste.addEventListener?.('change', (e) => (systemeContraste.value = e.matches));
+mqMouvement.addEventListener?.('change', (e) => useReglages.setState({ systemeMouvementReduit: e.matches }));
+mqContraste.addEventListener?.('change', (e) => useReglages.setState({ systemeContraste: e.matches }));
 
-  const mouvementReduitEffectif = computed(
-    () => r.mouvementReduit || systemeMouvementReduit.value,
-  );
-  const contrasteEffectif = computed(
-    () => r.theme === 'contraste' || (r.theme === 'auto' && systemeContraste.value),
-  );
-  // L'effacement n'est jamais actif en contraste élevé ou en mouvement réduit.
-  const effacementActif = computed(
-    () => r.effacement && !mouvementReduitEffectif.value && !contrasteEffectif.value,
-  );
+export const changerReglage = (cle, valeur) =>
+  useReglages.setState((s) => ({ r: { ...s.r, [cle]: valeur } }));
+export const reinitialiserReglages = () => useReglages.setState({ r: { ...DEFAUTS } });
 
-  // Le décor 3D est coupé si l'on réduit les animations ou en contraste élevé.
-  const couloir3dActif = computed(
-    () => r.couloir3d && !mouvementReduitEffectif.value && !contrasteEffectif.value,
-  );
+export const mouvementReduitEffectif = (s) => s.r.mouvementReduit || s.systemeMouvementReduit;
+export const contrasteEffectif = (s) => s.r.theme === 'contraste' || (s.r.theme === 'auto' && s.systemeContraste);
+// L'effacement et la parallaxe ne sont jamais actifs en contraste élevé ou en mouvement réduit.
+export const effacementActif = (s) => s.r.effacement && !mouvementReduitEffectif(s) && !contrasteEffectif(s);
+export const parallaxeActive = (s) => s.r.couloir3d && !mouvementReduitEffectif(s) && !contrasteEffectif(s);
 
-  watchEffect(() => {
-    const html = document.documentElement;
-    html.style.fontSize = `${r.taille}%`;
-    html.dataset.theme = r.theme;
-    html.classList.toggle('police-lisible', r.policeLisible);
-    html.classList.toggle('interligne', r.interligne);
-    html.classList.toggle('mouvement-reduit', mouvementReduitEffectif.value);
-    ecrireStockage(CLE, { ...r });
-  });
-
-  function reinitialiser() {
-    Object.assign(r, DEFAUTS);
-  }
-
-  return {
-    r, systemeMouvementReduit, mouvementReduitEffectif, contrasteEffectif,
-    effacementActif, couloir3dActif, reinitialiser,
-  };
-});
+// Les réglages ne font que changer des attributs sur <html>, que le CSS traduit en variables.
+function appliquer(s) {
+  const html = document.documentElement;
+  html.style.fontSize = `${s.r.taille}%`;
+  html.dataset.theme = s.r.theme;
+  html.classList.toggle('contraste-eleve', contrasteEffectif(s));
+  html.classList.toggle('police-lisible', s.r.policeLisible);
+  html.classList.toggle('interligne', s.r.interligne);
+  html.classList.toggle('mouvement-reduit', mouvementReduitEffectif(s));
+  ecrireStockage(CLE, s.r);
+}
+appliquer(useReglages.getState());
+useReglages.subscribe(appliquer);
