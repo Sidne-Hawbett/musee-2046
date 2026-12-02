@@ -26,7 +26,7 @@ avec proxy vers l'API).
 
 | ID | Fonction | État |
 |----|----------|------|
-| F1 | Accueil, visite libre ou guidée | ✅ |
+| F1 | Accueil, visite libre (immersive) ou guidée | ✅ |
 | F2 | Frise 2006–2046 (réel / futur) | ✅ |
 | F3 | 7 salles et plan du musée | ✅ |
 | F4 | Fiche œuvre (origine 2026 + sources) | ✅ |
@@ -42,15 +42,21 @@ avec proxy vers l'API).
 | F15 | Centres d'intérêt (accueil, plan, frise, visite guidée composée) | ✅ |
 | F14 | Version anglaise | ⏳ non fait |
 
-### Ambiance (hors cahier des charges initial)
+## Visite immersive
 
-- **Le Voyageur** : narrateur, personne revenue de 2046, avec un souvenir par œuvre
-  (`server/data/narration.json`) lu à voix haute par la synthèse vocale du navigateur.
-- **Couloir du temps 3D** sur l'accueil (CSS 3D, une seule boucle d'animation, sans librairie),
-  inclinaison 3D des cartes, apparitions au défilement, transitions entre pages,
-  animation de restauration d'un souvenir.
-- Tout se coupe avec « Réduire les animations », le contraste élevé ou
-  `prefers-reduced-motion`.
+`/visite` ouvre une galerie plein écran, dessinée en CSS et SVG (aucune librairie 3D) :
+
+- on avance d'œuvre en œuvre avec les boutons ronds, la souris, le doigt ou le clavier ;
+- menu des salles à gauche, titre et zoom en bas, plein écran, sous-titres, lecture audio,
+  fiche complète dans un volet ;
+- clavier : `←` `→` pour avancer, `+` `−` pour zoomer, `F` pour la fiche, `Échap` pour refermer ;
+- chaque salle a aussi une « version texte » classique (`/salles/:id`).
+
+La visite guidée (`/visite-guidee`) réutilise la même galerie sur un parcours de 10 étapes,
+composé selon les centres d'intérêt choisis.
+
+**Le Voyageur**, personne revenue de 2046, raconte un souvenir par œuvre
+(`server/data/narration.json`), lu par la synthèse vocale du navigateur.
 
 ## Choix techniques
 
@@ -58,23 +64,36 @@ avec proxy vers l'API).
   Zustand (œuvres visitées et réglages, sauvegardés dans `localStorage`).
 - **Serveur** : Node.js + Express, helmet (en-têtes de sécurité), compression,
   express-rate-limit (un vote par visiteur et par minute).
-- **Contenu** : `server/data/oeuvres.json` et `server/data/salles.json`, modifiables sans
-  toucher au code.
-- **Vote** : SQLite via `better-sqlite3` (repli en mémoire si indisponible).
-- **Éco-conception** : polices système, aucune image à télécharger (illustrations générées en
-  CSS), chargement différé des pages, pas de vidéo.
-- **Vie privée** : aucun compte, aucun cookie, aucune donnée personnelle, aucune saisie libre.
+- **Données** : SQLite via `better-sqlite3` (`server/data/musee.db`, créée au démarrage).
+  Les salles et les œuvres y sont rechargées à chaque démarrage depuis
+  `server/data/*.json`, modifiables sans toucher au code ; les votes sont conservés.
+- **Éco-conception** : trois polices servies par le site (aucun service tiers), aucune image à
+  télécharger (compositions SVG calculées dans le navigateur), pages chargées à la demande,
+  pas de vidéo.
+- **Vie privée** : aucun compte, aucun cookie, aucune donnée personnelle, aucune saisie libre
+  enregistrée.
+
+## Accessibilité
+
+Thèmes clair, sombre et contraste élevé, texte jusqu'à 175 %, police lisible, interligne,
+réduction des animations (aussi suivie depuis le système), mode « facile à lire », lecture
+audio, navigation au clavier. Les effets (flou des souvenirs, parallaxe, transitions) se
+coupent et ne touchent jamais le texte.
+
+Vérifié à la main à 375, 768 et 1280 px de large. Les audits Lighthouse, WAVE et NVDA restent
+à faire.
 
 ## API
 
-- `GET /api/oeuvres` · `GET /api/oeuvres/:id` · `GET /api/salles`
+- `GET /api/oeuvres` (filtre `?salle=`) · `GET /api/oeuvres/:id`
+- `GET /api/salles` · `GET /api/recit`
 - `GET /api/votes` · `POST /api/votes` (`{ "oeuvreId": "..." }`)
 
 ## Hébergement (Render)
 
-Service web Node, commande de build `npm install && npm run build`, commande de démarrage
-`npm start`. Sur l'offre gratuite, le disque est effacé à chaque déploiement : les votes
-repartent de zéro.
+Service web Node décrit par `render.yaml` : build `npm install --include=dev && npm run build`
+(Vite est une dépendance de développement), démarrage `npm start`. Sur l'offre gratuite, le
+disque est effacé à chaque déploiement : les votes repartent de zéro.
 
 ## Licence
 

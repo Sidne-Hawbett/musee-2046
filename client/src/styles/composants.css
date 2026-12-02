@@ -195,9 +195,9 @@ h2.fiche-titre { font-size: 1.85rem; }
   overflow: auto;
 }
 .dialogue::backdrop { background: rgb(6 10 18 / 0.7); }
-.dialogue-interieur { padding: clamp(1.1rem, 4vw, 2rem); }
+.dialogue-interieur { padding: min(clamp(1.1rem, 4vw, 2rem), 6vw); }
 .dialogue-entete { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: 0.75rem; }
-.dialogue-entete h2 { font-size: 1.6rem; margin: 0; }
+.dialogue-entete h2 { min-width: 0; font-size: min(1.6rem, 7.5vw); margin: 0; overflow-wrap: anywhere; }
 .dialogue-actions { margin-top: 1.5rem; justify-content: flex-end; }
 .dialogue fieldset { border: 0; border-top: 1px solid var(--filet); margin: 1.25rem 0 0; padding: 0.9rem 0 0; min-width: 0; }
 .dialogue legend { float: left; width: 100%; padding: 0; margin-bottom: 0.4rem; font-family: var(--serif); font-size: 1.15rem; font-weight: 600; }

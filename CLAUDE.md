@@ -20,12 +20,15 @@ la session : ajout de F15, comptes/Google exclus).
 ## Structure
 
 - `server/data/` : `oeuvres.json` (28 œuvres), `salles.json` (7 salles), `narration.json` (récit du
-  Voyageur) ; `index.js` les fusionne. Routes : `/api/oeuvres`, `/api/oeuvres/:id`, `/api/salles`,
-  `/api/recit`, `/api/votes` (GET/POST, SQLite avec repli mémoire, 1 vote/min/IP, ID validé).
-- `client/src/` : `views/` (Accueil, Frise, Plan, Salle, Oeuvre, VisiteGuidee, Recherche, Quiz,
-  CoupDeCoeur, APropos, Accessibilite, VingtAns, Introuvable), `components/` (FicheOeuvre unique,
-  CarteOeuvre, CouloirTemps 3D, PanneauAccessibilite, LectureAudio, JaugeMemoire…),
-  `stores/` (musee, memoire, reglages, interets), `directives.js` (`v-incline`, `v-apparait`).
+  Voyageur) ; `index.js` les lit et les fusionne. `server/db.js` : SQLite (`server/data/musee.db`,
+  ignorée par git), salles et œuvres rechargées au démarrage, votes conservés. Routes :
+  `/api/oeuvres`, `/api/oeuvres/:id`, `/api/salles`, `/api/recit`, `/api/votes` (GET/POST,
+  1 vote/min/IP, ID validé).
+- `client/src/` : `pages/` (une par route, la plupart chargées à la demande via `routes.jsx`),
+  `components/` (FicheOeuvre unique, Planche = illustration SVG, CarteOeuvre, PanneauReglages…),
+  `components/visite/` (galerie immersive en CSS : Scene, Baie, VisiteImmersive, Tiroir),
+  `stores/` (Zustand : musee, memoire, reglages, interets, interface), `hooks/`, `utils/`,
+  `styles/` (jetons dans `tokens.css`).
 
 ## État des fonctions
 
@@ -38,7 +41,9 @@ dans le README.
 - Aucune donnée personnelle, aucun compte, aucun texte libre ; état en `localStorage` uniquement.
 - Accessibilité d'abord (WCAG 2.1 AA) : tout effet (flou/glitch, 3D, restauration, transitions) doit
   se couper via `reglages` (mouvement réduit, contraste élevé) ; l'effet ne touche jamais le texte.
-- Images : illustrations générées en CSS (pictogramme + dégradé), pas de fichiers image.
+- Images : « planches » géométriques en SVG calculées depuis l'identifiant de l'œuvre
+  (`utils/art.js`), pas de fichiers image. Les textes `alt` de `oeuvres.json` décrivent encore les
+  anciens pictogrammes : à réécrire.
 - Narrateur « le Voyageur » : voix de la synthèse vocale du navigateur ; narration écrite à la main,
   à relire (n'ajoute aucun fait nouveau). Ajouts 3D/animations autorisés par l'utilisateur, à garder
   légers (pas de librairie 3D).

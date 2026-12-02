@@ -156,7 +156,7 @@ Port every page with the new design. Keep all features of F1–F13 and F15.
 - **Oeuvre** (`/oeuvres/:id`): two columns, a large framed plate with its cartel on one side and the `FicheOeuvre` content on the other. Previous/next within the salle, and "Voir dans la salle" → `/visite/:salle/:id`. Marks the work visited.
 - **Recherche, Quiz, Coup de cœur (vote, live ranking every 10 s), À propos (list all sources), Accessibilité (declaration), VingtAns (candles easter egg), Introuvable**: port the content **as is**, with only the styling restyled. Copy the texts from the old `.vue` files.
 
-## Phase 6: Polish and checks
+## Phase 6: Polish and checks ✅ (Lighthouse not run)
 - Responsive at 375, 768 and 1280+ widths. The immersive HUD must still work on mobile.
 - Keyboard-only walkthrough of every page and of the tour.
 - Test the reduced-motion and high-contrast themes at 175% text size.

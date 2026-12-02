@@ -47,6 +47,7 @@ function appliquer(s) {
   html.classList.toggle('contraste-eleve', contrasteEffectif(s));
   html.classList.toggle('police-lisible', s.r.policeLisible);
   html.classList.toggle('interligne', s.r.interligne);
+  html.classList.toggle('texte-grand', s.r.taille >= 140);
   html.classList.toggle('mouvement-reduit', mouvementReduitEffectif(s));
   ecrireStockage(CLE, s.r);
 }
