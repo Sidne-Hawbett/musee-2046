@@ -1,0 +1,65 @@
+[
+  {
+    "id": "climat",
+    "nom": "Climat et énergie",
+    "sousTitre": "Produire et vivre sans abîmer la planète",
+    "description": "De l'Accord de Paris à la première centrale à fusion : comment l'Humanité a appris à produire de l'énergie sans dérégler le climat.",
+    "emoji": "🌱",
+    "couleur": "#1f7a4d",
+    "speciale": false
+  },
+  {
+    "id": "sante",
+    "nom": "Santé et médecine",
+    "sousTitre": "Soigner mieux, plus tôt, pour tous",
+    "description": "Ciseaux génétiques, vaccins à ARN, implants qui font remarcher : quarante ans de progrès qui ont changé la médecine.",
+    "emoji": "🩺",
+    "couleur": "#b0304a",
+    "speciale": false
+  },
+  {
+    "id": "espace",
+    "nom": "Espace et astronomie",
+    "sousTitre": "Voir plus loin, aller plus loin",
+    "description": "La première image d'un trou noir, un hélicoptère sur Mars, une base sur la Lune : l'Univers à portée de regard.",
+    "emoji": "🪐",
+    "couleur": "#3b4cc0",
+    "speciale": false
+  },
+  {
+    "id": "numerique",
+    "nom": "Numérique et IA",
+    "sousTitre": "Des machines au service des humains",
+    "description": "Du premier smartphone grand public aux IA qui traduisent la langue des signes : le numérique quand il rend service.",
+    "emoji": "💡",
+    "couleur": "#7a3fb0",
+    "speciale": false
+  },
+  {
+    "id": "societe",
+    "nom": "Société et solidarité",
+    "sousTitre": "Vivre mieux ensemble",
+    "description": "Microcrédit, vaccin contre le paludisme, droit à la réparation : les réussites qui profitent au plus grand nombre.",
+    "emoji": "🤝",
+    "couleur": "#a8551c",
+    "speciale": false
+  },
+  {
+    "id": "insolite",
+    "nom": "Insolite",
+    "sousTitre": "Façon concours Lépine",
+    "description": "Salle spéciale : les petites inventions farfelues mais bien pratiques, imaginées dans l'esprit du concours Lépine.",
+    "emoji": "🎩",
+    "couleur": "#8a6d00",
+    "speciale": true
+  },
+  {
+    "id": "science-fiction",
+    "nom": "Ce que la SF avait imaginé",
+    "sousTitre": "Prédictions face à la réalité",
+    "description": "Salle spéciale : ce que la science-fiction avait promis, ce qui est arrivé… et ce qui n'arrivera sans doute jamais.",
+    "emoji": "🎬",
+    "couleur": "#2f6f80",
+    "speciale": true
+  }
+]

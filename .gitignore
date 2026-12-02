@@ -1,0 +1,6 @@
+node_modules/
+dist/
+server/data/votes.db*
+.env
+*.log
+.DS_Store

@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: musee-2046
+    runtime: node
+    plan: free
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/salles
+    envVars:
+      - key: NODE_VERSION
+        value: 20
