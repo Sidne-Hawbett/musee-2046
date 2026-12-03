@@ -8,8 +8,17 @@ const NOMS_TEXTES = { texte: 'texte', facile: 'texte facile à lire', origine202
 
 export const compterMots = (texte) => String(texte ?? '').split(/\s+/).filter((m) => /[\p{L}\p{N}]/u.test(m)).length;
 
-export const textesTropLongs = (o) =>
-  Object.entries(LIMITES_MOTS).filter(([cle, max]) => compterMots(o[cle]) > max).map(([cle]) => NOMS_TEXTES[cle]);
+const champsTropLongs = (o) => Object.entries(LIMITES_MOTS).filter(([cle, max]) => compterMots(o[cle]) > max).map(([cle]) => cle);
+
+export const textesTropLongs = (o) => champsTropLongs(o).map((cle) => NOMS_TEXTES[cle]);
+
+// Une ligne de « À faire » : ce qui manque, le bouton qui le dit, et où aller dans la fiche.
+export function geste(oeuvre, manque) {
+  if (manque === 'photo') return { constat: 'sans photo', action: 'Ajouter une photo', ouvrir: 'photo' };
+  if (manque === 'source') return { constat: 'sans source', action: 'Ajouter une source', ouvrir: 'sources.0.titre' };
+  const champ = champsTropLongs(oeuvre)[0];
+  return { constat: `trop long : ${NOMS_TEXTES[champ]}`, action: 'Raccourcir le texte', ouvrir: champ };
+}
 
 export const MANQUES = { photo: 'sans photo', source: 'sans source', long: 'texte trop long' };
 

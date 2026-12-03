@@ -1,7 +1,7 @@
 // API de l'espace admin (/api/admin). Rien ici n'est mis en cache.
 import express, { Router } from 'express';
 import {
-  derniereModification, fermerSession, lireJournal, noter, ouvrirSession, verifierConnexion, LONGUEUR_MAX,
+  derniereModification, fermerSession, lireJournal, lireModifications, noter, ouvrirSession, verifierConnexion, LONGUEUR_MAX,
 } from '../admin/comptes.js';
 import routesCompte from './compte.js';
 import {
@@ -10,7 +10,9 @@ import {
 } from '../admin/contenu.js';
 import { decoder, enregistrerPhoto } from '../admin/photos.js';
 import { Refus, validerCredits, validerId, validerOeuvre, validerSalle } from '../admin/validation.js';
-import { db, lireEpoques, lireOeuvre, lireOeuvres, lireSalles } from '../db.js';
+import {
+  db, lireEpoques, lireOeuvre, lireOeuvres, lireSalles, lireVotes, lireVotesDuJour,
+} from '../db.js';
 import { avecPhoto } from '../photos.js';
 import {
   exigerAdmin, limiteParAdresse, lireJeton, poserCookie, retirerCookie, verifierOrigine, verrouParNom, TROP_D_ESSAIS,
@@ -144,6 +146,8 @@ export default function routesAdmin() {
   router.get('/tableau', (_req, res) => res.json({
     salles: lireSalles().map(({ id, nom, nombreOeuvres }) => ({ id, nom, nombreOeuvres })),
     journal: lireJournal(60),
+    modifications: lireModifications(10),
+    votes: { jour: lireVotesDuJour(), total: lireVotes().reduce((n, v) => n + v.total, 0) },
   }));
 
   router.get('/journal', (req, res) => {

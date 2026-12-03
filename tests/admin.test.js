@@ -378,6 +378,21 @@ describe('envois', () => {
     assert.equal(lireOeuvre('smartphone').salle, 'sante');
   });
 
+  test('tableau : votes du jour comptés, connexions hors des modifications', async () => {
+    const { demander, connecter } = await demarrer();
+    const cookie = session();
+    const lire = async () => (await demander('GET', '/api/admin/tableau', { cookie })).json();
+    const avant = await lire();
+    assert.equal((await demander('POST', '/api/votes', { corps: { oeuvreId: 'smartphone' } })).status, 201);
+    await connecter('essai', motDePasse);
+    const apres = await lire();
+    assert.equal(apres.votes.jour, avant.votes.jour + 1);
+    assert.equal(apres.votes.total, avant.votes.total + 1);
+    assert.ok(apres.modifications.every((j) => !j.action.endsWith('connexion')));
+    // Le compte du jour ne retient que la date et un nombre.
+    assert.deepEqual(db.prepare('PRAGMA table_info(votes_jours)').all().map((c) => c.name), ['jour', 'total']);
+  });
+
   test('une modification est enregistrée et notée au journal', async () => {
     const { demander } = await demarrer();
     const cookie = session();

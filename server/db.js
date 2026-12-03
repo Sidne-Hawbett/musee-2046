@@ -15,6 +15,11 @@ db.exec(`
   CREATE TABLE IF NOT EXISTS votes (
     oeuvre_id TEXT PRIMARY KEY,
     total     INTEGER NOT NULL DEFAULT 0
+  );
+  -- Un simple compte par jour, pour l'espace admin : ni qui, ni quelle œuvre, ni à quelle heure.
+  CREATE TABLE IF NOT EXISTS votes_jours (
+    jour  TEXT PRIMARY KEY,
+    total INTEGER NOT NULL DEFAULT 0
   )
 `);
 
@@ -157,7 +162,14 @@ const requetes = {
   voter: db.prepare(
     'INSERT INTO votes (oeuvre_id, total) VALUES (?, 1) ON CONFLICT(oeuvre_id) DO UPDATE SET total = total + 1',
   ),
+  voterCeJour: db.prepare(
+    'INSERT INTO votes_jours (jour, total) VALUES (?, 1) ON CONFLICT(jour) DO UPDATE SET total = total + 1',
+  ),
+  votesDuJour: db.prepare('SELECT total FROM votes_jours WHERE jour = ?'),
 };
+
+// La date d'aujourd'hui à l'heure du serveur, « 2026-12-03 ».
+const aujourdhui = () => new Date().toLocaleDateString('sv-SE');
 
 // Une ligne de la table redevient l'objet JSON servi par l'API.
 function versOeuvre({ sources, visite, narration: recit, suite_de: suiteDe, mene_a: meneA, image, ...ligne }) {
@@ -202,4 +214,8 @@ export const oeuvreExiste = (id) => Boolean(requetes.existe.get(id));
 export const lireRecit = () => ({ intro: narration.intro, fin: narration.fin, journal: narration.journal ?? [] });
 
 export const lireVotes = () => requetes.votes.all();
-export const ajouterVote = (id) => requetes.voter.run(id);
+export const ajouterVote = db.transaction((id) => {
+  requetes.voter.run(id);
+  requetes.voterCeJour.run(aujourdhui());
+});
+export const lireVotesDuJour = () => requetes.votesDuJour.get(aujourdhui())?.total ?? 0;

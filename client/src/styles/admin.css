@@ -101,7 +101,7 @@
 
 /* Journal et lignes d'attente */
 .bo-journal li > :is(a, .admin-ligne) .icone { flex: none; }
-.bo-qui { font-weight: 400; color: var(--texte-doux); text-decoration: none; display: inline-block; }
+.bo-qui { display: inline-block; margin-left: 0.35em; color: var(--texte-doux); font-weight: 400; text-decoration: none; }
 .bo-squelette { display: grid; gap: var(--e-2); }
 .bo-squelette span[aria-hidden] { display: block; height: 3rem; background: var(--fond-4); opacity: 0.6; animation: bo-attente 1.2s ease-in-out infinite alternate; }
 @keyframes bo-attente { to { opacity: 0.25; } }
@@ -395,6 +395,36 @@ html:has(.bo-enregistrer) { scroll-padding-top: 7.5rem; }
 .bo-danger-ligne { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--e-3) var(--e-5); }
 .bo-danger-ligne p { flex: 1 1 16rem; margin: 0; font-size: var(--t-interface); }
 .bo-a-taper { display: block; overflow-wrap: anywhere; user-select: all; }
+
+/* --- Tableau de bord ---------------------------------------------------------- */
+.bo-chiffres { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: var(--e-4); margin: 0; padding: 0; list-style: none; }
+.bo-chiffres li { display: grid; min-width: 0; }
+.bo-chiffres a { display: grid; align-content: start; gap: var(--e-1); min-width: 0; padding: var(--e-4); border: 1px solid var(--filet); background: var(--bo-carte); text-decoration: none; }
+.bo-chiffres a:hover { border-color: var(--accent); }
+.bo-chiffres a:hover .bo-chiffre-nom { text-decoration: underline; }
+.bo-chiffre-nom { display: flex; align-items: center; gap: var(--e-2); font-size: var(--t-interface); font-weight: 600; }
+.bo-chiffre-nom .icone { flex: none; color: var(--texte-doux); }
+.bo-chiffres strong { font-size: var(--t-titre); line-height: 1.1; font-variant-numeric: tabular-nums; }
+.bo-chiffre-detail { color: var(--texte-doux); font-size: var(--t-petit); }
+:root.contraste-eleve .bo-chiffres a { border-color: #fff; }
+.bo-tableau { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--e-5); align-items: start; }
+@container (min-width: 54rem) { .bo-tableau { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); } }
+.bo-colonne { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--e-5); min-width: 0; }
+.bo-a-faire { margin: 0; padding: 0; list-style: none; }
+.bo-a-faire li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--e-2) var(--e-3); padding: var(--e-2) 0; border-bottom: 1px solid var(--filet); font-size: var(--t-interface); }
+.bo-a-faire .bo-badge { margin-left: var(--e-2); white-space: normal; }
+.bo-a-faire .bouton { flex: none; max-width: 100%; display: inline-flex; align-items: center; }
+.bo-raccourcis { display: flex; flex-wrap: wrap; gap: var(--e-3); }
+.bo-raccourcis .bouton { display: inline-flex; align-items: center; gap: var(--e-2); }
+.bo-barres { margin: 0; padding: 0; list-style: none; }
+.bo-barres a { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: center; gap: 2px var(--e-3); min-height: 48px; padding: var(--e-1) 0; font-size: var(--t-interface); text-decoration: none; }
+.bo-barres a:hover .bo-barre-nom { text-decoration: underline; }
+.bo-barre-nom { font-weight: 600; overflow-wrap: anywhere; }
+.bo-barre-nombre { color: var(--texte-doux); font-variant-numeric: tabular-nums; }
+.bo-barre-fond { grid-column: 1 / -1; height: 0.5rem; background: var(--bo-fond); }
+.bo-barre-fond > span { display: block; height: 100%; background: var(--accent); }
+:root.contraste-eleve .bo-barre-fond { border: 1px solid #fff; height: 0.75rem; }
+:root.contraste-eleve .bo-barre-fond > span { background: #fff !important; }
 
 /* Sections d'un formulaire, résumé des erreurs, mot de passe avec son œil. */
 .admin-section { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--e-4); justify-items: start; margin: 0; padding: var(--e-4) 0 0; border: 0; border-top: 1px solid var(--filet); min-width: 0; }

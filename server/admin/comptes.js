@@ -54,6 +54,10 @@ const requetes = {
     SELECT j.id, a.identifiant, j.action, j.cible, j.date
     FROM journal j LEFT JOIN admins a ON a.id = j.admin_id ORDER BY j.id DESC LIMIT ?
   `),
+  modifications: db.prepare(`
+    SELECT j.id, a.identifiant, j.action, j.cible, j.date FROM journal j LEFT JOIN admins a ON a.id = j.admin_id
+    WHERE j.action NOT LIKE '%connexion' ORDER BY j.id DESC LIMIT ?
+  `),
   derniere: db.prepare(`
     SELECT a.identifiant, j.action, j.date FROM journal j LEFT JOIN admins a ON a.id = j.admin_id
     WHERE (j.cible = ? AND j.action LIKE 'œuvre%') OR j.cible = ? ORDER BY j.id DESC LIMIT 1
@@ -143,5 +147,7 @@ nettoyerSessions();
 
 export const noter = (adminId, action, cible) => requetes.noter.run(adminId, action, cible, new Date().toISOString());
 export const lireJournal = (nombre = 20) => requetes.journal.all(nombre);
+// Le journal sans les connexions et déconnexions.
+export const lireModifications = (nombre = 10) => requetes.modifications.all(nombre);
 // La dernière fois qu'une fiche ou sa photo a changé : date et auteur, ou rien.
 export const derniereModification = (oeuvreId) => requetes.derniere.get(oeuvreId, `oeuvres/${oeuvreId}`) ?? null;
