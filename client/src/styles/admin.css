@@ -66,17 +66,35 @@
 .admin-confirmation { padding: var(--e-5); }
 .admin-confirmation h2 { font-size: var(--t-moyen); }
 
-/* Mon compte : deux cartes, côte à côte sur grand écran. */
-.compte-cartes { display: grid; gap: var(--e-5); align-items: start; }
-@media (min-width: 62rem) { :root:not(.texte-grand) .compte-cartes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.compte-carte { grid-template-columns: minmax(0, 1fr); min-width: 0; max-width: 46rem; padding: var(--e-5); border: 1px solid var(--filet); }
-.compte-carte > .bouton-principal { max-width: 100%; }
+/* Sections d'un formulaire, résumé des erreurs, mot de passe avec son œil. */
+.admin-section { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--e-4); justify-items: start; margin: 0; padding: var(--e-4) 0 0; border: 0; border-top: 1px solid var(--filet); min-width: 0; }
+.admin-section > legend { float: left; width: 100%; padding: 0; font-size: var(--t-moyen); font-weight: 650; }
+.admin-section > * { clear: both; }
+.admin-section > :is(.champ, .admin-rang, figure, .admin-source) { justify-self: stretch; }
+.admin-sommaire { justify-self: stretch; padding: var(--e-3) var(--e-4); border: 2px solid var(--erreur); color: var(--erreur); font-weight: 600; }
+.admin-sommaire p { margin: 0; }
+.admin-sommaire ul { margin: var(--e-1) 0 0; padding-left: var(--e-5); font-size: var(--t-petit); }
+.admin-sommaire button { min-height: 44px; font: inherit; text-align: left; }
+.champ-secret { position: relative; }
+.admin .champ-secret input { padding-right: max(48px, 3rem); }
+.champ-secret input::-ms-reveal { display: none; }
+.champ-oeil { position: absolute; top: 0; right: 0; bottom: 0; display: grid; place-items: center; width: max(44px, 2.75rem); padding: 0; border: 0; background: transparent; color: var(--texte); cursor: pointer; }
+.champ-oeil .icone { width: 1.25rem; height: 1.25rem; }
+.champ-oeil:hover { background: var(--fond-3); }
+.champ-oeil:focus-visible { outline-offset: -4px; }
+/* Un bouton inactif de l'admin reste lisible : contour en tirets plutôt que couleur délavée. */
+.admin.admin .bouton:is(:disabled, [aria-disabled='true']) { opacity: 1; border: 1px dashed var(--bordure); background: var(--fond-3); color: var(--texte); text-decoration: none; cursor: not-allowed; }
+:root.contraste-eleve .admin.admin .bouton:is(:disabled, [aria-disabled='true']) { border-width: 2px; }
+.admin-raison { margin: 0; font-size: var(--t-petit); color: var(--texte-doux); }
+
+/* Mon compte : un seul formulaire. */
+.compte-carte { grid-template-columns: minmax(0, 1fr); min-width: 0; max-width: 40rem; padding: clamp(0.75rem, 4vw, 1.5rem); border: 1px solid var(--filet); }
+.compte-carte .bouton-principal { max-width: 100%; }
 .compte-carte p { margin: 0; }
-.compte-carte > [role='status']:empty, .compte-egalite:empty { display: none; }
-.compte-sommaire { justify-self: stretch; padding: var(--e-3) var(--e-4); border: 2px solid var(--erreur); color: var(--erreur); font-weight: 600; }
-.compte-sommaire ul { margin: var(--e-1) 0 0; padding-left: var(--e-5); font-size: var(--t-petit); }
+.compte-carte [role='status']:empty, .compte-egalite:empty { display: none; }
 .compte-outils { display: flex; flex-wrap: wrap; gap: var(--e-2); }
-.compte-force { justify-self: stretch; display: grid; gap: var(--e-1); font-size: var(--t-petit); }
+.compte-controles, .compte-force { justify-self: stretch; }
+.compte-force { display: grid; gap: var(--e-1); font-size: var(--t-petit); }
 .compte-barre { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--e-1); }
 .compte-barre span { height: var(--e-2); border: 1px solid var(--bordure); }
 .compte-barre .pleine { border-color: var(--force); background: var(--force); }

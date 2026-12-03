@@ -92,8 +92,22 @@ export async function changerMotDePasse(identifiant, motDePasse) {
   })();
 }
 
-// La nouvelle valeur est déjà vérifiée (page « Mon compte »).
-export const renommerAdmin = (id, identifiant) => requetes.renommer.run(identifiant, id);
+// Page « Mon compte » : valeurs déjà vérifiées, « null » pour ce qui reste. Tout ou rien, journal
+// compris ; un nouveau mot de passe ferme toutes les sessions.
+export async function modifierCompte(admin, { identifiant, motDePasse }) {
+  const secret = motDePasse === null ? null : await empreinte(motDePasse);
+  db.transaction(() => {
+    if (identifiant) {
+      requetes.renommer.run(identifiant, admin.id);
+      noter(admin.id, 'identifiant changé', identifiant);
+    }
+    if (secret) {
+      requetes.changer.run(secret.hash, secret.sel, admin.id);
+      requetes.fermerTout.run(admin.id);
+      noter(admin.id, 'mot de passe changé', identifiant ?? admin.identifiant);
+    }
+  })();
+}
 
 // Un identifiant inconnu coûte le même calcul qu'un mauvais mot de passe : le temps de
 // réponse ne dit pas lequel des deux est faux.

@@ -159,25 +159,36 @@ describe('protection des routes', () => {
 describe('mon compte', () => {
   // Mots de passe d'essai tirés au hasard ; le compte retrouve celui du départ après chaque test.
   const autre = randomBytes(18).toString('base64url');
-  const changer = (demander, cookie, corps) => demander('PUT', '/api/admin/compte/mot-de-passe', { cookie, corps: { actuel: motDePasse, nouveau: autre, confirmation: autre, ...corps } });
-  const renommer = (demander, cookie, corps) => demander('PUT', '/api/admin/compte/identifiant', { cookie, corps: { identifiant: 'nouveau-nom', actuel: motDePasse, ...corps } });
+  const modifier = (demander, cookie, corps) => demander('PUT', '/api/admin/compte', { cookie, corps: { identifiant: 'essai', actuel: motDePasse, nouveau: '', confirmation: '', ...corps } });
+  const changer = (demander, cookie, corps) => modifier(demander, cookie, { nouveau: autre, confirmation: autre, ...corps });
+  const renommer = (demander, cookie, corps) => modifier(demander, cookie, { identifiant: 'nouveau-nom', ...corps });
+  const refuses = async (reponse) => Object.keys((await reponse.json()).champs).sort();
+  const moi = async (demander, cookie) => (await demander('GET', '/api/admin/moi', { cookie })).json();
 
   test('sans session : 401 ; autre origine : 403', async () => {
     const { demander } = await demarrer();
     assert.equal((await changer(demander)).status, 401);
     assert.equal((await renommer(demander)).status, 401);
-    const reponse = await demander('PUT', '/api/admin/compte/mot-de-passe', { cookie: session(), origine: 'https://ailleurs.example' });
+    const reponse = await demander('PUT', '/api/admin/compte', { cookie: session(), origine: 'https://ailleurs.example' });
     assert.equal(reponse.status, 403);
   });
 
-  test('mot de passe actuel faux : refusé, rien ne change', async () => {
+  test('mot de passe actuel faux ou absent : refusé, rien ne change', async () => {
     const { demander, connecter } = await demarrer();
     const cookie = session();
-    for (const reponse of [await changer(demander, cookie, { actuel: 'ce-n-est-pas-le-bon' }), await renommer(demander, cookie, { actuel: 'ce-n-est-pas-le-bon' })]) {
+    for (const actuel of ['ce-n-est-pas-le-bon', '']) {
+      const reponse = await modifier(demander, cookie, { identifiant: 'nouveau-nom', nouveau: autre, confirmation: autre, actuel });
       assert.equal(reponse.status, 400);
-      assert.deepEqual(Object.keys((await reponse.json()).champs), ['actuel']);
+      assert.deepEqual(await refuses(reponse), ['actuel']);
     }
     assert.equal((await connecter('essai', motDePasse)).status, 200);
+  });
+
+  test('rien à changer : refusé', async () => {
+    const { demander } = await demarrer();
+    const reponse = await modifier(demander, session(), { identifiant: ' Essai ' });
+    assert.equal(reponse.status, 400);
+    assert.equal((await reponse.json()).erreur, 'Aucune modification à enregistrer.');
   });
 
   test('cinq mots de passe faux, puis verrou, même avec le bon', async () => {
@@ -192,17 +203,25 @@ describe('mon compte', () => {
   test('mot de passe trop court, identique, égal à l\'identifiant ou mal confirmé : refusé', async () => {
     const { demander } = await demarrer();
     const cookie = session();
-    for (const [corps, champ] of [
-      [{ nouveau: 'onze-signes', confirmation: 'onze-signes' }, 'nouveau'],
-      [{ nouveau: motDePasse, confirmation: motDePasse }, 'nouveau'],
-      [{ confirmation: `${autre}x` }, 'confirmation'],
+    for (const [corps, champs] of [
+      [{ nouveau: 'onze-signes', confirmation: 'onze-signes' }, ['nouveau']],
+      [{ nouveau: motDePasse, confirmation: motDePasse }, ['nouveau']],
+      [{ identifiant: 'un-nom-assez-long', nouveau: 'Un-Nom-Assez-Long', confirmation: 'Un-Nom-Assez-Long' }, ['nouveau']],
+      [{ confirmation: `${autre}x` }, ['confirmation']],
+      [{ nouveau: '' }, ['confirmation', 'nouveau']],
     ]) {
       const reponse = await changer(demander, cookie, corps);
       assert.equal(reponse.status, 400);
-      assert.deepEqual(Object.keys((await reponse.json()).champs), [champ]);
+      assert.deepEqual(await refuses(reponse), champs);
     }
-    const nom = await renommer(demander, cookie, { identifiant: 'a b' });
-    assert.deepEqual(Object.keys((await nom.json()).champs), ['identifiant']);
+    assert.deepEqual(await refuses(await renommer(demander, cookie, { identifiant: 'a b' })), ['identifiant']);
+  });
+
+  test('un champ refusé : rien n\'est enregistré, pas même le reste', async () => {
+    const { demander } = await demarrer();
+    const cookie = session();
+    assert.equal((await modifier(demander, cookie, { identifiant: 'nouveau-nom', nouveau: 'court', confirmation: 'court' })).status, 400);
+    assert.deepEqual(await moi(demander, cookie), { identifiant: 'essai' });
   });
 
   test('mot de passe changé : anciennes sessions fermées, jeton renouvelé, journal muet sur le secret', async () => {
@@ -211,6 +230,7 @@ describe('mon compte', () => {
     const ailleurs = session();
     const reponse = await changer(demander, ici);
     assert.equal(reponse.status, 200);
+    assert.deepEqual(await reponse.json(), { identifiant: 'essai', motDePasseChange: true });
     const neuf = reponse.headers.get('set-cookie').split(';')[0];
     assert.notEqual(neuf, ici);
     for (const ancien of [ici, ailleurs]) assert.equal((await demander('GET', '/api/admin/moi', { cookie: ancien })).status, 401);
@@ -223,15 +243,28 @@ describe('mon compte', () => {
     assert.equal((await changer(demander, neuf, { actuel: autre, nouveau: motDePasse, confirmation: motDePasse })).status, 200);
   });
 
-  test('identifiant changé : la session reste, l\'ancien nom ne connecte plus', async () => {
+  test('identifiant changé seul : la session reste, l\'ancien nom ne connecte plus', async () => {
     const { demander, connecter } = await demarrer();
     const cookie = session();
+    const ailleurs = session();
     const reponse = await renommer(demander, cookie, { identifiant: ' Nouveau-Nom ' });
     assert.equal(reponse.status, 200);
-    assert.deepEqual(await (await demander('GET', '/api/admin/moi', { cookie })).json(), { identifiant: 'nouveau-nom' });
+    assert.equal(reponse.headers.get('set-cookie'), null);
+    for (const c of [cookie, ailleurs]) assert.deepEqual(await moi(demander, c), { identifiant: 'nouveau-nom' });
     assert.equal((await connecter('essai', motDePasse)).status, 401);
     assert.equal((await connecter('nouveau-nom', motDePasse)).status, 200);
-    assert.equal((await renommer(demander, cookie, { identifiant: 'essai' })).status, 200);
+    assert.equal((await modifier(demander, cookie, { identifiant: 'essai' })).status, 200);
+  });
+
+  test('les deux d\'un coup : un seul envoi', async () => {
+    const { demander, connecter } = await demarrer();
+    const reponse = await changer(demander, session(), { identifiant: 'nouveau-nom' });
+    assert.equal(reponse.status, 200);
+    const neuf = reponse.headers.get('set-cookie').split(';')[0];
+    assert.deepEqual(await moi(demander, neuf), { identifiant: 'nouveau-nom' });
+    assert.equal((await connecter('nouveau-nom', autre)).status, 200);
+    const retour = await modifier(demander, neuf, { identifiant: 'essai', actuel: autre, nouveau: motDePasse, confirmation: motDePasse });
+    assert.equal(retour.status, 200);
   });
 });
 

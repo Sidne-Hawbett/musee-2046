@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useTitre } from '../hooks/useTitre.js';
 import { appeler } from './api.js';
-import { Bilan, Texte, useEnvoi } from './formulaire.jsx';
+import { Bilan, ChampSecret, Texte, useEnvoi } from './formulaire.jsx';
 
 export default function Connexion({ onConnecte, expiree }) {
   useTitre('Espace admin : connexion');
@@ -23,7 +23,7 @@ export default function Connexion({ onConnecte, expiree }) {
       {expiree && <p role="status">Votre session s'est terminée : reconnectez-vous.</p>}
       <form ref={envoi.formulaire} className="admin-formulaire" onSubmit={envoyer} noValidate>
         <Texte libelle="Identifiant" name="identifiant" autoComplete="username" autoCapitalize="none" spellCheck={false} required valeur={identifiant} onValeur={setIdentifiant} />
-        <Texte libelle="Mot de passe" name="motDePasse" type="password" autoComplete="current-password" required valeur={motDePasse} onValeur={setMotDePasse} />
+        <ChampSecret libelle="Mot de passe" name="motDePasse" autoComplete="current-password" required valeur={motDePasse} onValeur={setMotDePasse} />
         <Bilan envoi={envoi} />
         <button type="submit" className="bouton bouton-principal" disabled={envoi.enCours}>Se connecter</button>
       </form>

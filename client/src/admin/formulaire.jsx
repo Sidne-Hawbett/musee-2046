@@ -67,6 +67,69 @@ export function Champ({ libelle, erreur, aide, className = '', children }) {
   );
 }
 
+// Un mot de passe, avec l'œil dans le champ pour l'afficher. « visible » et « onVisible » sont
+// facultatifs : donnés, ils permettent à la page de montrer le champ elle-même.
+export function ChampSecret({ libelle, erreur, aide, valeur, onValeur, visible, onVisible, children, ...props }) {
+  const [interne, setInterne] = useState(false);
+  const montre = visible ?? interne;
+  const basculer = () => (onVisible ?? setInterne)(!montre);
+  return (
+    <Champ libelle={libelle} erreur={erreur} aide={aide}>
+      {(a) => (
+        <>
+          <div className="champ-secret">
+            <input
+              autoCapitalize="none"
+              autoCorrect="off"
+              spellCheck={false}
+              {...a}
+              {...props}
+              type={montre ? 'text' : 'password'}
+              aria-describedby={[a['aria-describedby'], props['aria-describedby']].filter(Boolean).join(' ') || undefined}
+              value={valeur}
+              onChange={(e) => onValeur(e.target.value)}
+            />
+            <button
+              type="button"
+              className="champ-oeil"
+              onClick={basculer}
+              aria-label={montre ? 'Masquer le mot de passe' : 'Afficher le mot de passe'}
+              aria-describedby={`${a.id}-nom`}
+              aria-controls={a.id}
+            >
+              <Icone nom={montre ? 'oeilBarre' : 'oeil'} />
+            </button>
+            <span id={`${a.id}-nom`} hidden>Champ « {libelle} »</span>
+          </div>
+          {children}
+        </>
+      )}
+    </Champ>
+  );
+}
+
+// En tête de formulaire : un échec général (verrou, serveur) ou, s'il y a plusieurs erreurs, leur
+// liste, chacune menant à son champ.
+export function Sommaire({ envoi, noms = {} }) {
+  const erreurs = Object.entries(envoi.champs);
+  if (!envoi.message || erreurs.length === 1) return null;
+  const aller = (cle) => envoi.formulaire.current?.querySelector(`[name="${cle}"]`)?.focus();
+  return (
+    <div className="admin-sommaire" role="alert" tabIndex={-1}>
+      {erreurs.length === 0 ? <p>{envoi.message}</p> : (
+        <>
+          <p>{erreurs.length} champs à corriger :</p>
+          <ul>
+            {erreurs.map(([cle, message]) => (
+              <li key={cle}><button type="button" className="lien-bouton" onClick={() => aller(cle)}>{noms[cle] ?? cle} : {message}</button></li>
+            ))}
+          </ul>
+        </>
+      )}
+    </div>
+  );
+}
+
 export function Texte({ libelle, erreur, aide, valeur, onValeur, lignes, className, ...props }) {
   return (
     <Champ libelle={libelle} erreur={erreur} aide={aide} className={className}>
