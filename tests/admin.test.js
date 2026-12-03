@@ -114,7 +114,7 @@ describe('protection des routes', () => {
     const { demander } = await demarrer();
     const routes = [
       ['GET', '/api/admin/moi'], ['GET', '/api/admin/contenu'], ['GET', '/api/admin/tableau'],
-      ['GET', '/api/admin/oeuvres/smartphone/consequences'], ['GET', '/api/admin/journal'], ['GET', '/api/admin/oeuvres/smartphone/modification'],
+      ['GET', '/api/admin/oeuvres/smartphone/consequences'], ['GET', '/api/admin/journal'], ['POST', '/api/admin/oeuvres-lot/salle'], ['GET', '/api/admin/oeuvres/smartphone/modification'],
       ['POST', '/api/admin/oeuvres'], ['PUT', '/api/admin/oeuvres/smartphone'], ['DELETE', '/api/admin/oeuvres/smartphone'],
       ['POST', '/api/admin/salles'], ['DELETE', '/api/admin/salles/sante'], ['PUT', '/api/admin/photos/oeuvres/smartphone'],
     ];
@@ -363,6 +363,19 @@ describe('envois', () => {
     assert.ok(existsSync(path.join(process.env.MUSEE_IMAGES, 'oeuvres', 'smartphone.jpg')));
     const derniere = await (await demander('GET', '/api/admin/oeuvres/smartphone/modification', { cookie })).json();
     assert.equal(derniere.identifiant, 'essai');
+  });
+
+  test('changer de salle plusieurs œuvres : toutes, ou aucune', async () => {
+    const { demander } = await demarrer();
+    const cookie = session();
+    const avant = lireOeuvre('smartphone').salle;
+    const deplacer = (ids, salle) => demander('POST', '/api/admin/oeuvres-lot/salle', { cookie, corps: { ids, salle } });
+    assert.equal((await deplacer(['smartphone', 'inconnue'], 'sante')).status, 404);
+    assert.equal((await deplacer(['smartphone'], 'nulle-part')).status, 400);
+    assert.equal((await deplacer([], 'sante')).status, 400);
+    assert.equal(lireOeuvre('smartphone').salle, avant);
+    assert.deepEqual(await (await deplacer(['smartphone'], 'sante')).json(), { deplacees: 1 });
+    assert.equal(lireOeuvre('smartphone').salle, 'sante');
   });
 
   test('une modification est enregistrée et notée au journal', async () => {

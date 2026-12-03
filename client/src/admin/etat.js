@@ -23,6 +23,26 @@ export function manques(o) {
 
 export const epoqueDe = (oeuvre, epoques) => epoques.find((e) => dansEpoque(oeuvre, e));
 
+// Les vues en onglets de la liste. « manques » est déjà posé sur chaque œuvre.
+export const VUES = [
+  { id: 'toutes', nom: 'Toutes', garde: () => true },
+  { id: 'a-completer', nom: 'À compléter', garde: (o) => o.manques.length > 0 },
+  { id: 'sans-photo', nom: 'Sans photo', garde: (o) => o.manques.includes('photo') },
+  { id: 'futurs', nom: 'Futurs', garde: (o) => o.type === 'futur' },
+  { id: 'origines', nom: 'Origines', garde: (o, epoques) => epoques.some((e) => e.id === 'origines' && dansEpoque(o, e)) },
+];
+
+// Enregistre sur l'ordinateur les fiches telles que l'espace admin les connaît.
+export function exporterOeuvres(oeuvres) {
+  const fiches = oeuvres.map(({ manques: m, ere, ...o }) => o);
+  const url = URL.createObjectURL(new Blob([`${JSON.stringify(fiches, null, 2)}\n`], { type: 'application/json' }));
+  const lien = document.createElement('a');
+  lien.href = url;
+  lien.download = `musee2046-oeuvres-${new Date().toISOString().slice(0, 10)}.json`;
+  lien.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 export const nOeuvres = (n) => `${n} œuvre${n > 1 ? 's' : ''}`;
 
 export const normaliser = (s) => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');

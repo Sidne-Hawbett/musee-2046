@@ -191,10 +191,7 @@ html:has(.admin-barre) .admin-message { bottom: 6.5rem; }
 .admin-pastille img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .admin-pastille:has(+ .admin-ligne-nom) { margin-right: var(--e-1); }
 .admin-etiquette { display: inline-block; padding: 0 var(--e-2); border: 1px solid currentColor; color: var(--erreur); font-size: var(--t-petit); font-weight: 600; white-space: nowrap; }
-.admin-etiquette.complete { color: var(--succes); }
 .admin-etats { display: flex; flex-wrap: wrap; gap: var(--e-1); }
-td.admin-etats { display: table-cell; }
-td.admin-etats .admin-etiquette { margin: 0 var(--e-1) var(--e-1) 0; }
 .admin-vide { display: grid; justify-items: start; gap: var(--e-3); padding: var(--e-5); border: 1px dashed var(--bordure); }
 .admin-vide p, p.admin-vide { margin: 0; }
 .admin-plus { margin: var(--e-4) 0 0; }
@@ -204,38 +201,96 @@ td.admin-etats .admin-etiquette { margin: 0 var(--e-1) var(--e-1) 0; }
 .admin-chiffres dd { margin: 0; font-size: var(--t-titre); font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
 
 /* --- Liste des œuvres --------------------------------------------------------- */
-.admin-bascule { margin: var(--e-3) 0; }
-.admin-filtres { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: var(--e-4); }
-.admin-tri-etroit { display: none; }
-.admin-resultat { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--e-2) var(--e-4); min-height: 44px; margin-bottom: calc(-1 * var(--e-4)); }
-.admin-resultat p { margin: 0; color: var(--texte-doux); }
+.bo-contenu .bo-liste { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--e-3); padding: 0 clamp(0.75rem, 2vw, 1.25rem) var(--e-3); }
+.bo-onglets { display: flex; flex-wrap: wrap; gap: 0 var(--e-1); margin: 0; padding: 0; border-bottom: 1px solid var(--filet); list-style: none; }
+.bo-onglets a { display: flex; align-items: center; gap: var(--e-2); min-height: 48px; padding: var(--e-2) var(--e-3); border-bottom: 3px solid transparent; font-size: var(--t-interface); text-decoration: none; }
+.bo-onglets a:hover { background: var(--bo-fond); }
+.bo-onglets a[aria-current] { border-bottom-color: var(--accent); font-weight: 700; }
+.bo-onglets a:focus-visible { outline-offset: -3px; }
+.bo-filtres { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-2); }
+.bo-chercher { display: flex; flex: 1 1 14rem; align-items: center; gap: var(--e-2); min-width: 0; padding-left: var(--e-3); border: 1px solid var(--bordure); background: var(--fond); }
+.bo-chercher .icone { flex: none; }
+.admin .bo-chercher input { flex: 1; width: 100%; min-width: 0; min-height: max(42px, 2.625rem); padding: var(--e-1) var(--e-2); border: 0; background: transparent; color: var(--texte); font: inherit; font-size: var(--t-interface); }
+.bo-chercher:focus-within { outline: 3px solid var(--focus); outline-offset: 1px; }
+.admin .bo-chercher input:focus-visible { outline: none; }
+.bo-pilule { display: inline-flex; align-items: center; max-width: 100%; min-height: max(44px, 2.75rem); padding-left: var(--e-3); border: 1px solid var(--bordure); border-radius: 2rem; font-size: var(--t-interface); }
+.bo-pilule > span { flex: none; color: var(--texte-doux); }
+.bo-pilule select { field-sizing: content; min-width: 0; max-width: 14rem;min-height: max(42px, 2.625rem); padding: 0 var(--e-3) 0 var(--e-1); border: 0; border-radius: 2rem; background: var(--bo-carte); color: var(--texte); font: inherit; font-weight: 600; text-overflow: ellipsis; cursor: pointer; }
+.bo-pilule.active { border-color: var(--accent); background: var(--bo-actif); }
+.bo-pilule.active select { background: transparent; }
+.bo-pilule.active option { background: var(--bo-carte); }
+:root.contraste-eleve .bo-pilule { border-width: 2px; }
+:root.contraste-eleve .bo-pilule.active { border-style: dashed; background: #000; }
+.bo-effacer { min-height: 44px; padding: 0 var(--e-2); font: inherit; font-size: var(--t-interface); }
+.bo-tri-etroit { display: none; }
+.bo-lot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-2) var(--e-4); padding: var(--e-2) var(--e-3); border: 1px solid var(--accent); background: var(--bo-actif); font-size: var(--t-interface); }
+.bo-lot .lien-bouton { min-height: 44px; font: inherit; }
+.bo-lot .bouton { background: var(--bo-carte); }
+.bo-lot-salle { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-2); }
+.bo-lot-salle select { min-height: max(44px, 2.75rem); max-width: 100%; }
+.bo-lot .admin-sommaire { flex-basis: 100%; }
+:root.contraste-eleve .bo-lot { background: #000; }
+
 .admin-table { width: 100%; border-collapse: collapse; font-size: var(--t-interface); }
-.admin-table :is(th, td) { padding: var(--e-2) var(--e-3) var(--e-2) 0; border-bottom: 1px solid var(--filet); text-align: left; vertical-align: middle; }
+.admin-table :is(th, td) { padding: 0 var(--e-3) 0 0; border-bottom: 1px solid var(--filet); text-align: left; vertical-align: middle; }
 .admin-table thead button { display: inline-flex; align-items: center; gap: var(--e-1); min-height: 44px; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; font-weight: 700; text-align: left; cursor: pointer; }
 .admin-table thead [aria-sort] button { color: var(--accent); }
-.admin-table tbody tr { cursor: pointer; }
-.admin-table tbody tr:hover { background: var(--fond-3); }
-.admin-table tbody th { font-weight: 600; }
-.admin-table tbody a { display: inline-flex; align-items: center; min-height: 44px; }
-.admin-table .admin-vignette { width: 4.5rem; }
-.admin-vignette .planche { width: 4.5rem; }
-.admin-vignette .planche-absente::after { inset: 3px; border-width: 1px; }
+.admin-table tbody tr { height: 48px; cursor: pointer; }
+.admin-table tbody tr:hover, .admin-table tbody tr.cochee { background: var(--bo-actif); }
+:root.contraste-eleve .admin-table tbody tr:hover, :root.contraste-eleve .admin-table tbody tr.cochee { background: var(--fond-4); }
+.admin-table tbody th { padding-top: 2px; padding-bottom: 2px; font-weight: 600; }
+.admin-table tbody a { display: flex; flex-direction: column; justify-content: center; min-height: 44px; line-height: 1.3; text-decoration: none; }
+.bo-titre-ligne { text-decoration: underline; text-underline-offset: 0.2em; overflow-wrap: anywhere; }
+.bo-id { color: var(--texte-doux); font-size: var(--t-petit); font-weight: 400; overflow-wrap: anywhere; }
+.admin-table .bo-case { width: 2.75rem; padding: 0; }
+.bo-case label { display: grid; place-items: center; width: max(44px, 2.75rem); height: max(44px, 2.75rem); cursor: pointer; }
+.bo-case input { width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--accent); cursor: pointer; }
+.admin-table .admin-vignette { width: 2.5rem; padding-right: var(--e-3); }
+.admin-vignette .planche { width: 2.5rem; }
+.admin-vignette .planche-absente::after { inset: 2px; border-width: 1px; }
 .admin-vignette .planche-absente > span { font-size: var(--t-petit); }
-/* Place étroite (téléphone, grand texte) : chaque ligne devient un bloc, vignette à gauche. */
-@container (max-width: 46rem) {
-  .admin-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  .admin-table thead button { display: none; }
+.bo-point { display: inline-block; width: 0.75rem; height: 0.75rem; margin-right: var(--e-1); border-radius: 50%; }
+:root.contraste-eleve .bo-point { outline: 1px solid #fff; }
+.admin-table td.bo-alertes { padding-right: 0; }
+.bo-case-texte { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@container (min-width: 58rem) { .admin-table :is(.bo-epoque, .bo-salle) { white-space: nowrap; } }
+.bo-badge { display: inline-flex; align-items: center; gap: var(--e-1); margin: 2px var(--e-1) 2px 0; padding: 0 var(--e-2); border: 1px solid var(--alerte); background: var(--alerte-fond); color: var(--alerte); font-size: var(--t-petit); font-weight: 600; white-space: nowrap; }
+.bo-badge .icone { flex: none; }
+.bo-pagination { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--e-2) var(--e-4); min-height: 44px; }
+.bo-pagination p { margin: 0; color: var(--texte-doux); font-size: var(--t-interface); font-variant-numeric: tabular-nums; }
+.bo-pagination > div { display: flex; flex-wrap: wrap; gap: var(--e-2); }
+.bo-pagination .bouton { display: inline-flex; align-items: center; gap: var(--e-1); }
+
+/* Place étroite (téléphone, grand texte) : chaque ligne devient un bloc, case et vignette à gauche. */
+@container (max-width: 48rem) {
+  .admin-table thead { display: block; }
+  .admin-table thead tr { display: flex; align-items: center; border-bottom: 1px solid var(--filet); }
+  .admin-table thead th { display: block; border: 0; }
+  .admin-table thead th:not(.bo-case) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .admin-table thead th:not(.bo-case) button { display: none; }
+  .admin-table thead .bo-case { width: auto; }
+  .admin-table thead .bo-case label { display: flex; width: auto; gap: var(--e-3); padding: 0 var(--e-3) 0 var(--e-3); font-weight: 400; }
+  .admin-table thead .bo-case-texte { position: static; width: auto; height: auto; clip: auto; white-space: normal; }
   .admin-table, .admin-table tbody { display: block; }
-  .admin-table tbody tr { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); column-gap: var(--e-3); align-content: start; padding: var(--e-3) 0; border-bottom: 1px solid var(--filet); }
-  .admin-table :is(tbody th, td, td.admin-etats) { display: block; grid-column: 2; padding: 0; border: 0; overflow-wrap: anywhere; }
-  .admin-table .admin-vignette { grid-column: 1; grid-row: 1 / span 5; width: auto; }
-  .admin-table td { color: var(--texte-doux); font-size: var(--t-petit); }
+  .admin-table tbody tr { display: grid; grid-template-columns: max(44px, 2.75rem) 2.5rem max-content minmax(0, 1fr); column-gap: var(--e-2); height: auto; align-content: start; padding: var(--e-2) 0; border-bottom: 1px solid var(--filet); }
+  .admin-table :is(tbody th, tbody td) { display: block; grid-column: 3 / -1; padding: 0; border: 0; overflow-wrap: anywhere; }
+  .admin-table tbody .bo-case { grid-column: 1; grid-row: 1 / span 3; width: auto; }
+  .admin-table tbody .admin-vignette { grid-column: 2; grid-row: 1 / span 3; width: auto; padding: var(--e-1) 0 0; }
+  .admin-table tbody td { color: var(--texte-doux); font-size: var(--t-petit); }
+  .admin-table tbody .bo-annee { grid-column: 3; }
+  .admin-table tbody .bo-salle { grid-column: 4; }
+  /* L'époque se déduit de l'année : sur petit écran, sa colonne laisse la place. */
+  .admin-table tbody .bo-epoque { display: none; }
   .admin-table caption { display: none; }
-  .admin-tri-etroit { display: contents; }
+  .bo-badge { white-space: normal; }
+  .bo-tri-etroit { display: contents; }
 }
-@container (max-width: 17rem) {
-  .admin-table tbody tr { grid-template-columns: minmax(0, 1fr); }
-  .admin-table :is(tbody th, td, td.admin-etats, .admin-vignette) { grid-column: 1; grid-row: auto; }
+@container (max-width: 19rem) {
+  .admin-table tbody tr { grid-template-columns: max(44px, 2.75rem) minmax(0, 1fr); }
+  .admin-table tbody .admin-vignette { display: none; }
+  .admin-table tbody :is(th, .bo-annee, .bo-salle, .bo-alertes) { grid-column: 2; }
+  .bo-pilule { flex-wrap: wrap; border-radius: 0; }
+  .bo-pilule select { max-width: 100%; }
 }
 
 /* --- Photos ------------------------------------------------------------------- */

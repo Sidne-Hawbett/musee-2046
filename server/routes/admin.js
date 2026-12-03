@@ -5,7 +5,7 @@ import {
 } from '../admin/comptes.js';
 import routesCompte from './compte.js';
 import {
-  consequencesOeuvre, creerOeuvre, creerSalle, ecrireImage, lireImage, modifierOeuvre, modifierSalle, nombreSalles, salleExiste,
+  consequencesOeuvre, creerOeuvre, creerSalle, deplacerOeuvres,ecrireImage, lireImage, modifierOeuvre, modifierSalle, nombreSalles, salleExiste,
   supprimerOeuvre, supprimerSalle, GENRES,
 } from '../admin/contenu.js';
 import { decoder, enregistrerPhoto } from '../admin/photos.js';
@@ -154,6 +154,13 @@ export default function routesAdmin() {
   // Chaque modification réussie est inscrite au journal.
   const noterEt = (req, action, cible) => noter(req.admin.id, action, cible);
 
+  router.post('/oeuvres-lot/salle', (req, res) => {
+    const { ids, salle } = req.body ?? {};
+    if (!Array.isArray(ids) || !ids.length || ids.length > 500) throw new Refus('Choisissez des œuvres.');
+    const deplacees = deplacerOeuvres([...new Set(ids.map(validerId))], salle);
+    deplacees.forEach((id) => noterEt(req, 'œuvre déplacée', id));
+    res.json({ deplacees: deplacees.length });
+  });
   router.get('/oeuvres/:id/consequences', (req, res) => res.json(consequencesOeuvre(validerId(req.params.id))));
   router.get('/oeuvres/:id/modification', (req, res) => res.json(derniereModification(validerId(req.params.id))));
   router.delete('/oeuvres/:id', (req, res) => {

@@ -53,6 +53,15 @@ export const modifierOeuvre = db.transaction((id, o) => {
   return lireOeuvre(id);
 });
 
+// Plusieurs œuvres changent de salle d'un coup : toutes, ou aucune.
+export const deplacerOeuvres = db.transaction((ids, salle) => {
+  if (!salleExiste(salle)) throw new Refus('Choisissez une salle existante.', 400, { salle: 'Choisissez une salle existante.' });
+  const maj = db.prepare('UPDATE oeuvres SET salle = ? WHERE id = ?');
+  const deplacees = ids.filter((id) => exister('oeuvres', id, 'Œuvre introuvable.').salle !== salle);
+  deplacees.forEach((id) => maj.run(salle, id));
+  return deplacees;
+});
+
 // Ce que la suppression d'une œuvre emportera : ses votes et les liens d'autres œuvres vers elle.
 export function consequencesOeuvre(id) {
   exister('oeuvres', id, 'Œuvre introuvable.');
