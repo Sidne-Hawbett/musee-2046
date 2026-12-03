@@ -97,7 +97,7 @@
 .bo-palette li[aria-selected='true'] { border-left-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
 :root.contraste-eleve .bo-palette li[aria-selected='true'] { background: var(--accent); color: var(--accent-texte); }
 :root.contraste-eleve .bo-palette li[aria-selected='true'] .admin-ligne-detail { color: inherit; }
-.bo-palette-pied { margin: 0; padding: var(--e-2) var(--e-4); border-top: 1px solid var(--filet); font-size: var(--t-petit); color: var(--texte-doux); }
+.bo-palette-pied { max-width: none; margin: 0; padding: var(--e-2) var(--e-4); border-top: 1px solid var(--filet); font-size: var(--t-petit); color: var(--texte-doux); }
 
 /* Journal et lignes d'attente */
 .bo-journal li > :is(a, .admin-ligne) .icone { flex: none; }

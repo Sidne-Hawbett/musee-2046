@@ -202,10 +202,19 @@ npm run admin:creer          # crée le compte (mot de passe tapé sans s'affich
 npm run admin:mot-de-passe   # le change et ferme les sessions ouvertes
 ```
 
-La page est `/admin` ; aucun lien du site n'y mène et elle est marquée `noindex`. On y trouve un
-tableau de bord (fiches à compléter), la liste des œuvres (recherche, filtres, tri), les fiches et
-leurs photos (dépôt, aperçu, poids et dimensions), les salles et « Mon compte » (identifiant et mot
-de passe). Ctrl+S enregistre ; quitter une fiche modifiée demande confirmation.
+La page est `/admin` ; aucun lien du site n'y mène et elle est marquée `noindex`. On y trouve :
+
+- un tableau de bord : chiffres cliquables, liste « À faire », dernières modifications, répartition
+  par salle et par époque, journal complet sur sa page ;
+- la liste des œuvres : vues en onglets, filtres et page gardés dans l'adresse, sélection multiple
+  (changer de salle, exporter en JSON) ;
+- une fiche en deux colonnes : le texte et la photo s'enregistrent d'un seul envoi, les sources se
+  réordonnent, la suppression demande de recopier le titre ;
+- les salles, les époques et « Mon compte » (identifiant et mot de passe).
+
+Au clavier : Ctrl+K cherche une page ou une fiche, Ctrl+S enregistre, « ? » liste les raccourcis
+(désactivable). Quitter une fiche modifiée demande confirmation. Le tableau de bord compte les votes
+par jour (un total, rien sur les visiteurs).
 
 | Commande | Effet |
 |----------|-------|
