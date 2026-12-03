@@ -120,8 +120,9 @@ export default function APropos() {
         <h2 id="technique">Sous le capot</h2>
         <p>
           React, Vite, Zustand, React Router côté interface ; Node.js, Express et SQLite côté
-          serveur. Aucun cookie, aucun compte, aucune donnée personnelle : seuls vos réglages et
-          votre progression sont gardés dans votre navigateur. Code sous licence MIT.
+          serveur. Pour la visite, aucun compte, aucun cookie, aucune donnée personnelle : seuls
+          vos réglages et votre progression sont gardés dans votre navigateur. Seule la personne
+          propriétaire du musée a un compte, pour en tenir le contenu. Code sous licence MIT.
         </p>
         <p><Link to="/accessibilite">Lire la déclaration d'accessibilité</Link></p>
       </section>

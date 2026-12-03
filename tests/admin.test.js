@@ -1,0 +1,213 @@
+// Tests de sécurité de l'espace admin :  npm test
+// Base et photos jetables, compte d'essai au mot de passe tiré au hasard à chaque passage.
+import assert from 'node:assert/strict';
+import { randomBytes } from 'node:crypto';
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync } from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { after, before, describe, test } from 'node:test';
+
+const dossier = mkdtempSync(path.join(os.tmpdir(), 'musee-test-'));
+process.env.MUSEE_DB = path.join(dossier, 'musee.db');
+process.env.MUSEE_IMAGES = path.join(dossier, 'images');
+delete process.env.NODE_ENV;
+delete process.env.SITE_ORIGINE;
+delete process.env.TRUST_PROXY;
+mkdirSync(process.env.MUSEE_IMAGES);
+
+const { creerApp } = await import('../server/app.js');
+const { creerAdmin, ouvrirSession, trouverAdmin } = await import('../server/admin/comptes.js');
+const { db, lireOeuvre } = await import('../server/db.js');
+
+const motDePasse = randomBytes(18).toString('base64url');
+const serveurs = [];
+const credits = { alt: 'Essai', credit: 'Essai', licence: 'CC0', source: 'https://exemple.fr/photo' };
+const JPEG = Buffer.from([0xff, 0xd8, 0xff, 0xe0, 0, 0, 0, 0, 0, 0, 0, 0, 0xff, 0xd9]).toString('base64');
+
+// Une application neuve par groupe : les compteurs d'essais repartent de zéro.
+async function demarrer() {
+  const serveur = creerApp().listen(0, '127.0.0.1');
+  await new Promise((ok) => serveur.once('listening', ok));
+  serveurs.push(serveur);
+  const base = `http://127.0.0.1:${serveur.address().port}`;
+  const demander = (methode, chemin, { corps, cookie, origine = base, entetes = {} } = {}) => fetch(base + chemin, {
+    method: methode,
+    headers: {
+      ...(methode === 'GET' ? {} : { 'content-type': 'application/json', ...(origine ? { origin: origine } : {}) }),
+      ...(cookie ? { cookie } : {}),
+      ...entetes,
+    },
+    body: methode === 'GET' ? undefined : typeof corps === 'string' ? corps : JSON.stringify(corps ?? {}),
+  });
+  const connecter = (identifiant, mdp, options = {}) => demander('POST', '/api/admin/connexion', { corps: { identifiant, motDePasse: mdp }, ...options });
+  return { base, demander, connecter };
+}
+const session = () => `musee_admin=${ouvrirSession(trouverAdmin('essai').id)}`;
+
+before(() => creerAdmin('essai', motDePasse));
+after(() => {
+  serveurs.forEach((s) => s.close());
+  db.close();
+  rmSync(dossier, { recursive: true, force: true });
+});
+
+describe('comptes', () => {
+  test('un seul compte, mot de passe jamais en clair', async () => {
+    await assert.rejects(creerAdmin('second', motDePasse), /existe déjà/);
+    const ligne = db.prepare('SELECT * FROM admins').get();
+    assert.ok(!JSON.stringify(ligne).includes(motDePasse));
+    assert.equal(ligne.sel.length, 32);
+  });
+
+  test('douze caractères au moins', async () => {
+    const { changerMotDePasse } = await import('../server/admin/comptes.js');
+    await assert.rejects(changerMotDePasse('essai', 'onze-signes'), /12 caractères/);
+  });
+});
+
+describe('connexion', () => {
+  test('mauvais mot de passe et identifiant inconnu : même réponse', async () => {
+    const { connecter } = await demarrer();
+    const a = await connecter('essai', 'ce-n-est-pas-le-bon');
+    const b = await connecter('personne', 'ce-n-est-pas-le-bon');
+    assert.equal(a.status, 401);
+    assert.equal(b.status, 401);
+    assert.deepEqual(await a.json(), await b.json());
+    assert.equal(a.headers.get('set-cookie'), null);
+  });
+
+  test('cookie protégé, jeton absent de la base', async () => {
+    const { connecter } = await demarrer();
+    const reponse = await connecter('essai', motDePasse);
+    assert.equal(reponse.status, 200);
+    const cookie = reponse.headers.get('set-cookie');
+    for (const attribut of [/HttpOnly/, /SameSite=Strict/, /Path=\//, /Max-Age=28800/]) assert.match(cookie, attribut);
+    assert.doesNotMatch(cookie, /Secure/); // en HTTP local
+    const jeton = cookie.split(';')[0].split('=')[1];
+    assert.ok(Buffer.from(jeton, 'base64url').length === 32);
+    assert.ok(!JSON.stringify(db.prepare('SELECT * FROM sessions').all()).includes(jeton));
+  });
+
+  test('cookie « Secure » derrière HTTPS', async () => {
+    const { base, connecter } = await demarrer();
+    const https = base.replace('http:', 'https:');
+    const reponse = await connecter('essai', motDePasse, { origine: https, entetes: { 'x-forwarded-proto': 'https' } });
+    assert.match(reponse.headers.get('set-cookie'), /; Secure/);
+  });
+
+  test('cinq essais ratés, puis refus même avec le bon mot de passe', async () => {
+    const { connecter } = await demarrer();
+    for (let i = 0; i < 5; i += 1) assert.equal((await connecter(`inconnu-${i}`, 'ce-n-est-pas-le-bon')).status, 401);
+    assert.equal((await connecter('essai', motDePasse)).status, 429);
+  });
+
+  test('verrou par identifiant, même en changeant d\'adresse', async () => {
+    const { connecter } = await demarrer();
+    const depuis = (n) => ({ entetes: { 'x-forwarded-for': `203.0.113.${n}` } });
+    for (let i = 0; i < 5; i += 1) assert.equal((await connecter('essai', 'ce-n-est-pas-le-bon', depuis(i))).status, 401);
+    assert.equal((await connecter('essai', motDePasse, depuis(99))).status, 429);
+  });
+});
+
+describe('protection des routes', () => {
+  test('sans session : 401 partout', async () => {
+    const { demander } = await demarrer();
+    const routes = [
+      ['GET', '/api/admin/moi'], ['GET', '/api/admin/contenu'], ['GET', '/api/admin/tableau'],
+      ['POST', '/api/admin/oeuvres'], ['PUT', '/api/admin/oeuvres/smartphone'], ['DELETE', '/api/admin/oeuvres/smartphone'],
+      ['POST', '/api/admin/salles'], ['DELETE', '/api/admin/salles/sante'], ['PUT', '/api/admin/photos/oeuvres/smartphone'],
+    ];
+    for (const [methode, chemin] of routes) {
+      assert.equal((await demander(methode, chemin)).status, 401, `${methode} ${chemin}`);
+      assert.equal((await demander(methode, chemin, { cookie: 'musee_admin=invente' })).status, 401);
+    }
+    assert.ok(lireOeuvre('smartphone'));
+  });
+
+  test('session expirée ou fermée : 401', async () => {
+    const { demander } = await demarrer();
+    const cookie = session();
+    assert.equal((await demander('GET', '/api/admin/moi', { cookie })).status, 200);
+    assert.equal((await demander('POST', '/api/admin/deconnexion', { cookie })).status, 200);
+    assert.equal((await demander('GET', '/api/admin/moi', { cookie })).status, 401);
+    const autre = session();
+    db.prepare('UPDATE sessions SET expire_le = ?').run(Date.now() - 1);
+    assert.equal((await demander('GET', '/api/admin/moi', { cookie: autre })).status, 401);
+  });
+
+  test('autre origine ou origine absente : 403, rien ne change', async () => {
+    const { demander } = await demarrer();
+    const cookie = session();
+    for (const origine of ['https://ailleurs.example', 'null', null]) {
+      assert.equal((await demander('DELETE', '/api/admin/oeuvres/smartphone', { cookie, origine })).status, 403, String(origine));
+    }
+    assert.ok(lireOeuvre('smartphone'));
+  });
+
+  test('un envoi qui n\'est pas du JSON est refusé', async () => {
+    const { demander } = await demarrer();
+    const reponse = await demander('POST', '/api/admin/deconnexion', { cookie: session(), entetes: { 'content-type': 'text/plain' } });
+    assert.equal(reponse.status, 415);
+  });
+
+  test('la limite de 1 Ko reste pour le site public', async () => {
+    const { demander } = await demarrer();
+    assert.equal((await demander('POST', '/api/votes', { corps: { oeuvreId: 'x'.repeat(2000) } })).status, 413);
+  });
+});
+
+describe('envois', () => {
+  const photo = async (chemin, contenu) => {
+    const { demander } = await demarrer();
+    return demander('PUT', `/api/admin/photos/${chemin}`, { cookie: session(), corps: { ...credits, contenu } });
+  };
+  const fichiers = () => readdirSync(process.env.MUSEE_IMAGES, { recursive: true }).map(String);
+
+  test('un faux .jpg est refusé', async () => {
+    for (const faux of ['<svg xmlns="http://www.w3.org/2000/svg" onload="alert(1)"/>', '<?php echo 1;', 'GIF89a0000000000']) {
+      assert.equal((await photo('oeuvres/smartphone', Buffer.from(faux).toString('base64'))).status, 415);
+    }
+    assert.deepEqual(fichiers(), []);
+  });
+
+  test('plus de 3 Mo : refusé', async () => {
+    const lourd = Buffer.concat([Buffer.from(JPEG, 'base64'), Buffer.alloc(3 * 1024 * 1024)]);
+    assert.equal((await photo('oeuvres/smartphone', lourd.toString('base64'))).status, 413);
+  });
+
+  test('« ../ » dans un identifiant : refusé, rien n\'est écrit', async () => {
+    for (const id of ['..%2F..%2Fevasion', '..%5Cevasion', '%2E%2E%2Fevasion', 'a..b']) {
+      assert.equal((await photo(`oeuvres/${id}`, JPEG)).status, 400, id);
+    }
+    assert.equal((await photo('..%2F..%2Fserver/evasion', JPEG)).status, 404);
+    const { demander } = await demarrer();
+    const reponse = await demander('POST', '/api/admin/oeuvres', { cookie: session(), corps: { ...lireOeuvre('smartphone'), id: '../evasion' } });
+    assert.equal(reponse.status, 400);
+    assert.deepEqual(fichiers(), []);
+    assert.ok(!existsSync(path.join(dossier, 'evasion.jpg')));
+  });
+
+  test('une vraie photo prend le nom de l\'identifiant', async () => {
+    const reponse = await photo('oeuvres/smartphone', JPEG);
+    assert.equal(reponse.status, 200);
+    assert.equal((await reponse.json()).fichier, 'smartphone.jpg');
+    assert.ok(existsSync(path.join(process.env.MUSEE_IMAGES, 'oeuvres', 'smartphone.jpg')));
+  });
+
+  test('crédits obligatoires et source en https', async () => {
+    const { demander } = await demarrer();
+    const reponse = await demander('PUT', '/api/admin/photos/oeuvres/smartphone', { cookie: session(), corps: { source: 'javascript:alert(1)' } });
+    assert.equal(reponse.status, 400);
+    assert.deepEqual(Object.keys((await reponse.json()).champs).sort(), ['alt', 'credit', 'licence', 'source']);
+  });
+
+  test('une modification est enregistrée et notée au journal', async () => {
+    const { demander } = await demarrer();
+    const cookie = session();
+    const reponse = await demander('PUT', '/api/admin/oeuvres/smartphone', { cookie, corps: { ...lireOeuvre('smartphone'), titre: 'Titre d\'essai' } });
+    assert.equal(reponse.status, 200);
+    assert.equal(lireOeuvre('smartphone').titre, 'Titre d\'essai');
+    const { journal } = await (await demander('GET', '/api/admin/tableau', { cookie })).json();
+    assert.equal(`${journal[0].action} ${journal[0].cible}`, 'œuvre modifiée smartphone');
+  });
+});

@@ -17,6 +17,7 @@
     "admin:creer": "node scripts/admin.js creer",
     "admin:mot-de-passe": "node scripts/admin.js mot-de-passe",
     "start": "node server/index.js",
+    "test": "node --test tests/admin.test.js",
     "preview": "npm run build && npm start"
   },
   "dependencies": {
