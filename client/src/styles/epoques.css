@@ -24,13 +24,13 @@
 
 .cadran-bloc { position: relative; background: var(--fond); color: var(--texte); }
 
-/* Replié : une ligne d'une quarantaine de pixels, au-dessus de la barre du titre */
+/* Replié : une ligne de 44 pixels, au-dessus de la barre du titre */
 .cadran-resume {
   display: flex;
   align-items: center;
   gap: var(--e-3);
   width: 100%;
-  min-height: 40px;
+  min-height: 44px;
   padding: var(--e-1) var(--gouttiere);
   border: 0;
   border-top: 1px solid var(--filet);

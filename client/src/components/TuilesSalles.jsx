@@ -1,11 +1,16 @@
 import { Link } from 'react-router-dom';
 import { useMusee } from '../stores/musee.js';
+import { useMemoire } from '../stores/memoire.js';
 import { prioritaires, useInterets } from '../stores/interets.js';
 import { useDecor } from '../utils/photo.js';
 import { Absente } from './Planche.jsx';
 
 function Tuile({ salle, numero, pourVous, Titre }) {
   const decor = useDecor(salle);
+  const oeuvres = useMusee((s) => s.oeuvres);
+  const visitees = useMemoire((s) => s.visitees);
+  const liste = oeuvres.filter((o) => o.salle === salle.id);
+  const restaurees = liste.filter((o) => visitees.has(o.id)).length;
   return (
     <li>
       <article className="carte tuile">
@@ -16,7 +21,11 @@ function Tuile({ salle, numero, pourVous, Titre }) {
         </span>
         <div className="cartel">
           <Titre className="cartel-titre"><Link to={`/salles/${salle.id}`} className="carte-lien">{salle.nom}</Link></Titre>
-          <p className="cartel-meta">{salle.nombreOeuvres} œuvres{pourVous && ' · Pour vous'}</p>
+          <p className="cartel-meta">
+            <strong>{salle.nombreOeuvres} œuvres</strong> · {restaurees}/{liste.length} restaurée{liste.length > 1 ? 's' : ''}
+            {pourVous && ' · Pour vous'}
+          </p>
+          <span className="tuile-jauge" aria-hidden="true"><span style={{ width: `${liste.length ? (restaurees / liste.length) * 100 : 0}%` }} /></span>
         </div>
       </article>
     </li>

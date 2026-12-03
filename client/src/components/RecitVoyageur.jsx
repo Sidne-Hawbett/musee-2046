@@ -7,12 +7,21 @@ import { mouvementReduitEffectif, useReglages } from '../stores/reglages.js';
 import LectureAudio from './LectureAudio.jsx';
 import Icone from './Icone.jsx';
 
-// Une présence, pas un visage : un contour d'épaules et de capuche, et le cercle du temps.
+// Une présence, pas un visage : un marcheur de profil, capuche et long manteau, dans le cadran
+// des années. Seule son écharpe, qui file derrière lui, prend la couleur de l'époque.
 function Silhouette() {
   return (
-    <svg className="voyageur-silhouette" viewBox="0 0 96 96" aria-hidden="true" focusable="false">
-      <circle cx="48" cy="48" r="45" fill="none" stroke="currentColor" strokeWidth="1.5" strokeDasharray="3 6" />
-      <path fill="currentColor" d="M48 17c-12.5 0-20 9.500-20 22 0 8 2.5 14 7 18-10 3.500-17 10-20 20a45 45 0 0 0 66 0c-3-10-10-16.500-20-20 4.500-4 7-10 7-18 0-12.500-7.500-22-20-22Z" />
+    <svg className="voyageur-silhouette" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+      <circle cx="60" cy="60" r="57" fill="none" stroke="currentColor" strokeWidth="4" strokeDasharray="0.8 8.154" opacity="0.5" />
+      <g fill="currentColor">
+        <path d="M66 19c-10.500 0-17 7.500-16.500 17 .3 5.500 2.500 9.500 6 12.500h15.500c-2.500-1.800-4-4-4.200-6.500 5.700-.5 10.200-4 11.200-9.500 1.500-8-3.500-13.500-12-13.500Z" />
+        <path d="M56 51c-6.500 4.500-9.500 14-12 25L37 95h17l7.500-16 2.500 16h19c-1.500-13-3.500-25-6.500-33.500-2-6-5-9.500-8.500-10.500Z" />
+        <path d="M46 97l-6.500 13h6.500l9-13ZM68 97l7 13h7l-6.500-13Z" />
+      </g>
+      <g className="voyageur-echarpe" fill="none" strokeLinecap="round">
+        <path d="M62 51.500C51 52.500 43 44.500 32 47.500c-5.500 1.500-8.500 5.500-15 4.500" strokeWidth="3.2" />
+        <path d="M58 55c-10 2.500-15 11-27 10.500" strokeWidth="1.4" />
+      </g>
     </svg>
   );
 }
@@ -121,7 +130,7 @@ function Journal({ recit }) {
         <h3 id="titre-journal">Journal du Voyageur</h3>
         <p>
           <strong>{nombre} souvenir{nombre > 1 ? 's' : ''} restauré{nombre > 1 ? 's' : ''} sur {total}</strong>
-          {' '}· {retrouvees} page{retrouvees > 1 ? 's' : ''} sur {pages.length}
+          {' '}· <span className="journal-compte">{retrouvees} page{retrouvees > 1 ? 's' : ''} sur {pages.length}</span>
         </p>
       </div>
       <ol className="journal-pages">
@@ -144,14 +153,16 @@ export default function RecitVoyageur() {
   return (
     <section className="bande" aria-labelledby="titre-recit">
       <div className="conteneur">
-        <div className="voyageur">
-          <Silhouette />
-          <div>
-            <h2 id="titre-recit">Le Voyageur raconte</h2>
-            <p>Le Voyageur, revenu de 2046</p>
+        <div className="recit">
+          <div className="voyageur">
+            <Silhouette />
+            <div>
+              <h2 id="titre-recit">Le Voyageur raconte</h2>
+              <p>Le Voyageur, revenu de 2046</p>
+            </div>
           </div>
+          <Chapitre lignes={recit.intro} />
         </div>
-        <Chapitre lignes={recit.intro} />
         <Journal recit={recit} />
       </div>
     </section>

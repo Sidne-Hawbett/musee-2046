@@ -86,7 +86,6 @@ export default function Accueil() {
             <p className="chapeau">Visitez-les avant que nos souvenirs du futur ne s'effacent.</p>
             <p className="affiche-actions">
               <Link to="/visite" className="bouton bouton-principal">Entrer dans le musée</Link>
-              <Link to="/visite" className="lien-fleche">Voyager dans le temps <Icone nom="fleche" taille={18} /></Link>
             </p>
           </div>
         </div>

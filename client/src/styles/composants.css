@@ -13,19 +13,24 @@ main { display: block; flex: 1 0 auto; }
 
 .entete-haut { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--e-2) var(--e-6); min-height: 4.5rem; padding-block: var(--e-2); }
 .entete-accueil { text-decoration: none; margin-right: auto; }
-.entete-nav ul { display: flex; flex-wrap: wrap; gap: 0 var(--e-5); list-style: none; margin: 0; padding: 0; }
+.entete-nav ul { display: flex; flex-wrap: wrap; gap: 0 var(--e-6); list-style: none; margin: 0; padding: 0; }
 .entete-nav a, .entete-reglages {
   display: inline-block;
-  padding: var(--e-2) 0;
+  min-height: 44px;
+  padding: var(--e-3) 0 var(--e-2);
   background: none;
   border: 0;
+  border-bottom: 3px solid transparent;
+  color: inherit;
   font-size: var(--t-interface);
   font-weight: 500;
   text-decoration: none;
   cursor: pointer;
 }
-.entete-nav a:hover, .entete-reglages:hover { text-decoration: underline; }
-.entete-nav a.active { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
+.entete-nav a:hover, .entete-reglages:hover { border-bottom-color: var(--bordure); }
+/* La page en cours : un trait plein sous son nom, et le nom en gras. */
+.entete-nav a.active { border-bottom-color: var(--accent); font-weight: 700; }
+.entete-nav { margin-right: var(--e-4); }
 
 .menu { display: none; position: relative; }
 .menu summary { list-style: none; display: flex; align-items: center; gap: var(--e-2); min-height: 44px; font-size: var(--t-interface); font-weight: 600; cursor: pointer; }
@@ -97,8 +102,9 @@ main { display: block; flex: 1 0 auto; }
 /* --- Fiche d'une œuvre -------------------------------------------------------- */
 
 .fiche-planche { margin-bottom: var(--e-3); }
-.fiche-meta { margin: 0 0 var(--e-5); font-size: var(--t-petit); color: var(--texte-doux); }
-.fiche-titre { margin-bottom: var(--e-2); }
+.fiche-meta { margin: 0 0 var(--e-2); font-size: var(--t-petit); color: var(--texte-doux); }
+.fiche-titre { margin-bottom: var(--e-5); }
+.fiche-chapeau { font-size: var(--t-chapeau); line-height: 1.45; letter-spacing: -0.01em; }
 h2.fiche-titre { font-size: var(--t-grand); }
 .fiche-texte { font-size: var(--t-corps); line-height: var(--interligne); letter-spacing: -0.008em; }
 .fiche-guide { padding-left: var(--e-4); border-left: 2px solid var(--accent); }
@@ -137,3 +143,13 @@ h2.fiche-titre { font-size: var(--t-grand); }
 .segment span { display: inline-block; padding: var(--e-2) 0; border-bottom: 2px solid transparent; font-weight: 600; }
 .segment input:checked + span { border-bottom-color: var(--accent); text-decoration: none; }
 .segment input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+/* --- Cibles tactiles : 44 px au moins ---------------------------------------- */
+
+.entete-accueil, .hud-marque { display: inline-flex; align-items: center; min-height: 44px; }
+.pied a { display: inline-flex; align-items: center; min-height: 44px; padding-block: 0; }
+@media (max-width: 62rem) {
+  .fil-ariane li a, .fiche-sources li a, .liste-sources a, .chiffres a, .classement a { display: inline-block; padding-block: var(--e-3); min-height: 44px; }
+  .fil-ariane ol { align-items: center; }
+  .prose summary { min-height: 44px; padding-block: var(--e-2); }
+}

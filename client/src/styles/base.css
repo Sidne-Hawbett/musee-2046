@@ -76,8 +76,8 @@ button { font: inherit; color: inherit; }
 .section { margin-top: var(--rythme); }
 .section-titre { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--e-2) var(--e-6); margin-bottom: var(--e-6); }
 .section-titre h2, .section-titre p { margin: 0; }
-.section-titre .jauge { flex-wrap: nowrap; }
-.section-titre .jauge-piste { width: 10rem; }
+@media (min-width: 40rem) { .section-titre .jauge { flex-wrap: nowrap; } }
+.section-titre .jauge-piste { width: min(10rem, 100%); }
 .page:has(> .fil-ariane:first-child) { padding-top: var(--e-5); }
 .section-titre p { color: var(--texte-doux); }
 

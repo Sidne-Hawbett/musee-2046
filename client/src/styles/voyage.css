@@ -20,18 +20,18 @@
 .annees-geantes {
   position: absolute;
   z-index: 0;
-  left: var(--gouttiere); right: 0;
-  bottom: -0.12em;
+  left: max(var(--gouttiere), calc((100% - var(--largeur)) / 2)); right: 0;
+  bottom: var(--e-4);
   max-width: none;
   margin: 0;
   overflow: hidden;
   font-size: var(--t-geant);
   font-weight: 700;
   line-height: 1;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.04em;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
-  color: rgb(255 255 255 / 0.6);
+  color: #fff;
   pointer-events: none;
   user-select: none;
 }
@@ -50,7 +50,9 @@
 .demarrage-bornes { display: flex; justify-content: space-between; margin-top: var(--e-2); font-size: var(--t-petit); color: var(--texte-doux); }
 
 /* Sur petit écran, les millésimes passent au-dessus du bouton « Crédit photo ». */
-@media (max-width: 40rem) { .annees-geantes { bottom: 2.25rem; } }
+@media (max-width: 40rem) { .annees-geantes { bottom: var(--e-7); } }
+/* La photo reste franche : le voile ne descend que sous les millésimes. */
+.affiche-epoque:has(.annees-geantes)::after { content: ''; position: absolute; z-index: -1; inset: 45% 0 0; background: linear-gradient(transparent, rgb(0 0 0 / 0.7)); pointer-events: none; }
 
 :root.contraste-eleve .annees-geantes { display: none; }
 @media print { .annees-geantes { display: none; } }

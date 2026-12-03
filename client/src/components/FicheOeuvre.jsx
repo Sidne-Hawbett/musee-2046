@@ -7,6 +7,12 @@ import Planche from './Planche.jsx';
 import CreditPhoto from './CreditPhoto.jsx';
 import LectureAudio from './LectureAudio.jsx';
 
+// La première phrase sert de chapeau ; le reste suit en texte courant.
+function couperChapeau(texte) {
+  const phrase = /^.{40,}?(?<!\b\p{Lu})[.!?…](?:\s*»)?(?=\s+[\p{Lu}«])/su.exec(texte)?.[0];
+  return phrase ? [phrase, texte.slice(phrase.length).trim()] : [texte, ''];
+}
+
 // Composant unique de fiche, utilisé pour toutes les œuvres (page Œuvre et visite immersive).
 export default function FicheOeuvre({ oeuvre, niveauTitre = 1, commentaire = '', avecPlanche = false, restauration = false }) {
   const salle = useSalle(oeuvre.salle);
@@ -18,6 +24,7 @@ export default function FicheOeuvre({ oeuvre, niveauTitre = 1, commentaire = '',
   const facileALire = useReglages((s) => s.r.facileALire);
   const effacement = useReglages(effacementActif);
   const id = useId();
+  const [chapeau, suite] = couperChapeau(texteAffiche(oeuvre, facileALire));
   const Titre = `h${niveauTitre}`;
   const SousTitre = `h${niveauTitre + 1}`;
 
@@ -30,11 +37,12 @@ export default function FicheOeuvre({ oeuvre, niveauTitre = 1, commentaire = '',
       )}
       {avecPlanche && <CreditPhoto oeuvre={oeuvre} />}
 
-      <Titre className="fiche-titre">{oeuvre.titre}</Titre>
       <p className="fiche-meta">
-        {anneeTexte(oeuvre)} · {LIBELLES_TYPE[oeuvre.type]}
+        {anneeTexte(oeuvre)}
+        {oeuvre.type !== 'reel' && <> · {LIBELLES_TYPE[oeuvre.type]}</>}
         {salle && <> · <Link to={`/salles/${salle.id}`}>{salle.nom}</Link></>}
       </p>
+      <Titre className="fiche-titre">{oeuvre.titre}</Titre>
 
       {commentaire && (
         <p className="fiche-guide">
@@ -42,7 +50,8 @@ export default function FicheOeuvre({ oeuvre, niveauTitre = 1, commentaire = '',
         </p>
       )}
 
-      <p className="fiche-texte">{texteAffiche(oeuvre, facileALire)}</p>
+      <p className="fiche-chapeau">{chapeau}</p>
+      {suite && <p className="fiche-texte">{suite}</p>}
 
       <LectureAudio
         segments={segmentsOeuvre(oeuvre, { narrateur, facileALire })}
