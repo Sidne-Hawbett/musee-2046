@@ -16,11 +16,11 @@
 /* Photo manquante : tuile unie, filet blanc, grand repère */
 .planche-absente { position: absolute; inset: 0; display: grid; place-items: center; container-type: size; background: var(--teinte, #3a3a38); color: #fff; }
 .planche-absente::after { content: ''; position: absolute; inset: 8px; border: 2px solid #fff; }
-.planche-absente > span { font-size: clamp(1.25rem, 22cqw, 8rem); font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.planche-absente > span { font-size: var(--t-tuile); font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
 .tuile-vide, .baie-decor-vide { position: relative; }
 :root.contraste-eleve .planche { box-shadow: 0 0 0 2px #fff; }
 :root.contraste-eleve .planche-absente { background: #000; }
-.credit-photo { margin: 0.5rem 0 0; max-width: none; font-size: 0.8125rem; color: var(--texte-doux); overflow-wrap: anywhere; }
+.credit-photo { margin: var(--e-2) 0 0; max-width: none; font-size: var(--t-petit); color: var(--texte-doux); overflow-wrap: anywhere; }
 .credit-photo a { color: inherit; text-decoration: underline; }
 
 /* Souvenir effacé : seule l'image vire au sépia, avec un grain de vieille pellicule.

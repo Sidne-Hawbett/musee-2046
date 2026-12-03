@@ -23,13 +23,13 @@ h1, h2, h3, h4 {
   font-weight: 600;
   line-height: 1.08;
   letter-spacing: var(--serrage);
-  margin: 0 0 0.5em;
+  margin: 0 0 var(--e-2);
   text-wrap: balance;
 }
 h1 { font-size: var(--t-titre); line-height: 1.02; }
 h2 { font-size: var(--t-grand); }
 h3 { font-size: var(--t-moyen); letter-spacing: -0.015em; }
-p { margin: 0 0 1em; max-width: 66ch; }
+p { margin: 0 0 var(--e-4); max-width: 66ch; }
 
 a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
@@ -53,7 +53,7 @@ button { font: inherit; color: inherit; }
   z-index: 100;
   background: var(--accent);
   color: var(--accent-texte);
-  padding: 0.75rem 1.1rem;
+  padding: var(--e-3) var(--e-4);
   font-weight: 600;
 }
 .lien-evitement:focus { top: 1rem; }
@@ -68,24 +68,24 @@ button { font: inherit; color: inherit; }
 }
 .etroit { max-width: calc(46rem + 2 * var(--gouttiere)); margin-inline: max(0px, calc((100% - var(--largeur) - 2 * var(--gouttiere)) / 2)) auto; }
 
-.grille-12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(1rem, 2vw, 1.5rem); }
+.grille-12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(var(--e-4), 2vw, var(--e-5)); }
 .grille-12 > * { grid-column: 1 / -1; }
 
-.page { padding-block: clamp(2.5rem, 5vw, 4.5rem) clamp(4rem, 8vw, 7rem); }
+.page { padding-block: clamp(var(--e-6), 5vw, var(--e-8)) clamp(var(--e-8), 8vw, var(--e-9)); }
 
-.section { margin-top: clamp(4rem, 9vw, 7.5rem); }
-.section-titre { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 2rem; margin-bottom: 2rem; }
+.section { margin-top: var(--rythme); }
+.section-titre { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--e-2) var(--e-6); margin-bottom: var(--e-6); }
 .section-titre h2, .section-titre p { margin: 0; }
 .section-titre .jauge { flex-wrap: nowrap; }
 .section-titre .jauge-piste { width: 10rem; }
-.page:has(> .fil-ariane:first-child) { padding-top: 1.5rem; }
+.page:has(> .fil-ariane:first-child) { padding-top: var(--e-5); }
 .section-titre p { color: var(--texte-doux); }
 
 /* --- Textes ----------------------------------------------------------------- */
 
 /* Petite mention : au plus une par écran. */
-.surtitre { display: block; font-size: var(--t-petit); font-weight: 500; color: var(--texte-doux); margin: 0 0 0.5rem; }
-.chapeau { font-size: var(--t-moyen); line-height: 1.4; letter-spacing: -0.01em; color: var(--texte-doux); max-width: 44ch; }
+.surtitre { display: block; font-size: var(--t-petit); font-weight: 500; color: var(--texte-doux); margin: 0 0 var(--e-2); }
+.chapeau { font-size: var(--t-chapeau); line-height: 1.4; letter-spacing: -0.01em; color: var(--texte-doux); max-width: 44ch; }
 .discret { color: var(--texte-doux); font-size: var(--t-petit); }
 
 /* --- Boutons ------------------------------------------------------------------
@@ -95,14 +95,14 @@ button { font: inherit; color: inherit; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5em;
+  gap: var(--e-2);
   min-height: 44px;
-  padding: 0.5em 0;
+  padding: var(--e-2) 0;
   border: 0;
   border-radius: var(--rayon);
   background: transparent;
   color: inherit;
-  font: 600 var(--t-corps)/1.3 var(--sans);
+  font: 600 var(--t-interface)/1.3 var(--sans);
   letter-spacing: var(--espacement-lettres);
   text-align: left;
   text-decoration: underline;
@@ -114,34 +114,34 @@ button { font: inherit; color: inherit; }
 .bouton:disabled, .bouton[aria-disabled='true'] { opacity: 0.55; cursor: not-allowed; }
 .bouton-principal {
   min-height: 52px;
-  padding: 0.75em 1.6em;
+  padding: var(--e-3) var(--e-5);
   background: var(--accent);
   color: var(--accent-texte);
   text-align: center;
   text-decoration: none;
 }
 .bouton-principal:hover { background: var(--accent-hover); color: var(--accent-texte); }
-.bouton-petit { min-height: 40px; font-size: var(--t-petit); }
-.bouton-principal.bouton-petit { min-height: 40px; padding: 0.5em 1.1em; }
+.bouton-petit { min-height: 44px; }
+.bouton-principal.bouton-petit { min-height: 44px; padding: var(--e-2) var(--e-4); }
 :root.contraste-eleve .bouton-principal { border: 2px solid var(--accent); }
 
 .lien-bouton { background: none; border: 0; padding: 0; color: inherit; text-decoration: underline; cursor: pointer; }
 
 /* Lien suivi d'une flèche */
-.lien-fleche { display: inline-flex; align-items: center; gap: 0.5em; min-height: 44px; font-weight: 600; }
+.lien-fleche { display: inline-flex; align-items: center; gap: var(--e-2); min-height: 44px; font-weight: 600; }
 .lien-fleche .icone { transition: transform 0.2s ease; }
 .lien-fleche:hover .icone { transform: translateX(4px); }
 
-.actions { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; align-items: center; }
+.actions { display: flex; flex-wrap: wrap; gap: var(--e-3) var(--e-6); align-items: center; }
 
 /* --- Formulaires ------------------------------------------------------------- */
 
-.champ { display: flex; flex-direction: column; gap: 0.25rem; }
+.champ { display: flex; flex-direction: column; gap: var(--e-1); }
 .champ label { font-size: var(--t-petit); color: var(--texte-doux); }
 input[type='search'], select {
   width: 100%;
   min-height: 52px;
-  padding: 0.5rem 0;
+  padding: var(--e-2) 0;
   border: 0;
   border-bottom: 1px solid var(--bordure);
   border-radius: 0;
@@ -155,15 +155,15 @@ input[type='radio'], input[type='checkbox'] { accent-color: var(--accent); }
 /* --- Navigation secondaire --------------------------------------------------- */
 
 .fil-ariane ol {
-  display: flex; flex-wrap: wrap; gap: 0.25rem 0.6rem;
-  list-style: none; padding: 0; margin: 0 0 2rem;
+  display: flex; flex-wrap: wrap; gap: var(--e-1) var(--e-2);
+  list-style: none; padding: 0; margin: 0 0 var(--e-6);
   font-size: var(--t-petit); color: var(--texte-doux);
 }
-.fil-ariane li + li::before { content: '/'; margin-right: 0.6rem; }
+.fil-ariane li + li::before { content: '/'; margin-right: var(--e-2); }
 
 .liste-nue { list-style: none; padding: 0; margin: 0; }
 
-.etat-chargement { padding-block: 5rem; text-align: center; color: var(--texte-doux); }
+.etat-chargement { padding-block: var(--e-8); text-align: center; color: var(--texte-doux); }
 
 /* --- Mouvement réduit : système ou réglage du musée --------------------------- */
 

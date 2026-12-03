@@ -137,7 +137,7 @@
   to { translate: 0 6px; box-shadow: 0 0 3.6rem 0.6rem rgb(176 120 255 / 0.6); }
 }
 /* Sur la page d'une œuvre, le reflet de l'aluminium garde sa place sous le cadre. */
-:root.ambiance .fiche-planche .planche[data-ere='2006-2015'] { margin-bottom: 3rem; -webkit-box-reflect: below 3px linear-gradient(transparent calc(100% - 2.75rem), rgb(255 255 255 / 0.4)); }
+:root.ambiance .fiche-planche .planche[data-ere='2006-2015'] { margin-bottom: var(--e-7); -webkit-box-reflect: below 3px linear-gradient(transparent calc(100% - 2.75rem), rgb(255 255 255 / 0.4)); }
 
 /* ===== 2. Signatures : surfaces, murs et lumière ============================== */
 
@@ -230,12 +230,12 @@
 
 /* ===== 3. La carte d'entrée dans une époque ================================== */
 
-.carte-epoque-zone { position: fixed; z-index: 40; inset: 0; display: grid; place-items: center; padding: 1rem; pointer-events: none; }
+.carte-epoque-zone { position: fixed; z-index: 40; inset: 0; display: grid; place-items: center; padding: var(--e-4); pointer-events: none; }
 .carte-epoque {
   width: min(38rem, 100%);
   max-height: 100%;
   overflow: auto;
-  padding: clamp(1.25rem, 4vw, 2.5rem);
+  padding: clamp(var(--e-4), 4vw, var(--e-6));
   border: 10px solid transparent;
   background: linear-gradient(var(--fond), var(--fond)) padding-box, var(--matiere, linear-gradient(var(--texte), var(--texte))) border-box;
   color: var(--texte);
@@ -248,10 +248,10 @@
 .carte-epoque[data-ere='hors-du-temps'] { border-width: 0; box-shadow: 0 0 0 100vmax rgb(10 8 16 / 0.5), 0 0 4rem 0.5rem rgb(150 105 255 / 0.7); }
 .carte-epoque p { max-width: none; margin: 0; }
 .carte-epoque-annees { font-size: var(--t-moyen); font-variant-numeric: tabular-nums; color: var(--texte-doux); }
-.carte-epoque .carte-epoque-nom { margin-block: 0.25rem 0.75rem; font-size: clamp(2rem, 1rem + 5vw, 4rem); font-weight: 700; line-height: 1.02; letter-spacing: var(--serrage); text-wrap: balance; }
+.carte-epoque .carte-epoque-nom { margin-block: var(--e-1) var(--e-3); font-size: var(--t-affiche); font-weight: 700; line-height: 1.02; letter-spacing: var(--serrage); text-wrap: balance; }
 .carte-epoque-accroche { font-size: var(--t-corps); text-wrap: balance; }
-.carte-epoque .carte-epoque-chiffre { display: grid; gap: 0.25rem; margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid var(--bordure); }
-.carte-epoque-chiffre strong { font-size: clamp(1.75rem, 1rem + 3vw, 2.75rem); line-height: 1.05; font-variant-numeric: tabular-nums; }
+.carte-epoque .carte-epoque-chiffre { display: grid; gap: var(--e-1); margin-top: var(--e-4); padding-top: var(--e-4); border-top: 1px solid var(--bordure); }
+.carte-epoque-chiffre strong { font-size: var(--t-grand); line-height: 1.05; font-variant-numeric: tabular-nums; }
 .carte-epoque-chiffre span { font-size: var(--t-petit); color: var(--texte-doux); }
 @keyframes carte-entre { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: none; } }
 @keyframes carte-sort { from { opacity: 1; } to { opacity: 0; visibility: hidden; } }

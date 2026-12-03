@@ -32,13 +32,33 @@
   --espacement-lettres: normal;
   --serrage: -0.02em;
 
-  /* Échelle : 14 / 17 / 22 / 32 / 56 / 96 */
-  --t-petit: 0.875rem;
-  --t-corps: 1.0625rem;
-  --t-moyen: 1.375rem;
-  --t-grand: clamp(1.625rem, 1.2rem + 1.2vw, 2rem);
-  --t-titre: clamp(2.125rem, 1.3rem + 2.8vw, 3.5rem);
-  --t-affiche: clamp(2.5rem, 0.8rem + 6.4vw, 6rem);
+  /* Échelle de texte : aucune taille ne se définit ailleurs qu'ici */
+  --t-petit: 0.875rem;                /* 14 : libellés et mentions, jamais moins */
+  --t-interface: 0.9375rem;           /* 15 : navigation, boutons, commandes */
+  --t-corps: 1.0625rem;               /* 17 : texte courant */
+  --t-chapeau: 1.25rem;               /* 20 : chapeau, citation */
+  --t-moyen: 1.375rem;                /* 22 : titre de niveau 3 */
+  --t-grand: clamp(1.625rem, 1.2rem + 1vw, 2rem);          /* 26 → 32 : niveau 2 */
+  --t-titre: clamp(2.125rem, 1.5rem + 1.7vw, 3rem);        /* 34 → 48 : niveau 1 */
+  /* Très grands corps : réservés à la tête de l'accueil et à la carte d'époque */
+  --t-affiche: clamp(2.5rem, 1rem + 4vw, 4.5rem);          /* 40 → 72 */
+  --t-geant: clamp(3.5rem, min(10vw, 16vh), 6rem);         /* 56 → 96 */
+  /* Proportionnels à leur support : tuile sans photo, mur de la galerie */
+  --t-tuile: clamp(1.25rem, 22cqw, 6rem);
+  --mur-titre: 0.095;                 /* part de la largeur d'un cadre */
+  --mur-sous-titre: 0.033;
+
+  /* Échelle d'espacement : 4 / 8 / 12 / 16 / 24 / 32 / 48 / 64 / 96 */
+  --e-1: 0.25rem;
+  --e-2: 0.5rem;
+  --e-3: 0.75rem;
+  --e-4: 1rem;
+  --e-5: 1.5rem;
+  --e-6: 2rem;
+  --e-7: 3rem;
+  --e-8: 4rem;
+  --e-9: 6rem;
+  --rythme: clamp(var(--e-8), 8vw, var(--e-9));            /* entre deux sections */
 
   /* Mise en page */
   --largeur: 80rem;

@@ -8,14 +8,14 @@
 /* À l'accueil, la photo laisse la place au titre et à l'entrée. */
 .affiche-epoque { height: clamp(12rem, 48svh, 36rem); }
 @media (max-width: 40rem) { .affiche-epoque { height: clamp(11rem, 36svh, 22rem); } }
-.affiche-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 2rem; margin: 0; }
-.affiche-texte { display: grid; gap: 0.5rem 3rem; align-items: end; padding-top: clamp(1.5rem, 4vh, 2.5rem); }
+.affiche-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-3) var(--e-6); margin: 0; }
+.affiche-texte { display: grid; gap: var(--e-2) var(--e-7); align-items: end; padding-top: clamp(var(--e-5), 4vh, var(--e-6)); }
 .affiche-texte h1 { font-size: var(--t-titre); font-weight: 600; max-width: 16ch; margin: 0; }
-.affiche-texte .chapeau { margin-bottom: 1rem; }
+.affiche-texte .chapeau { margin-bottom: var(--e-4); }
 .affiche-texte .fil-ariane { grid-column: 1 / -1; }
-.affiche-texte .fil-ariane ol { margin-bottom: 0.5rem; }
+.affiche-texte .fil-ariane ol { margin-bottom: var(--e-2); }
 @media (min-width: 62rem) { .affiche-texte { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
-.accueil-suite { padding-top: clamp(4rem, 8vw, 6rem); }
+.accueil-suite { padding-top: clamp(var(--e-8), 8vw, var(--e-9)); }
 
 /* Photo de l'époque : elle se croise avec la suivante */
 .fond-epoque { position: absolute; z-index: -2; inset: 0; overflow: hidden; pointer-events: none; }
@@ -37,20 +37,20 @@
 
 /* --- Crédits des grandes photos --------------------------------------------- */
 
-.credit-fond { display: flex; flex-direction: column; align-items: flex-end; gap: 0.25rem; pointer-events: none; }
+.credit-fond { display: flex; flex-direction: column; align-items: flex-end; gap: var(--e-1); pointer-events: none; }
 .credit-fond-page { position: absolute; z-index: 3; right: 0; bottom: 0; }
 .credit-fond > * { pointer-events: auto; }
-.credit-fond button { min-height: 28px; padding: 0.15rem 0.6rem; border: 0; background: var(--fond); color: var(--texte); font-size: 0.8125rem; cursor: pointer; }
-.credit-fond-volet { max-width: min(24rem, calc(100vw - 1.5rem)); max-height: 40vh; overflow: auto; padding: 0.75rem 0.9rem; background: var(--fond-2); color: var(--texte); border: 1px solid var(--bordure); overflow-wrap: anywhere; }
+.credit-fond button { min-height: 28px; padding: var(--e-1) var(--e-2); border: 0; background: var(--fond); color: var(--texte); font-size: var(--t-petit); cursor: pointer; }
+.credit-fond-volet { max-width: min(24rem, calc(100vw - 1.5rem)); max-height: 40vh; overflow: auto; padding: var(--e-3) var(--e-4); background: var(--fond-2); color: var(--texte); border: 1px solid var(--bordure); overflow-wrap: anywhere; }
 .credit-fond-volet[hidden] { display: none; }
 .credit-fond-volet .credit-photo { margin: 0; color: var(--texte); }
-.credit-fond-volet .credit-photo + .credit-photo { margin-top: 0.4rem; }
+.credit-fond-volet .credit-photo + .credit-photo { margin-top: var(--e-2); }
 
 /* --- Contraste élevé : pas de photo de fond ; les photos de salle restent, cernées ---- */
 
 .affiche-cadre { position: relative; }
 :root.contraste-eleve .affiche-epoque { display: none; }
 :root.contraste-eleve .affiche-salle .affiche-photo { border-block: 2px solid #fff; }
-:root.contraste-eleve .affiche-salle .credit-fond-page { position: static; align-items: flex-start; padding: 0.5rem var(--gouttiere) 0; }
+:root.contraste-eleve .affiche-salle .credit-fond-page { position: static; align-items: flex-start; padding: var(--e-2) var(--gouttiere) 0; }
 :root.contraste-eleve .credit-fond button { border: 2px solid #fff; }
 @media print { .affiche-photo, .credit-fond { display: none; } }

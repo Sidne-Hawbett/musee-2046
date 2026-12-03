@@ -4,9 +4,11 @@
 
 /* --- Salles en grandes tuiles photo ------------------------------------------- */
 
-.tuiles { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 3rem 1.5rem; margin: 0; padding: 0; list-style: none; }
-.tuiles > li { grid-column: span 12; }
-@media (min-width: 40rem) { .tuiles > li { grid-column: span 6; } }
+.tuiles { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--e-7) var(--e-5); margin: 0; padding: 0; list-style: none; }
+@media (min-width: 40rem) {
+  .tuiles { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .tuiles > li { grid-column: span 6; }
+}
 @media (min-width: 62rem) {
   .tuiles > li { grid-column: span 4; }
   .tuiles > li:nth-child(1), .tuiles > li:nth-child(2) { grid-column: span 6; }
@@ -16,50 +18,50 @@
 .tuile-image > span { display: block; width: 100%; height: 100%; background: var(--image) center / cover no-repeat; transition: transform 0.5s ease; }
 .tuile-image .planche { height: 100%; aspect-ratio: auto; }
 .carte:hover .tuile-image > span { transform: scale(1.03); }
-.tuile .cartel-titre { font-size: var(--t-grand); }
+.tuile .cartel-titre { font-size: var(--t-moyen); }
 :root.contraste-eleve .tuile-image { box-shadow: 0 0 0 2px #fff; }
 
 /* --- Accueil : bande du Voyageur ---------------------------------------------- */
 
-.bande { background: var(--fond-3); padding-block: clamp(4rem, 9vw, 7rem); margin-top: -1rem; }
+.bande { background: var(--fond-3); padding-block: clamp(var(--e-8), 9vw, var(--e-9)); margin-top: calc(-1 * var(--e-4)); }
 :root.contraste-eleve .bande { border-block: 2px solid #fff; }
 
-.voyageur { display: flex; align-items: center; gap: 1.25rem; margin-bottom: 2rem; }
+.voyageur { display: flex; align-items: center; gap: var(--e-4); margin-bottom: var(--e-6); }
 .voyageur-silhouette { flex: none; width: clamp(4rem, 9vw, 6rem); height: auto; color: var(--texte); }
-.voyageur h2 { margin: 0 0 0.25rem; }
+.voyageur h2 { margin: 0 0 var(--e-1); }
 .voyageur p { margin: 0; color: var(--texte-doux); }
 
 /* Le chapitre : de grandes phrases ; celle qu'on entend est surlignée comme un sous-titre */
-.chapitre { max-width: 52rem; margin-bottom: clamp(3.5rem, 7vw, 5rem); }
-.chapitre-texte p { max-width: 40ch; margin: 0 0 1rem; font-family: var(--citation); font-size: var(--t-grand); line-height: 1.45; animation: phrase-arrive 0.4s ease both; }
-.chapitre-texte p[aria-current] span { background: var(--texte); color: var(--fond); box-decoration-break: clone; -webkit-box-decoration-break: clone; padding: 0.05em 0.25em; }
+.chapitre { max-width: 52rem; margin-bottom: clamp(var(--e-7), 7vw, var(--e-8)); }
+.chapitre-texte p { max-width: 40ch; margin: 0 0 var(--e-4); font-family: var(--citation); font-size: var(--t-moyen); line-height: 1.5; animation: phrase-arrive 0.4s ease both; }
+.chapitre-texte p[aria-current] span { background: var(--texte); color: var(--fond); box-decoration-break: clone; -webkit-box-decoration-break: clone; padding: 0 var(--e-1); }
 @keyframes phrase-arrive { from { opacity: 0; transform: translateY(0.5rem); } to { opacity: 1; transform: none; } }
 :root.mouvement-reduit .chapitre-texte p { animation: none; }
-.chapitre-commandes { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-top: 1.5rem; }
+.chapitre-commandes { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-3); margin-top: var(--e-5); }
 .chapitre-commandes .actions { margin: 0; }
-.chapitre-appel { margin: 1.5rem 0 0; }
+.chapitre-appel { margin: var(--e-5) 0 0; }
 
 /* Le journal : des pages retrouvées et d'autres encore effacées */
-.journal-tete { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 2rem; margin-bottom: 1.25rem; }
-.journal-tete h3 { margin: 0; font-size: var(--t-grand); }
+.journal-tete { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--e-2) var(--e-6); margin-bottom: var(--e-4); }
+.journal-tete h3 { margin: 0; font-size: var(--t-moyen); }
 .journal-tete p { margin: 0; }
-.journal-pages { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; }
-.journal-page { padding: 1rem 1.25rem; border: 1px solid var(--texte); background: var(--fond); }
-.journal-page h4 { margin: 0 0 0.5rem; font-size: var(--t-petit); }
+.journal-pages { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: var(--e-4); margin: 0; padding: 0; list-style: none; }
+.journal-page { padding: var(--e-4) var(--e-4); border: 1px solid var(--texte); background: var(--fond); }
+.journal-page h4 { margin: 0 0 var(--e-2); font-size: var(--t-petit); }
 .journal-page p { max-width: none; margin: 0; }
-.journal-souvenir { font-family: var(--citation); font-size: var(--t-moyen); line-height: 1.4; }
-.journal-effacee { padding-block: 0.75rem; border-style: dashed; border-color: var(--bordure); background: transparent; color: var(--texte-doux); }
-.journal-condition { margin-top: 0.25rem !important; font-size: var(--t-petit); }
+.journal-souvenir { font-family: var(--citation); font-size: var(--t-chapeau); line-height: 1.4; }
+.journal-effacee { padding-block: var(--e-3); border-style: dashed; border-color: var(--bordure); background: transparent; color: var(--texte-doux); }
+.journal-condition { margin-top: var(--e-1) !important; font-size: var(--t-petit); }
 :root.contraste-eleve .journal-page { border-color: #fff; }
 
 /* --- Accueil : le temps -------------------------------------------------------- */
 
-.annees-affiche { max-width: none; font-size: var(--t-affiche); letter-spacing: -0.055em; font-variant-numeric: tabular-nums; margin-bottom: 0.75rem; text-wrap: balance; }
-.annees-sous-titre { margin-bottom: 1.5rem; font-size: var(--t-moyen); color: var(--texte-doux); font-variant-numeric: tabular-nums; }
+.annees-affiche { max-width: none; font-size: var(--t-titre); letter-spacing: -0.035em; font-variant-numeric: tabular-nums; margin-bottom: var(--e-3); text-wrap: balance; }
+.annees-sous-titre { margin-bottom: var(--e-5); font-size: var(--t-moyen); color: var(--texte-doux); font-variant-numeric: tabular-nums; }
 
 /* La ligne du temps en trois parties : les mêmes colonnes que les époques en dessous */
 .ligne-temps, .epoques-liste { --ecart: 1.5rem; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: var(--ecart); }
-.ligne-temps { --ecart: 1.5rem; height: 3.5rem; margin-bottom: 0.75rem; }
+.ligne-temps { --ecart: 1.5rem; height: 3.5rem; margin-bottom: var(--e-3); }
 .ligne-temps > * { position: relative; }
 .ligne-temps > *::before { content: ''; position: absolute; left: 0; right: 0; top: 70%; height: 1px; background: var(--texte); }
 .ligne-origines::before { background: repeating-linear-gradient(90deg, var(--texte) 0 6px, transparent 6px 11px) !important; }
@@ -72,47 +74,47 @@
 .ligne-aujourdhui { position: absolute; top: 1.25rem; bottom: 0; border-left: 1px dashed var(--texte); }
 .ligne-aujourdhui > span { position: absolute; bottom: 100%; left: 0; transform: translateX(-50%); font-size: var(--t-petit); line-height: 1.3; white-space: nowrap; }
 
-.epoques-liste { row-gap: 1.5rem; margin: 0 0 2rem; padding: 0; list-style: none; }
+.epoques-liste { row-gap: var(--e-5); margin: 0 0 var(--e-6); padding: 0; list-style: none; }
 .epoques-liste li { display: flex; min-width: 0; }
-.epoques-liste a { display: block; width: 100%; padding-top: 0.75rem; border-top: 2px solid var(--filet); color: inherit; text-decoration: none; }
+.epoques-liste a { display: block; width: 100%; padding-top: var(--e-3); border-top: 2px solid var(--filet); color: inherit; text-decoration: none; }
 .epoques-liste a strong { display: block; font-size: var(--t-moyen); letter-spacing: -0.015em; line-height: 1.2; overflow-wrap: anywhere; }
 .epoques-liste a span { font-size: var(--t-petit); color: var(--texte-doux); }
 .epoques-liste a:hover strong, .epoques-liste a:focus-visible strong { text-decoration: underline; text-underline-offset: 0.2em; }
 @media (max-width: 61.99rem) { .epoques-liste { grid-template-columns: repeat(3, minmax(0, 1fr)); } .ligne-temps { --ecart: 0.5rem; } }
 @media (max-width: 39.99rem) {
   .epoques-liste { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
-  .epoques-liste a { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; min-height: 3rem; padding-block: 0.75rem; border-top-width: 1px; }
+  .epoques-liste a { display: flex; align-items: baseline; justify-content: space-between; gap: var(--e-4); min-height: 3rem; padding-block: var(--e-3); border-top-width: 1px; }
   .epoques-liste a span { flex: none; }
 }
 :root.contraste-eleve .epoques-liste a { border-top-color: #fff; }
 
 /* --- Centres d'intérêt --------------------------------------------------------- */
 
-.choix-interets { display: flex; flex-wrap: wrap; gap: 0 2rem; border: 0; margin: 0 0 0.5rem; padding: 0; min-width: 0; }
-.choix { display: flex; align-items: center; gap: 0.6rem; min-height: 44px; font-weight: 600; cursor: pointer; }
+.choix-interets { display: flex; flex-wrap: wrap; gap: 0 var(--e-6); border: 0; margin: 0 0 var(--e-2); padding: 0; min-width: 0; }
+.choix { display: flex; align-items: center; gap: var(--e-2); min-height: 44px; font-weight: 600; cursor: pointer; }
 .choix input { width: 1.2rem; height: 1.2rem; margin: 0; flex: none; }
-.statut-interets { min-height: 1.6em; margin: 0.5rem 0 0; font-size: var(--t-petit); color: var(--texte-doux); }
+.statut-interets { min-height: 1.6em; margin: var(--e-2) 0 0; font-size: var(--t-petit); color: var(--texte-doux); }
 
 /* --- Frise : axe chronologique --------------------------------------------------- */
 
-.axe { margin: 3rem 0 0; }
-.axe-defilement { overflow-x: auto; padding-bottom: 0.5rem; }
-.axe-toile { display: flex; gap: 2.5rem; min-width: 62rem; padding: 0 1rem; }
+.axe { margin: var(--e-7) 0 0; }
+.axe-defilement { overflow-x: auto; padding-bottom: var(--e-2); }
+.axe-toile { display: flex; gap: var(--e-6); min-width: 62rem; padding: 0 var(--e-4); }
 .axe-temps, .axe-jamais, .axe-origines { position: relative; height: 12.5rem; }
 .axe-origines { width: 12rem; flex: none; }
 .axe-temps { flex: 1; }
 .axe-jamais { width: 7rem; flex: none; }
 
 /* Les époques au-dessus de l'axe, aux mêmes colonnes que lui */
-.axe-selecteur { display: flex; gap: 2.5rem; min-width: 62rem; padding: 0 1rem; margin-bottom: 0.5rem; }
+.axe-selecteur { display: flex; gap: var(--e-6); min-width: 62rem; padding: 0 var(--e-4); margin-bottom: var(--e-2); }
 .axe-selecteur-origines { width: 12rem; flex: none; }
 .axe-selecteur-temps { position: relative; flex: 1; min-height: 4rem; }
 .axe-selecteur-jamais { width: 7rem; flex: none; }
-.axe-selecteur button { display: flex; flex-direction: column; align-items: flex-start; width: 100%; height: 100%; min-height: 4rem; padding: 0.5rem 0.5rem 0.4rem; border: 0; border-top: 3px solid var(--bordure); background: var(--fond-3); line-height: 1.25; text-align: left; cursor: pointer; }
+.axe-selecteur button { display: flex; flex-direction: column; align-items: flex-start; width: 100%; height: 100%; min-height: 4rem; padding: var(--e-2) var(--e-2) var(--e-2); border: 0; border-top: 3px solid var(--bordure); background: var(--fond-3); line-height: 1.25; text-align: left; cursor: pointer; }
 .axe-selecteur-temps button { position: absolute; top: 0; bottom: 0; border-right: 3px solid var(--fond); }
 .axe-selecteur button strong { max-width: 100%; overflow: hidden; font-size: var(--t-petit); text-overflow: ellipsis; white-space: nowrap; }
 .axe-selecteur-jamais button strong { white-space: normal; }
-.axe-selecteur button span { font-size: 0.8125rem; color: var(--texte-doux); font-variant-numeric: tabular-nums; }
+.axe-selecteur button span { font-size: var(--t-petit); color: var(--texte-doux); font-variant-numeric: tabular-nums; }
 .axe-selecteur button:hover strong { text-decoration: underline; }
 .axe-selecteur button:focus-visible { outline-offset: -3px; }
 .axe-selecteur button[aria-pressed='true'] { background: var(--accent); border-top-color: var(--accent); color: var(--accent-texte); }
@@ -126,19 +128,19 @@
 .axe-reperes span { position: absolute; bottom: 0; transform: translateX(-50%); font-size: var(--t-petit); color: var(--texte-doux); font-variant-numeric: tabular-nums; }
 .axe-aujourdhui { position: absolute; top: 0; bottom: 2rem; border-left: 1px dashed var(--bordure); }
 .axe-aujourdhui span { position: absolute; top: 0; left: 0.5rem; white-space: nowrap; font-size: var(--t-petit); }
-.frise-epoque { margin-top: 1.5rem; }
+.frise-epoque { margin-top: var(--e-5); }
 
 /* --- Frise : la liste, année par année, et son index ------------------------------ */
 
-.frise-corps { margin-top: clamp(3rem, 6vw, 5rem); }
-.frise-periode + .frise-periode { margin-top: clamp(4rem, 8vw, 6rem); }
+.frise-corps { margin-top: clamp(var(--e-7), 6vw, var(--e-8)); }
+.frise-periode + .frise-periode { margin-top: clamp(var(--e-8), 8vw, var(--e-9)); }
 .frise-periode:focus-visible, .frise-annee:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
 
-.frise-annee { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 10fr); column-gap: 1.5rem; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--filet); }
+.frise-annee { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 10fr); column-gap: var(--e-5); margin-top: var(--e-7); padding-top: var(--e-5); border-top: 1px solid var(--filet); }
 .frise-repere h3 { position: sticky; top: 1rem; margin: 0; }
-.frise-numero { display: block; font-size: clamp(1.75rem, 3.3vw, 3rem); font-weight: 700; line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; color: var(--accent); }
-.frise-titre { display: block; margin-top: 0.5rem; font-size: var(--t-corps); line-height: 1.3; letter-spacing: normal; }
-.frise-oeuvres { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.5rem 1.5rem; align-content: start; margin: 0; padding: 0; list-style: none; }
+.frise-numero { display: block; font-size: var(--t-titre); font-weight: 700; line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; color: var(--accent); }
+.frise-titre { display: block; margin-top: var(--e-2); font-size: var(--t-corps); line-height: 1.3; letter-spacing: normal; }
+.frise-oeuvres { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--e-6) var(--e-5); align-content: start; margin: 0; padding: 0; list-style: none; }
 .frise-oeuvres > li { display: flex; min-width: 0; }
 .annee-deux .frise-oeuvres { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .annee-trois .frise-oeuvres { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -147,63 +149,63 @@
 .annee-plusieurs li:not(:first-child) .cartel-titre { font-size: var(--t-corps); }
 
 /* La vedette : la grande image (60 %), le texte à côté ; une année sur deux, en miroir */
-.carte-vedette { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 1.75rem; align-items: center; }
+.carte-vedette { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--e-5); align-items: center; }
 .carte-vedette .cartel { padding-top: 0; }
 .carte-vedette .cartel-titre { font-size: var(--t-grand); line-height: 1.15; }
-.carte-extrait { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin: 0.75rem 0 1rem; color: var(--texte-doux); }
-.carte-voir { display: inline-flex; align-items: center; gap: 0.5em; font-weight: 600; text-decoration: underline; text-underline-offset: 0.3em; }
+.carte-extrait { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin: var(--e-3) 0 var(--e-4); color: var(--texte-doux); }
+.carte-voir { display: inline-flex; align-items: center; gap: var(--e-2); font-weight: 600; text-decoration: underline; text-underline-offset: 0.3em; }
 .annee-une:nth-of-type(even) .carte-vedette { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
 .annee-une:nth-of-type(even) .carte-vedette .planche { order: 2; }
 
 /* Index des années : une colonne à droite qui reste en vue… */
-.frise-index ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 4px; }
+.frise-index ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e-1); }
 .frise-index .index-large { grid-column: 1 / -1; }
-.frise-index a { display: block; min-height: 24px; padding: 0 0.35rem; font-size: var(--t-petit); line-height: 24px; font-variant-numeric: tabular-nums; text-decoration: none; white-space: nowrap; }
+.frise-index a { display: block; min-height: 24px; padding: 0 var(--e-1); font-size: var(--t-petit); line-height: 24px; font-variant-numeric: tabular-nums; text-decoration: none; white-space: nowrap; }
 .frise-index a:hover { text-decoration: underline; }
 .frise-index a:focus-visible { outline-offset: -3px; }
 .frise-index a[aria-current] { background: var(--accent); color: var(--accent-texte); }
 .frise-index a[aria-current]:focus-visible { outline-color: var(--accent-texte); }
 @media (min-width: 62rem) {
-  .frise-corps { display: grid; grid-template-columns: minmax(0, 1fr) 7.5rem; column-gap: 2rem; }
+  .frise-corps { display: grid; grid-template-columns: minmax(0, 1fr) 7.5rem; column-gap: var(--e-6); }
   .frise-liste { grid-column: 1; grid-row: 1; }
   .frise-index { grid-column: 2; grid-row: 1; position: sticky; top: 0.75rem; align-self: start; max-height: calc(100vh - 1.5rem); overflow-y: auto; }
 }
 /* …et, sur petit écran, un bandeau qui défile en haut. */
 @media (max-width: 61.99rem) {
-  .frise-index { position: sticky; z-index: 20; top: 0; margin: 0 calc(-1 * var(--gouttiere)) 2rem; padding: 0.4rem var(--gouttiere); overflow-x: auto; background: var(--fond); border-bottom: 1px solid var(--filet); }
-  .frise-index ul { display: flex; gap: 0.25rem; }
+  .frise-index { position: sticky; z-index: 20; top: 0; margin: 0 calc(-1 * var(--gouttiere)) var(--e-6); padding: var(--e-2) var(--gouttiere); overflow-x: auto; background: var(--fond); border-bottom: 1px solid var(--filet); }
+  .frise-index ul { display: flex; gap: var(--e-1); }
   .frise-index li { flex: none; }
-  .frise-index a { min-height: 40px; padding: 0 0.7rem; line-height: 40px; }
-  .frise-annee, .frise-periode { scroll-margin-top: 4rem; }
+  .frise-index a { min-height: 40px; padding: 0 var(--e-3); line-height: 40px; }
+  .frise-annee, .frise-periode { scroll-margin-top: var(--e-8); }
   .annee-trois .frise-oeuvres, .annee-plusieurs .frise-oeuvres { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 47.99rem) {
   .frise-annee { display: block; }
-  .frise-repere { margin-bottom: 1rem; }
+  .frise-repere { margin-bottom: var(--e-4); }
   .frise-repere h3 { position: static; }
   .frise-annee .frise-oeuvres { grid-template-columns: minmax(0, 1fr); }
-  .frise-annee .carte-vedette { display: flex; gap: 0.9rem; }
+  .frise-annee .carte-vedette { display: flex; gap: var(--e-4); }
   .frise-annee .carte-vedette .planche { order: 0; }
 }
 :root.contraste-eleve .axe-selecteur button { border: 2px solid #fff; }
 :root.contraste-eleve .axe-selecteur button[aria-pressed='true'] { border-color: var(--accent); }
 :root.contraste-eleve .frise-index a[aria-current] { outline: 2px solid var(--accent); }
-.chiffres { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1.5rem 2rem; margin: 2rem 0; padding: 0; list-style: none; }
-.chiffres li { display: flex; flex-direction: column; align-items: flex-start; gap: 0.25rem; padding-top: 0.75rem; border-top: 1px solid var(--filet); }
+.chiffres { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: var(--e-5) var(--e-6); margin: var(--e-6) 0; padding: 0; list-style: none; }
+.chiffres li { display: flex; flex-direction: column; align-items: flex-start; gap: var(--e-1); padding-top: var(--e-3); border-top: 1px solid var(--filet); }
 .chiffres strong { font-size: var(--t-grand); line-height: 1.1; }
 .chiffres span { color: var(--texte-doux); }
 .chiffres em, .chiffres a { font-size: var(--t-petit); }
-.axe-lecture { min-height: 1.65em; max-width: none; margin: 0.5rem 0 0; font-size: var(--t-petit); color: var(--texte-doux); }
+.axe-lecture { min-height: 1.65em; max-width: none; margin: var(--e-2) 0 0; font-size: var(--t-petit); color: var(--texte-doux); }
 :root.contraste-eleve .point { border-color: #000; background: #fff; }
 
 /* --- Salle ------------------------------------------------------------------------ */
 
-.salle-suite { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 2.5rem; }
+.salle-suite { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--e-4); margin-bottom: var(--e-6); }
 .salle-suite p { margin: 0; }
 
 /* --- Œuvre ------------------------------------------------------------------------- */
 
-.oeuvre { row-gap: 2.5rem; }
+.oeuvre { row-gap: var(--e-6); }
 @media (min-width: 60rem) {
   .oeuvre > .oeuvre-visuel { grid-column: 1 / 9; align-self: start; position: sticky; top: 1.5rem; }
   .oeuvre > .oeuvre-texte { grid-column: 9 / -1; }
@@ -212,38 +214,38 @@
 }
 .oeuvre-visuel .fiche-planche { margin: 0; }
 .oeuvre-texte .fiche-texte { font-size: var(--t-corps); }
-.oeuvre-action { margin-top: 2rem; }
-.voisines { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.5rem; margin-top: 5rem; padding-top: 1.5rem; border-top: 1px solid var(--filet); }
+.oeuvre-action { margin-top: var(--e-6); }
+.voisines { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--e-5); margin-top: var(--e-8); padding-top: var(--e-5); border-top: 1px solid var(--filet); }
 .voisines a { max-width: 22rem; font-size: var(--t-moyen); font-weight: 600; letter-spacing: -0.015em; text-decoration: none; }
 .voisines a:hover { text-decoration: underline; }
-.voisines .surtitre { display: flex; align-items: center; gap: 0.35rem; margin-bottom: 0.25rem; letter-spacing: normal; font-weight: 400; }
+.voisines .surtitre { display: flex; align-items: center; gap: var(--e-1); margin-bottom: var(--e-1); letter-spacing: normal; font-weight: 400; }
 .voisine-suivante { margin-left: auto; text-align: right; }
 .voisine-suivante .surtitre { justify-content: flex-end; }
 
 /* --- Visite guidée : présentation ---------------------------------------------------- */
 
 .etapes { list-style: none; margin: 0; padding: 0; }
-.etapes li { position: relative; display: grid; grid-template-columns: 9rem minmax(0, 1fr) auto; align-items: center; gap: 1.5rem; padding-block: 0.9rem; border-top: 1px solid var(--filet); }
+.etapes li { position: relative; display: grid; grid-template-columns: 9rem minmax(0, 1fr) auto; align-items: center; gap: var(--e-5); padding-block: var(--e-4); border-top: 1px solid var(--filet); }
 .etapes a { font-size: var(--t-moyen); font-weight: 600; letter-spacing: -0.015em; text-decoration: none; }
 .etapes li:hover a { text-decoration: underline; }
 .etapes-annee { color: var(--texte-doux); font-size: var(--t-petit); font-variant-numeric: tabular-nums; }
 @media (max-width: 34rem) {
-  .etapes li { grid-template-columns: 5rem minmax(0, 1fr); gap: 1rem; }
+  .etapes li { grid-template-columns: 5rem minmax(0, 1fr); gap: var(--e-4); }
   .etapes-annee { display: none; }
 }
 
 /* --- Recherche ------------------------------------------------------------------------ */
 
-.filtres { display: grid; gap: 1rem 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); align-items: end; margin-top: 2rem; }
+.filtres { display: grid; gap: var(--e-4) var(--e-6); grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); align-items: end; margin-top: var(--e-6); }
 .filtres .bouton { justify-self: start; }
-.resultats-compte { margin-block: 1.5rem 2rem; font-size: var(--t-petit); color: var(--texte-doux); }
+.resultats-compte { margin-block: var(--e-5) var(--e-6); font-size: var(--t-petit); color: var(--texte-doux); }
 
 /* --- Quiz ------------------------------------------------------------------------------ */
 
-.quiz { margin-top: 2rem; }
-.quiz fieldset { border: 0; margin: 0 0 1.5rem; padding: 0; min-width: 0; }
-.quiz legend { margin-bottom: 1.25rem; padding: 0; font-size: var(--t-moyen); font-weight: 600; letter-spacing: -0.015em; line-height: 1.35; }
-.reponse { display: flex; flex-wrap: wrap; align-items: center; gap: 0.85rem; min-height: 3.5rem; padding: 0.75rem 0.25rem; border-top: 1px solid var(--filet); cursor: pointer; }
+.quiz { margin-top: var(--e-6); }
+.quiz fieldset { border: 0; margin: 0 0 var(--e-5); padding: 0; min-width: 0; }
+.quiz legend { margin-bottom: var(--e-4); padding: 0; font-size: var(--t-moyen); font-weight: 600; letter-spacing: -0.015em; line-height: 1.35; }
+.reponse { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-3); min-height: 3.5rem; padding: var(--e-3) var(--e-1); border-top: 1px solid var(--filet); cursor: pointer; }
 .reponse:has(input:checked) { background: var(--fond-3); }
 .reponse input { width: 1.2rem; height: 1.2rem; margin: 0; flex: none; }
 .reponse-juste { box-shadow: inset 0 0 0 2px var(--succes); }
@@ -253,14 +255,14 @@
 
 /* --- Coup de cœur ------------------------------------------------------------------------ */
 
-.vote { display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; margin-top: 2rem; }
+.vote { display: flex; flex-direction: column; align-items: flex-start; gap: var(--e-4); margin-top: var(--e-6); }
 .vote .champ { width: 100%; }
 .vote p { margin: 0; }
 .vote-retour { font-weight: 700; color: var(--succes); }
 .vote-retour:empty { display: none; }
 .vote-erreur { color: var(--erreur); }
-.classement { margin-bottom: 1.5rem; }
-.classement li { display: grid; grid-template-columns: 2rem minmax(0, 2fr) minmax(0, 1fr) 2.5rem; align-items: center; gap: 0.85rem; padding-block: 0.8rem; border-top: 1px solid var(--filet); }
+.classement { margin-bottom: var(--e-5); }
+.classement li { display: grid; grid-template-columns: 2rem minmax(0, 2fr) minmax(0, 1fr) 2.5rem; align-items: center; gap: var(--e-3); padding-block: var(--e-3); border-top: 1px solid var(--filet); }
 .classement-rang { color: var(--texte-doux); }
 .classement-barre { height: 2px; background: var(--fond-3); }
 .classement-barre span { display: block; height: 100%; background: var(--texte); transition: width 0.4s ease; }
@@ -272,17 +274,17 @@
 
 /* --- Pages de texte ------------------------------------------------------------------------- */
 
-.prose section { margin-top: 3.5rem; }
-.prose li { max-width: 68ch; margin-bottom: 0.4rem; }
-.prose blockquote { margin: 0 0 1.5rem; font-family: var(--citation); font-size: var(--t-moyen); line-height: 1.5; }
-.liste-sources > li { margin-bottom: 1.5rem; }
-.liste-sources h3 { font-size: var(--t-corps); letter-spacing: 0; margin-bottom: 0.25rem; }
-.liste-sources ul { padding-left: 1.2rem; margin: 0; font-size: var(--t-petit); }
+.prose section { margin-top: var(--e-7); }
+.prose li { max-width: 68ch; margin-bottom: var(--e-2); }
+.prose blockquote { margin: 0 0 var(--e-5); font-family: var(--citation); font-size: var(--t-moyen); line-height: 1.5; }
+.liste-sources > li { margin-bottom: var(--e-5); }
+.liste-sources h3 { font-size: var(--t-corps); letter-spacing: 0; margin-bottom: var(--e-1); }
+.liste-sources ul { padding-left: var(--e-4); margin: 0; font-size: var(--t-petit); }
 
 /* --- Salle secrète --------------------------------------------------------------------------- */
 
-.gateau { display: grid; grid-template-columns: repeat(auto-fill, minmax(4.5rem, 1fr)); gap: 0.6rem; margin-block: 2rem; }
-.bougie { display: flex; flex-direction: column; align-items: center; gap: 0.2rem; width: 100%; padding: 0.75rem 0 0.5rem; border: 1px solid var(--filet); background: transparent; cursor: pointer; }
+.gateau { display: grid; grid-template-columns: repeat(auto-fill, minmax(4.5rem, 1fr)); gap: var(--e-2); margin-block: var(--e-6); }
+.bougie { display: flex; flex-direction: column; align-items: center; gap: var(--e-1); width: 100%; padding: var(--e-3) 0 var(--e-2); border: 1px solid var(--filet); background: transparent; cursor: pointer; }
 .bougie-flamme { width: 0.7rem; height: 1.05rem; border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%; border: 1px dashed var(--bordure); }
 .bougie-corps { width: 0.4rem; height: 1.8rem; background: var(--bordure); }
 .bougie-numero { font-weight: 700; }
