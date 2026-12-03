@@ -3,16 +3,17 @@ import { Link } from 'react-router-dom';
 import Icone from '../components/Icone.jsx';
 import { useTitre } from '../hooks/useTitre.js';
 import { appeler } from './api.js';
-import { EnTete, Vide } from './coquille.jsx';
+import { EnTete, Roue, Vide } from './coquille.jsx';
 import { cibleDe, dateComplete, iconeDe, ilYA, majuscule } from './journal.js';
 import { useAdmin } from './contexte.js';
 
 const PAS = 50;
 
-// Des lignes grises le temps que les données arrivent.
-export function Squelette({ lignes = 5, texte = 'Chargement…' }) {
+// Des lignes grises le temps que les données arrivent. « enListe » : à la forme de la liste des
+// œuvres (vignette, titre, détail).
+export function Squelette({ lignes = 5, enListe = false, texte = 'Chargement…' }) {
   return (
-    <div role="status" className="bo-squelette">
+    <div role="status" className={`bo-squelette${enListe ? ' en-liste' : ''}`}>
       <span className="visuellement-cache">{texte}</span>
       {Array.from({ length: lignes }, (_, i) => <span key={i} aria-hidden="true" />)}
     </div>
@@ -45,15 +46,19 @@ export default function Journal() {
   useTitre('Espace admin : journal');
   const { auDeconnecte, version } = useAdmin();
   const [nombre, setNombre] = useState(PAS);
-  const [entrees, setEntrees] = useState(null);
+  const [recu, setRecu] = useState(null); // { n, liste } : ce qui a été demandé, et la réponse
   const [erreur, setErreur] = useState('');
+  const [essai, setEssai] = useState(0);
   const section = useRef(null);
   const ajoutee = useRef(null);
+  const entrees = recu?.liste;
+  const enCours = Boolean(recu) && recu.n < nombre && !erreur;
 
   useEffect(() => {
     // Une ligne de plus que demandé : elle dit s'il en reste.
-    appeler(`/journal?n=${nombre + 1}`).then(setEntrees).catch((e) => (e.statut === 401 ? auDeconnecte() : setErreur(e.message)));
-  }, [nombre, version]);
+    setErreur('');
+    appeler(`/journal?n=${nombre + 1}`).then((liste) => setRecu({ n: nombre, liste })).catch((e) => (e.statut === 401 ? auDeconnecte() : setErreur(e.message)));
+  }, [nombre, version, essai]);
 
   // « Afficher plus » au clavier : le focus passe à la première ligne ajoutée.
   useEffect(() => {
@@ -62,17 +67,27 @@ export default function Journal() {
     if (!ligne) return;
     (ligne.querySelector('a') ?? section.current).focus();
     ajoutee.current = null;
-  }, [entrees]);
+  }, [recu]);
+
+  function plus() {
+    if (enCours) return;
+    ajoutee.current = recu.n;
+    // Après un échec, le même bouton redemande la même page.
+    if (nombre === recu.n + PAS) setEssai((e) => e + 1);
+    else setNombre(recu.n + PAS);
+  }
 
   return (
     <>
       <EnTete titre="Journal" sous="Connexions et modifications, de la plus récente à la plus ancienne." />
       <section ref={section} className="bo-carte" tabIndex={-1} aria-label="Entrées du journal">
         {erreur && <p className="admin-erreur" role="alert">{erreur}</p>}
-        {!entrees ? !erreur && <Squelette lignes={8} /> : entrees.length === 0 ? <Vide><p>Le journal est vide.</p></Vide> : <Entrees entrees={entrees.slice(0, nombre)} />}
-        {entrees?.length > nombre && (
+        {!entrees ? !erreur && <Squelette lignes={8} /> : entrees.length === 0 ? <Vide><p>Le journal est vide.</p></Vide> : <Entrees entrees={entrees.slice(0, recu.n)} />}
+        {recu && entrees.length > recu.n && (
           <p className="admin-plus">
-            <button type="button" className="bouton" onClick={() => { ajoutee.current = nombre; setNombre((n) => n + PAS); }}>Afficher plus</button>
+            <button type="button" className="bouton" aria-disabled={enCours} aria-busy={enCours || undefined} onClick={plus}>
+              {enCours ? <><Roue /> Chargement…</> : 'Afficher plus'}
+            </button>
           </p>
         )}
       </section>

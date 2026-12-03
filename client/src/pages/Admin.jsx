@@ -1,7 +1,8 @@
 // L'espace admin (/admin) : réservé à la personne propriétaire. Aucun lien du site n'y mène,
 // les moteurs de recherche sont priés de l'ignorer, et rien n'en est téléchargé avant qu'on y aille.
 import { useCallback, useEffect, useState } from 'react';
-import { Link, Route, Routes } from 'react-router-dom';
+import { Link, Route, Routes, useLocation } from 'react-router-dom';
+import Symbole from '../components/Symbole.jsx';
 import { appeler } from '../admin/api.js';
 import { ContexteAdmin } from '../admin/contexte.js';
 import { Coquille, EnTete } from '../admin/coquille.jsx';
@@ -23,6 +24,25 @@ function usePasDIndexation() {
     document.head.append(meta);
     return () => meta.remove();
   }, []);
+}
+
+function Attente() {
+  const { pathname } = useLocation();
+  const liste = /^\/admin\/oeuvres\/?$/.test(pathname);
+  return (
+    <div className="admin bo">
+      <header className="bo-haut">
+        <p className="bo-marque"><Symbole taille={32} /> <span><strong>Musée 2046</strong> · Admin</span></p>
+      </header>
+      <div className="bo-corps">
+        <div className="bo-cote" />
+        <main id="contenu" tabIndex={-1} className="bo-contenu admin-contenu" aria-busy="true">
+          <h1>{liste ? 'Œuvres' : 'Espace administrateur'}</h1>
+          <div className="bo-carte"><Squelette lignes={8} enListe texte="Chargement du contenu…" /></div>
+        </main>
+      </div>
+    </div>
+  );
 }
 
 export default function Admin() {
@@ -70,6 +90,9 @@ export default function Admin() {
   if (session === false) {
     return <Connexion expiree={expiree} onConnecte={(nom) => { setExpiree(false); setSession(nom); }} />;
   }
+
+  // Connecté, mais le contenu arrive : la forme de la page, avec des lignes grises.
+  if (session && !contenu && !erreur) return <Attente />;
 
   if (!session || !contenu) {
     return (

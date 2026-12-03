@@ -6,6 +6,7 @@ import Icone from '../components/Icone.jsx';
 import Symbole from '../components/Symbole.jsx';
 import { useInterface } from '../stores/interface.js';
 import Palette from './palette.jsx';
+import Raccourcis, { toucheAideActive } from './raccourcis.jsx';
 import { useAdmin } from './contexte.js';
 
 const ContexteCoquille = createContext(null);
@@ -46,6 +47,13 @@ export function Vide({ children }) {
   return <div className="admin-vide">{children}</div>;
 }
 
+// La petite roue d'un bouton au travail ; son texte dit déjà ce qui se passe.
+export function Roue() {
+  return <span className="bo-roue" aria-hidden="true" />;
+}
+
+const EN_SAISIE = 'input:not([type="checkbox"]):not([type="radio"]), textarea, select, [contenteditable]:not([contenteditable="false"])';
+
 const LIENS = [
   { vers: '/admin', texte: 'Tableau de bord', icone: 'tableau', exact: true },
   { vers: '/admin/oeuvres', texte: 'Œuvres', icone: 'cadre', compte: true },
@@ -75,7 +83,7 @@ function Navigation() {
 }
 
 // Le menu du compte : un bouton rond à l'initiale, qui déplie ses actions.
-function MenuCompte({ session, onDeconnecter, enSortie }) {
+function MenuCompte({ session, onDeconnecter, enSortie, onRaccourcis }) {
   const { pathname } = useLocation();
   const ouvrirReglages = useInterface((s) => s.ouvrirReglages);
   const [ouvert, setOuvert] = useState(false);
@@ -108,14 +116,15 @@ function MenuCompte({ session, onDeconnecter, enSortie }) {
         <ul>
           <li><Link to="/admin/compte"><Icone nom="personne" /> Mon compte</Link></li>
           <li><button type="button" aria-haspopup="dialog" onClick={() => { fermer(); ouvrirReglages(); }}><Icone nom="accessibilite" /> Réglages d'affichage</button></li>
-          <li><button type="button" onClick={onDeconnecter} aria-disabled={enSortie}><Icone nom="sortie" /> {enSortie ? 'Déconnexion…' : 'Se déconnecter'}</button></li>
+          <li><button type="button" aria-haspopup="dialog" onClick={() => { fermer(); onRaccourcis(); }}><Icone nom="clavier" /> Raccourcis clavier</button></li>
+          <li><button type="button" onClick={onDeconnecter} aria-disabled={enSortie} aria-busy={enSortie || undefined}>{enSortie ? <Roue /> : <Icone nom="sortie" />} {enSortie ? 'Déconnexion…' : 'Se déconnecter'}</button></li>
         </ul>
       </div>
     </div>
   );
 }
 
-function Haut({ session, onDeconnecter, enSortie, onRecherche, onMenu, menuOuvert }) {
+function Haut({ session, onDeconnecter, enSortie, onRecherche, onRaccourcis, onMenu, menuOuvert }) {
   return (
     <header className="bo-haut">
       <button type="button" className="bouton bouton-petit bo-burger" aria-haspopup="dialog" aria-expanded={menuOuvert} onClick={onMenu}>
@@ -133,7 +142,7 @@ function Haut({ session, onDeconnecter, enSortie, onRecherche, onMenu, menuOuver
       <a className="bo-voir" href="/" target="_blank" rel="noopener">
         <span>Voir le site</span> <Icone nom="externe" taille={18} /><span className="visuellement-cache"> (nouvel onglet)</span>
       </a>
-      <MenuCompte session={session} onDeconnecter={onDeconnecter} enSortie={enSortie} />
+      <MenuCompte session={session} onDeconnecter={onDeconnecter} enSortie={enSortie} onRaccourcis={onRaccourcis} />
     </header>
   );
 }
@@ -147,6 +156,8 @@ export function Coquille({ session, onDeconnecter, children }) {
   const [enSortie, setEnSortie] = useState(false);
   const [palette, setPalette] = useState(false);
   const [menu, setMenu] = useState(false);
+  const [aide, setAide] = useState(false);
+  const [toucheAide, setToucheAide] = useState(toucheAideActive);
   const dialogue = useRef(null);
   const tiroir = useRef(null);
   const idTitre = useId();
@@ -195,6 +206,13 @@ export function Coquille({ session, onDeconnecter, children }) {
       e.returnValue = '';
     };
     const raccourci = (e) => {
+      if (e.key === '?' && toucheAide && !e.ctrlKey && !e.metaKey && !e.repeat) {
+        // Jamais pendant une saisie, ni par-dessus une autre fenêtre.
+        if (e.target.closest?.(EN_SAISIE) || document.querySelector('dialog[open]')) return;
+        e.preventDefault();
+        setAide(true);
+        return;
+      }
       if (!(e.ctrlKey || e.metaKey) || e.altKey) return;
       const touche = e.key.toLowerCase();
       if (touche === 'k') {
@@ -219,7 +237,7 @@ export function Coquille({ session, onDeconnecter, children }) {
       window.removeEventListener('beforeunload', avantDeFermer);
       window.removeEventListener('keydown', raccourci);
     };
-  }, [fiches, modifiees]);
+  }, [fiches, modifiees, toucheAide]);
 
   // Le message bref s'efface de lui-même.
   useEffect(() => {
@@ -242,7 +260,7 @@ export function Coquille({ session, onDeconnecter, children }) {
   return (
     <ContexteCoquille.Provider value={coquille}>
       <div className="admin bo">
-        <Haut session={session} onDeconnecter={demanderSortie} enSortie={enSortie} onRecherche={() => setPalette(true)} onMenu={() => setMenu(true)} menuOuvert={menu} />
+        <Haut session={session} onDeconnecter={demanderSortie} enSortie={enSortie} onRecherche={() => setPalette(true)} onRaccourcis={() => setAide(true)} onMenu={() => setMenu(true)} menuOuvert={menu} />
         <div className="bo-corps">
           <div className="bo-cote"><div><Navigation /></div></div>
           <main id="contenu" tabIndex={-1} className="bo-contenu admin-contenu">{children}</main>
@@ -256,6 +274,7 @@ export function Coquille({ session, onDeconnecter, children }) {
         </dialog>
 
         <Palette ouverte={palette} onFermer={() => setPalette(false)} />
+        <Raccourcis ouverte={aide} onFermer={() => setAide(false)} active={toucheAide} onActive={setToucheAide} />
 
         <div className={`admin-message${message.texte ? '' : ' vide'}`}>
           <p role="status">{message.texte}</p>

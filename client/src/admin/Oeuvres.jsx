@@ -9,7 +9,7 @@ import { anneeTexte, LIBELLES_TYPE } from '../stores/musee.js';
 import { dansEpoque } from '../stores/epoque.js';
 import { appeler } from './api.js';
 import { Sommaire, useEnvoi } from './formulaire.jsx';
-import { EnTete, Vide } from './coquille.jsx';
+import { EnTete, Roue, Vide } from './coquille.jsx';
 import { epoqueDe, exporterOeuvres, manques, MANQUES, normaliser, nOeuvres, VUES } from './etat.js';
 import { useAdmin } from './contexte.js';
 
@@ -210,7 +210,7 @@ export default function Oeuvres() {
                   {salles.map((s) => <option key={s.id} value={s.id}>{s.nom}</option>)}
                 </select>
               </span>
-              <button type="submit" className="bouton bouton-petit" aria-disabled={!vers || lot.enCours}>{lot.enCours ? 'Déplacement…' : 'Déplacer'}</button>
+              <button type="submit" className="bouton bouton-petit" aria-disabled={!vers || lot.enCours} aria-busy={lot.enCours || undefined}>{lot.enCours ? <><Roue /> Déplacement…</> : 'Déplacer'}</button>
             </span>
             <button type="button" className="bouton bouton-petit" onClick={() => exporterOeuvres(selection)}>Exporter en JSON</button>
             <button type="button" className="lien-bouton" onClick={() => { setCoches(new Set()); titre.current?.focus(); }}>Désélectionner</button>

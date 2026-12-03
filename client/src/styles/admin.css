@@ -105,6 +105,23 @@
 .bo-squelette { display: grid; gap: var(--e-2); }
 .bo-squelette span[aria-hidden] { display: block; height: 3rem; background: var(--fond-4); opacity: 0.6; animation: bo-attente 1.2s ease-in-out infinite alternate; }
 @keyframes bo-attente { to { opacity: 0.25; } }
+/* En forme de liste : une vignette, un titre, un détail. */
+.bo-squelette.en-liste span[aria-hidden] { background: linear-gradient(var(--fond-4), var(--fond-4)) left center / 3rem 2.25rem no-repeat, linear-gradient(var(--fond-4), var(--fond-4)) 4rem center / 45% 0.9rem no-repeat, linear-gradient(var(--fond-4), var(--fond-4)) right center / 15% 0.9rem no-repeat; border-bottom: 1px solid var(--filet); opacity: 1; }
+:root.contraste-eleve .bo-squelette span[aria-hidden] { border: 1px solid #fff; }
+
+/* La roue d'un bouton au travail (immobile si le mouvement est réduit). */
+.bo-roue { flex: none; display: inline-block; width: 1em; height: 1em; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: bo-tourne 0.8s linear infinite; }
+@keyframes bo-tourne { to { transform: rotate(1turn); } }
+
+/* Raccourcis clavier */
+.dialogue.bo-aide { width: min(34rem, calc(100vw - 1.5rem)); max-height: 90vh; overflow-y: auto; }
+.bo-aide dl { margin: 0 0 var(--e-3); font-size: var(--t-interface); }
+.bo-aide dl > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--e-1) var(--e-4); padding: var(--e-3) 0; border-bottom: 1px solid var(--filet); }
+.bo-aide dt { flex: 0 0 9rem; }
+.bo-aide dd { flex: 1 1 12rem; margin: 0; }
+.bo-aide kbd { padding: 0 var(--e-2); border: 1px solid var(--bordure); font: inherit; font-size: var(--t-petit); white-space: nowrap; }
+.bo-aide .admin-aide { margin-bottom: var(--e-2); }
+.bo-aide label.option { display: flex; align-items: center; gap: var(--e-3); min-height: 44px; margin-bottom: var(--e-4); }
 
 /* --- Tête de page : fil d'Ariane, titre, action ------------------------------- */
 .admin-entete { display: grid; gap: var(--e-1); }
@@ -159,9 +176,13 @@ html:has(.admin-barre) { scroll-padding-bottom: 9rem; }
 @media (max-width: 62rem) { :root.texte-grand .admin-barre { position: static; } }
 @media (max-height: 30rem) { .admin-barre { position: static; } }
 
-/* Un bouton inactif de l'admin reste lisible : contour en tirets plutôt que couleur délavée. */
-.admin.admin .bouton:is(:disabled, [aria-disabled='true']) { opacity: 1; border: 1px dashed var(--bordure); background: var(--fond-3); color: var(--texte); text-decoration: none; cursor: not-allowed; }
-:root.contraste-eleve .admin.admin .bouton:is(:disabled, [aria-disabled='true']) { border-width: 2px; }
+/* Trois boutons : principal (plein), secondaire (contour), danger (rouge). Inactif : estompé,
+   curseur « interdit » ; au travail : net, avec sa roue. */
+.admin.admin .bouton:is(:disabled, [aria-disabled='true']) { text-decoration: none; cursor: not-allowed; }
+:root.contraste-eleve .admin.admin .bouton:is(:disabled, [aria-disabled='true']) { opacity: 0.7; }
+.admin.admin .bouton[aria-disabled='true']:focus-visible { opacity: 0.8; }
+.admin.admin.admin .bouton[aria-busy='true'] { opacity: 1; cursor: progress; }
+.admin .bouton.admin-danger:hover { border-color: var(--erreur); }
 .admin-raison { margin: 0; font-size: var(--t-petit); color: var(--texte-doux); }
 
 /* --- Suppression -------------------------------------------------------------- */

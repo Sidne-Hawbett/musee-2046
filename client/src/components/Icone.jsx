@@ -35,6 +35,7 @@ const TRACES = {
   descendre: 'M12 5v13M6 12l6 6 6-6',
   sortie: 'M10 4H5v16h5M14 8l4 4-4 4M18 12H9',
   crayon: 'M4 20h4L19 9l-4-4L4 16zM13 7l4 4',
+  clavier: 'M2.5 6.5h19v11h-19zM6 10h.2M10 10h.2M14 10h.2M18 10h.2M7.5 14h9',
 };
 
 export default function Icone({ nom, taille = 20 }) {

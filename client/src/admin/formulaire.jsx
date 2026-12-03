@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import Icone from '../components/Icone.jsx';
-import { useCoquille } from './coquille.jsx';
+import { Roue, useCoquille } from './coquille.jsx';
 import { compterMots } from './etat.js';
 
 // Un envoi : les erreurs du serveur vont sous leur champ, le focus à la première ; la réussite
@@ -66,8 +66,8 @@ export function Sommaire({ envoi, noms = {}, onAller }) {
 // « Enregistrement… » et bouton inactif pendant l'envoi ; il reste atteignable au clavier.
 export function Envoyer({ envoi, inactif = false, enCours = 'Enregistrement…', className = 'bouton bouton-principal', children, ...props }) {
   return (
-    <button type="submit" {...props} className={className} aria-disabled={envoi.enCours || inactif}>
-      {envoi.enCours ? enCours : children}
+    <button type="submit" {...props} className={className} aria-disabled={envoi.enCours || inactif} aria-busy={envoi.enCours || undefined}>
+      {envoi.enCours ? <><Roue /> {enCours}</> : children}
     </button>
   );
 }
@@ -284,8 +284,8 @@ export function Supprimer({ libelle, question, consequence, onOuvrir, onConfirme
   }
   return (
     <div className="admin-suppression">
-      <button type="button" className="bouton admin-danger" aria-disabled={inactif} aria-describedby={raison ? idRaison : undefined} onClick={ouvrir}>
-        {enCours ? 'Suppression…' : libelle}
+      <button type="button" className="bouton admin-danger" aria-disabled={inactif} aria-busy={enCours || undefined} aria-describedby={raison ? idRaison : undefined} onClick={ouvrir}>
+        {enCours ? <><Roue /> Suppression…</> : libelle}
       </button>
       {raison && <p id={idRaison} className="admin-raison">{raison}</p>}
       <dialog ref={dialogue} className="dialogue admin-confirmation" aria-labelledby={idTitre}>
