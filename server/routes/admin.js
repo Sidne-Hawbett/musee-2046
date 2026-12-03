@@ -1,6 +1,14 @@
 // API de l'espace admin (/api/admin). Rien ici n'est mis en cache.
 import express, { Router } from 'express';
-import { fermerSession, noter, ouvrirSession, verifierConnexion, LONGUEUR_MAX } from '../admin/comptes.js';
+import { fermerSession, lireJournal, noter, ouvrirSession, verifierConnexion, LONGUEUR_MAX } from '../admin/comptes.js';
+import {
+  creerOeuvre, creerSalle, ecrireImage, lireImage, modifierOeuvre, modifierSalle, nombreSalles, salleExiste,
+  supprimerOeuvre, supprimerSalle, GENRES,
+} from '../admin/contenu.js';
+import { decoder, enregistrerPhoto } from '../admin/photos.js';
+import { Refus, validerCredits, validerId, validerOeuvre, validerSalle } from '../admin/validation.js';
+import { lireEpoques, lireOeuvres, lireSalles } from '../db.js';
+import { avecPhoto } from '../photos.js';
 import {
   exigerAdmin, limiteParAdresse, lireJeton, poserCookie, retirerCookie, verifierOrigine, verrouParNom, TROP_D_ESSAIS,
 } from '../admin/protection.js';
@@ -51,7 +59,83 @@ export default function routesAdmin() {
     res.json({});
   });
 
+  // Les photos arrivent en base 64 dans le JSON : 3 Mo de photo font 4 Mo d'envoi. Cette limite
+  // n'est ouverte qu'après la vérification de la session.
+  router.put('/photos/:genre/:id', express.json({ limit: '4200kb' }), (req, res) => {
+    const { genre } = req.params;
+    if (!GENRES.includes(genre)) throw new Refus('Ressource introuvable.', 404);
+    const id = validerId(req.params.id);
+    const ancienne = lireImage(genre, id);
+    const credits = validerCredits(req.body);
+    const { contenu } = req.body;
+    if (!contenu && !ancienne) throw new Refus('Choisissez une photo.', 400, { fichier: 'Choisissez une photo.' });
+    const fichier = contenu ? enregistrerPhoto(genre, id, decoder(contenu)) : null;
+    const image = ecrireImage(genre, id, credits, fichier);
+    noter(req.admin.id, contenu ? 'photo remplacée' : 'crédits modifiés', `${genre}/${id}`);
+    res.json(image);
+  });
+
+  router.use(express.json({ limit: '100kb' }));
+
+  router.get('/contenu', (_req, res) => res.json({
+    oeuvres: lireOeuvres(),
+    salles: lireSalles().map(avecPhoto('salles')),
+    epoques: lireEpoques().map(avecPhoto('epoques')),
+  }));
+
+  router.get('/tableau', (_req, res) => res.json({
+    salles: lireSalles().map(({ id, nom, nombreOeuvres }) => ({ id, nom, nombreOeuvres })),
+    journal: lireJournal(20),
+  }));
+
+  // Chaque modification réussie est inscrite au journal.
+  const noterEt = (req, action, cible) => noter(req.admin.id, action, cible);
+
+  router.post('/oeuvres', (req, res) => {
+    const id = validerId(req.body?.id);
+    const oeuvre = creerOeuvre(id, validerOeuvre(req.body, salleExiste));
+    noterEt(req, 'œuvre créée', id);
+    res.status(201).json(oeuvre);
+  });
+  router.put('/oeuvres/:id', (req, res) => {
+    const id = validerId(req.params.id);
+    const oeuvre = modifierOeuvre(id, validerOeuvre(req.body, salleExiste));
+    noterEt(req, 'œuvre modifiée', id);
+    res.json(oeuvre);
+  });
+  router.delete('/oeuvres/:id', (req, res) => {
+    const id = validerId(req.params.id);
+    supprimerOeuvre(id);
+    noterEt(req, 'œuvre supprimée', id);
+    res.json({});
+  });
+
+  router.post('/salles', (req, res) => {
+    const id = validerId(req.body?.id);
+    creerSalle(id, validerSalle(req.body, nombreSalles() + 1));
+    noterEt(req, 'salle créée', id);
+    res.status(201).json({ id });
+  });
+  router.put('/salles/:id', (req, res) => {
+    const id = validerId(req.params.id);
+    modifierSalle(id, validerSalle(req.body, nombreSalles()));
+    noterEt(req, 'salle modifiée', id);
+    res.json({ id });
+  });
+  router.delete('/salles/:id', (req, res) => {
+    const id = validerId(req.params.id);
+    supprimerSalle(id);
+    noterEt(req, 'salle supprimée', id);
+    res.json({});
+  });
+
   router.use((_req, res) => res.status(404).json({ erreur: 'Ressource introuvable' }));
+
+  // Les refus attendus disent quoi corriger ; le reste va au gestionnaire général.
+  router.use((erreur, _req, res, next) => {
+    if (!(erreur instanceof Refus)) return next(erreur);
+    return res.status(erreur.statut).json({ erreur: erreur.message, champs: erreur.champs });
+  });
 
   return router;
 }

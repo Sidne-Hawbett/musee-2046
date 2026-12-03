@@ -5,9 +5,10 @@ import { avecPhoto } from '../photos.js';
 const router = Router();
 const ID_VALIDE = /^[a-z0-9-]{1,60}$/;
 
-// Le contenu change rarement : on autorise un court cache navigateur.
+// Le contenu change rarement, mais une modification faite dans l'espace admin doit se voir
+// aussitôt : le navigateur garde la réponse et la fait confirmer (ETag, réponse 304 sinon).
 router.use((_req, res, next) => {
-  res.set('Cache-Control', 'public, max-age=300');
+  res.set('Cache-Control', 'no-cache');
   next();
 });
 
@@ -21,14 +22,12 @@ router.get('/annees', (_req, res) => {
   res.json(lireAnnees());
 });
 
-// Ces deux listes signalent les photos présentes sur le disque : pas de cache aveugle.
+// Ces deux listes signalent les photos présentes sur le disque.
 router.get('/epoques', (_req, res) => {
-  res.set('Cache-Control', 'no-cache');
   res.json(lireEpoques().map(avecPhoto('epoques')));
 });
 
 router.get('/salles', (_req, res) => {
-  res.set('Cache-Control', 'no-cache');
   res.json(lireSalles().map(avecPhoto('salles')));
 });
 
