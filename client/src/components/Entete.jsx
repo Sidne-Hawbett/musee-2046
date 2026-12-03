@@ -4,7 +4,8 @@ import Icone from './Icone.jsx';
 import Logo from './Logo.jsx';
 
 const LIENS = [
-  { to: '/visite', texte: 'Visite', exact: true },
+  { to: '/', texte: 'Accueil', exact: true },
+  { to: '/visite', texte: 'Visite' },
   { to: '/visite-guidee', texte: 'Visite guidée' },
   { to: '/salles', texte: 'Salles' },
   { to: '/frise', texte: 'Collection' },
@@ -23,36 +24,50 @@ const Liens = ({ liens }) => (
   </ul>
 );
 
-export default function Entete() {
+/** Liens vers les pages du musée sur grand écran (barre de liens). */
+export function NavPrincipale() {
+  return (
+    <nav className="entete-nav" aria-label="Navigation principale">
+      <Liens liens={LIENS} />
+    </nav>
+  );
+}
+
+/** Menu déroulant des petits écrans. */
+export function MenuPrincipal() {
   const { pathname } = useLocation();
+  // La clé referme le menu à chaque changement de page. Elle est préfixée : deux voisins
+  // de même clé laissent des copies dans la page (sans erreur en production).
+  return (
+    <details
+      key={`menu-${pathname}`}
+      className="menu"
+      onKeyDown={(e) => {
+        if (e.key !== 'Escape') return;
+        e.currentTarget.open = false;
+        e.currentTarget.querySelector('summary').focus();
+      }}
+    >
+      <summary><Icone nom="menu" taille={18} /> Menu</summary>
+      <nav aria-label="Navigation principale (menu)">
+        <Liens liens={LIENS_MENU} />
+      </nav>
+    </details>
+  );
+}
+
+export default function Entete() {
   const ouvrirReglages = useInterface((s) => s.ouvrirReglages);
 
   return (
     <header className="entete">
       <div className="conteneur entete-haut">
         <Link to="/" className="entete-accueil" aria-label="Musée 2046, accueil"><Logo taille={40} devise /></Link>
-        <nav className="entete-nav" aria-label="Navigation principale">
-          <Liens liens={LIENS} />
-        </nav>
+        <NavPrincipale />
         <button type="button" className="entete-reglages" aria-haspopup="dialog" onClick={ouvrirReglages}>
           Accessibilité
         </button>
-        {/* La clé referme le menu à chaque changement de page. Elle est préfixée : deux voisins
-            de même clé laissent des copies dans la page (sans erreur en production). */}
-        <details
-          key={`menu-${pathname}`}
-          className="menu"
-          onKeyDown={(e) => {
-            if (e.key !== 'Escape') return;
-            e.currentTarget.open = false;
-            e.currentTarget.querySelector('summary').focus();
-          }}
-        >
-          <summary><Icone nom="menu" taille={18} /> Menu</summary>
-          <nav aria-label="Navigation principale (menu)">
-            <Liens liens={LIENS_MENU} />
-          </nav>
-        </details>
+        <MenuPrincipal />
       </div>
     </header>
   );

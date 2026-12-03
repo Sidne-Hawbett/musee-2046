@@ -10,6 +10,7 @@ import { segmentsOeuvre } from '../../utils/lecture.js';
 import { altSansPhoto, usePhoto } from '../../utils/photo.js';
 import Icone from '../Icone.jsx';
 import Logo from '../Logo.jsx';
+import { MenuPrincipal, NavPrincipale } from '../Entete.jsx';
 import Scene from './Scene.jsx';
 import Tiroir from './Tiroir.jsx';
 import PanneauSalles from './PanneauSalles.jsx';
@@ -194,11 +195,16 @@ export default function VisiteImmersive({
       <header ref={haut} className="hud-haut" data-hud>
         <Link to="/" className="hud-marque" aria-label="Musée 2046, accueil"><Logo /></Link>
         <span className="hud-lieu">{salle.nom}</span>
+        {/* Les autres pages du musée restent à portée pendant la visite. */}
+        <NavPrincipale />
         <button type="button" className="hud-texte hud-salles" aria-haspopup="dialog" onClick={() => setMenu(true)}>
-          Salles
+          Changer de salle
         </button>
-        <Link to="/" className="hud-icone" aria-label="Quitter la visite" title="Quitter la visite">
-          <Icone nom="fermer" taille={24} />
+        <MenuPrincipal />
+        {/* Même bouton que sur les autres pages ; sur petit écran, seule la flèche reste visible. */}
+        <Link to="/" className="bouton-retour hud-retour" title="Retour à l'accueil">
+          <Icone nom="gauche" taille={20} />
+          <span className="hud-retour-texte">Retour à l'accueil</span>
         </Link>
       </header>
 

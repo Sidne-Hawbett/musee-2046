@@ -74,20 +74,26 @@ export default function Accueil() {
 
   return (
     <>
-      <section aria-labelledby="titre-accueil">
+      {/* Grande affiche sombre : le titre est posé sur la photo de l'époque. */}
+      <section aria-labelledby="titre-accueil" className="accueil-hero">
         <div className="affiche-photo affiche-epoque">
           <FondEpoque />
-          <AnneesGeantes />
-          <CreditFond epoque={epoque} />
-        </div>
-        <div className="conteneur affiche-texte">
-          <h1 id="titre-accueil">Quarante ans de réussites humaines</h1>
-          <div>
+          <div className="conteneur accueil-hero-texte">
+            <p className="accueil-surtitre">
+              <span>Musée 2046</span>
+              <span className="accueil-trait" aria-hidden="true" />
+              <span>1796 · 2046</span>
+            </p>
+            <h1 id="titre-accueil">Quarante ans de réussites humaines</h1>
             <p className="chapeau">Visitez-les avant que nos souvenirs du futur ne s'effacent.</p>
             <p className="affiche-actions">
-              <Link to="/visite" className="bouton bouton-principal">Entrer dans le musée</Link>
+              <Link to="/visite" className="lien-entree">
+                Entrer dans le musée <Icone nom="fleche" taille={18} />
+              </Link>
             </p>
           </div>
+          <AnneesGeantes />
+          <CreditFond epoque={epoque} />
         </div>
       </section>
 
