@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useMusee } from '../stores/musee.js';
 import { anneesTexte, useEpoque } from '../stores/epoque.js';
 import { ambianceActive, useReglages } from '../stores/reglages.js';
+import Symbole from './Symbole.jsx';
 
 const DUREE = 2400; // ms, fondu compris (styles/ambiance.css)
 
@@ -56,6 +57,7 @@ export default function CarteEpoque() {
     <div className="carte-epoque-zone" aria-live="polite" aria-atomic="true">
       {active && carte && epoque && (
         <div className="carte-epoque" key={carte.n} data-ere={epoque.id}>
+          <Symbole taille={40} />
           <p className="carte-epoque-annees">{anneesTexte(epoque)}</p>
           <p className="carte-epoque-nom">{epoque.nom}</p>
           <p className="carte-epoque-accroche">{epoque.accroche}</p>

@@ -7,7 +7,21 @@ main { display: block; flex: 1 0 auto; }
 
 /* --- Logo ------------------------------------------------------------------- */
 
-.logo { font-size: var(--t-moyen); font-weight: 750; letter-spacing: var(--serrage); white-space: nowrap; line-height: 1.1; }
+.logo { display: inline-flex; align-items: center; gap: var(--e-3); white-space: nowrap; line-height: 1.1; }
+.logo-texte { display: grid; gap: var(--e-1); }
+.logo-nom { font-size: var(--t-moyen); font-weight: 700; letter-spacing: var(--serrage); }
+.logo-devise { display: none; color: var(--texte-doux); font-size: var(--t-petit); font-weight: 400; }
+@media (min-width: 78rem) { :root:not(.texte-grand) .logo-devise { display: block; } }
+@media (max-width: 40rem) {
+  .logo { gap: var(--e-2); }
+  .logo-nom { font-size: var(--t-chapeau); }
+  .entete-haut { column-gap: var(--e-3); }
+  /* Dans la visite, la façade suffit : la place revient au nom de la salle. */
+  .hud-marque .logo-texte { display: none; }
+}
+.symbole { display: block; flex: none; }
+:root[data-theme='sombre'] .symbole-fond, :root.contraste-eleve .symbole-fond { stroke: #f4f4f2; stroke-width: 2; }
+.carte-epoque .symbole { margin: 0 auto var(--e-3); }
 
 /* --- En-tête ---------------------------------------------------------------- */
 

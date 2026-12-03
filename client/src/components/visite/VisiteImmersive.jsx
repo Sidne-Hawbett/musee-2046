@@ -165,7 +165,7 @@ export default function VisiteImmersive({
       <p className="visuellement-cache" role="status">{annonce}</p>
 
       <header ref={haut} className="hud-haut" data-hud>
-        <Link to="/" className="hud-marque"><Logo /></Link>
+        <Link to="/" className="hud-marque" aria-label="Musée 2046, accueil"><Logo /></Link>
         <span className="hud-lieu">{salle.nom}</span>
         <button type="button" className="hud-texte hud-salles" aria-haspopup="dialog" onClick={() => setMenu(true)}>
           Salles

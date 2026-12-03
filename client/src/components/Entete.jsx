@@ -30,7 +30,7 @@ export default function Entete() {
   return (
     <header className="entete">
       <div className="conteneur entete-haut">
-        <Link to="/" className="entete-accueil"><Logo /></Link>
+        <Link to="/" className="entete-accueil" aria-label="Musée 2046, accueil"><Logo taille={40} devise /></Link>
         <nav className="entete-nav" aria-label="Navigation principale">
           <Liens liens={LIENS} />
         </nav>

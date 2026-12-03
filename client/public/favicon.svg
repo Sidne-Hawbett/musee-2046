@@ -1,1 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0d1321"/><path d="M12 50V26L32 14l20 12v24" fill="none" stroke="#5ee0d0" stroke-width="4" stroke-linejoin="round"/><path d="M20 50V32m8 18V32m8 18V32m8 18V32" stroke="#ffc861" stroke-width="4" stroke-linecap="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Le symbole du musée (voir src/components/Symbole.jsx). Sur une barre d'onglets sombre,
+       les couleurs s'inversent pour que la façade reste visible. -->
+  <style>
+    .fond { fill: #141414; }
+    .trait { fill: none; stroke: #f4f4f2; stroke-linecap: round; stroke-linejoin: round; }
+    .heure { fill: #4fb3ff; }
+    @media (prefers-color-scheme: dark) {
+      .fond { fill: #f4f4f2; }
+      .trait { stroke: #141414; }
+      .heure { fill: #0070b5; }
+    }
+  </style>
+  <rect class="fond" width="64" height="64" rx="14"/>
+  <path class="trait" d="M10 25 32 12 54 25Z" stroke-width="3.5"/>
+  <circle class="heure" cx="32" cy="20.5" r="3.2"/>
+  <path class="trait" d="M17 30v17M27 30v17M37 30v17M47 30v17" stroke-width="4"/>
+  <path class="trait" d="M11 52.5h42" stroke-width="3.5"/>
+</svg>
