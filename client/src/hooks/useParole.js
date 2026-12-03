@@ -15,16 +15,17 @@ function choisirVoix() {
   return voix.find((v) => /natural|online|google/i.test(v.name)) || voix[0] || null;
 }
 
-// Découpe en phrases : plus fiable (certains navigateurs coupent les longs textes).
+// Découpe en phrases : plus fiable (certains navigateurs coupent les longs textes). Chaque
+// phrase garde le rang du texte dont elle vient.
 function phrases(textes) {
-  return textes
-    .flatMap((t) => String(t).match(/[^.!?…]+[.!?…]*/g) || [])
-    .map((p) => p.trim())
-    .filter(Boolean);
+  return textes.flatMap((t, rang) => (String(t).match(/[^.!?…]+[.!?…]*/g) || [])
+    .map((p) => ({ texte: p.trim(), rang }))
+    .filter((p) => p.texte));
 }
 
 export function useParole(segments) {
   const [etat, setEtat] = useState('arret'); // arret | lecture | pause
+  const [courant, setCourant] = useState(-1); // rang du segment lu
   const jeton = useRef(null);
   const cle = segments.join('\n');
 
@@ -54,12 +55,14 @@ export function useParole(segments) {
     const voyageur = useReglages.getState().r.narrateur;
     const voix = choisirVoix();
     setEtat('lecture');
+    setCourant(liste[0]?.rang ?? -1);
     liste.forEach((p, i) => {
-      const u = new SpeechSynthesisUtterance(p);
+      const u = new SpeechSynthesisUtterance(p.texte);
       u.lang = 'fr-FR';
       if (voix) u.voice = voix;
       u.rate = voyageur ? 0.88 : 0.95;
       u.pitch = voyageur ? 0.85 : 1;
+      u.onstart = () => jeton.current === moi && setCourant(p.rang);
       u.onend = u.onerror = () => {
         if (jeton.current !== moi || i !== liste.length - 1) return;
         jeton.current = null;
@@ -84,5 +87,5 @@ export function useParole(segments) {
   useEffect(() => arreter, [cle, arreter]);
 
   const statut = etat === 'arret' ? '' : etat === 'pause' ? 'Lecture en pause' : 'Lecture en cours';
-  return { etat, statut, lire, pauseReprise, arreter };
+  return { etat, statut, courant: etat === 'arret' ? -1 : courant, lire, pauseReprise, arreter };
 }

@@ -22,9 +22,35 @@
 /* --- Accueil : bande du Voyageur ---------------------------------------------- */
 
 .bande { background: var(--fond-3); padding-block: clamp(4rem, 9vw, 7rem); margin-top: -1rem; }
-.grande-citation { margin: 0 0 1.5rem; max-width: 34ch; font-family: var(--citation); font-size: var(--t-titre); line-height: 1.2; }
-.grande-citation p { margin: 0; }
 :root.contraste-eleve .bande { border-block: 2px solid #fff; }
+
+.voyageur { display: flex; align-items: center; gap: 1.25rem; margin-bottom: 2rem; }
+.voyageur-silhouette { flex: none; width: clamp(4rem, 9vw, 6rem); height: auto; color: var(--texte); }
+.voyageur h2 { margin: 0 0 0.25rem; }
+.voyageur p { margin: 0; color: var(--texte-doux); }
+
+/* Le chapitre : de grandes phrases ; celle qu'on entend est surlignée comme un sous-titre */
+.chapitre { max-width: 52rem; margin-bottom: clamp(3.5rem, 7vw, 5rem); }
+.chapitre-texte p { max-width: 40ch; margin: 0 0 1rem; font-family: var(--citation); font-size: var(--t-grand); line-height: 1.45; animation: phrase-arrive 0.4s ease both; }
+.chapitre-texte p[aria-current] span { background: var(--texte); color: var(--fond); box-decoration-break: clone; -webkit-box-decoration-break: clone; padding: 0.05em 0.25em; }
+@keyframes phrase-arrive { from { opacity: 0; transform: translateY(0.5rem); } to { opacity: 1; transform: none; } }
+:root.mouvement-reduit .chapitre-texte p { animation: none; }
+.chapitre-commandes { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-top: 1.5rem; }
+.chapitre-commandes .actions { margin: 0; }
+.chapitre-appel { margin: 1.5rem 0 0; }
+
+/* Le journal : des pages retrouvées et d'autres encore effacées */
+.journal-tete { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 2rem; margin-bottom: 1.25rem; }
+.journal-tete h3 { margin: 0; font-size: var(--t-grand); }
+.journal-tete p { margin: 0; }
+.journal-pages { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; }
+.journal-page { padding: 1rem 1.25rem; border: 1px solid var(--texte); background: var(--fond); }
+.journal-page h4 { margin: 0 0 0.5rem; font-size: var(--t-petit); }
+.journal-page p { max-width: none; margin: 0; }
+.journal-souvenir { font-family: var(--citation); font-size: var(--t-moyen); line-height: 1.4; }
+.journal-effacee { padding-block: 0.75rem; border-style: dashed; border-color: var(--bordure); background: transparent; color: var(--texte-doux); }
+.journal-condition { margin-top: 0.25rem !important; font-size: var(--t-petit); }
+:root.contraste-eleve .journal-page { border-color: #fff; }
 
 /* --- Accueil : le temps -------------------------------------------------------- */
 

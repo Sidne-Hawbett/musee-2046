@@ -17,7 +17,7 @@ const avecArrets = (epoques, oeuvres) => epoques.map((e) => (e.comprimee
 export const useMusee = create((set) => ({
   oeuvres: [],
   salles: [],
-  recit: { intro: [], fin: '' },
+  recit: { intro: [], fin: '', journal: [] },
   epoques: [],
   annees: [],
   etat: 'vide', // vide | chargement | pret | erreur

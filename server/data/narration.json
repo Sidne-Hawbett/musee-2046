@@ -5,5 +5,27 @@
     "J'ai vu quarante ans de réussites de l'Humanité. Je suis revenu, mais mes souvenirs s'effacent déjà : ils deviennent flous, ils grésillent.",
     "Aidez-moi, Nuitudiantes et Nuitudiants. Ouvrez chaque œuvre. Chacune que vous visitez me rend un souvenir."
   ],
-  "fin": "Merci. Vous m'avez tout rendu. Rappelez-vous : ce futur n'est pas écrit, et la prochaine invention pourrait être la vôtre."
+  "fin": "Merci. Vous m'avez tout rendu. Rappelez-vous : ce futur n'est pas écrit, et la prochaine invention pourrait être la vôtre.",
+  "journal": [
+    {
+      "seuil": 10,
+      "statut": "à relire",
+      "texte": "Ça revient par morceaux. Un détail d'abord, puis la pièce entière. Continuez, je vous en prie."
+    },
+    {
+      "seuil": 25,
+      "statut": "à relire",
+      "texte": "Un quart de mes souvenirs a retrouvé ses couleurs. Je recommence à distinguer ce que j'ai vu de ce que j'ai rêvé."
+    },
+    {
+      "seuil": 50,
+      "statut": "à relire",
+      "texte": "La moitié. Ma voix grésille moins. J'ai l'impression que vous vous souvenez avec moi, maintenant."
+    },
+    {
+      "seuil": 75,
+      "statut": "à relire",
+      "texte": "Je retrouve les choses sans les chercher. Il reste des coins flous, et je n'ai plus peur de les regarder."
+    }
+  ]
 }

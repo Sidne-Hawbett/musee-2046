@@ -1,8 +1,11 @@
+import { useEffect } from 'react';
 import { paroleDisponible, useParole } from '../hooks/useParole.js';
 import Icone from './Icone.jsx';
 
-export default function LectureAudio({ segments, libelle = 'Écouter cette fiche', className = 'bouton' }) {
-  const { etat, statut, lire, pauseReprise, arreter } = useParole(segments);
+// « onSuivi » reçoit l'état de la lecture et le rang du segment lu (pour le surligner).
+export default function LectureAudio({ segments, libelle = 'Écouter cette fiche', className = 'bouton', onSuivi }) {
+  const { etat, statut, courant, lire, pauseReprise, arreter } = useParole(segments);
+  useEffect(() => onSuivi?.({ etat, courant }), [etat, courant, onSuivi]);
 
   if (!paroleDisponible) {
     return <p className="discret">La lecture audio n'est pas disponible dans ce navigateur.</p>;

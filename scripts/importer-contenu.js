@@ -252,7 +252,7 @@ const oeuvres = [
 enregistrer(path.join(DONNEES, 'oeuvres.json'), oeuvres);
 
 // Les récits des œuvres vivent désormais dans leurs fiches.
-enregistrer(path.join(DONNEES, 'narration.json'), { intro: narration.intro, fin: narration.fin });
+enregistrer(path.join(DONNEES, 'narration.json'), { intro: narration.intro, fin: narration.fin, journal: narration.journal });
 
 // --- Époques ----------------------------------------------------------------------
 const fusion = epoquesContenu.map((c) => {

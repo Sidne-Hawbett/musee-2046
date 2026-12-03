@@ -73,6 +73,13 @@ Sous les salles, « Des origines à 2046 » résume la collection : une ligne en
 origines en pointillé, un point par œuvre de 2006 à 2046, « hors du temps » qui s'efface) et les
 six époques, chacune menant à ses œuvres dans la frise.
 
+Au-dessus, **le Voyageur** raconte son premier chapitre : les quatre phrases de l'introduction
+viennent une à une (« Suite », ou au fil de la voix, qui ne part que sur un clic ; la phrase lue
+est surlignée), puis « Aidez-moi : entrer dans le musée ». Son **journal** se remplit avec la
+visite : un souvenir par époque visitée (`narration` dans `epoques.json`), une ligne à 10, 25,
+50 et 75 % des œuvres restaurées (`journal` dans `narration.json`, **à relire**), le mot de la
+fin à 100 %.
+
 ## Le cadran du temps
 
 Le cadran du temps règle l'époque du musée. Il se trouve **dans la visite immersive**, comme un

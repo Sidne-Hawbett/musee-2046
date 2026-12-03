@@ -7,7 +7,7 @@ import FondEpoque from '../components/FondEpoque.jsx';
 import AnneesGeantes from '../components/AnneesGeantes.jsx';
 import CreditFond from '../components/CreditFond.jsx';
 import TuilesSalles from '../components/TuilesSalles.jsx';
-import LectureAudio from '../components/LectureAudio.jsx';
+import RecitVoyageur from '../components/RecitVoyageur.jsx';
 import JaugeMemoire from '../components/JaugeMemoire.jsx';
 import Icone from '../components/Icone.jsx';
 
@@ -68,12 +68,8 @@ function Temps() {
 export default function Accueil() {
   useTitre('Accueil');
   const etat = useMusee((s) => s.etat);
-  const recit = useMusee((s) => s.recit);
   const epoque = useEpoqueCourante();
-  const { nombre, complete } = useProgression();
-  // Le mot de la fin du Voyageur remplace l'intro quand tous les souvenirs sont restaurés.
-  const segments = complete && recit.fin ? [recit.fin] : recit.intro;
-  const citation = complete ? recit.fin : recit.intro[2] ?? recit.intro[0];
+  const { nombre } = useProgression();
   const pret = etat === 'pret';
 
   return (
@@ -108,15 +104,7 @@ export default function Accueil() {
         </section>
       </div>
 
-      {citation && (
-        <section className="bande" aria-labelledby="titre-recit">
-          <div className="conteneur">
-            <h2 id="titre-recit" className="surtitre">Le Voyageur raconte</h2>
-            <blockquote className="grande-citation"><p>« {citation} »</p></blockquote>
-            <LectureAudio segments={segments} libelle="Écouter le récit" />
-          </div>
-        </section>
-      )}
+      <RecitVoyageur />
 
       <div className="conteneur page">
         <Temps />

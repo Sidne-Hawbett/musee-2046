@@ -184,7 +184,7 @@ export function lireOeuvre(id) {
 export const oeuvreExiste = (id) => Boolean(requetes.existe.get(id));
 
 // Récit d'introduction et mot de la fin du Voyageur.
-export const lireRecit = () => ({ intro: narration.intro, fin: narration.fin });
+export const lireRecit = () => ({ intro: narration.intro, fin: narration.fin, journal: narration.journal ?? [] });
 
 export const lireVotes = () => requetes.votes.all();
 export const ajouterVote = (id) => requetes.voter.run(id);
