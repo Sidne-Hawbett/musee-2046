@@ -2,23 +2,50 @@
    Espace admin : les mêmes jetons et composants que le musée
    ========================================================================== */
 
-.admin h2 { margin-bottom: var(--e-4); }
-.admin-tete { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--e-3) var(--e-6); margin-bottom: var(--e-5); }
-.admin-tete h1 { margin: 0; }
-.admin-tete p { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-3); margin: 0; }
-.admin-nav { display: flex; flex-wrap: wrap; gap: 0 var(--e-6); margin-bottom: var(--e-6); border-bottom: 1px solid var(--filet); }
-.admin-nav a { display: inline-flex; align-items: center; min-height: 44px; border-bottom: 3px solid transparent; font-size: var(--t-interface); text-decoration: none; }
-.admin-nav a.active { border-bottom-color: var(--accent); font-weight: 700; }
+.admin h1 { margin: 0; font-size: var(--t-grand); line-height: 1.15; overflow-wrap: anywhere; }
+.admin h2 { margin: 0 0 var(--e-4); font-size: var(--t-moyen); }
 .admin a:not(.bouton) { min-height: 44px; }
-.admin p > a:not(.bouton), .admin-liste a, .admin-table a { display: inline-flex; align-items: center; }
+.admin p > a:not(.bouton) { display: inline-flex; align-items: center; }
+.admin a.bouton { text-decoration: none; }
+.admin a.bouton-principal:hover { text-decoration: underline; }
 
-.admin-colonnes { display: grid; gap: var(--e-7); align-items: start; }
-@media (min-width: 62rem) { :root:not(.texte-grand) .admin-colonnes { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); } }
+/* --- La coquille : menu de côté, ou bouton sur téléphone et en grand texte ----- */
+.admin-coquille { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--e-5); align-items: start; padding-top: var(--e-5); }
+.admin-contenu { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--e-6); min-width: 0; container-type: inline-size; }
+.admin-menu { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--e-3); padding-bottom: var(--e-3); border-bottom: 1px solid var(--filet); }
+.admin-marque { margin: 0; font-weight: 700; }
+.admin-tiroir { display: none; flex-basis: 100%; gap: var(--e-4); }
+.admin-tiroir.ouvert { display: grid; }
+.admin-tiroir ul { margin: 0; padding: 0; list-style: none; }
+.admin-tiroir nav a { display: flex; align-items: center; min-height: 44px; padding-left: var(--e-3); border-left: 3px solid transparent; font-size: var(--t-interface); text-decoration: none; }
+.admin-tiroir nav a:hover { background: var(--fond-3); }
+.admin-tiroir nav a.active { border-left-color: var(--accent); font-weight: 700; }
+.admin-menu-bas { display: grid; justify-items: start; gap: var(--e-2); padding-top: var(--e-4); border-top: 1px solid var(--filet); font-size: var(--t-interface); }
+.admin-menu-bas p { margin: 0; color: var(--texte-doux); font-size: var(--t-petit); overflow-wrap: anywhere; }
+.admin-menu-bas a { display: inline-flex; align-items: center; }
+@media (min-width: 62rem) {
+  :root:not(.texte-grand) .admin-coquille { grid-template-columns: 13rem minmax(0, 1fr); gap: var(--e-7); padding-top: var(--e-6); }
+  :root:not(.texte-grand) .admin-menu { position: sticky; top: var(--e-4); display: grid; grid-template-columns: minmax(0, 1fr); border-bottom: 0; }
+  :root:not(.texte-grand) .admin-burger { display: none; }
+  :root:not(.texte-grand) .admin-tiroir { display: grid; }
+}
+
+/* --- Tête de page : fil d'Ariane, titre, action ------------------------------- */
+.admin-entete { display: grid; gap: var(--e-1); }
+.admin-fil { display: flex; flex-wrap: wrap; align-items: center; margin: 0; padding: 0; list-style: none; font-size: var(--t-petit); color: var(--texte-doux); }
+.admin-fil li { display: inline-flex; align-items: center; min-height: 44px; overflow-wrap: anywhere; }
+.admin-fil li + li::before { content: '›'; margin: 0 var(--e-2); }
+.admin-fil a { display: inline-flex; align-items: center; }
+.admin-titre { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--e-3) var(--e-5); }
+.admin-titre h1 { min-width: 0; }
+
+.admin-colonnes { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--e-6); align-items: start; }
+@container (min-width: 46rem) { .admin-colonnes.egales { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .admin-colonnes > * { min-width: 0; }
-.etroit-admin { max-width: 40rem; }
 
-.admin-formulaire { display: grid; gap: var(--e-4); align-content: start; justify-items: start; max-width: 46rem; }
-.admin-formulaire > :is(.champ, .admin-rang, fieldset, figure) { justify-self: stretch; }
+/* --- Formulaires -------------------------------------------------------------- */
+.admin-formulaire { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--e-4); align-content: start; justify-items: start; max-width: 46rem; }
+.admin-formulaire > :is(.champ, .admin-rang, fieldset, figure, .admin-apercus, .admin-barre) { justify-self: stretch; }
 .admin-formulaire h2 { margin: 0; }
 .admin-rang { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: var(--e-4); align-items: start; }
 .admin input:is([type='text'], [type='password']), .admin textarea {
@@ -31,8 +58,7 @@
   color: var(--texte);
   font: inherit;
 }
-.admin textarea { resize: vertical; line-height: 1.5; }
-.admin input[type='file'] { min-height: 44px; max-width: 100%; font: inherit; font-size: var(--t-interface); }
+.admin textarea { resize: vertical; line-height: 1.5; field-sizing: content; max-height: 30rem; min-height: 6rem; }
 .admin.admin [aria-invalid='true'] { border: 2px solid var(--erreur); }
 :root.contraste-eleve .admin :is(input, textarea) { border: 2px solid #fff; }
 :root.contraste-eleve .admin [aria-invalid='true'] { border-color: var(--erreur); border-style: dashed; }
@@ -40,31 +66,123 @@
 .admin-aide { margin: 0; font-size: var(--t-petit); color: var(--texte-doux); }
 .admin-erreur, .admin-erreur-champ { margin: 0; color: var(--erreur); font-weight: 600; }
 .admin-erreur-champ { font-size: var(--t-petit); }
-.admin-reussite { margin: 0; color: var(--succes); font-weight: 600; }
-.admin-reussite:empty { display: none; }
-.admin-danger { border-color: var(--erreur); color: var(--erreur); }
-
-.admin-sources { display: grid; gap: var(--e-4); justify-items: start; margin: 0; padding: var(--e-4) 0 0; border: 0; border-top: 1px solid var(--filet); min-width: 0; }
-.admin-sources legend { float: left; width: 100%; padding: 0; font-weight: 650; }
-.admin-sources > * { clear: both; }
-.admin-source { display: grid; gap: var(--e-2); justify-self: stretch; justify-items: start; padding-bottom: var(--e-4); border-bottom: 1px solid var(--filet); }
+.admin-erreur-champ .icone, .admin-compteur .icone, .admin-alerte .icone { vertical-align: text-bottom; }
+.admin-compteur { margin: 0; font-size: var(--t-petit); color: var(--texte-doux); font-variant-numeric: tabular-nums; }
+.admin-compteur.trop { color: var(--erreur); font-weight: 600; }
+.admin-source { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--e-2); justify-self: stretch; justify-items: start; padding-bottom: var(--e-4); border-bottom: 1px solid var(--filet); }
 .admin-source .champ { justify-self: stretch; }
+.admin-couleur { justify-self: stretch; margin: 0; padding: var(--e-3); color: #fff; font-weight: 600; }
+:root.contraste-eleve .admin-couleur { outline: 2px solid #fff; }
 
-.admin-apercu { margin: 0; }
-.admin-apercu img { display: block; width: 100%; max-height: 22rem; object-fit: contain; background: var(--fond-3); }
+/* La barre d'enregistrement : au bas de l'écran tant que son formulaire s'y trouve. */
+.admin-barre { position: sticky; bottom: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--e-2) var(--e-4); padding: var(--e-3) 0; border-top: 1px solid var(--bordure); background: var(--fond); }
+.admin-barre.modifiee { border-top: 3px solid var(--accent); }
+.admin-barre p { margin: 0; font-size: var(--t-petit); color: var(--texte-doux); }
+.admin-barre.modifiee p { color: var(--texte); font-weight: 600; }
+.admin-barre > div { display: flex; flex-wrap: wrap; gap: var(--e-3); }
+html:has(.admin-barre) { scroll-padding-bottom: 9rem; }
+/* En très grand texte sur petit écran, la barre prendrait la moitié de la page : elle reste à sa place. */
+@media (max-width: 62rem) { :root.texte-grand .admin-barre { position: static; } }
+@media (max-height: 30rem) { .admin-barre { position: static; } }
 
-.admin-filtres { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: var(--e-4); margin-bottom: var(--e-4); }
-.admin-table { width: 100%; border-collapse: collapse; font-size: var(--t-interface); }
-.admin-table :is(th, td) { padding: var(--e-1) var(--e-3) var(--e-1) 0; border-bottom: 1px solid var(--filet); text-align: left; vertical-align: middle; }
-.admin-table tbody th { font-weight: 600; }
-.admin-table a { min-height: 44px; }
-.admin-liste { margin: 0; padding: 0; list-style: none; }
-.admin-liste li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--e-1) var(--e-4); min-height: 44px; border-bottom: 1px solid var(--filet); font-size: var(--t-interface); }
-.admin-liste a { min-height: 44px; font-weight: 600; }
-.admin-liste :is(span, time) { color: var(--texte-doux); }
+/* Un bouton inactif de l'admin reste lisible : contour en tirets plutôt que couleur délavée. */
+.admin.admin .bouton:is(:disabled, [aria-disabled='true']) { opacity: 1; border: 1px dashed var(--bordure); background: var(--fond-3); color: var(--texte); text-decoration: none; cursor: not-allowed; }
+:root.contraste-eleve .admin.admin .bouton:is(:disabled, [aria-disabled='true']) { border-width: 2px; }
+.admin-raison { margin: 0; font-size: var(--t-petit); color: var(--texte-doux); }
 
+/* --- Suppression -------------------------------------------------------------- */
+.admin-danger { border-color: var(--erreur); color: var(--erreur); }
+.admin .admin-danger-plein, .admin .admin-danger-plein:hover { border-color: var(--erreur); background: var(--erreur); color: var(--fond); }
+.admin .admin-danger-plein:hover { text-decoration: underline; }
+.admin-danger-zone { max-width: 46rem; padding-top: var(--e-5); border-top: 1px solid var(--erreur); }
+.admin-suppression { display: grid; justify-items: start; gap: var(--e-2); }
 .admin-confirmation { padding: var(--e-5); }
-.admin-confirmation h2 { font-size: var(--t-moyen); }
+
+/* --- Message bref ------------------------------------------------------------- */
+.admin-message { position: fixed; top: var(--e-4); right: var(--e-4); z-index: 60; display: flex; align-items: center; gap: var(--e-2); max-width: min(30rem, calc(100vw - 2rem)); padding: var(--e-1) var(--e-1) var(--e-1) var(--e-4); border: 2px solid var(--succes); background: var(--fond); color: var(--texte); font-weight: 600; box-shadow: 0 4px 16px rgb(0 0 0 / 0.2); }
+.admin-message p { margin: 0; padding: var(--e-2) 0; font-size: var(--t-interface); }
+.admin-message.vide { width: 1px; height: 1px; padding: 0; border: 0; overflow: hidden; clip: rect(0 0 0 0); }
+.champ-fermer { display: grid; place-items: center; flex: none; width: 44px; height: 44px; padding: 0; border: 0; background: transparent; color: inherit; cursor: pointer; }
+
+/* --- Listes, états vides, étiquettes ------------------------------------------ */
+.admin-lignes { margin: 0; padding: 0; list-style: none; }
+.admin-lignes li { border-bottom: 1px solid var(--filet); }
+.admin-lignes li > :is(a, .admin-ligne) { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-1) var(--e-3); min-height: 48px; padding: var(--e-2) 0; font-size: var(--t-interface); text-decoration: none; }
+.admin-lignes a:hover { background: var(--fond-3); }
+.admin-ligne-nom { flex: 1 1 12rem; min-width: 0; font-weight: 600; overflow-wrap: anywhere; }
+.admin-lignes a .admin-ligne-nom { text-decoration: underline; text-underline-offset: 0.2em; }
+.admin-ligne-detail { color: var(--texte-doux); font-variant-numeric: tabular-nums; }
+.admin-pastille { flex: none; display: block; width: 4rem; height: 3rem; overflow: hidden; background: var(--fond-4); }
+.admin-pastille img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.admin-pastille:has(+ .admin-ligne-nom) { margin-right: var(--e-1); }
+.admin-etiquette { display: inline-block; padding: 0 var(--e-2); border: 1px solid currentColor; color: var(--erreur); font-size: var(--t-petit); font-weight: 600; white-space: nowrap; }
+.admin-etiquette.complete { color: var(--succes); }
+.admin-etats { display: flex; flex-wrap: wrap; gap: var(--e-1); }
+td.admin-etats { display: table-cell; }
+td.admin-etats .admin-etiquette { margin: 0 var(--e-1) var(--e-1) 0; }
+.admin-vide { display: grid; justify-items: start; gap: var(--e-3); padding: var(--e-5); border: 1px dashed var(--bordure); }
+.admin-vide p, p.admin-vide { margin: 0; }
+.admin-plus { margin: var(--e-4) 0 0; }
+.admin-chiffres { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: var(--e-4); margin: 0; }
+.admin-chiffres div { padding: var(--e-4); border: 1px solid var(--filet); }
+.admin-chiffres dt { font-size: var(--t-petit); color: var(--texte-doux); }
+.admin-chiffres dd { margin: 0; font-size: var(--t-titre); font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+
+/* --- Liste des œuvres --------------------------------------------------------- */
+.admin-bascule { margin: var(--e-3) 0; }
+.admin-filtres { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: var(--e-4); }
+.admin-tri-etroit { display: none; }
+.admin-resultat { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--e-2) var(--e-4); min-height: 44px; margin-bottom: calc(-1 * var(--e-4)); }
+.admin-resultat p { margin: 0; color: var(--texte-doux); }
+.admin-table { width: 100%; border-collapse: collapse; font-size: var(--t-interface); }
+.admin-table :is(th, td) { padding: var(--e-2) var(--e-3) var(--e-2) 0; border-bottom: 1px solid var(--filet); text-align: left; vertical-align: middle; }
+.admin-table thead button { display: inline-flex; align-items: center; gap: var(--e-1); min-height: 44px; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; font-weight: 700; text-align: left; cursor: pointer; }
+.admin-table thead [aria-sort] button { color: var(--accent); }
+.admin-table tbody tr { cursor: pointer; }
+.admin-table tbody tr:hover { background: var(--fond-3); }
+.admin-table tbody th { font-weight: 600; }
+.admin-table tbody a { display: inline-flex; align-items: center; min-height: 44px; }
+.admin-table .admin-vignette { width: 4.5rem; }
+.admin-vignette .planche { width: 4.5rem; }
+.admin-vignette .planche-absente::after { inset: 3px; border-width: 1px; }
+.admin-vignette .planche-absente > span { font-size: var(--t-petit); }
+/* Place étroite (téléphone, grand texte) : chaque ligne devient un bloc, vignette à gauche. */
+@container (max-width: 46rem) {
+  .admin-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .admin-table thead button { display: none; }
+  .admin-table, .admin-table tbody { display: block; }
+  .admin-table tbody tr { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); column-gap: var(--e-3); align-content: start; padding: var(--e-3) 0; border-bottom: 1px solid var(--filet); }
+  .admin-table :is(tbody th, td, td.admin-etats) { display: block; grid-column: 2; padding: 0; border: 0; overflow-wrap: anywhere; }
+  .admin-table .admin-vignette { grid-column: 1; grid-row: 1 / span 5; width: auto; }
+  .admin-table td { color: var(--texte-doux); font-size: var(--t-petit); }
+  .admin-table caption { display: none; }
+  .admin-tri-etroit { display: contents; }
+}
+@container (max-width: 17rem) {
+  .admin-table tbody tr { grid-template-columns: minmax(0, 1fr); }
+  .admin-table :is(tbody th, td, td.admin-etats, .admin-vignette) { grid-column: 1; grid-row: auto; }
+}
+
+/* --- Photos ------------------------------------------------------------------- */
+.admin-photo { padding-top: var(--e-5); border-top: 1px solid var(--filet); }
+.admin-depot { position: relative; display: grid; gap: var(--e-1); justify-items: center; padding: var(--e-5) var(--e-4); border: 2px dashed var(--bordure); text-align: center; }
+.admin-depot p { margin: 0; overflow-wrap: anywhere; }
+.admin-depot input[type='file'] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.admin-depot:hover, .admin-depot.survol { border-color: var(--accent); background: var(--fond-3); }
+.admin-depot:focus-within { outline: 3px solid var(--focus); outline-offset: 3px; }
+.admin-mesures { font-size: var(--t-petit); }
+.admin-mesures p { margin: 0; }
+.admin-alerte { color: var(--erreur); font-weight: 600; }
+.admin-apercus { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: var(--e-5); align-items: start; }
+.admin-apercus figure { margin: 0; min-width: 0; }
+.admin-apercus figcaption { margin-top: var(--e-2); font-size: var(--t-petit); color: var(--texte-doux); }
+.admin-apercus .carte p { margin: 0; }
+.admin-apercus .tuile-image > span { display: block; width: 100%; height: 100%; }
+.admin-mur { padding: var(--e-5) var(--e-4); border-bottom: var(--e-6) solid var(--fond-4); background: var(--fond-3); }
+.admin-mur .cadre { opacity: 1; cursor: default; }
+.admin-entree { display: block; aspect-ratio: 2 / 1; overflow: hidden; }
+.admin-entree > span { display: block; width: 100%; height: 100%; background: var(--image) center / cover no-repeat; }
+:root.contraste-eleve .admin-mur .cadre, :root.contraste-eleve .admin-entree { box-shadow: 0 0 0 2px #fff; }
 
 /* Sections d'un formulaire, résumé des erreurs, mot de passe avec son œil. */
 .admin-section { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--e-4); justify-items: start; margin: 0; padding: var(--e-4) 0 0; border: 0; border-top: 1px solid var(--filet); min-width: 0; }
@@ -82,10 +200,6 @@
 .champ-oeil .icone { width: 1.25rem; height: 1.25rem; }
 .champ-oeil:hover { background: var(--fond-3); }
 .champ-oeil:focus-visible { outline-offset: -4px; }
-/* Un bouton inactif de l'admin reste lisible : contour en tirets plutôt que couleur délavée. */
-.admin.admin .bouton:is(:disabled, [aria-disabled='true']) { opacity: 1; border: 1px dashed var(--bordure); background: var(--fond-3); color: var(--texte); text-decoration: none; cursor: not-allowed; }
-:root.contraste-eleve .admin.admin .bouton:is(:disabled, [aria-disabled='true']) { border-width: 2px; }
-.admin-raison { margin: 0; font-size: var(--t-petit); color: var(--texte-doux); }
 
 /* Mon compte : un seul formulaire. */
 .compte-carte { grid-template-columns: minmax(0, 1fr); min-width: 0; max-width: 40rem; padding: clamp(0.75rem, 4vw, 1.5rem); border: 1px solid var(--filet); }
@@ -106,15 +220,3 @@
 .compte-egalite { font-size: var(--t-petit); }
 .compte-aide { margin-top: var(--e-6); color: var(--texte-doux); font-size: var(--t-petit); }
 .compte-aide code { color: var(--texte); font-size: var(--t-interface); overflow-wrap: anywhere; }
-.admin-erreur-champ .icone { vertical-align: text-bottom; }
-.admin-tete .bouton { text-decoration: none; }
-
-/* Sur téléphone, chaque ligne du tableau devient un bloc : rien ne dépasse. */
-@media (max-width: 40rem) {
-  .admin-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  .admin-table, .admin-table tbody, .admin-table tr, .admin-table th, .admin-table td { display: block; }
-  .admin-table tr { display: flex; flex-wrap: wrap; gap: 0 var(--e-3); padding-bottom: var(--e-2); border-bottom: 1px solid var(--filet); }
-  .admin-table th { width: 100%; }
-  .admin-table :is(th, td) { padding: 0; border: 0; }
-  .admin-table td { color: var(--texte-doux); font-size: var(--t-petit); }
-}

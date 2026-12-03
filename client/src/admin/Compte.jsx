@@ -1,7 +1,8 @@
 import { useId, useState } from 'react';
 import { useTitre } from '../hooks/useTitre.js';
 import { appeler, ErreurAdmin } from './api.js';
-import { ChampSecret, Sommaire, Texte, useEnvoi } from './formulaire.jsx';
+import { ChampSecret, Envoyer, Sommaire, Texte, useEnvoi } from './formulaire.jsx';
+import { EnTete, useFiche } from './coquille.jsx';
 import {
   controlesMotDePasse, force, FORCES, genererMotDePasse, identifiantValide, normaliserIdentifiant,
   refusNouveauMotDePasse, REGLE_IDENTIFIANT, MOT_DE_PASSE_MAX,
@@ -40,6 +41,7 @@ function ModifierCompte() {
   const nomChange = normaliserIdentifiant(identifiant) !== session;
   const motSaisi = nouveau !== '' || confirmation !== '';
   const modifie = nomChange || motSaisi;
+  useFiche(envoi.formulaire, modifie);
   const nomEnDirect = nomChange && !identifiantValide(identifiant) ? `${REGLE_IDENTIFIANT}.` : null;
   const niveau = force(nouveau);
   const identiques = confirmation !== '' && confirmation === nouveau;
@@ -186,11 +188,10 @@ function ModifierCompte() {
           valeur={actuel}
           onValeur={saisir('actuel', setActuel)}
         />
-        <p className="admin-reussite" role="status">{envoi.reussi}</p>
         {/* Inactif, il reste atteignable au clavier et dit pourquoi. */}
-        <button type="submit" className="bouton bouton-principal" aria-disabled={!modifie || envoi.enCours} aria-describedby={modifie ? undefined : idRaison}>
-          {envoi.enCours ? 'Enregistrement…' : 'Enregistrer les modifications'}
-        </button>
+        <Envoyer envoi={envoi} inactif={!modifie} aria-describedby={modifie ? undefined : idRaison}>
+          Enregistrer les modifications
+        </Envoyer>
         {!modifie && <p id={idRaison} className="admin-raison">Aucune modification à enregistrer</p>}
       </fieldset>
     </form>
@@ -201,6 +202,7 @@ export default function Compte() {
   useTitre('Espace admin : mon compte');
   return (
     <>
+      <EnTete titre="Mon compte" />
       <ModifierCompte />
       <p className="compte-aide">Mot de passe oublié ? Sur le serveur : <code>npm run admin:mot-de-passe</code></p>
     </>

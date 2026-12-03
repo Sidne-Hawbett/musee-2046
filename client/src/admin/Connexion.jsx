@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useTitre } from '../hooks/useTitre.js';
 import { appeler } from './api.js';
-import { Bilan, ChampSecret, Texte, useEnvoi } from './formulaire.jsx';
+import { ChampSecret, Envoyer, Texte, useEnvoi } from './formulaire.jsx';
 
 export default function Connexion({ onConnecte, expiree }) {
   useTitre('Espace admin : connexion');
@@ -11,6 +11,7 @@ export default function Connexion({ onConnecte, expiree }) {
 
   async function envoyer(e) {
     e.preventDefault();
+    if (envoi.enCours) return;
     const fait = await envoi.envoyer(() => appeler('/connexion', 'POST', { identifiant, motDePasse }), '');
     if (fait) onConnecte(fait.resultat.identifiant);
     else setMotDePasse('');
@@ -24,8 +25,8 @@ export default function Connexion({ onConnecte, expiree }) {
       <form ref={envoi.formulaire} className="admin-formulaire" onSubmit={envoyer} noValidate>
         <Texte libelle="Identifiant" name="identifiant" autoComplete="username" autoCapitalize="none" spellCheck={false} required valeur={identifiant} onValeur={setIdentifiant} />
         <ChampSecret libelle="Mot de passe" name="motDePasse" autoComplete="current-password" required valeur={motDePasse} onValeur={setMotDePasse} />
-        <Bilan envoi={envoi} />
-        <button type="submit" className="bouton bouton-principal" disabled={envoi.enCours}>Se connecter</button>
+        {envoi.message && <p className="admin-erreur" role="alert" tabIndex={-1}>{envoi.message}</p>}
+        <Envoyer envoi={envoi} enCours="Connexion…">Se connecter</Envoyer>
       </form>
     </div>
   );

@@ -202,7 +202,10 @@ npm run admin:creer          # crée le compte (mot de passe tapé sans s'affich
 npm run admin:mot-de-passe   # le change et ferme les sessions ouvertes
 ```
 
-La page est `/admin` ; aucun lien du site n'y mène et elle est marquée `noindex`.
+La page est `/admin` ; aucun lien du site n'y mène et elle est marquée `noindex`. On y trouve un
+tableau de bord (fiches à compléter), la liste des œuvres (recherche, filtres, tri), les fiches et
+leurs photos (dépôt, aperçu, poids et dimensions), les salles et « Mon compte » (identifiant et mot
+de passe). Ctrl+S enregistre ; quitter une fiche modifiée demande confirmation.
 
 | Commande | Effet |
 |----------|-------|

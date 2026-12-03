@@ -114,6 +114,7 @@ describe('protection des routes', () => {
     const { demander } = await demarrer();
     const routes = [
       ['GET', '/api/admin/moi'], ['GET', '/api/admin/contenu'], ['GET', '/api/admin/tableau'],
+      ['GET', '/api/admin/oeuvres/smartphone/consequences'],
       ['POST', '/api/admin/oeuvres'], ['PUT', '/api/admin/oeuvres/smartphone'], ['DELETE', '/api/admin/oeuvres/smartphone'],
       ['POST', '/api/admin/salles'], ['DELETE', '/api/admin/salles/sante'], ['PUT', '/api/admin/photos/oeuvres/smartphone'],
     ];
@@ -328,6 +329,18 @@ describe('envois', () => {
     const reponse = await demander('PUT', '/api/admin/photos/oeuvres/smartphone', { cookie: session(), corps: { source: 'javascript:alert(1)' } });
     assert.equal(reponse.status, 400);
     assert.deepEqual(Object.keys((await reponse.json()).champs).sort(), ['alt', 'credit', 'licence', 'source']);
+  });
+
+  test('avant de supprimer : votes et liens comptés', async () => {
+    const { demander } = await demarrer();
+    const cookie = session();
+    db.prepare("INSERT OR REPLACE INTO votes (oeuvre_id, total) VALUES ('smartphone', 3)").run();
+    db.prepare("UPDATE oeuvres SET suite_de = 'smartphone' WHERE id = (SELECT id FROM oeuvres WHERE id <> 'smartphone' AND suite_de IS NULL LIMIT 1)").run();
+    const attendu = db.prepare("SELECT COUNT(*) AS n FROM oeuvres WHERE suite_de = 'smartphone' OR mene_a LIKE '%\"smartphone\"%'").get().n;
+    const reponse = await demander('GET', '/api/admin/oeuvres/smartphone/consequences', { cookie });
+    assert.deepEqual(await reponse.json(), { votes: 3, liens: attendu });
+    assert.ok(attendu >= 1);
+    assert.equal((await demander('GET', '/api/admin/oeuvres/inconnue/consequences', { cookie })).status, 404);
   });
 
   test('une modification est enregistrée et notée au journal', async () => {

@@ -5,7 +5,7 @@ import {
 } from '../admin/comptes.js';
 import routesCompte from './compte.js';
 import {
-  creerOeuvre, creerSalle, ecrireImage, lireImage, modifierOeuvre, modifierSalle, nombreSalles, salleExiste,
+  consequencesOeuvre, creerOeuvre, creerSalle, ecrireImage, lireImage, modifierOeuvre, modifierSalle, nombreSalles, salleExiste,
   supprimerOeuvre, supprimerSalle, GENRES,
 } from '../admin/contenu.js';
 import { decoder, enregistrerPhoto } from '../admin/photos.js';
@@ -89,7 +89,7 @@ export default function routesAdmin() {
 
   router.get('/tableau', (_req, res) => res.json({
     salles: lireSalles().map(({ id, nom, nombreOeuvres }) => ({ id, nom, nombreOeuvres })),
-    journal: lireJournal(20),
+    journal: lireJournal(60),
   }));
 
   // Chaque modification réussie est inscrite au journal.
@@ -107,6 +107,7 @@ export default function routesAdmin() {
     noterEt(req, 'œuvre modifiée', id);
     res.json(oeuvre);
   });
+  router.get('/oeuvres/:id/consequences', (req, res) => res.json(consequencesOeuvre(validerId(req.params.id))));
   router.delete('/oeuvres/:id', (req, res) => {
     const id = validerId(req.params.id);
     supprimerOeuvre(id);

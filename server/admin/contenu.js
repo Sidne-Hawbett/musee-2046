@@ -53,6 +53,16 @@ export const modifierOeuvre = db.transaction((id, o) => {
   return lireOeuvre(id);
 });
 
+// Ce que la suppression d'une œuvre emportera : ses votes et les liens d'autres œuvres vers elle.
+export function consequencesOeuvre(id) {
+  exister('oeuvres', id, 'Œuvre introuvable.');
+  const votes = db.prepare('SELECT total FROM votes WHERE oeuvre_id = ?').get(id)?.total ?? 0;
+  const suites = db.prepare('SELECT COUNT(*) AS n FROM oeuvres WHERE suite_de = ?').get(id).n;
+  const menent = db.prepare('SELECT mene_a FROM oeuvres WHERE mene_a IS NOT NULL').all()
+    .filter((o) => JSON.parse(o.mene_a).oeuvres?.includes(id)).length;
+  return { votes, liens: suites + menent };
+}
+
 export const supprimerOeuvre = db.transaction((id) => {
   exister('oeuvres', id, 'Œuvre introuvable.');
   db.prepare('DELETE FROM oeuvres WHERE id = ?').run(id);

@@ -1,9 +1,10 @@
 // L'espace admin (/admin) : réservé à la personne propriétaire. Aucun lien du site n'y mène,
 // les moteurs de recherche sont priés de l'ignorer, et rien n'en est téléchargé avant qu'on y aille.
 import { useCallback, useEffect, useState } from 'react';
-import { Link, NavLink, Route, Routes } from 'react-router-dom';
+import { Link, Route, Routes } from 'react-router-dom';
 import { appeler } from '../admin/api.js';
 import { ContexteAdmin } from '../admin/contexte.js';
+import { Coquille, EnTete } from '../admin/coquille.jsx';
 import Compte from '../admin/Compte.jsx';
 import Connexion from '../admin/Connexion.jsx';
 import Tableau from '../admin/Tableau.jsx';
@@ -69,40 +70,32 @@ export default function Admin() {
     return <Connexion expiree={expiree} onConnecte={(nom) => { setExpiree(false); setSession(nom); }} />;
   }
 
-  return (
-    <div className="conteneur page admin">
-      <div className="admin-tete">
+  if (!session || !contenu) {
+    return (
+      <div className="conteneur page etroit admin">
         <h1>Espace admin</h1>
-        {session && (
-          <p>
-            <span>Connecté en tant que <strong>{session}</strong></span>
-            <Link className="bouton bouton-petit" to="/admin/compte">Mon compte</Link>
-            <button type="button" className="bouton bouton-petit" onClick={deconnecter}>Se déconnecter</button>
-          </p>
-        )}
+        {erreur ? <p className="admin-erreur" role="alert">{erreur}</p> : <p role="status">Chargement…</p>}
       </div>
-      {erreur && <p className="admin-erreur" role="alert">{erreur}</p>}
-      {!contenu ? !erreur && <p role="status">Chargement…</p> : (
-        <ContexteAdmin.Provider value={{ contenu, version, actualiser, auDeconnecte, session, renommer: setSession }}>
-          <nav className="admin-nav" aria-label="Espace admin">
-            <NavLink to="/admin" end>Tableau de bord</NavLink>
-            <NavLink to="/admin/oeuvres">Œuvres</NavLink>
-            <NavLink to="/admin/salles">Salles et époques</NavLink>
-          </nav>
-          <Routes>
-            <Route index element={<Tableau />} />
-            <Route path="oeuvres" element={<Oeuvres />} />
-            <Route path="oeuvres/nouvelle" element={<Oeuvre />} />
-            <Route path="oeuvres/:id" element={<Oeuvre />} />
-            <Route path="salles" element={<Salles />} />
-            <Route path="salles/nouvelle" element={<Salle />} />
-            <Route path="salles/:id" element={<Salle />} />
-            <Route path="epoques/:id" element={<Epoque />} />
-            <Route path="compte" element={<Compte />} />
-            <Route path="*" element={<p>Cette page n'existe pas.</p>} />
-          </Routes>
-        </ContexteAdmin.Provider>
-      )}
-    </div>
+    );
+  }
+
+  return (
+    <ContexteAdmin.Provider value={{ contenu, version, actualiser, auDeconnecte, session, renommer: setSession }}>
+      <Coquille session={session} onDeconnecter={deconnecter}>
+        {erreur && <p className="admin-erreur" role="alert">{erreur}</p>}
+        <Routes>
+          <Route index element={<Tableau />} />
+          <Route path="oeuvres" element={<Oeuvres />} />
+          <Route path="oeuvres/nouvelle" element={<Oeuvre />} />
+          <Route path="oeuvres/:id" element={<Oeuvre />} />
+          <Route path="salles" element={<Salles />} />
+          <Route path="salles/nouvelle" element={<Salle />} />
+          <Route path="salles/:id" element={<Salle />} />
+          <Route path="epoques/:id" element={<Epoque />} />
+          <Route path="compte" element={<Compte />} />
+          <Route path="*" element={<><EnTete titre="Page introuvable" /><p><Link to="/admin">Retour au tableau de bord</Link></p></>} />
+        </Routes>
+      </Coquille>
+    </ContexteAdmin.Provider>
   );
 }
