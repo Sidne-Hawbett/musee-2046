@@ -67,6 +67,12 @@ lu par la synthèse vocale du navigateur. Dans les grandes salles (jusqu'à 27 �
 « Aller à une œuvre » du bouton « Salles » évite de tout parcourir, et seules les œuvres
 voisines de la caméra chargent leur image.
 
+## L'accueil
+
+Sous les salles, « Des origines à 2046 » résume la collection : une ligne en trois parties (les
+origines en pointillé, un point par œuvre de 2006 à 2046, « hors du temps » qui s'efface) et les
+six époques, chacune menant à ses œuvres dans la frise.
+
 ## Le cadran du temps
 
 Le cadran du temps règle l'époque du musée. Il se trouve **dans la visite immersive**, comme un

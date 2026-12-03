@@ -28,16 +28,37 @@
 
 /* --- Accueil : le temps -------------------------------------------------------- */
 
-.annees-affiche { font-size: var(--t-affiche); letter-spacing: -0.055em; font-variant-numeric: tabular-nums; margin-bottom: 1.5rem; }
-.apercu-frise { position: relative; display: block; height: 2rem; margin: 0 4px 2rem; }
-.apercu-frise::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px solid var(--texte); }
-.apercu-frise span { position: absolute; top: 50%; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); transform: translate(-50%, -50%); }
-.epoques-liste { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 1.5rem; margin: 0 0 2rem; padding: 0; list-style: none; }
-.epoques-liste button { display: block; width: 100%; padding: 0.75rem 0 0; border: 0; border-top: 2px solid var(--filet); background: none; text-align: left; cursor: pointer; }
-.epoques-liste button strong { display: block; font-size: var(--t-moyen); letter-spacing: -0.015em; line-height: 1.2; }
-.epoques-liste button span { font-size: var(--t-petit); color: var(--texte-doux); }
-.epoques-liste button[aria-pressed='true'] { border-top-color: var(--accent); }
-.epoques-liste button:hover strong { text-decoration: underline; }
+.annees-affiche { max-width: none; font-size: var(--t-affiche); letter-spacing: -0.055em; font-variant-numeric: tabular-nums; margin-bottom: 0.75rem; text-wrap: balance; }
+.annees-sous-titre { margin-bottom: 1.5rem; font-size: var(--t-moyen); color: var(--texte-doux); font-variant-numeric: tabular-nums; }
+
+/* La ligne du temps en trois parties : les mêmes colonnes que les époques en dessous */
+.ligne-temps, .epoques-liste { --ecart: 1.5rem; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: var(--ecart); }
+.ligne-temps { --ecart: 1.5rem; height: 3.5rem; margin-bottom: 0.75rem; }
+.ligne-temps > * { position: relative; }
+.ligne-temps > *::before { content: ''; position: absolute; left: 0; right: 0; top: 70%; height: 1px; background: var(--texte); }
+.ligne-origines::before { background: repeating-linear-gradient(90deg, var(--texte) 0 6px, transparent 6px 11px) !important; }
+/* Les pointillés et le fondu rejoignent la partie centrale. */
+.ligne-origines::before { right: calc(-1 * var(--ecart)) !important; }
+.ligne-hors::before { left: calc(-1 * var(--ecart)) !important; background: linear-gradient(90deg, var(--texte) 20%, transparent) !important; }
+.ligne-annees { grid-column: span 4; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--ecart); }
+.ligne-annees > span { position: relative; }
+.ligne-point { position: absolute; top: 70%; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); transform: translate(-50%, -50%); }
+.ligne-aujourdhui { position: absolute; top: 1.25rem; bottom: 0; border-left: 1px dashed var(--texte); }
+.ligne-aujourdhui > span { position: absolute; bottom: 100%; left: 0; transform: translateX(-50%); font-size: var(--t-petit); line-height: 1.3; white-space: nowrap; }
+
+.epoques-liste { row-gap: 1.5rem; margin: 0 0 2rem; padding: 0; list-style: none; }
+.epoques-liste li { display: flex; min-width: 0; }
+.epoques-liste a { display: block; width: 100%; padding-top: 0.75rem; border-top: 2px solid var(--filet); color: inherit; text-decoration: none; }
+.epoques-liste a strong { display: block; font-size: var(--t-moyen); letter-spacing: -0.015em; line-height: 1.2; overflow-wrap: anywhere; }
+.epoques-liste a span { font-size: var(--t-petit); color: var(--texte-doux); }
+.epoques-liste a:hover strong, .epoques-liste a:focus-visible strong { text-decoration: underline; text-underline-offset: 0.2em; }
+@media (max-width: 61.99rem) { .epoques-liste { grid-template-columns: repeat(3, minmax(0, 1fr)); } .ligne-temps { --ecart: 0.5rem; } }
+@media (max-width: 39.99rem) {
+  .epoques-liste { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
+  .epoques-liste a { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; min-height: 3rem; padding-block: 0.75rem; border-top-width: 1px; }
+  .epoques-liste a span { flex: none; }
+}
+:root.contraste-eleve .epoques-liste a { border-top-color: #fff; }
 
 /* --- Centres d'intérêt --------------------------------------------------------- */
 
