@@ -64,7 +64,7 @@ composé selon les centres d'intérêt choisis.
 **Le Voyageur**, personne revenue de 2046, raconte un souvenir par œuvre
 (champ `narration` de chaque œuvre ; introduction et fin dans `server/data/narration.json`),
 lu par la synthèse vocale du navigateur. Dans les grandes salles (jusqu'à 27 œuvres), la liste
-« Aller à une œuvre » du bouton « Salles » évite de tout parcourir, et seules les œuvres
+« Aller à une œuvre » du panneau « Salles » (vignettes) évite de tout parcourir, et seules les œuvres
 voisines de la caméra chargent leur image.
 
 ## L'accueil

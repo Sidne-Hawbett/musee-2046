@@ -1,0 +1,77 @@
+/* ==========================================================================
+   Le panneau latéral et l'élément de liste : une seule forme pour tout le musée
+   ========================================================================== */
+
+.panneau {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(max(380px, 23.75rem), 100vw);
+  max-width: 100vw;
+  height: 100%;
+  max-height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-left: 1px solid var(--filet);
+  background: var(--fond);
+  color: var(--texte);
+  overflow: hidden;
+}
+.panneau[open] { display: flex; flex-direction: column; animation: panneau-entre 0.3s ease both; }
+.panneau::backdrop { background: rgb(0 0 0 / 0.45); }
+@keyframes panneau-entre { from { transform: translateX(100%); } to { transform: none; } }
+:root.mouvement-reduit .panneau[open] { animation: none; }
+@media (prefers-reduced-motion: reduce) { .panneau[open] { animation: none; } }
+
+.panneau-entete { display: flex; flex: none; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.75rem 1.25rem; border-bottom: 1px solid var(--filet); }
+.panneau-titre { min-width: 0; margin: 0; font-size: var(--t-moyen); overflow-wrap: anywhere; }
+.panneau-fermer { display: inline-flex; flex: none; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0 0.75rem; border: 1px solid var(--bordure); background: transparent; color: inherit; font-size: var(--t-petit); font-weight: 600; cursor: pointer; }
+.panneau-fermer:hover { border-color: var(--texte); }
+.panneau-corps { flex: 1; min-height: 0; padding: 1rem 1.25rem 2rem; overflow-y: auto; overscroll-behavior: contain; }
+.panneau-bloc { margin-block: 2rem 1rem; padding-top: 1.5rem; border-top: 1px solid var(--filet); }
+.panneau-bloc > h3 { margin-bottom: 0.5rem; font-size: var(--t-corps); letter-spacing: 0; }
+
+/* --- L'élément de liste : vignette, titre, mention ------------------------------ */
+
+.liste-riche { display: grid; gap: 0.25rem; margin: 0 -0.5rem; padding: 0; list-style: none; }
+.riche {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 72px;
+  padding: 0.5rem 0.5rem 0.5rem 0.25rem;
+  border: 0;
+  border-left: 4px solid transparent;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.riche:hover { background: var(--fond-3); }
+.riche:hover .riche-titre { text-decoration: underline; text-underline-offset: 0.2em; }
+.riche:focus-visible { outline-offset: -3px; }
+.riche:disabled { opacity: 0.5; cursor: default; }
+.riche:disabled:hover { background: transparent; }
+.riche:disabled .riche-titre { text-decoration: none; }
+.riche-courant { border-left-color: var(--accent); background: var(--fond-3); }
+.riche-vignette { display: grid; flex: none; place-items: center; width: 56px; height: 56px; overflow: hidden; background: var(--teinte, var(--fond-4)); }
+.riche-vignette img { width: 100%; height: 100%; object-fit: cover; }
+.riche-effacee img { filter: sepia(0.9) contrast(0.85); }
+.riche-marque { color: #fff; font-size: var(--t-petit); font-weight: 700; font-variant-numeric: tabular-nums; }
+.riche-texte { display: grid; flex: 1; gap: 0.125rem; min-width: 0; }
+.riche-titre { font-size: var(--t-corps); font-weight: 600; line-height: 1.3; }
+.riche-meta { color: var(--texte-doux); font-size: var(--t-petit); line-height: 1.4; font-variant-numeric: tabular-nums; }
+.riche-jauge { display: block; height: 3px; margin-top: 0.25rem; background: var(--fond-4); }
+.riche-jauge > span { display: block; height: 100%; background: var(--accent); }
+.riche-mention { font-size: var(--t-petit); font-weight: 700; line-height: 1.4; }
+
+:root.contraste-eleve .panneau { border-left: 2px solid #fff; }
+:root.contraste-eleve .panneau-entete, :root.contraste-eleve .panneau-bloc { border-color: #fff; }
+:root.contraste-eleve .panneau-fermer { border: 2px solid #fff; }
+:root.contraste-eleve .riche-vignette { box-shadow: 0 0 0 2px #fff; background: #000; }
+:root.contraste-eleve .riche-effacee img { filter: none; }
+:root.contraste-eleve .riche:hover, :root.contraste-eleve .riche-courant { background: #000; box-shadow: inset 0 0 0 2px #fff; }
+:root.contraste-eleve .riche-jauge { height: 6px; background: #000; box-shadow: inset 0 0 0 1px #fff; }

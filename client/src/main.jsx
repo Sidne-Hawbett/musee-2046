@@ -10,6 +10,7 @@ import './styles/tokens.css';
 import './styles/base.css';
 import './styles/planche.css';
 import './styles/composants.css';
+import './styles/panneaux.css';
 import './styles/visite.css';
 import './styles/pages.css';
 import './styles/epoques.css';

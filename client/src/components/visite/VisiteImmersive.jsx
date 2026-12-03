@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { useMusee, anneeTexte } from '../../stores/musee.js';
+import { anneeTexte } from '../../stores/musee.js';
 import { useMemoire } from '../../stores/memoire.js';
 import { changerReglage, useReglages } from '../../stores/reglages.js';
 import { useInterface } from '../../stores/interface.js';
@@ -12,6 +12,7 @@ import Icone from '../Icone.jsx';
 import Logo from '../Logo.jsx';
 import Scene from './Scene.jsx';
 import Tiroir from './Tiroir.jsx';
+import PanneauSalles from './PanneauSalles.jsx';
 import CadranTemps from '../CadranTemps.jsx';
 import CreditFond from '../CreditFond.jsx';
 import { useEreVue } from '../../stores/epoque.js';
@@ -86,7 +87,6 @@ export default function VisiteImmersive({
   salle, oeuvres, index, surtitreBarre, commentaire = null,
   onPrecedent, onSuivant, onChoisir, interactive = () => true, libelleSuivant = 'Suivant',
 }) {
-  const salles = useMusee((s) => s.salles);
   const narrateur = useReglages((s) => s.r.narrateur);
   const facileALire = useReglages((s) => s.r.facileALire);
   const legendes = useReglages((s) => s.r.legendes);
@@ -99,7 +99,6 @@ export default function VisiteImmersive({
   const [restauree, setRestauree] = useState(null);
   const [haut, hauteurHaut] = useHauteur(56);
   const [bas, hauteurBas] = useHauteur(120);
-  const boutonMenu = useRef(null);
   const ecran = usePleinEcran();
   const calme = useCalme(menu || tiroir || reglagesOuverts);
 
@@ -133,15 +132,12 @@ export default function VisiteImmersive({
       else if (e.key === '+' || e.key === '=') zoomer(1);
       else if (e.key === '-') zoomer(-1);
       else if (e.key.toLowerCase() === 'f') setTiroir(true);
-      else if (e.key === 'Escape' && menu) {
-        setMenu(false);
-        boutonMenu.current?.focus();
-      } else return;
+      else return;
       e.preventDefault();
     }
     window.addEventListener('keydown', touche);
     return () => window.removeEventListener('keydown', touche);
-  }, [onPrecedent, onSuivant, menu]);
+  }, [onPrecedent, onSuivant]);
 
   const segments = oeuvre
     ? [...(commentaire ? [commentaire] : []), ...segmentsOeuvre(oeuvre, { narrateur: narrateur && !commentaire, facileALire })]
@@ -171,58 +167,12 @@ export default function VisiteImmersive({
       <header ref={haut} className="hud-haut" data-hud>
         <Link to="/" className="hud-marque"><Logo /></Link>
         <span className="hud-lieu">{salle.nom}</span>
-        <button
-          ref={boutonMenu}
-          type="button"
-          className="hud-texte hud-salles"
-          aria-expanded={menu}
-          aria-controls="menu-salles"
-          onClick={() => setMenu(!menu)}
-        >
+        <button type="button" className="hud-texte hud-salles" aria-haspopup="dialog" onClick={() => setMenu(true)}>
           Salles
         </button>
         <Link to="/" className="hud-icone" aria-label="Quitter la visite" title="Quitter la visite">
           <Icone nom="fermer" taille={24} />
         </Link>
-        <div id="menu-salles" className="hud-panneau" hidden={!menu}>
-          <nav aria-label="Salles de la visite">
-            <ul className="liste-nue">
-              {salles.map((s) => (
-                <li key={s.id}>
-                  <Link
-                    to={`/visite/${s.id}`}
-                    replace
-                    aria-current={s.id === salle.id ? 'true' : undefined}
-                    onClick={() => setMenu(false)}
-                  >
-                    {s.nom}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-          <div className="champ hud-aller">
-            <label htmlFor="aller-oeuvre">Aller à une œuvre de la salle</label>
-            <select
-              id="aller-oeuvre"
-              value={index}
-              onChange={(e) => {
-                const i = Number(e.target.value);
-                if (!i || !interactive(i)) return;
-                setMenu(false);
-                onChoisir(i);
-              }}
-            >
-              <option value={0}>Entrée de la salle</option>
-              {oeuvres.map((o, i) => (
-                <option key={o.id} value={i + 1} disabled={!interactive(i + 1)}>{anneeTexte(o)} · {o.titre}</option>
-              ))}
-            </select>
-          </div>
-          <Link to={`/salles/${salle.id}`} className="lien-fleche">
-            Version texte de la salle <Icone nom="fleche" taille={18} />
-          </Link>
-        </div>
       </header>
 
       <Scene
@@ -289,6 +239,16 @@ export default function VisiteImmersive({
           </div>
         </div>
       </div>
+
+      <PanneauSalles
+        ouvert={menu}
+        onFermer={() => setMenu(false)}
+        salle={salle}
+        oeuvres={oeuvres}
+        index={index}
+        interactive={interactive}
+        onChoisir={onChoisir}
+      />
 
       <Tiroir ouvert={tiroir} onFermer={() => setTiroir(false)} oeuvre={oeuvre} salle={salle} commentaire={commentaire ?? ''} />
     </div>

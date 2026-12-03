@@ -100,28 +100,11 @@
 .hud-marque .logo { font-size: var(--t-corps); }
 .hud-lieu { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: var(--t-petit); color: var(--texte-doux); }
 
-.hud-panneau {
-  position: absolute;
-  top: 100%; right: 0;
-  width: min(22rem, 100%);
-  max-height: calc(100vh - 8rem);
-  max-height: calc(100dvh - 8rem);
-  overflow: auto;
-  padding: 0.5rem var(--gouttiere) 1rem;
-  background: var(--fond);
-  border-top: 1px solid var(--filet);
-}
-.hud-panneau[hidden] { display: none; }
-.hud-panneau li a { display: block; padding: 0.55rem 0; font-size: var(--t-moyen); font-weight: 600; text-decoration: none; line-height: 1.25; }
-.hud-panneau li a:hover { text-decoration: underline; }
-.hud-panneau li a[aria-current] { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
-.hud-panneau .lien-fleche { margin-top: 0.75rem; font-size: var(--t-petit); }
-
 /* --- Commandes : du texte, et des icônes là où elles remplacent un mot --------- */
 
 .hud-texte { min-height: 44px; padding: 0; border: 0; background: none; font-size: var(--t-petit); font-weight: 600; cursor: pointer; }
 .hud-texte:hover { text-decoration: underline; text-underline-offset: 0.35em; }
-.hud-texte[aria-pressed='true'], .hud-salles[aria-expanded='true'] { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 0.35em; }
+.hud-texte[aria-pressed='true'] { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 0.35em; }
 .hud-icone { display: inline-grid; place-items: center; flex: none; width: min(2.75rem, 52px); height: min(2.75rem, 52px); padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
 .hud-icone:hover { background: var(--fond-3); }
 .hud-icone[aria-disabled='true'] { opacity: 0.35; cursor: default; }
@@ -164,8 +147,6 @@
   background: var(--fond);
   transition: opacity 0.4s ease;
 }
-.hud-aller select { width: 100%; max-width: 20rem; }
-.hud-panneau { max-height: calc(100svh - 8rem); overflow-y: auto; }
 .hud-titre { grid-area: titre; min-width: 0; }
 .hud-titre p { max-width: none; margin: 0; font-size: var(--t-moyen); font-weight: 600; letter-spacing: -0.015em; line-height: 1.2; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 .hud-titre span { font-size: var(--t-petit); color: var(--texte-doux); font-variant-numeric: tabular-nums; }
@@ -253,7 +234,7 @@
 :root.contraste-eleve .cadre { opacity: 1; box-shadow: 0 0 0 2px #fff; }
 :root.contraste-eleve .hud-haut { border-bottom: 2px solid #fff; }
 :root.contraste-eleve .hud-barre { border-top: 2px solid #fff; }
-:root.contraste-eleve .legende, :root.contraste-eleve .hud-panneau { border: 2px solid #fff; }
+:root.contraste-eleve .legende { border: 2px solid #fff; }
 
 .baie-entree:not(.baie-active) .peint-nom,
 .baie-entree:not(.baie-active) .peint-sous-titre { visibility: hidden; }
