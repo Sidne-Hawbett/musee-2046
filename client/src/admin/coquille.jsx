@@ -1,8 +1,12 @@
-// La coquille de l'espace admin : menu, messages brefs, alerte avant de quitter une fiche
-// modifiée, Ctrl+S.
+// La coquille de l'espace admin : barre du haut, menu de côté (tiroir sur téléphone), recherche
+// Ctrl+K, messages brefs, alerte avant de quitter une fiche modifiée, Ctrl+S.
 import { createContext, useCallback, useContext, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { Link, NavLink, useBlocker, useLocation } from 'react-router-dom';
 import Icone from '../components/Icone.jsx';
+import Symbole from '../components/Symbole.jsx';
+import { useInterface } from '../stores/interface.js';
+import Palette from './palette.jsx';
+import { useAdmin } from './contexte.js';
 
 const ContexteCoquille = createContext(null);
 export const useCoquille = () => useContext(ContexteCoquille);
@@ -18,7 +22,7 @@ export function useFiche(formulaire, modifie) {
 }
 
 // Titre de page, fil d'Ariane et action principale sur la même ligne.
-export function EnTete({ titre, fil = [], action }) {
+export function EnTete({ titre, fil = [], action, sous }) {
   return (
     <header className="admin-entete">
       {fil.length > 0 && (
@@ -33,6 +37,7 @@ export function EnTete({ titre, fil = [], action }) {
         <h1>{titre}</h1>
         {action}
       </div>
+      {sous && <p className="admin-sous-titre">{sous}</p>}
     </header>
   );
 }
@@ -42,65 +47,114 @@ export function Vide({ children }) {
 }
 
 const LIENS = [
-  { vers: '/admin', texte: 'Tableau de bord', exact: true },
-  { vers: '/admin/oeuvres', texte: 'Œuvres' },
-  { vers: '/admin/salles', texte: 'Salles et époques', aussi: '/admin/epoques' },
-  { vers: '/admin/compte', texte: 'Mon compte' },
+  { vers: '/admin', texte: 'Tableau de bord', icone: 'tableau', exact: true },
+  { vers: '/admin/oeuvres', texte: 'Œuvres', icone: 'cadre', compte: true },
+  { vers: '/admin/salles', texte: 'Salles et époques', icone: 'salles', aussi: '/admin/epoques' },
+  { vers: '/admin/journal', texte: 'Journal', icone: 'journal' },
 ];
+const COMPTE = { vers: '/admin/compte', texte: 'Mon compte', icone: 'personne' };
 
-function Menu({ session, onDeconnecter, enSortie }) {
+function Navigation() {
   const { pathname } = useLocation();
+  const { contenu: { oeuvres } } = useAdmin();
+  const lien = (l) => (
+    <li key={l.vers}>
+      <NavLink to={l.vers} end={l.exact} className={({ isActive }) => (isActive || (l.aussi && pathname.startsWith(l.aussi)) ? 'active' : undefined)}>
+        <Icone nom={l.icone} />
+        <span>{l.texte}</span>
+        {l.compte && <span className="bo-pastille">{oeuvres.length}<span className="visuellement-cache"> œuvres</span></span>}
+      </NavLink>
+    </li>
+  );
+  return (
+    <nav aria-label="Espace admin" className="bo-nav">
+      <ul>{LIENS.map(lien)}</ul>
+      <ul className="bo-nav-bas">{lien(COMPTE)}</ul>
+    </nav>
+  );
+}
+
+// Le menu du compte : un bouton rond à l'initiale, qui déplie ses actions.
+function MenuCompte({ session, onDeconnecter, enSortie }) {
+  const { pathname } = useLocation();
+  const ouvrirReglages = useInterface((s) => s.ouvrirReglages);
   const [ouvert, setOuvert] = useState(false);
+  const racine = useRef(null);
   const bouton = useRef(null);
   const idMenu = useId();
   useEffect(() => setOuvert(false), [pathname]);
+  useEffect(() => {
+    if (!ouvert) return undefined;
+    const dehors = (e) => !racine.current.contains(e.target) && setOuvert(false);
+    document.addEventListener('pointerdown', dehors);
+    return () => document.removeEventListener('pointerdown', dehors);
+  }, [ouvert]);
+  const fermer = () => {
+    setOuvert(false);
+    bouton.current.focus();
+  };
   return (
     <div
-      className="admin-menu"
-      onKeyDown={(e) => {
-        if (e.key !== 'Escape' || !ouvert) return;
-        setOuvert(false);
-        bouton.current.focus();
-      }}
+      ref={racine}
+      className="bo-compte"
+      onKeyDown={(e) => e.key === 'Escape' && ouvert && fermer()}
+      onBlur={(e) => e.relatedTarget && !racine.current.contains(e.relatedTarget) && setOuvert(false)}
     >
-      <p className="admin-marque">Espace admin</p>
-      <button ref={bouton} type="button" className="bouton admin-burger" aria-expanded={ouvert} aria-controls={idMenu} onClick={() => setOuvert((o) => !o)}>
-        <Icone nom={ouvert ? 'fermer' : 'menu'} /> Menu admin
+      <button ref={bouton} type="button" className="bo-initiale" aria-expanded={ouvert} aria-controls={idMenu} aria-label={`Menu du compte ${session}`} onClick={() => setOuvert((o) => !o)}>
+        <span aria-hidden="true">{session.charAt(0).toUpperCase()}</span>
       </button>
-      <div id={idMenu} className={`admin-tiroir${ouvert ? ' ouvert' : ''}`}>
-        <nav aria-label="Espace admin">
-          <ul>
-            {LIENS.map((l) => (
-              <li key={l.vers}>
-                <NavLink to={l.vers} end={l.exact} className={({ isActive }) => (isActive || (l.aussi && pathname.startsWith(l.aussi)) ? 'active' : undefined)}>
-                  {l.texte}
-                </NavLink>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <div className="admin-menu-bas">
-          <p>Connecté en tant que <strong>{session}</strong></p>
-          <a href="/" target="_blank" rel="noopener">Voir le site ↗<span className="visuellement-cache"> (nouvel onglet)</span></a>
-          <button type="button" className="bouton bouton-petit" onClick={onDeconnecter} aria-disabled={enSortie}>
-            {enSortie ? 'Déconnexion…' : 'Se déconnecter'}
-          </button>
-        </div>
+      <div id={idMenu} className="bo-deroule" hidden={!ouvert}>
+        <p>Connecté en tant que <strong>{session}</strong></p>
+        <ul>
+          <li><Link to="/admin/compte"><Icone nom="personne" /> Mon compte</Link></li>
+          <li><button type="button" aria-haspopup="dialog" onClick={() => { fermer(); ouvrirReglages(); }}><Icone nom="accessibilite" /> Réglages d'affichage</button></li>
+          <li><button type="button" onClick={onDeconnecter} aria-disabled={enSortie}><Icone nom="sortie" /> {enSortie ? 'Déconnexion…' : 'Se déconnecter'}</button></li>
+        </ul>
       </div>
     </div>
   );
 }
 
+function Haut({ session, onDeconnecter, enSortie, onRecherche, onMenu, menuOuvert }) {
+  return (
+    <header className="bo-haut">
+      <button type="button" className="bouton bouton-petit bo-burger" aria-haspopup="dialog" aria-expanded={menuOuvert} onClick={onMenu}>
+        <Icone nom="menu" /> <span>Menu</span>
+      </button>
+      <Link to="/admin" className="bo-marque">
+        <Symbole taille={32} />
+        <span><strong>Musée 2046</strong> · Admin</span>
+      </Link>
+      <button type="button" className="bo-recherche" aria-haspopup="dialog" aria-keyshortcuts="Control+K" onClick={onRecherche}>
+        <Icone nom="recherche" />
+        <span>Rechercher</span>
+        <kbd aria-hidden="true">Ctrl K</kbd>
+      </button>
+      <a className="bo-voir" href="/" target="_blank" rel="noopener">
+        <span>Voir le site</span> <Icone nom="externe" taille={18} /><span className="visuellement-cache"> (nouvel onglet)</span>
+      </a>
+      <MenuCompte session={session} onDeconnecter={onDeconnecter} enSortie={enSortie} />
+    </header>
+  );
+}
+
+const SANS_MESSAGE = { texte: '', action: null, duree: 8000, n: 0 };
+
 export function Coquille({ session, onDeconnecter, children }) {
   const fiches = useRef(new Map()).current;
-  const [message, setMessage] = useState({ texte: '', n: 0 });
+  const [message, setMessage] = useState(SANS_MESSAGE);
   const [sortie, setSortie] = useState(null); // { continuer, rester } : confirmation demandée
   const [enSortie, setEnSortie] = useState(false);
+  const [palette, setPalette] = useState(false);
+  const [menu, setMenu] = useState(false);
   const dialogue = useRef(null);
+  const tiroir = useRef(null);
   const idTitre = useId();
+  const { pathname } = useLocation();
 
   const modifiees = useCallback(() => [...fiches.values()].some((f) => f.modifie), [fiches]);
-  const annoncer = useCallback((texte) => setMessage((m) => ({ texte, n: m.n + 1 })), []);
+  const annoncer = useCallback((texte, { action = null, duree = 8000 } = {}) => setMessage((m) => ({ texte, action, duree, n: m.n + 1 })), []);
+  const taire = () => setMessage((m) => ({ ...SANS_MESSAGE, n: m.n }));
   const coquille = useMemo(() => ({
     fiches,
     annoncer,
@@ -129,15 +183,31 @@ export function Coquille({ session, onDeconnecter, children }) {
   }
 
   useEffect(() => {
+    if (menu && !tiroir.current.open) tiroir.current.showModal();
+    else if (!menu && tiroir.current.open) tiroir.current.close();
+  }, [menu]);
+  useEffect(() => setMenu(false), [pathname]);
+
+  useEffect(() => {
     const avantDeFermer = (e) => {
       if (!modifiees()) return;
       e.preventDefault();
       e.returnValue = '';
     };
     const raccourci = (e) => {
-      if (!(e.ctrlKey || e.metaKey) || e.altKey || e.key.toLowerCase() !== 's' || !fiches.size) return;
+      if (!(e.ctrlKey || e.metaKey) || e.altKey) return;
+      const touche = e.key.toLowerCase();
+      if (touche === 'k') {
+        e.preventDefault();
+        if (!document.querySelector('dialog[open]:not(.bo-palette)')) setPalette((p) => !p);
+        return;
+      }
+      if (touche !== 's' || !fiches.size) return;
       e.preventDefault();
-      if (document.querySelector('dialog[open]')) return;
+      // Un panneau de saisie se referme et s'enregistre avec le reste ; une question attend sa réponse.
+      const ouvert = document.querySelector('dialog[open]');
+      if (ouvert && !ouvert.matches('[data-panneau]')) return;
+      ouvert?.close();
       const liste = [...fiches.values()];
       const cible = liste.find((f) => f.formulaire.current?.contains(document.activeElement))
         ?? liste.find((f) => f.modifie) ?? liste[0];
@@ -154,7 +224,7 @@ export function Coquille({ session, onDeconnecter, children }) {
   // Le message bref s'efface de lui-même.
   useEffect(() => {
     if (!message.texte) return undefined;
-    const t = setTimeout(() => setMessage((m) => ({ ...m, texte: '' })), 8000);
+    const t = setTimeout(taire, message.duree);
     return () => clearTimeout(t);
   }, [message.n]);
 
@@ -171,16 +241,33 @@ export function Coquille({ session, onDeconnecter, children }) {
 
   return (
     <ContexteCoquille.Provider value={coquille}>
-      <div className="conteneur page admin admin-coquille">
-        <Menu session={session} onDeconnecter={demanderSortie} enSortie={enSortie} />
-        <div className="admin-contenu">{children}</div>
+      <div className="admin bo">
+        <Haut session={session} onDeconnecter={demanderSortie} enSortie={enSortie} onRecherche={() => setPalette(true)} onMenu={() => setMenu(true)} menuOuvert={menu} />
+        <div className="bo-corps">
+          <div className="bo-cote"><div><Navigation /></div></div>
+          <main id="contenu" tabIndex={-1} className="bo-contenu admin-contenu">{children}</main>
+        </div>
+
+        <dialog ref={tiroir} className="bo-tiroir" aria-label="Menu" onClose={() => setMenu(false)} onClick={(e) => e.target === tiroir.current && setMenu(false)}>
+          <div>
+            <button type="button" className="bouton bouton-petit" onClick={() => setMenu(false)}><Icone nom="fermer" /> Fermer le menu</button>
+            {menu && <Navigation />}
+          </div>
+        </dialog>
+
+        <Palette ouverte={palette} onFermer={() => setPalette(false)} />
 
         <div className={`admin-message${message.texte ? '' : ' vide'}`}>
           <p role="status">{message.texte}</p>
           {message.texte && (
-            <button type="button" className="champ-fermer" aria-label="Fermer le message" onClick={() => setMessage((m) => ({ ...m, texte: '' }))}>
-              <Icone nom="fermer" />
-            </button>
+            <>
+              {message.action && (
+                <button type="button" className="bouton bouton-petit" onClick={() => { message.action.faire(); taire(); }}>{message.action.libelle}</button>
+              )}
+              <button type="button" className="champ-fermer" aria-label="Fermer le message" onClick={taire}>
+                <Icone nom="fermer" />
+              </button>
+            </>
           )}
         </div>
 

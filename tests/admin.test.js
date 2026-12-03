@@ -114,7 +114,7 @@ describe('protection des routes', () => {
     const { demander } = await demarrer();
     const routes = [
       ['GET', '/api/admin/moi'], ['GET', '/api/admin/contenu'], ['GET', '/api/admin/tableau'],
-      ['GET', '/api/admin/oeuvres/smartphone/consequences'],
+      ['GET', '/api/admin/oeuvres/smartphone/consequences'], ['GET', '/api/admin/journal'],
       ['POST', '/api/admin/oeuvres'], ['PUT', '/api/admin/oeuvres/smartphone'], ['DELETE', '/api/admin/oeuvres/smartphone'],
       ['POST', '/api/admin/salles'], ['DELETE', '/api/admin/salles/sante'], ['PUT', '/api/admin/photos/oeuvres/smartphone'],
     ];

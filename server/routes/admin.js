@@ -92,6 +92,11 @@ export default function routesAdmin() {
     journal: lireJournal(60),
   }));
 
+  router.get('/journal', (req, res) => {
+    const n = Number(req.query.n);
+    res.json(lireJournal(Number.isInteger(n) && n > 0 ? Math.min(n, 2000) : 50));
+  });
+
   // Chaque modification réussie est inscrite au journal.
   const noterEt = (req, action, cible) => noter(req.admin.id, action, cible);
 

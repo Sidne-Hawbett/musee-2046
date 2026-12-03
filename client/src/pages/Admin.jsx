@@ -11,6 +11,7 @@ import Tableau from '../admin/Tableau.jsx';
 import Oeuvres from '../admin/Oeuvres.jsx';
 import Oeuvre from '../admin/Oeuvre.jsx';
 import { Epoque, Salle, Salles } from '../admin/Salles.jsx';
+import Journal, { Squelette } from '../admin/Journal.jsx';
 import { useMusee } from '../stores/musee.js';
 import '../styles/admin.css';
 
@@ -72,10 +73,12 @@ export default function Admin() {
 
   if (!session || !contenu) {
     return (
-      <div className="conteneur page etroit admin">
-        <h1>Espace admin</h1>
-        {erreur ? <p className="admin-erreur" role="alert">{erreur}</p> : <p role="status">Chargement…</p>}
-      </div>
+      <main id="contenu" tabIndex={-1} className="admin bo bo-seul">
+        <div className="bo-carte">
+          <h1>Espace administrateur</h1>
+          {erreur ? <p className="admin-erreur" role="alert">{erreur}</p> : <Squelette lignes={3} />}
+        </div>
+      </main>
     );
   }
 
@@ -92,6 +95,7 @@ export default function Admin() {
           <Route path="salles/nouvelle" element={<Salle />} />
           <Route path="salles/:id" element={<Salle />} />
           <Route path="epoques/:id" element={<Epoque />} />
+          <Route path="journal" element={<Journal />} />
           <Route path="compte" element={<Compte />} />
           <Route path="*" element={<><EnTete titre="Page introuvable" /><p><Link to="/admin">Retour au tableau de bord</Link></p></>} />
         </Routes>

@@ -50,11 +50,12 @@ export default function App() {
   const charger = useMusee((s) => s.charger);
   const { complete } = useProgression();
   const messageFinalVu = useMemoire((s) => s.messageFinalVu);
-  const principal = useRef(null);
   const [annonce, setAnnonce] = useState('');
   const vue = cleDeVue(pathname);
   const vuePrecedente = useRef(vue);
   const immersive = estImmersive(pathname);
+  // L'espace admin a sa propre coquille : ni en-tête ni pied du musée, et son propre « main ».
+  const admin = /^\/admin(\/|$)/.test(pathname);
   const annonceEpoque = useEpoque((s) => s.annonce);
   const ambiance = useReglages(ambianceActive);
   useKonami();
@@ -81,46 +82,46 @@ export default function App() {
     const t = setTimeout(() => {
       setAnnonce(document.title);
       // Un lien vers une ancre a pu placer le focus plus bas dans la page : on l'y laisse.
-      const cible = window.location.hash && principal.current?.contains(document.activeElement);
-      if (!cible) principal.current?.focus({ preventScroll: true });
+      const contenu = document.getElementById('contenu');
+      const cible = window.location.hash && contenu?.contains(document.activeElement);
+      if (!cible) contenu?.focus({ preventScroll: true });
     }, 80);
     return () => clearTimeout(t);
   }, [vue]);
 
   function allerAuContenu(e) {
     e.preventDefault();
-    principal.current?.focus();
+    document.getElementById('contenu')?.focus();
   }
+
+  let page = <Outlet />;
+  if (etat === 'erreur') {
+    page = (
+      <div className="conteneur page etroit" role="alert">
+        <h1>Les souvenirs n'ont pas pu être chargés</h1>
+        <p>Le serveur du musée ne répond pas. Vérifiez votre connexion puis réessayez.</p>
+        <button className="bouton bouton-principal" type="button" onClick={charger}>Réessayer</button>
+      </div>
+    );
+  } else if (chargement) page = <div className="attente-contenu" />;
 
   return (
     <>
       <a href="#contenu" className="lien-evitement" onClick={allerAuContenu}>Aller au contenu</a>
       <div className="ambiance-fond" aria-hidden="true" />
-      {!immersive && <Entete />}
+      {!immersive && !admin && <Entete />}
 
-      <main id="contenu" ref={principal} tabIndex={-1}>
-        {etat === 'erreur' ? (
-          <div className="conteneur page etroit" role="alert">
-            <h1>Les souvenirs n'ont pas pu être chargés</h1>
-            <p>Le serveur du musée ne répond pas. Vérifiez votre connexion puis réessayez.</p>
-            <button className="bouton bouton-principal" type="button" onClick={charger}>Réessayer</button>
-          </div>
-        ) : chargement ? (
-          <div className="attente-contenu" />
-        ) : (
-          <Outlet />
-        )}
-      </main>
+      {admin && !chargement && etat !== 'erreur' ? page : <main id="contenu" tabIndex={-1}>{page}</main>}
       {attente && (
         <div className="progression-page" role="status"><span className="visuellement-cache">Chargement…</span></div>
       )}
 
-      {!immersive && <Pied />}
+      {!immersive && !admin && <Pied />}
       {/* Avec l'ambiance, c'est la carte d'entrée qui annonce l'époque. */}
       <p className="visuellement-cache" aria-live="polite" aria-atomic="true">{ambiance ? '' : annonceEpoque}</p>
       <CarteEpoque />
       <PanneauReglages />
-      {complete && !messageFinalVu && <MessageFinal />}
+      {complete && !messageFinalVu && !admin && <MessageFinal />}
 
       <p className="visuellement-cache" aria-live="polite" aria-atomic="true">{annonce}</p>
       <ScrollRestoration getKey={(emplacement) => emplacement.key} />
