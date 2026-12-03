@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Voyage dans le temps (800 ms), millésimes géants et écran de démarrage.
+   Voyage dans le temps (800 ms) et millésimes géants.
    Tout reste derrière le texte ; rien n'est flouté.
    ========================================================================== */
 
@@ -35,19 +35,6 @@
   pointer-events: none;
   user-select: none;
 }
-
-/* --- Écran de démarrage -------------------------------------------------------- */
-
-.demarrage { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--e-5); min-height: 70vh; padding: var(--e-6) var(--e-4); background: var(--fond); color: var(--texte); text-align: center; }
-.demarrage-superpose { position: fixed; z-index: 28; inset: 0; min-height: 0; }
-.demarrage p { margin: 0; font-size: var(--t-petit); color: var(--texte-doux); }
-.demarrage-appareil { width: min(26rem, 100%); }
-.demarrage-annee { display: block; margin-bottom: var(--e-4); font-size: var(--t-titre); font-weight: 600; line-height: 1; letter-spacing: var(--serrage); font-variant-numeric: tabular-nums; }
-.demarrage-bande { position: relative; height: 1.5rem; overflow: hidden; }
-.demarrage-traits { position: absolute; inset: 0.5rem 1px; background: repeating-linear-gradient(90deg, var(--bordure) 0 1px, transparent 1px calc((100% - 1px) / 40)); }
-.demarrage-course { position: absolute; top: 0; bottom: 0; left: 1px; width: calc(100% - 4px); transform: translateX(50%); }
-.demarrage-course span { position: absolute; top: 0; bottom: 0; left: 0; width: 2px; background: var(--accent); }
-.demarrage-bornes { display: flex; justify-content: space-between; margin-top: var(--e-2); font-size: var(--t-petit); color: var(--texte-doux); }
 
 /* Sur petit écran, les millésimes passent au-dessus du bouton « Crédit photo ». */
 @media (max-width: 40rem) { .annees-geantes { bottom: var(--e-7); } }

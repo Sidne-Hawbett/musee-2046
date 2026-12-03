@@ -153,3 +153,10 @@ h2.fiche-titre { font-size: var(--t-grand); }
   .fil-ariane ol { align-items: center; }
   .prose summary { min-height: 44px; padding-block: var(--e-2); }
 }
+
+/* --- Attente : un trait en haut de la page ------------------------------------ */
+
+.attente-contenu { min-height: 70vh; }
+.progression-page { position: fixed; z-index: 60; top: 0; left: 0; right: 0; height: 3px; pointer-events: none; }
+.progression-page::before { content: ''; position: absolute; inset: 0; background: var(--accent); transform-origin: left; animation: progresse 8s cubic-bezier(0.1, 0.7, 0.2, 1) both; }
+@keyframes progresse { from { transform: scaleX(0.05); } to { transform: scaleX(0.9); } }

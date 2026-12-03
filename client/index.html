@@ -7,10 +7,35 @@
     <meta name="theme-color" content="#ffffff" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <title>Musée 2046 — les réussites de l'Humanité, 2006–2046</title>
+    <!-- L'écran de démarrage : tout ce qu'il lui faut avant l'arrivée du site. -->
+    <style>
+      #demarrage { position: fixed; z-index: 1000; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--e-5, 1.5rem); padding: var(--e-6, 2rem) var(--e-4, 1rem); background: var(--fond, #fff); color: var(--texte, #141414); font-family: var(--sans, system-ui, sans-serif); text-align: center; }
+      html:has(#demarrage) { overflow: hidden; }
+      #demarrage p { max-width: none; margin: 0; font-size: var(--t-petit, 0.875rem); color: var(--texte-doux, #55544f); }
+      .dm-appareil { width: min(26rem, 100%); }
+      .dm-annee { display: block; width: 5ch; margin: 0 auto var(--e-4, 1rem); font-size: var(--t-titre, 3rem); font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
+      .dm-bande { position: relative; height: 1.5rem; overflow: hidden; }
+      .dm-traits { position: absolute; inset: 0.5rem 1px; background: repeating-linear-gradient(90deg, var(--bordure, #75746f) 0 1px, transparent 1px calc((100% - 1px) / 40)); }
+      .dm-course { position: absolute; top: 0; bottom: 0; left: 1px; width: calc(100% - 4px); transform: translateX(50%); }
+      .dm-course span { position: absolute; top: 0; bottom: 0; left: 0; width: 2px; background: var(--accent, #0070b5); }
+      .dm-anime .dm-course { will-change: transform; animation: dm-balaie 2.2s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate both; }
+      @keyframes dm-balaie { from { transform: translateX(0); } to { transform: translateX(100%); } }
+      .dm-bornes { display: flex; justify-content: space-between; margin-top: var(--e-2, 0.5rem); font-size: var(--t-petit, 0.875rem); color: var(--texte-doux, #55544f); }
+    </style>
   </head>
   <body>
+    <div id="demarrage" role="status">
+      <div class="dm-appareil" aria-hidden="true">
+        <span class="dm-annee">2026</span>
+        <div class="dm-bande"><div class="dm-traits"></div><div class="dm-course"><span></span></div></div>
+        <div class="dm-bornes"><span>2006</span><span>2046</span></div>
+      </div>
+      <p class="dm-texte">Calibrage du cadran temporel…</p>
+    </div>
     <div id="root"></div>
+    <script src="/demarrage.js"></script>
     <noscript>
+      <style>#demarrage { display: none; }</style>
       <p style="padding:1rem;font-family:system-ui">Le Musée 2046 a besoin de JavaScript pour fonctionner. Merci de l'activer dans votre navigateur.</p>
     </noscript>
     <script type="module" src="/src/main.jsx"></script>

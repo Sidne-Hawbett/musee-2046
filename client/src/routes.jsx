@@ -1,5 +1,4 @@
 import App from './App.jsx';
-import Demarrage from './components/Demarrage.jsx';
 import Accueil from './pages/Accueil.jsx';
 import Visite from './pages/Visite.jsx';
 import VisiteGuidee from './pages/VisiteGuidee.jsx';
@@ -12,7 +11,7 @@ export const routes = [
   {
     path: '/',
     Component: App,
-    HydrateFallback: Demarrage,
+    HydrateFallback: () => null, // l'écran de démarrage d'index.html couvre cette attente
     children: [
       { index: true, Component: Accueil },
       { path: 'visite/:salle?/:oeuvre?', Component: Visite },

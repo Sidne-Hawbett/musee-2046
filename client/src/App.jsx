@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import { Outlet, ScrollRestoration, useLocation, useNavigate, useNavigation } from 'react-router-dom';
-import Demarrage from './components/Demarrage.jsx';
 import { useAttente } from './hooks/useAttente.js';
 import { useMusee } from './stores/musee.js';
 import { useMemoire, useProgression } from './stores/memoire.js';
@@ -59,14 +58,20 @@ export default function App() {
   const annonceEpoque = useEpoque((s) => s.annonce);
   const ambiance = useReglages(ambianceActive);
   useKonami();
-  // Écran de démarrage : le temps du chargement, et au moins 400 ms pour éviter un clignotement.
-  const demarrage = useAttente(etat === 'vide' || etat === 'chargement');
-  // Pages chargées à la demande : seulement si l'attente se remarque.
-  const attentePage = useAttente(useNavigation().state === 'loading', 150);
+  const chargement = etat === 'vide' || etat === 'chargement';
+  // Une page ou des données qui se font attendre : un trait en haut, seulement si cela se remarque.
+  const attente = useAttente(useNavigation().state === 'loading' || chargement, 150);
 
   useEffect(() => {
     charger();
   }, [charger]);
+
+  // Les données et la première page sont là : l'écran de démarrage (index.html) peut partir.
+  useEffect(() => {
+    if (chargement) return undefined;
+    const t = setTimeout(() => window.musee2046Demarrage?.pret(), 30);
+    return () => clearTimeout(t);
+  }, [chargement]);
 
   // Changement de page : on annonce le nouveau titre aux lecteurs d'écran et on place
   // le focus au début du contenu (sauf au tout premier chargement).
@@ -100,13 +105,15 @@ export default function App() {
             <p>Le serveur du musée ne répond pas. Vérifiez votre connexion puis réessayez.</p>
             <button className="bouton bouton-principal" type="button" onClick={charger}>Réessayer</button>
           </div>
-        ) : demarrage ? (
-          <Demarrage />
+        ) : chargement ? (
+          <div className="attente-contenu" />
         ) : (
           <Outlet />
         )}
-        {attentePage && <Demarrage superpose />}
       </main>
+      {attente && (
+        <div className="progression-page" role="status"><span className="visuellement-cache">Chargement…</span></div>
+      )}
 
       {!immersive && <Pied />}
       {/* Avec l'ambiance, c'est la carte d'entrée qui annonce l'époque. */}
