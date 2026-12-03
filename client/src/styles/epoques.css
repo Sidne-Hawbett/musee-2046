@@ -84,12 +84,12 @@
 .cadran[hidden] { display: none; }
 @keyframes cadran-monte { from { opacity: 0; transform: translateY(1.5rem); } to { opacity: 1; transform: none; } }
 
-.cadran-tete { display: flex; align-items: center; justify-content: space-between; gap: var(--e-4); }
+.cadran-tete { display: flex; align-items: center; justify-content: space-between; gap: var(--e-4); padding-bottom: var(--e-3); border-bottom: 1px solid var(--filet); }
 .cadran-lecture { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-1) var(--e-4); min-width: 0; max-width: none; margin: 0; }
 .cadran-lecture .cadran-resume-annee { padding: 0 var(--e-4); font-size: var(--t-grand); line-height: 1.25; }
 .cadran-lecture .cadran-resume-nom { font-size: var(--t-moyen); }
-.cadran-fermer, .cadran-sauts button { min-height: 44px; padding: var(--e-1) var(--e-4); border: 1px solid var(--bordure); background: transparent; color: var(--texte); font-size: var(--t-interface); font-weight: 600; cursor: pointer; }
-.cadran-fermer:hover, .cadran-sauts button:hover { border-color: var(--texte); }
+.cadran-sauts button { min-height: 44px; padding: var(--e-1) var(--e-4); border: 1px solid var(--bordure); background: transparent; color: var(--texte); font-size: var(--t-interface); font-weight: 600; cursor: pointer; }
+.cadran-sauts button:hover { border-color: var(--texte); }
 .cadran-sauts { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--e-2); }
 .cadran-sauts button[aria-disabled='true'] { border-color: var(--filet); color: var(--texte-doux); opacity: 0.6; cursor: default; }
 

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { oeuvresDeSalle, trouverOeuvre, useMusee } from '../stores/musee.js';
 import { ecrireStockage, lireStockage } from '../utils/stockage.js';
 import { useTitre } from '../hooks/useTitre.js';
+import { OeuvreRiche } from '../components/ElementRiche.jsx';
 
 export default function CoupDeCoeur() {
   useTitre('Coup de cœur du public');
@@ -63,6 +64,7 @@ export default function CoupDeCoeur() {
     .filter((v) => v.oeuvre)
     .slice(0, 10);
   const dernier = aVote && trouverOeuvre(oeuvres, aVote);
+  const choisie = choix && trouverOeuvre(oeuvres, choix);
 
   return (
     <div className="conteneur page etroit">
@@ -72,15 +74,19 @@ export default function CoupDeCoeur() {
       <form className="vote" onSubmit={voter}>
         <div className="champ">
           <label htmlFor="oeuvre-vote">Mon œuvre préférée</label>
-          <select id="oeuvre-vote" required value={choix} onChange={(e) => setChoix(e.target.value)}>
-            <option value="" disabled>Choisir une œuvre…</option>
-            {salles.map((s) => (
-              <optgroup key={s.id} label={s.nom}>
-                {oeuvresDeSalle(oeuvres, s.id).map((o) => <option key={o.id} value={o.id}>{o.titre}</option>)}
-              </optgroup>
-            ))}
-          </select>
+          <span className="deroulant">
+            <select id="oeuvre-vote" required value={choix} onChange={(e) => setChoix(e.target.value)}>
+              <option value="" disabled>Choisir une œuvre…</option>
+              {salles.map((s) => (
+                <optgroup key={s.id} label={s.nom}>
+                  {oeuvresDeSalle(oeuvres, s.id).map((o) => <option key={o.id} value={o.id}>{o.titre}</option>)}
+                </optgroup>
+              ))}
+            </select>
+          </span>
         </div>
+        {/* Le menu coupe les titres longs : l'œuvre choisie se lit en entier ici. */}
+        {choisie && <OeuvreRiche oeuvre={choisie} complet comme={Link} to={`/oeuvres/${choisie.id}`} />}
         <button type="submit" className="bouton bouton-principal" disabled={!choix || envoi}>Voter</button>
         {dernier && !retour.message && <p className="discret">Votre dernier vote : {dernier.titre}.</p>}
         <p className={`vote-retour${retour.erreur ? ' vote-erreur' : ''}`} role="status">{retour.message}</p>

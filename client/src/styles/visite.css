@@ -196,29 +196,6 @@
   .hud-titre p { -webkit-line-clamp: 1; }
 }
 
-/* --- Tiroir : la fiche ------------------------------------------------------------- */
-
-.tiroir {
-  position: fixed;
-  inset: 0 0 0 auto;
-  width: min(34rem, 100vw);
-  height: 100%;
-  max-height: 100%;
-  max-width: 100vw;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: var(--fond);
-  color: var(--texte);
-  overflow: auto;
-}
-.tiroir[open] { animation: glisser-tiroir 0.35s ease both; }
-.tiroir::backdrop { background: rgb(0 0 0 / 0.45); }
-.tiroir-interieur { padding: 0 clamp(var(--e-4), 4vw, var(--e-6)) var(--e-6); }
-.tiroir-entete { position: sticky; top: 0; z-index: 2; display: flex; justify-content: flex-end; padding-block: var(--e-3); background: var(--fond); }
-.tiroir .fiche-texte { font-size: var(--t-corps); }
-@keyframes glisser-tiroir { from { transform: translateX(100%); } to { transform: none; } }
-
 /* --- Écrans plein cadre (attente, fin de visite) ------------------------------------ */
 
 .ecran-visite { position: fixed; inset: 0; display: grid; overflow: auto; padding: var(--e-8) var(--gouttiere) var(--e-6); background: var(--fond); }

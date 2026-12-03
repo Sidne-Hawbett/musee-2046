@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { BoutonFermer } from './Panneau.jsx';
 import { useMusee } from '../stores/musee.js';
 import { epoqueDeLAnnee, graduation, rangDe, regler, station, useEpoque } from '../stores/epoque.js';
 
@@ -227,9 +228,9 @@ function Cadran({ epoques }) {
             <span className="cadran-resume-annee">{lecture}</span>
             <span className="cadran-resume-nom">{sous.nom}</span>
           </p>
-          <button type="button" className="cadran-fermer" onClick={refermer}>
-            Fermer<span className="visuellement-cache"> le cadran</span>
-          </button>
+          <BoutonFermer onClick={refermer}>
+            <span className="visuellement-cache"> le cadran</span>
+          </BoutonFermer>
         </div>
 
         <div className="cadran-bande" ref={bande}>

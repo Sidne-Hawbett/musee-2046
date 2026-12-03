@@ -1,6 +1,7 @@
 import { anneeTexte, useSalle } from '../stores/musee.js';
 import { useEstVisitee } from '../stores/memoire.js';
 import { effacementActif, useReglages } from '../stores/reglages.js';
+import { useInterets } from '../stores/interets.js';
 import { signalerPhotoAbsente, useDecor, usePhoto } from '../utils/photo.js';
 
 /*
@@ -33,21 +34,53 @@ export default function ElementRiche({
 }
 
 // Une œuvre : sa photo (en sépia tant qu'elle n'est pas visitée), son année, son titre.
-export function OeuvreRiche({ oeuvre, ...props }) {
+// « complet » ajoute la salle, la mise en avant (F15) et l'état dit aux lecteurs d'écran.
+export function OeuvreRiche({ oeuvre, complet = false, ...props }) {
   const photo = usePhoto(oeuvre);
   const salle = useSalle(oeuvre.salle);
   const visitee = useEstVisitee(oeuvre.id);
   const effacement = useReglages(effacementActif);
+  const pourVous = useInterets((s) => s.salles.includes(oeuvre.salle));
+  const effacee = !visitee && effacement;
+  const meta = [anneeTexte(oeuvre), complet && salle?.nom, complet && pourVous && 'Pour vous'].filter(Boolean).join(' · ');
   return (
     <ElementRiche
       image={photo?.src}
       cadrage={photo?.cadrage}
       teinte={salle?.couleur}
       marque={oeuvre.annee ?? '∅'}
-      effacee={!visitee && effacement}
-      titre={oeuvre.titre}
-      meta={anneeTexte(oeuvre)}
+      effacee={effacee}
+      titre={complet ? (
+        <>
+          {oeuvre.titre}
+          {effacee && <span className="visuellement-cache"> (souvenir à restaurer)</span>}
+          {visitee && <span className="visuellement-cache"> (déjà visitée)</span>}
+        </>
+      ) : oeuvre.titre}
+      meta={meta}
       metaDevant
+      {...props}
+    />
+  );
+}
+
+// Une année de la frise : la photo de sa première œuvre, le millésime, le nombre d'œuvres.
+export function AnneeRiche({ titre, oeuvres, ...props }) {
+  const [premiere] = oeuvres;
+  const photo = usePhoto(premiere);
+  const salle = useSalle(premiere.salle);
+  const visitee = useEstVisitee(premiere.id);
+  const effacement = useReglages(effacementActif);
+  return (
+    <ElementRiche
+      className="riche-compacte"
+      image={photo?.src}
+      cadrage={photo?.cadrage}
+      teinte={salle?.couleur}
+      marque={premiere.annee ? '' : '∅'}
+      effacee={!visitee && effacement}
+      titre={titre}
+      meta={`${oeuvres.length} œuvre${oeuvres.length > 1 ? 's' : ''}`}
       {...props}
     />
   );

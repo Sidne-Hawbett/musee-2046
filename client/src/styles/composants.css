@@ -103,7 +103,7 @@ h2.fiche-titre { font-size: var(--t-grand); }
 .fiche-texte { font-size: var(--t-corps); line-height: var(--interligne); letter-spacing: -0.008em; }
 .fiche-guide { padding-left: var(--e-4); border-left: 2px solid var(--accent); }
 .fiche-bloc { margin-top: var(--e-6); }
-.fiche-bloc > :is(h2, h3) { font-size: var(--t-corps); letter-spacing: 0; margin-bottom: var(--e-1); }
+.fiche-bloc > :is(h2, h3, h4) { font-size: var(--t-corps); letter-spacing: 0; margin-bottom: var(--e-1); }
 .fiche-souvenir { margin: var(--e-6) 0 var(--e-4); font-family: var(--citation); font-size: var(--t-chapeau); line-height: 1.5; }
 .fiche-souvenir p { margin: 0; }
 .fiche-souvenir .surtitre { font-family: var(--sans); margin-bottom: var(--e-2); }
@@ -125,13 +125,10 @@ h2.fiche-titre { font-size: var(--t-grand); }
   overflow: auto;
 }
 .dialogue::backdrop { background: rgb(0 0 0 / 0.75); }
-.dialogue-interieur { padding: min(clamp(var(--e-4), 5vw, var(--e-6)), 6vw); }
-.dialogue-entete { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--e-4); margin-bottom: var(--e-3); }
-.dialogue-entete h2 { min-width: 0; font-size: var(--t-moyen); margin: 0; overflow-wrap: anywhere; }
-.dialogue-actions { margin-top: var(--e-6); justify-content: space-between; }
-.dialogue fieldset { border: 0; border-top: 1px solid var(--filet); margin: var(--e-5) 0 0; padding: var(--e-4) 0 0; min-width: 0; }
-.dialogue legend { float: left; width: 100%; padding: 0; margin-bottom: var(--e-2); font-weight: 650; }
-.dialogue legend + * { clear: both; }
+.panneau-actions { margin-top: var(--e-6); }
+.panneau fieldset { border: 0; border-top: 1px solid var(--filet); margin: var(--e-5) 0 0; padding: var(--e-4) 0 0; min-width: 0; }
+.panneau legend { float: left; width: 100%; padding: 0; margin-bottom: var(--e-2); font-weight: 650; }
+.panneau legend + * { clear: both; }
 .option { display: flex; align-items: flex-start; gap: var(--e-3); padding: var(--e-2) 0; cursor: pointer; }
 .option input { width: 1.2rem; height: 1.2rem; margin: var(--e-1) 0 0; flex: none; }
 .segments { display: flex; flex-wrap: wrap; gap: 0 var(--e-5); }

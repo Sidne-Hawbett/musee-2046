@@ -6,6 +6,7 @@ import { anneeTexte, trouverSalle, useMusee } from '../stores/musee.js';
 import { useInterets, useNomsInterets } from '../stores/interets.js';
 import { useTitre } from '../hooks/useTitre.js';
 import CarteOeuvre from '../components/CarteOeuvre.jsx';
+import { AnneeRiche } from '../components/ElementRiche.jsx';
 
 const DEBUT = 2006;
 const FIN = 2046;
@@ -130,7 +131,7 @@ function Axe({ oeuvres, salles, epoques, choisies, epoque }) {
 }
 
 // L'index des années : à côté de la liste (au-dessus sur petit écran), il suit la lecture.
-function IndexAnnees({ annees }) {
+function IndexAnnees({ annees, oeuvres }) {
   const [courant, setCourant] = useState(null);
   const nav = useRef(null);
 
@@ -164,18 +165,26 @@ function IndexAnnees({ annees }) {
     if (l.top < c.top || l.bottom > c.bottom) cadre.scrollTop += l.top - c.top - (c.height - l.height) / 2;
   }, [courant]);
 
-  const lien = (cle, texte) => (
-    <li key={cle} className={typeof cle === 'number' ? undefined : 'index-large'}>
-      <Link to={`#annee-${cle}`} replace aria-current={String(cle) === courant ? 'location' : undefined}>{texte}</Link>
+  const lien = (cle, texte, liste) => liste.length > 0 && (
+    <li key={cle}>
+      <AnneeRiche
+        comme={Link}
+        to={`#annee-${cle}`}
+        replace
+        titre={texte}
+        oeuvres={liste}
+        courant={String(cle) === courant}
+        aria-current={String(cle) === courant ? 'location' : undefined}
+      />
     </li>
   );
 
   return (
     <nav ref={nav} className="frise-index" aria-label="Index des années">
       <ul className="liste-nue">
-        {lien('origines', 'Origines')}
-        {annees.map((a) => lien(a, a))}
-        {lien('jamais', 'Jamais')}
+        {lien('origines', 'Origines', oeuvres.filter((o) => o.annee && o.annee < DEBUT))}
+        {annees.map((a) => lien(a, a, oeuvres.filter((o) => o.annee === a)))}
+        {lien('jamais', 'Jamais', oeuvres.filter((o) => !o.annee))}
       </ul>
     </nav>
   );
@@ -330,7 +339,7 @@ export default function Frise() {
           )}
           {epoque && !epoque.comprimee && <Chiffres chiffres={epoque.chiffres} />}
           <div className="frise-corps">
-            <IndexAnnees annees={indexees} />
+            <IndexAnnees annees={indexees} oeuvres={oeuvres} />
             <div className="frise-liste">
               <Origines epoque={origines} oeuvres={oeuvres.filter((o) => o.annee && o.annee < DEBUT)} titres={annees} />
               {periodes.map((p) => (

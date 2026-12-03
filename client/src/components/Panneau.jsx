@@ -1,6 +1,15 @@
 import { useEffect, useId, useRef } from 'react';
 import Icone from './Icone.jsx';
 
+// Le bouton « Fermer » du musée : le même sur les panneaux, la fenêtre et le cadran.
+export function BoutonFermer({ children, ...props }) {
+  return (
+    <button type="button" className="panneau-fermer" {...props}>
+      Fermer{children} <Icone nom="fermer" taille={16} />
+    </button>
+  );
+}
+
 /*
  * Le panneau latéral du musée (salles, fiche, accessibilité) : un <dialog> modal natif, avec
  * son en-tête, son bouton « Fermer » et la même largeur partout. Le focus y est retenu, Échap
@@ -35,9 +44,7 @@ export default function Panneau({ ouvert, onFermer, titre, nom, className = '', 
         <>
           <div className="panneau-entete">
             <h2 id={idTitre} className="panneau-titre">{titre}</h2>
-            <button type="button" className="panneau-fermer" onClick={onFermer} autoFocus>
-              Fermer <Icone nom="fermer" taille={16} />
-            </button>
+            <BoutonFermer onClick={onFermer} autoFocus />
           </div>
           <div className="panneau-corps">{children}</div>
         </>

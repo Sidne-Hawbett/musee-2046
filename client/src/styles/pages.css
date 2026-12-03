@@ -158,15 +158,9 @@
 .annee-une:nth-of-type(even) .carte-vedette .planche { order: 2; }
 
 /* Index des années : une colonne à droite qui reste en vue… */
-.frise-index ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e-1); }
-.frise-index .index-large { grid-column: 1 / -1; }
-.frise-index a { display: block; min-height: 24px; padding: 0 var(--e-1); font-size: var(--t-petit); line-height: 24px; font-variant-numeric: tabular-nums; text-decoration: none; white-space: nowrap; }
-.frise-index a:hover { text-decoration: underline; }
-.frise-index a:focus-visible { outline-offset: -3px; }
-.frise-index a[aria-current] { background: var(--accent); color: var(--accent-texte); }
-.frise-index a[aria-current]:focus-visible { outline-color: var(--accent-texte); }
+.frise-index ul { display: grid; gap: var(--e-1); }
 @media (min-width: 62rem) {
-  .frise-corps { display: grid; grid-template-columns: minmax(0, 1fr) 7.5rem; column-gap: var(--e-6); }
+  .frise-corps { display: grid; grid-template-columns: minmax(0, 1fr) 11rem; column-gap: var(--e-6); }
   .frise-liste { grid-column: 1; grid-row: 1; }
   .frise-index { grid-column: 2; grid-row: 1; position: sticky; top: 0.75rem; align-self: start; max-height: calc(100vh - 1.5rem); overflow-y: auto; }
 }
@@ -175,7 +169,7 @@
   .frise-index { position: sticky; z-index: 20; top: 0; margin: 0 calc(-1 * var(--gouttiere)) var(--e-6); padding: var(--e-2) var(--gouttiere); overflow-x: auto; background: var(--fond); border-bottom: 1px solid var(--filet); }
   .frise-index ul { display: flex; gap: var(--e-1); }
   .frise-index li { flex: none; }
-  .frise-index a { min-height: 40px; padding: 0 var(--e-3); line-height: 40px; }
+  .frise-index .riche { white-space: nowrap; }
   .frise-annee, .frise-periode { scroll-margin-top: var(--e-8); }
   .annee-trois .frise-oeuvres, .annee-plusieurs .frise-oeuvres { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -189,7 +183,6 @@
 }
 :root.contraste-eleve .axe-selecteur button { border: 2px solid #fff; }
 :root.contraste-eleve .axe-selecteur button[aria-pressed='true'] { border-color: var(--accent); }
-:root.contraste-eleve .frise-index a[aria-current] { outline: 2px solid var(--accent); }
 .chiffres { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: var(--e-5) var(--e-6); margin: var(--e-6) 0; padding: 0; list-style: none; }
 .chiffres li { display: flex; flex-direction: column; align-items: flex-start; gap: var(--e-1); padding-top: var(--e-3); border-top: 1px solid var(--filet); }
 .chiffres strong { font-size: var(--t-grand); line-height: 1.1; }
@@ -236,7 +229,7 @@
 
 /* --- Recherche ------------------------------------------------------------------------ */
 
-.filtres { display: grid; gap: var(--e-4) var(--e-6); grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); align-items: end; margin-top: var(--e-6); }
+.filtres { display: grid; gap: var(--e-4) var(--e-6); grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); align-items: end; margin-top: var(--e-6); }
 .filtres .bouton { justify-self: start; }
 .resultats-compte { margin-block: var(--e-5) var(--e-6); font-size: var(--t-petit); color: var(--texte-doux); }
 
@@ -257,6 +250,7 @@
 
 .vote { display: flex; flex-direction: column; align-items: flex-start; gap: var(--e-4); margin-top: var(--e-6); }
 .vote .champ { width: 100%; }
+.vote .riche { padding-left: 0; border-left: 0; }
 .vote p { margin: 0; }
 .vote-retour { font-weight: 700; color: var(--succes); }
 .vote-retour:empty { display: none; }

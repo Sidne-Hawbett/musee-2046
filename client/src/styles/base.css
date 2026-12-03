@@ -89,7 +89,8 @@ button { font: inherit; color: inherit; }
 .discret { color: var(--texte-doux); font-size: var(--t-petit); }
 
 /* --- Boutons ------------------------------------------------------------------
-   Un seul bouton plein par écran (.bouton-principal). Tout le reste est un lien en texte. */
+   Trois formes dans tout le musée : le bouton plein (un seul par écran), le bouton à
+   contour, et le lien en texte, souligné, avec sa flèche. */
 
 .bouton {
   display: inline-flex;
@@ -97,33 +98,25 @@ button { font: inherit; color: inherit; }
   justify-content: center;
   gap: var(--e-2);
   min-height: 44px;
-  padding: var(--e-2) 0;
-  border: 0;
+  padding: var(--e-2) var(--e-4);
+  border: 1px solid var(--bordure);
   border-radius: var(--rayon);
   background: transparent;
   color: inherit;
   font: 600 var(--t-interface)/1.3 var(--sans);
   letter-spacing: var(--espacement-lettres);
-  text-align: left;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.35em;
-  cursor: pointer;
-}
-.bouton:hover { text-decoration-thickness: 2px; }
-.bouton:disabled, .bouton[aria-disabled='true'] { opacity: 0.55; cursor: not-allowed; }
-.bouton-principal {
-  min-height: 52px;
-  padding: var(--e-3) var(--e-5);
-  background: var(--accent);
-  color: var(--accent-texte);
   text-align: center;
   text-decoration: none;
+  cursor: pointer;
 }
-.bouton-principal:hover { background: var(--accent-hover); color: var(--accent-texte); }
-.bouton-petit { min-height: 44px; }
-.bouton-principal.bouton-petit { min-height: 44px; padding: var(--e-2) var(--e-4); }
-:root.contraste-eleve .bouton-principal { border: 2px solid var(--accent); }
+.bouton:hover { border-color: var(--texte); background: var(--fond-3); }
+.bouton:disabled, .bouton[aria-disabled='true'] { opacity: 0.55; cursor: not-allowed; }
+.bouton:disabled:hover, .bouton[aria-disabled='true']:hover { border-color: var(--bordure); background: transparent; }
+.bouton-principal { min-height: 48px; padding: var(--e-3) var(--e-5); border-color: var(--accent); background: var(--accent); color: var(--accent-texte); }
+.bouton-principal:hover { border-color: var(--accent-hover); background: var(--accent-hover); color: var(--accent-texte); text-decoration: underline; text-underline-offset: 0.3em; }
+.bouton-principal:disabled:hover, .bouton-principal[aria-disabled='true']:hover { border-color: var(--accent); background: var(--accent); text-decoration: none; }
+.bouton-petit { min-height: 44px; padding: var(--e-2) var(--e-3); }
+:root.contraste-eleve .bouton { border-width: 2px; }
 
 .lien-bouton { background: none; border: 0; padding: 0; color: inherit; text-decoration: underline; cursor: pointer; }
 
@@ -140,15 +133,19 @@ button { font: inherit; color: inherit; }
 .champ label { font-size: var(--t-petit); color: var(--texte-doux); }
 input[type='search'], select {
   width: 100%;
-  min-height: 52px;
-  padding: var(--e-2) 0;
-  border: 0;
-  border-bottom: 1px solid var(--bordure);
+  height: max(44px, 2.75rem);
+  padding: 0 var(--e-3);
+  border: 1px solid var(--bordure);
   border-radius: 0;
-  background: transparent;
+  background: var(--fond);
   color: var(--texte);
   font: inherit;
 }
+input[type='search']:hover, select:hover { border-color: var(--texte); }
+select { appearance: none; padding-right: var(--e-7); text-overflow: ellipsis; cursor: pointer; }
+.deroulant { position: relative; display: block; }
+.deroulant::after { content: ''; position: absolute; right: var(--e-4); top: 50%; width: 0.5em; height: 0.5em; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-70%) rotate(45deg); pointer-events: none; }
+:root.contraste-eleve input[type='search'], :root.contraste-eleve select { border: 2px solid #fff; }
 select option, select optgroup { background: var(--fond-2); color: var(--texte); }
 input[type='radio'], input[type='checkbox'] { accent-color: var(--accent); }
 

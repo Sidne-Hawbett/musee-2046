@@ -68,6 +68,15 @@
 .riche-jauge > span { display: block; height: 100%; background: var(--accent); }
 .riche-mention { font-size: var(--t-petit); font-weight: 700; line-height: 1.4; }
 
+/* En grille (recherche) et en petit (index des années) */
+.resultats { grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: var(--e-2) var(--e-5); }
+.resultats li { display: flex; }
+.resultats .riche-vignette { width: 88px; height: 88px; }
+.riche-compacte { min-height: 52px; gap: var(--e-2); padding-block: var(--e-1); }
+.riche-compacte .riche-vignette { width: 40px; height: 40px; }
+.riche-compacte .riche-texte { gap: 0; }
+.riche-compacte .riche-titre { font-variant-numeric: tabular-nums; line-height: 1.25; }
+
 :root.contraste-eleve .panneau { border-left: 2px solid #fff; }
 :root.contraste-eleve .panneau-entete, :root.contraste-eleve .panneau-bloc { border-color: #fff; }
 :root.contraste-eleve .panneau-fermer { border: 2px solid #fff; }

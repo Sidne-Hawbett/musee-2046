@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { anneesTexte, dansEpoque, useEpoque } from '../stores/epoque.js';
 import { useMusee } from '../stores/musee.js';
 import { useTitre } from '../hooks/useTitre.js';
-import CarteOeuvre from '../components/CarteOeuvre.jsx';
+import { OeuvreRiche } from '../components/ElementRiche.jsx';
 
 // Recherche insensible à la casse et aux accents
 const normaliser = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
@@ -68,24 +69,28 @@ export default function Recherche() {
         </div>
         <div className="champ">
           <label htmlFor="salle">Salle</label>
-          <select id="salle" value={salle} onChange={(e) => setSalle(e.target.value)}>
-            <option value="">Toutes les salles</option>
-            {salles.map((x) => <option key={x.id} value={x.id}>{x.nom}</option>)}
-          </select>
+          <span className="deroulant">
+            <select id="salle" value={salle} onChange={(e) => setSalle(e.target.value)}>
+              <option value="">Toutes les salles</option>
+              {salles.map((x) => <option key={x.id} value={x.id}>{x.nom}</option>)}
+            </select>
+          </span>
         </div>
         <div className="champ">
           <label htmlFor="periode">Période</label>
-          <select id="periode" value={periode} onChange={(e) => setPeriode(e.target.value)}>
-            <option value="">Toutes les périodes</option>
-            <optgroup label="Par nature">
-              <option value="reel">Réel (jusqu'en 2026)</option>
-              <option value="futur">Futur plausible (2026–2046)</option>
-              <option value="jamais">Jamais réalisé</option>
-            </optgroup>
-            <optgroup label="Par époque">
-              {datees.map((e) => <option key={e.id} value={e.id}>{anneesTexte(e)} · {e.nom}</option>)}
-            </optgroup>
-          </select>
+          <span className="deroulant">
+            <select id="periode" value={periode} onChange={(e) => setPeriode(e.target.value)}>
+              <option value="">Toutes les périodes</option>
+              <optgroup label="Par nature">
+                <option value="reel">Réel (jusqu'en 2026)</option>
+                <option value="futur">Futur plausible (2026–2046)</option>
+                <option value="jamais">Jamais réalisé</option>
+              </optgroup>
+              <optgroup label="Par époque">
+                {datees.map((e) => <option key={e.id} value={e.id}>{anneesTexte(e)} · {e.nom}</option>)}
+              </optgroup>
+            </select>
+          </span>
         </div>
         <button type="button" className="bouton" onClick={effacer}>Effacer les filtres</button>
       </form>
@@ -96,8 +101,8 @@ export default function Recherche() {
 
       <h2 className="visuellement-cache">Résultats</h2>
       {resultats.length > 0 ? (
-        <ul className="grille-cartes">
-          {resultats.map((o) => <li key={o.id}><CarteOeuvre oeuvre={o} /></li>)}
+        <ul className="liste-riche resultats">
+          {resultats.map((o) => <li key={o.id}><OeuvreRiche oeuvre={o} complet comme={Link} to={`/oeuvres/${o.id}`} /></li>)}
         </ul>
       ) : etat === 'pret' && (
         <p>

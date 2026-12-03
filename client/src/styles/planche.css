@@ -22,6 +22,7 @@
 :root.contraste-eleve .planche-absente { background: #000; }
 .credit-photo { margin: var(--e-2) 0 0; max-width: none; font-size: var(--t-petit); color: var(--texte-doux); overflow-wrap: anywhere; }
 .credit-photo a { color: inherit; text-decoration: underline; }
+.fiche .credit-photo + .fiche-titre { margin-top: var(--e-4); }
 
 /* Souvenir effacé : seule l'image vire au sépia, avec un grain de vieille pellicule.
    Tout le texte reste intact. */
