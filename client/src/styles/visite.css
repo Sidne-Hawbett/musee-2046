@@ -206,7 +206,7 @@
 :root.texte-grand .hud-titre p { -webkit-line-clamp: 1; }
 @media (max-width: 47.99rem) {
   :root.texte-grand .hud-marque { display: none; }
-  :root.texte-grand .hud-titre span, :root.texte-grand .cadran-resume-nom { display: none; }
+  :root.texte-grand .hud-titre span, :root.texte-grand .cadran-resume .cadran-resume-nom { display: none; }
 }
 /* Écrans bas (téléphone couché) */
 @media (max-height: 30rem) {
@@ -243,6 +243,7 @@
 .ecran-visite { position: fixed; inset: 0; display: grid; overflow: auto; padding: 4rem var(--gouttiere) 2rem; background: var(--fond); }
 .ecran-carte { margin: auto; width: min(40rem, 100%); }
 .ecran-fermer { position: fixed; right: var(--gouttiere); top: 0.5rem; }
+.ecran-visite .cadran-bloc { position: fixed; left: 0; right: 0; bottom: 0; }
 
 /* --- Contraste élevé : mur noir, contours blancs ------------------------------------- */
 

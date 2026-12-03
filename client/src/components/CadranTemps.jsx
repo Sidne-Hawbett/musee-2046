@@ -1,25 +1,24 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useMusee } from '../stores/musee.js';
-import { anneesTexte, epoqueDeLAnnee, graduation, rangDe, regler, station, useEpoque } from '../stores/epoque.js';
+import { epoqueDeLAnnee, graduation, rangDe, regler, station, useEpoque } from '../stores/epoque.js';
 
 const PAS_MOLETTE = 350; // ms entre deux époques à la molette
 const DUREE_DEFILEMENT = 700; // ms de défilement des années pendant un voyage
 
 /*
- * Le cadran du temps, façon bande radio : un vrai <input type="range"> (flèches = une année,
- * Page préc./suiv. = une époque) et la liste des époques.
- * variante « hero » : déplié en grand dans la tête de l'accueil ; « puce » : bouton de
- * l'en-tête qui ouvre le cadran en volet ; « visite » : ligne sous la barre de la galerie,
- * qui se déplie au clic ou au focus clavier.
+ * Le cadran du temps, comme un vieux poste de radio. Il n'existe que dans la visite immersive.
+ * Replié : une ligne (l'année sur un petit afficheur, l'époque, la progression) ; au clic ou
+ * au focus clavier, le poste se déplie. La bande est un vrai <input type="range"> : flèches =
+ * une année, Page préc./suiv. = une époque, Échap replie.
  */
-export default function CadranTemps({ variante = 'visite' }) {
+export default function CadranTemps() {
   const epoques = useMusee((s) => s.epoques);
   if (!epoques.length) return null;
-  return <Cadran epoques={epoques} variante={variante} />;
+  return <Cadran epoques={epoques} />;
 }
 
-function Cadran({ epoques, variante }) {
+function Cadran({ epoques }) {
   const id = useEpoque((s) => s.id);
   const anneeReglee = useEpoque((s) => s.annee);
   const courante = epoques.find((e) => e.id === id) ?? epoques[0];
@@ -40,20 +39,33 @@ function Cadran({ epoques, variante }) {
   }, [calee]);
 
   const [ouvert, setOuvert] = useState(false);
-  const enHero = variante === 'hero';
+  const [dit, setDit] = useState(''); // l'année lue après « époque précédente / suivante »
   const bloc = useRef(null);
   const bascule = useRef(null);
   const sansDeplier = useRef(false);
   const idPanneau = useId();
 
+  // Replie le poste et rend le focus à la ligne, sans qu'il se rouvre aussitôt.
+  function refermer() {
+    setOuvert(false);
+    if (document.activeElement === bascule.current) return;
+    sansDeplier.current = true;
+    bascule.current.focus();
+    sansDeplier.current = false;
+  }
+  const fermeture = useRef(refermer);
+  fermeture.current = refermer;
+
   useEffect(() => {
-    if (!ouvert) return undefined;
+    if (!ouvert) {
+      setDit('');
+      return undefined;
+    }
     const ailleurs = (e) => !bloc.current.contains(e.target) && setOuvert(false);
-    // Échap referme aussi le volet quand le focus l'a quitté (clic sur un texte du volet).
+    // Échap referme aussi le poste quand le focus l'a quitté (clic sur un texte du panneau).
     const echap = (e) => {
-      if (variante !== 'puce' || e.key !== 'Escape' || bloc.current.contains(e.target)) return;
-      setOuvert(false);
-      bascule.current.focus();
+      if (e.key !== 'Escape' || bloc.current.contains(e.target) || document.querySelector('dialog[open]')) return;
+      fermeture.current();
     };
     document.addEventListener('pointerdown', ailleurs);
     document.addEventListener('keydown', echap);
@@ -61,10 +73,10 @@ function Cadran({ epoques, variante }) {
       document.removeEventListener('pointerdown', ailleurs);
       document.removeEventListener('keydown', echap);
     };
-  }, [ouvert, variante]);
+  }, [ouvert]);
 
   function focusBascule(e) {
-    if (variante === 'visite' && !sansDeplier.current && e.target.matches(':focus-visible')) setOuvert(true);
+    if (!sansDeplier.current && e.target.matches(':focus-visible')) setOuvert(true);
     sansDeplier.current = false;
   }
 
@@ -72,23 +84,8 @@ function Cadran({ epoques, variante }) {
     if (e.key !== 'Escape' || !ouvert) return;
     e.preventDefault();
     e.stopPropagation(); // Échap ne replie que le cadran
-    setOuvert(false);
-    if (document.activeElement !== bascule.current) {
-      sansDeplier.current = true;
-      bascule.current.focus();
-      sansDeplier.current = false;
-    }
+    refermer();
   }
-
-  // Sur écran étroit la liste défile : l'époque active reste visible.
-  const liste = useRef(null);
-  useEffect(() => {
-    const cadre = liste.current;
-    const bouton = cadre.querySelector('[aria-pressed="true"]');
-    if (!bouton) return;
-    const gauche = bouton.offsetLeft - cadre.offsetLeft - (cadre.clientWidth - bouton.offsetWidth) / 2;
-    cadre.scrollLeft = Math.max(0, gauche);
-  }, [id, ouvert]);
 
   // Pendant un voyage, le compteur défile de l'ancienne année à la nouvelle.
   const voyage = useEpoque((s) => s.voyage);
@@ -116,22 +113,38 @@ function Cadran({ epoques, variante }) {
   const pour = (annee) => place(rangDe(crans, annee));
 
   // L'année sur laquelle le cadran est arrêté : son titre et ses œuvres.
-  const duMoment = valeur > fin ? [] : oeuvres.filter((o) => o.annee === valeur);
-  const titreAnnee = annees.find((a) => a.annee === valeur)?.titre
-    ?? (duMoment.length === 1 ? duMoment[0].titre : '');
+  const sansDate = Boolean(hors) && valeur > fin;
+  const duMoment = sansDate ? oeuvres.filter((o) => o.annee == null) : oeuvres.filter((o) => o.annee === valeur);
+  const titreDe = (annee, liste) => annees.find((a) => a.annee === annee)?.titre
+    ?? (liste.length === 1 ? liste[0].titre : '');
+  const titreAnnee = sansDate ? 'Les rêves sans date' : titreDe(valeur, duMoment);
   const compte = `${duMoment.length} œuvre${duMoment.length > 1 ? 's' : ''}`;
+  // L'ancre de la frise : les années d'avant la première époque datée en années sont groupées.
+  const ancre = sansDate ? 'jamais' : String(valeur);
 
   function valider(annee) {
     derniere.current = annee;
     setValeur(annee);
     regler(epoqueDeLAnnee(epoques, annee), annee);
   }
-  const allerA = (e) => valider(station(epoques, e));
 
+  const rangEpoque = epoques.indexOf(epoqueDeLAnnee(epoques, valeur));
   function sauter(sens) {
     const rang = epoques.indexOf(epoqueDeLAnnee(epoques, derniere.current));
     const cible = epoques[Math.min(epoques.length - 1, Math.max(0, rang + sens))];
-    allerA(cible);
+    if (cible === epoques[rang]) return null;
+    const annee = station(epoques, cible);
+    valider(annee);
+    return { annee, epoque: cible };
+  }
+
+  function bouton(sens) {
+    const saut = sauter(sens);
+    if (!saut) return;
+    const { annee, epoque } = saut;
+    if (epoque.debut == null) return setDit(`${epoque.nom}, sans date`);
+    const titre = titreDe(annee, oeuvres.filter((o) => o.annee === annee));
+    return setDit(`${annee}, ${epoque.nom}${titre ? `. ${titre}` : ''}`);
   }
 
   function touche(e) {
@@ -168,8 +181,6 @@ function Cadran({ epoques, variante }) {
   const sautRef = useRef(sauter);
   sautRef.current = sauter;
   useEffect(() => {
-    // En héro, la molette doit continuer à faire défiler la page.
-    if (enHero) return undefined;
     const element = bande.current;
     let dernierSaut = 0;
     function molette(e) {
@@ -182,120 +193,106 @@ function Cadran({ epoques, variante }) {
     }
     element.addEventListener('wheel', molette, { passive: false });
     return () => element.removeEventListener('wheel', molette);
-  }, [enHero]);
+  }, []);
 
+  // Années écrites sous la bande : la première, puis les débuts de décennie des époques.
   const reperes = crans.filter((a, i) => i === 0 || (a >= 2006 && a <= fin - 3 && (a - 2006) % 10 === 0));
 
-  const cadran = (
-    <section id={idPanneau} className="cadran" aria-label="Cadran du temps" hidden={!enHero && !ouvert}>
-      {enHero && (
-        <p className="cadran-lecture">
-          <span className="cadran-resume-annee">{lecture}</span>
-          <span className="cadran-resume-nom">{courante.nom}</span>
-        </p>
-      )}
-      <div className="cadran-bande" ref={bande}>
-        <div className="cadran-echelle" aria-hidden="true">
-          {epoques.map((e) => {
-            const rangs = crans.flatMap((a, i) => (epoqueDeLAnnee(epoques, a).id === e.id ? [i] : []));
-            const gauche = place(rangs[0] - 0.5);
-            const droite = place(rangs.at(-1) + 0.5);
-            return (
-              <span
-                key={e.id}
-                className={`cadran-plage${e.id === sous.id ? ' cadran-plage-active' : ''}`}
-                style={{ left: `${gauche}%`, width: `${droite - gauche}%` }}
-              >
-                {e.debut != null && <span>{e.nom}</span>}
-              </span>
-            );
-          })}
-          <span className="cadran-traits" style={{ '--annees': dernierCran }} />
-          {reperes.map((a) => <span key={a} className="cadran-repere" style={{ left: `${pour(a)}%` }}>{a}</span>)}
-          {hors && <span className="cadran-repere" style={{ left: '100%' }}>∅</span>}
-          <span className="cadran-aiguille" style={{ left: `${pour(valeur)}%` }} />
-        </div>
-        <input
-          type="range"
-          className="cadran-molette"
-          min={0}
-          max={dernierCran}
-          step={1}
-          value={rangDe(crans, valeur)}
-          aria-label="Cadran du temps : régler l'année"
-          aria-valuetext={hors && valeur > fin
-            ? `${hors.nom}, sans date`
-            : `${valeur}, ${sous.nom}${titreAnnee ? `. ${titreAnnee}, ${compte}` : ''}`}
-          onChange={changer}
-          onKeyDown={touche}
-          onPointerDown={saisir}
-        />
-      </div>
-
-      {/* En héro, la ligne reste : la page ne saute pas d'une année à l'autre. */}
-      {enHero && duMoment.length === 0 && (
-        <div className="cadran-annee">
-          <p><span>{valeur > fin ? 'Les rêves sans date.' : `Aucune œuvre en ${valeur}.`}</span></p>
-        </div>
-      )}
-      {duMoment.length > 0 && (
-        <div className="cadran-annee">
-          <p><strong>{valeur}</strong> {titreAnnee} <span>· {compte}</span></p>
-          <p className="cadran-annee-liens">
-            <Link to={`/frise#annee-${valeur}`} onClick={() => setOuvert(false)}>Voir dans la frise</Link>
-            <Link to={`/visite/${duMoment[0].salle}/${duMoment[0].id}`} onClick={() => setOuvert(false)}>Visiter</Link>
-          </p>
-        </div>
-      )}
-
-      <ul ref={liste} className="liste-nue cadran-epoques" aria-label="Époques">
-        {epoques.map((e) => (
-          <li key={e.id}>
-            <button type="button" aria-pressed={e.id === id} title={e.accroche} onClick={() => allerA(e)}>
-              {e.nom}
-              <span className="visuellement-cache">, {anneesTexte(e)}</span>
-            </button>
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
-
-  if (enHero) {
-    return (
-      <div ref={bloc} className="cadran-bloc cadran-bloc-hero">
-        <div className="conteneur">{cadran}</div>
-      </div>
-    );
-  }
-
-  const puce = variante === 'puce';
   return (
     <div
       ref={bloc}
-      className={`cadran-bloc cadran-bloc-${variante}`}
+      className="cadran-bloc"
       onKeyDown={toucheBloc}
       onBlur={(e) => e.relatedTarget && !bloc.current.contains(e.relatedTarget) && setOuvert(false)}
     >
       <button
         ref={bascule}
         type="button"
-        className={puce ? 'cadran-puce' : 'cadran-resume'}
+        className="cadran-resume"
         aria-expanded={ouvert}
         aria-controls={idPanneau}
         onFocus={focusBascule}
         onClick={() => setOuvert((o) => !o)}
       >
-        {!puce && <span className="cadran-ligne" aria-hidden="true"><span style={{ left: `${pour(valeur)}%` }} /></span>}
         <span className="visuellement-cache">Cadran du temps : </span>
         <span className="cadran-resume-annee">{lecture}</span>
-        {puce && <span aria-hidden="true">·</span>}
         <span className="cadran-resume-nom">{courante.nom}</span>
-        {puce
-          ? <span className="cadran-puce-fleche" aria-hidden="true">{ouvert ? '▴' : '▾'}</span>
-          : <span className="cadran-resume-action">{ouvert ? 'Fermer' : 'Changer d\'époque'}</span>}
+        <span className="cadran-ligne" aria-hidden="true"><span style={{ width: `${pour(valeur)}%` }} /></span>
+        <span className="cadran-resume-action" aria-hidden="true"><span className="cadran-resume-mot">{ouvert ? 'Fermer ' : 'Changer d\'époque '}</span>{ouvert ? '▾' : '▴'}</span>
       </button>
-      {cadran}
+
+      <section id={idPanneau} className="cadran" aria-label="Cadran du temps" hidden={!ouvert}>
+        <div className="cadran-tete">
+          <p className="cadran-lecture">
+            <span className="cadran-resume-annee">{lecture}</span>
+            <span className="cadran-resume-nom">{sous.nom}</span>
+          </p>
+          <button type="button" className="cadran-fermer" onClick={refermer}>
+            Fermer<span className="visuellement-cache"> le cadran</span>
+          </button>
+        </div>
+
+        <div className="cadran-bande" ref={bande}>
+          <div className="cadran-echelle" aria-hidden="true">
+            {epoques.map((e) => {
+              const rangs = crans.flatMap((a, i) => (epoqueDeLAnnee(epoques, a).id === e.id ? [i] : []));
+              const gauche = place(rangs[0] - 0.5);
+              const droite = place(rangs.at(-1) + 0.5);
+              return (
+                <span
+                  key={e.id}
+                  className={`cadran-plage${e.id === sous.id ? ' cadran-plage-active' : ''}`}
+                  style={{ left: `${gauche}%`, width: `${droite - gauche}%` }}
+                >
+                  {e.debut != null && <span>{e.nom}</span>}
+                </span>
+              );
+            })}
+            {crans.map((a, i) => (
+              <span key={a} className={`cadran-trait${a % 5 === 0 ? ' cadran-trait-grand' : ''}`} style={{ left: `${place(i)}%` }} />
+            ))}
+            {reperes.map((a) => <span key={a} className="cadran-repere" style={{ left: `${pour(a)}%` }}>{a}</span>)}
+            {hors && <span className="cadran-repere" style={{ left: '100%' }}>∅</span>}
+            <span className="cadran-aiguille" style={{ left: `${pour(valeur)}%` }} />
+          </div>
+          <input
+            type="range"
+            className="cadran-molette"
+            min={0}
+            max={dernierCran}
+            step={1}
+            value={rangDe(crans, valeur)}
+            aria-label="Cadran du temps : régler l'année"
+            aria-valuetext={sansDate
+              ? `${hors.nom}, sans date, ${compte}`
+              : `${valeur}, ${sous.nom}. ${titreAnnee ? `${titreAnnee}, ` : ''}${compte}`}
+            onChange={changer}
+            onKeyDown={touche}
+            onPointerDown={saisir}
+          />
+        </div>
+
+        <div className="cadran-sauts">
+          <button type="button" aria-disabled={rangEpoque === 0} onClick={() => bouton(-1)}>
+            <span aria-hidden="true">← </span>Époque précédente
+          </button>
+          <button type="button" aria-disabled={rangEpoque === epoques.length - 1} onClick={() => bouton(1)}>
+            Époque suivante<span aria-hidden="true"> →</span>
+          </button>
+        </div>
+
+        <div className="cadran-annee">
+          {duMoment.length > 0 ? (
+            <>
+              <p>{titreAnnee} <span>{titreAnnee ? '· ' : ''}{compte}</span></p>
+              <Link to={`/frise#annee-${ancre}`}>Voir ses œuvres <span aria-hidden="true">→</span></Link>
+            </>
+          ) : (
+            <p><span>Aucune œuvre en {valeur}.</span></p>
+          )}
+        </div>
+        <p className="visuellement-cache" role="status">{dit}</p>
+      </section>
     </div>
   );
 }

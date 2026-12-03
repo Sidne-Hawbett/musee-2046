@@ -20,19 +20,20 @@
 :root.contraste-eleve .axe-epoque, :root.contraste-eleve .axe-jamais-reglee { background: #333; }
 :root.contraste-eleve .point.point-hors-epoque { opacity: 1; background: #000; box-shadow: 0 0 0 1px #fff; }
 
-/* --- La ligne du temps ---------------------------------------------------------- */
+/* --- Le cadran de la visite : un vieux poste de radio ---------------------------- */
 
 .cadran-bloc { position: relative; background: var(--fond); color: var(--texte); }
-/* Le bouton : une ligne qui situe l'année, et l'année en clair */
+
+/* Replié : une ligne d'une quarantaine de pixels, au-dessus de la barre du titre */
 .cadran-resume {
-  position: relative;
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 0.75rem;
   width: 100%;
-  min-height: 2.75rem;
-  padding: 0.6rem var(--gouttiere) 0.45rem;
+  min-height: 40px;
+  padding: 0.3rem var(--gouttiere);
   border: 0;
+  border-top: 1px solid var(--filet);
   background: transparent;
   color: inherit;
   font-size: var(--t-petit);
@@ -41,92 +42,97 @@
   cursor: pointer;
 }
 .cadran-resume:focus-visible { outline-offset: -3px; }
-.cadran-ligne { position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--filet); }
-.cadran-ligne > span { position: absolute; top: -1px; width: 2.5rem; height: 3px; margin-left: -1.25rem; background: var(--accent); transition: left 0.5s ease; }
-.cadran-resume-annee { font-weight: 700; font-variant-numeric: tabular-nums; }
+/* L'afficheur */
+.cadran-resume-annee { flex: none; min-width: 4.5em; padding: 0 0.6rem; border: 1px solid #3a3f4c; background: #14161c; color: #ffd27a; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: 0.08em; text-align: center; }
 .cadran-resume-nom { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--texte-doux); }
-.cadran-resume-action { margin-left: auto; flex: none; text-decoration: underline; text-underline-offset: 0.3em; }
+.cadran-ligne { flex: 1; min-width: 2rem; height: 2px; background: var(--filet); }
+.cadran-ligne > span { display: block; height: 100%; background: var(--accent); transition: width 0.5s ease; }
+.cadran-resume-action { flex: none; }
 
-/* Le cadran déplié, au-dessus de la ligne */
+/* Déplié : un panneau sombre et translucide qui monte */
 .cadran {
+  --fond: #101218;
+  --texte: #f4f4f2;
+  --texte-doux: #c3c6d0;
+  --accent: #ffc857;
+  --bordure: #8d93a3;
+  --filet: #3a3f4c;
+  --focus: #ffc857;
   position: absolute;
-  z-index: 6;
+  z-index: 30;
+  bottom: calc(100% + 0.5rem);
   left: 0; right: 0;
-  bottom: 100%;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 0.75rem;
-  padding: 1.25rem var(--gouttiere);
-  background: var(--fond);
+  width: min(52rem, calc(100% - 2 * var(--gouttiere)));
+  max-height: calc(100vh - var(--hud-haut, 3.5rem) - 9rem);
+  max-height: calc(100dvh - var(--hud-haut, 3.5rem) - 9rem);
+  margin: 0 auto;
+  padding: 1rem 1.25rem;
+  overflow-y: auto;
+  border: 1px solid var(--filet);
+  background: rgb(16 18 24 / 0.93);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 1rem 3rem rgb(0 0 0 / 0.35);
   color: var(--texte);
-  border-top: 1px solid var(--texte);
+  text-align: left;
   pointer-events: auto;
+  animation: cadran-monte 0.25s ease both;
 }
 .cadran[hidden] { display: none; }
+@keyframes cadran-monte { from { opacity: 0; transform: translateY(1.5rem); } to { opacity: 1; transform: none; } }
 
-.cadran-annee { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 1.5rem; }
-.cadran-annee p { max-width: none; margin: 0; font-size: var(--t-petit); }
+.cadran-tete { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.cadran-lecture { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.9rem; min-width: 0; max-width: none; margin: 0; }
+.cadran-lecture .cadran-resume-annee { padding: 0.1rem 0.9rem; font-size: var(--t-grand); line-height: 1.25; }
+.cadran-lecture .cadran-resume-nom { font-size: var(--t-moyen); }
+.cadran-fermer, .cadran-sauts button { min-height: 44px; padding: 0.25rem 0.9rem; border: 1px solid var(--bordure); background: transparent; color: var(--texte); font-size: var(--t-petit); font-weight: 600; cursor: pointer; }
+.cadran-fermer:hover, .cadran-sauts button:hover { border-color: var(--texte); }
+.cadran-sauts { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; }
+.cadran-sauts button[aria-disabled='true'] { border-color: var(--filet); color: var(--texte-doux); opacity: 0.6; cursor: default; }
+
+.cadran-annee { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.25rem 1.5rem; min-height: 3.25rem; padding-top: 0.5rem; border-top: 1px solid var(--filet); }
+.cadran-annee p { max-width: none; margin: 0; font-size: var(--t-corps); line-height: 1.4; }
 .cadran-annee span { color: var(--texte-doux); }
-.cadran-annee-liens { display: flex; gap: 1.25rem; }
-.cadran-annee-liens a { display: inline-block; min-height: 24px; }
-.cadran-bande { position: relative; height: 46px; isolation: isolate; touch-action: none; }
+.cadran-annee a { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 32px; color: var(--accent); font-size: var(--t-petit); font-weight: 600; }
+.cadran-annee a span { color: inherit; }
+
+/* La bande : un trait par année (plus long tous les cinq ans), les époques, l'aiguille */
+.cadran-bande { position: relative; height: 56px; isolation: isolate; touch-action: none; }
 .cadran-echelle { position: absolute; inset: 0 13px; pointer-events: none; }
-.cadran-plage { position: absolute; top: 0; height: 17px; overflow: hidden; }
-.cadran-plage > span { display: block; padding-right: 8px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 11px; line-height: 17px; color: var(--texte-doux); }
+.cadran-plage { position: absolute; top: 0; height: 18px; padding-top: 3px; overflow: hidden; }
+.cadran-plage::before { content: ''; position: absolute; top: 0; left: 1px; right: 1px; height: 3px; background: var(--filet); }
+.cadran-plage > span { display: block; padding-right: 8px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 11px; line-height: 15px; color: var(--texte-doux); }
+.cadran-plage-active::before { background: var(--accent); }
 .cadran-plage-active > span { color: var(--texte); font-weight: 700; }
-.cadran-traits {
-  position: absolute;
-  left: 0; right: -1px; top: 20px;
-  height: 8px;
-  background: repeating-linear-gradient(90deg, var(--bordure) 0 1px, transparent 1px calc((100% - 1px) / var(--annees)));
-}
+.cadran-trait { position: absolute; top: 24px; width: 1px; height: 8px; margin-left: -0.5px; background: var(--bordure); }
+.cadran-trait-grand { top: 21px; height: 14px; background: var(--texte); }
 .cadran-repere { position: absolute; bottom: 0; transform: translateX(-50%); font-size: 11px; line-height: 1.3; font-variant-numeric: tabular-nums; color: var(--texte-doux); }
-.cadran-aiguille { position: absolute; top: 18px; height: 12px; width: 2px; margin-left: -1px; background: var(--accent); transition: left 0.25s ease; }
+.cadran-aiguille { position: absolute; top: 18px; height: 20px; width: 2px; margin-left: -1px; background: #ff6a4d; transition: left 0.25s ease; }
 
 /* Le curseur natif, transparent : seul son bouton rond reste visible */
 .cadran-molette { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; background: transparent; -webkit-appearance: none; appearance: none; cursor: grab; }
 .cadran-molette:active { cursor: grabbing; }
 .cadran-molette::-webkit-slider-runnable-track { height: 100%; background: transparent; }
 .cadran-molette::-moz-range-track { background: transparent; }
-.cadran-molette::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; margin-top: 11px; border-radius: 50%; border: 2px solid var(--accent); background: transparent; }
+.cadran-molette::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; margin-top: 15px; border-radius: 50%; border: 2px solid var(--accent); background: transparent; }
 .cadran-molette::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--accent); background: transparent; }
 
-/* « position » : les textes masqués des boutons défilent avec la liste, sans élargir la page. */
-.cadran-epoques { position: relative; display: flex; gap: 1.75rem; margin: 0; overflow-x: auto; scrollbar-width: thin; }
-.cadran-epoques li { flex: none; }
-.cadran-epoques button { min-height: 36px; padding: 0.25rem 0; border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--texte-doux); font-size: var(--t-petit); font-weight: 600; white-space: nowrap; cursor: pointer; }
-.cadran-epoques button:hover { color: var(--texte); }
-.cadran-epoques button:focus-visible { outline-offset: -3px; }
-.cadran-epoques button[aria-pressed='true'] { color: var(--texte); border-bottom-color: var(--accent); }
-
+/* Téléphone : le poste occupe toute la largeur et monte du bas de l'écran */
+@media (max-width: 47.99rem), (max-height: 30rem) {
+  .cadran { position: fixed; bottom: 0; width: 100%; max-height: 85vh; max-height: 85dvh; border-width: 1px 0 0; padding: 1rem var(--gouttiere) 1.25rem; animation-name: cadran-monte-bas; }
+}
+@keyframes cadran-monte-bas { from { transform: translateY(100%); } to { transform: none; } }
 @media (max-width: 47.99rem) {
   .cadran-plage > span { display: none; }
-  .cadran-resume-action { display: none; }
-}
-/* --- En héro : le cadran fait partie de la tête de l'accueil ---------------------- */
-
-.cadran-bloc-hero { border-bottom: 1px solid var(--filet); }
-.cadran-bloc-hero .cadran { position: static; gap: 0.5rem; padding: 0.9rem 0 0.6rem; border-top: 0; }
-.cadran-bloc-hero .cadran-bande { touch-action: pan-y; }
-.cadran-lecture { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.9rem; max-width: none; margin: 0; }
-.cadran-lecture .cadran-resume-annee { font-size: var(--t-grand); line-height: 1.15; }
-.cadran-lecture .cadran-resume-nom { font-size: var(--t-moyen); }
-.cadran-bloc-hero .cadran-annee { min-height: 1.7rem; }
-
-/* --- Dans l'en-tête : une puce qui ouvre le cadran en volet ----------------------- */
-
-.entete-haut { position: relative; }
-.cadran-bloc-puce { position: static; background: none; }
-.cadran-puce { display: flex; align-items: center; gap: 0.45rem; min-height: 44px; padding: 0.25rem 0.75rem; border: 1px solid var(--bordure); background: var(--fond); font-size: var(--t-petit); line-height: 1.3; cursor: pointer; }
-.cadran-puce:hover, .cadran-puce[aria-expanded='true'] { border-color: var(--texte); }
-.cadran-bloc-puce .cadran { top: 100%; bottom: auto; left: auto; right: var(--gouttiere); z-index: 35; width: min(48rem, calc(100% - 2 * var(--gouttiere))); max-height: calc(100vh - 6rem); max-height: calc(100dvh - 6rem); overflow-y: auto; padding: 1.25rem; border: 1px solid var(--texte); box-shadow: 0 1rem 2.5rem rgb(0 0 0 / 0.18); }
-.cadran-bloc-puce .cadran-epoques { flex-wrap: wrap; gap: 0.25rem 1.5rem; }
-@media (max-width: 62rem) {
-  .cadran-bloc-puce { order: 5; flex-basis: 100%; }
-  .cadran-puce { width: fit-content; }
+  .cadran-resume-mot { display: none; }
 }
 
-:root.contraste-eleve .cadran { border-top: 2px solid #fff; }
-:root.contraste-eleve .cadran-bloc-puce .cadran { border: 2px solid #fff; }
-:root.contraste-eleve .cadran-puce { border: 2px solid #fff; }
+:root.contraste-eleve .cadran { --fond: #000; --texte: #fff; --texte-doux: #fff; --accent: #ff0; --bordure: #fff; --filet: #fff; --focus: #ff0; border: 2px solid #fff; background: #000; -webkit-backdrop-filter: none; backdrop-filter: none; }
+:root.contraste-eleve .cadran-resume { border-top: 2px solid #fff; }
+:root.contraste-eleve .cadran-resume-annee { border: 2px solid #fff; background: #000; color: #ff0; }
+:root.contraste-eleve .cadran-aiguille { background: #ff0; }
+:root.mouvement-reduit .cadran { animation: none; }
 :root.mouvement-reduit .cadran-aiguille, :root.mouvement-reduit .cadran-ligne > span { transition: none; }

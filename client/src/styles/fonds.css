@@ -5,10 +5,10 @@
 
 .affiche-photo { position: relative; height: clamp(14rem, 54svh, 40rem); overflow: hidden; background: var(--fond-4); isolation: isolate; }
 .affiche-salle .affiche-photo { height: clamp(12rem, 46svh, 32rem); }
-/* À l'accueil, la photo laisse la place au cadran et au titre. */
-.affiche-epoque { height: clamp(11rem, 36svh, 32rem); }
-@media (max-width: 40rem) { .affiche-epoque { height: clamp(10rem, 32svh, 20rem); } }
-.affiche-epoque + .cadran-bloc-hero + .affiche-texte { padding-top: 1.25rem; }
+/* À l'accueil, la photo laisse la place au titre et à l'entrée. */
+.affiche-epoque { height: clamp(12rem, 48svh, 36rem); }
+@media (max-width: 40rem) { .affiche-epoque { height: clamp(11rem, 36svh, 22rem); } }
+.affiche-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 2rem; margin: 0; }
 .affiche-texte { display: grid; gap: 0.5rem 3rem; align-items: end; padding-top: clamp(1.5rem, 4vh, 2.5rem); }
 .affiche-texte h1 { font-size: var(--t-titre); font-weight: 600; max-width: 16ch; margin: 0; }
 .affiche-texte .chapeau { margin-bottom: 1rem; }

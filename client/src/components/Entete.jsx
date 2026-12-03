@@ -2,7 +2,6 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useInterface } from '../stores/interface.js';
 import Icone from './Icone.jsx';
 import Logo from './Logo.jsx';
-import CadranTemps from './CadranTemps.jsx';
 
 const LIENS = [
   { to: '/visite', texte: 'Visite', exact: true },
@@ -35,14 +34,13 @@ export default function Entete() {
         <nav className="entete-nav" aria-label="Navigation principale">
           <Liens liens={LIENS} />
         </nav>
-        {/* L'accueil a son grand cadran, la collection son axe. La clé referme le volet. */}
-        {!/^\/(frise\/?)?$/.test(pathname) && <CadranTemps key={pathname} variante="puce" />}
         <button type="button" className="entete-reglages" aria-haspopup="dialog" onClick={ouvrirReglages}>
           Accessibilité
         </button>
-        {/* La clé referme le menu à chaque changement de page */}
+        {/* La clé referme le menu à chaque changement de page. Elle est préfixée : deux voisins
+            de même clé laissent des copies dans la page (sans erreur en production). */}
         <details
-          key={pathname}
+          key={`menu-${pathname}`}
           className="menu"
           onKeyDown={(e) => {
             if (e.key !== 'Escape') return;

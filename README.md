@@ -69,10 +69,13 @@ voisines de la caméra chargent leur image.
 
 ## Le cadran du temps
 
-Le cadran du temps règle l'époque du musée. Il est déplié dans la tête de l'accueil ; ailleurs,
-une puce de l'en-tête (« 2021 · Aujourd'hui ▾ ») l'ouvre en volet ; dans la galerie, une ligne le
-déplie. Sur la collection, les époques au-dessus de l'axe jouent ce rôle, et un index des années
-suit la lecture. Les époques : Les origines (1796–2005, segment comprimé aux
+Le cadran du temps règle l'époque du musée. Il se trouve **dans la visite immersive**, comme un
+vieux poste de radio : replié, une ligne au-dessus du titre (année sur un petit afficheur,
+époque, progression) ; au clic ou au focus clavier, un panneau sombre monte (sur téléphone, du
+bas de l'écran) avec un trait par année, les époques, l'aiguille, « époque précédente /
+suivante » et le titre de l'année. L'accueil y mène par « Voyager dans le temps ». Sur la
+collection, les époques au-dessus de l'axe jouent le même rôle, et un index des années suit la
+lecture. Les époques : Les origines (1796–2005, segment comprimé aux
 seules années qui ont une œuvre),
 L'ère du smartphone (2006–2015), Aujourd'hui (2016–2026, par défaut), La transition
 (2027–2036), L'horizon (2037–2046) et Hors du temps (les rêves sans date).
@@ -82,9 +85,9 @@ L'ère du smartphone (2006–2015), Aujourd'hui (2016–2026, par défaut), La t
 - Choisir une époque met en évidence sa plage sur la frise, emmène la visite à sa première
   œuvre et préremplit la recherche.
 - Arrêté sur une année, le cadran en donne le titre (`server/data/annees.json`) et le nombre
-  d'œuvres, avec un lien vers la frise ou la visite.
-- Au clavier : `←` `→` avancent d'une année, `Page préc.` / `Page suiv.` d'une époque ; les
-  époques sont aussi des boutons, et le changement est annoncé aux lecteurs d'écran.
+  d'œuvres, avec le lien « Voir ses œuvres » vers la frise.
+- Au clavier : `←` `→` avancent d'une année, `Page préc.` / `Page suiv.` d'une époque, `Échap`
+  replie ; l'année est lue par les lecteurs d'écran.
 - Le contraste élevé et les thèmes « Clair » ou « Sombre » l'emportent sur l'époque. Aucun son.
 - **Voyage dans le temps** (0,8 s) : la photo avance vers le futur ou recule vers le passé et
   les années défilent. En mouvement réduit, l'échange est immédiat avec un fondu très court.

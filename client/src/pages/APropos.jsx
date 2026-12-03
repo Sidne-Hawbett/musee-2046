@@ -51,10 +51,10 @@ export default function APropos() {
           restaure et fait monter la jauge de mémoire jusqu'à 100 %.
         </p>
         <p>
-          Le cadran du temps règle l'époque du musée, des origines à 2046 : déplié sur l'accueil,
-          replié dans l'en-tête ailleurs et sur l'axe de la collection. Il change la photo d'accueil
-          et l'accent, emmène la visite à la première œuvre de l'époque et préremplit la recherche.
-          Arrêté sur une année, il en donne le titre et mène à ses œuvres.
+          Dans la visite, le cadran du temps règle l'époque du musée, des origines à 2046 ; sur la
+          collection, les époques au-dessus de l'axe font de même. L'époque choisie change la photo
+          d'accueil et l'accent, emmène la visite à sa première œuvre et préremplit la recherche.
+          Arrêté sur une année, le cadran en donne le titre et mène à ses œuvres.
         </p>
       </section>
 

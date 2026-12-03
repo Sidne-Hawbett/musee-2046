@@ -75,7 +75,9 @@ export default function App() {
     vuePrecedente.current = vue;
     const t = setTimeout(() => {
       setAnnonce(document.title);
-      principal.current?.focus({ preventScroll: true });
+      // Un lien vers une ancre a pu placer le focus plus bas dans la page : on l'y laisse.
+      const cible = window.location.hash && principal.current?.contains(document.activeElement);
+      if (!cible) principal.current?.focus({ preventScroll: true });
     }, 80);
     return () => clearTimeout(t);
   }, [vue]);

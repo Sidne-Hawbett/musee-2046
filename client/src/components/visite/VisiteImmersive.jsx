@@ -240,6 +240,9 @@ export default function VisiteImmersive({
 
       <div className="hud-bas" ref={bas}>
         {legendes && <Legende etiquette={legende.etiquette} texte={legende.texte} onSuite={() => setTiroir(true)} />}
+        <div className="hud-cadran" data-hud>
+          <CadranTemps />
+        </div>
         <div className="hud-barre" data-hud>
           <div className="hud-titre">
             <p>{titre}</p>
@@ -284,9 +287,6 @@ export default function VisiteImmersive({
               </button>
             )}
           </div>
-        </div>
-        <div data-hud>
-          <CadranTemps variante="visite" />
         </div>
       </div>
 
