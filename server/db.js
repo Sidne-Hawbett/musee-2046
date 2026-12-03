@@ -2,12 +2,13 @@ import Database from 'better-sqlite3';
 import { fileURLToPath } from 'node:url';
 import { salles, oeuvres, narration, epoques, annees } from './data/index.js';
 
-// SQLite est le magasin de données du musée. Les fichiers JSON de data/ restent la source de
-// vérité du contenu : les tables « salles » et « oeuvres » sont reconstruites à chaque
-// démarrage. Seuls les votes sont conservés d'un démarrage à l'autre.
-// Sur l'offre gratuite de Render le disque est effacé à chaque déploiement : les votes
-// repartent alors de zéro, ce qui est acceptable pour la Nuit de l'Info.
-const db = new Database(fileURLToPath(new URL('./data/musee.db', import.meta.url)));
+// SQLite est la référence du contenu : les fichiers JSON de data/ ne servent qu'à remplir la
+// base la première fois. Ensuite, ce qui est modifié (espace admin) y reste. Pour repartir des
+// fichiers : « npm run contenu -- --reinitialiser » ; pour y recopier la base : « npm run exporter ».
+// Sur l'offre gratuite de Render le disque est effacé à chaque déploiement : la base repart
+// alors des fichiers, votes à zéro.
+// MUSEE_DB permet aux tests de travailler sur une base à part.
+export const db = new Database(process.env.MUSEE_DB || fileURLToPath(new URL('./data/musee.db', import.meta.url)));
 db.pragma('journal_mode = WAL');
 
 db.exec(`
@@ -17,18 +18,17 @@ db.exec(`
   )
 `);
 
-const reconstruire = db.transaction(() => {
-  db.exec(`
-    DROP TABLE IF EXISTS oeuvres;
-    DROP TABLE IF EXISTS salles;
-    DROP TABLE IF EXISTS epoques;
-    DROP TABLE IF EXISTS annees;
-    CREATE TABLE annees (
+db.exec(`
+    CREATE TABLE IF NOT EXISTS reperes (
+      cle    TEXT PRIMARY KEY,
+      valeur TEXT NOT NULL
+    );
+    CREATE TABLE IF NOT EXISTS annees (
       annee   INTEGER PRIMARY KEY,
       titre   TEXT NOT NULL,
       oeuvres TEXT NOT NULL
     );
-    CREATE TABLE epoques (
+    CREATE TABLE IF NOT EXISTS epoques (
       id       TEXT PRIMARY KEY,
       ordre    INTEGER NOT NULL,
       nom      TEXT NOT NULL,
@@ -42,7 +42,7 @@ const reconstruire = db.transaction(() => {
       theme    TEXT NOT NULL,
       image    TEXT
     );
-    CREATE TABLE salles (
+    CREATE TABLE IF NOT EXISTS salles (
       id          TEXT PRIMARY KEY,
       ordre       INTEGER NOT NULL,
       nom         TEXT NOT NULL,
@@ -53,7 +53,7 @@ const reconstruire = db.transaction(() => {
       speciale    INTEGER NOT NULL,
       image       TEXT
     );
-    CREATE TABLE oeuvres (
+    CREATE TABLE IF NOT EXISTS oeuvres (
       id          TEXT PRIMARY KEY,
       titre       TEXT NOT NULL,
       annee       INTEGER,
@@ -71,8 +71,9 @@ const reconstruire = db.transaction(() => {
       mene_a      TEXT,
       image       TEXT
     );
-  `);
+`);
 
+const remplir = db.transaction(() => {
   const ajouterEpoque = db.prepare(`
     INSERT INTO epoques (id, ordre, nom, debut, fin, accroche, comprimee, intro, chiffres, narration, theme, image)
     VALUES (@id, @ordre, @nom, @debut, @fin, @accroche, @comprimee, @intro, @chiffres, @narration, @theme, @image)
@@ -117,8 +118,22 @@ const reconstruire = db.transaction(() => {
       image: image(o),
     });
   }
+  db.prepare("INSERT OR REPLACE INTO reperes (cle, valeur) VALUES ('contenu', ?)").run(new Date().toISOString());
 });
-reconstruire();
+
+// Premier démarrage seulement. Une base d'une version précédente, déjà remplie, est gardée
+// telle quelle ; le repère évite de la recharger même si on la vide ensuite.
+if (!db.prepare("SELECT 1 FROM reperes WHERE cle = 'contenu'").get()) {
+  if (db.prepare('SELECT 1 FROM salles').get()) {
+    db.prepare("INSERT INTO reperes (cle, valeur) VALUES ('contenu', ?)").run(new Date().toISOString());
+  } else remplir();
+}
+
+// Remise à zéro voulue : le contenu revient à celui des fichiers JSON. Les votes restent.
+export const reinitialiser = db.transaction(() => {
+  db.exec('DELETE FROM oeuvres; DELETE FROM salles; DELETE FROM epoques; DELETE FROM annees;');
+  remplir();
+});
 
 const SALLES = `
   SELECT s.id, s.nom, s.sous_titre AS sousTitre, s.description, s.emoji, s.couleur, s.speciale, s.image,
