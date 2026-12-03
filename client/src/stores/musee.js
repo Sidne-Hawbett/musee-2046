@@ -9,6 +9,10 @@ const json = (url) =>
     return r.json();
   });
 
+const lire = () => Promise.all(['oeuvres', 'salles', 'recit', 'epoques', 'annees'].map((r) => json(`/api/${r}`)))
+  .then(([oeuvres, salles, recit, epoques, annees]) =>
+    ({ oeuvres, salles, recit, epoques: avecArrets(epoques, oeuvres), annees, etat: 'pret' }));
+
 // Une époque « comprimée » (les origines) ne s'arrête qu'aux années qui ont une œuvre.
 const avecArrets = (epoques, oeuvres) => epoques.map((e) => (e.comprimee
   ? { ...e, arrets: [...new Set(oeuvres.map((o) => o.annee).filter((a) => a >= e.debut && a <= e.fin))] }
@@ -25,15 +29,17 @@ export const useMusee = create((set) => ({
   charger() {
     if (promesse) return promesse;
     set({ etat: 'chargement' });
-    promesse = Promise.all(['oeuvres', 'salles', 'recit', 'epoques', 'annees'].map((r) => json(`/api/${r}`)))
-      .then(([oeuvres, salles, recit, epoques, annees]) =>
-        set({ oeuvres, salles, recit, epoques: avecArrets(epoques, oeuvres), annees, etat: 'pret' }))
+    promesse = lire()
+      .then(set)
       .catch(() => {
         promesse = null;
         set({ etat: 'erreur' });
       });
     return promesse;
   },
+
+  // Relit le contenu sans repasser par l'écran d'attente (après une modification admin).
+  recharger: () => lire().then(set).catch(() => {}),
 }));
 
 export const trouverOeuvre = (oeuvres, id) => oeuvres.find((o) => o.id === id);
