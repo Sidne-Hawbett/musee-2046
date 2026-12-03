@@ -1,7 +1,7 @@
 // API de l'espace admin (/api/admin). Rien ici n'est mis en cache.
 import express, { Router } from 'express';
 import {
-  fermerSession, lireJournal, noter, ouvrirSession, verifierConnexion, LONGUEUR_MAX,
+  derniereModification, fermerSession, lireJournal, noter, ouvrirSession, verifierConnexion, LONGUEUR_MAX,
 } from '../admin/comptes.js';
 import routesCompte from './compte.js';
 import {
@@ -10,7 +10,7 @@ import {
 } from '../admin/contenu.js';
 import { decoder, enregistrerPhoto } from '../admin/photos.js';
 import { Refus, validerCredits, validerId, validerOeuvre, validerSalle } from '../admin/validation.js';
-import { lireEpoques, lireOeuvres, lireSalles } from '../db.js';
+import { db, lireEpoques, lireOeuvre, lireOeuvres, lireSalles } from '../db.js';
 import { avecPhoto } from '../photos.js';
 import {
   exigerAdmin, limiteParAdresse, lireJeton, poserCookie, retirerCookie, verifierOrigine, verrouParNom, TROP_D_ESSAIS,
@@ -78,6 +78,60 @@ export default function routesAdmin() {
     res.json(image);
   });
 
+  // Une fiche s'enregistre avec sa photo, quand elle en apporte une : tout est vérifié d'abord,
+  // puis écrit d'un seul tenant.
+  const enregistrerFiche = db.transaction((id, creation, oeuvre, photo) => {
+    if (creation) creerOeuvre(id, oeuvre);
+    else modifierOeuvre(id, oeuvre);
+    if (!photo) return;
+    const fichier = photo.decodee ? enregistrerPhoto('oeuvres', id, photo.decodee) : null;
+    ecrireImage('oeuvres', id, photo.credits, fichier);
+  });
+
+  function fiche(req, id, creation) {
+    const envoi = req.body?.photo;
+    const champs = {};
+    let statut = 400;
+    const essayer = (action, prefixe = '') => {
+      try {
+        return action();
+      } catch (erreur) {
+        if (!(erreur instanceof Refus) || !erreur.champs) throw erreur;
+        statut = erreur.statut;
+        for (const [cle, message] of Object.entries(erreur.champs)) {
+          // Le texte de remplacement est celui de la fiche : une seule erreur pour les deux.
+          if (cle !== 'alt') champs[prefixe + cle] = message;
+          else champs.alt = message;
+        }
+        return null;
+      }
+    };
+    const oeuvre = essayer(() => validerOeuvre(envoi ? { ...req.body, alt: envoi.alt } : req.body, salleExiste));
+    let photo = null;
+    if (envoi) {
+      const ancienne = creation ? null : lireImage('oeuvres', id);
+      const credits = essayer(() => validerCredits(envoi), 'photo.');
+      if (!envoi.contenu && !ancienne) champs['photo.fichier'] = 'Choisissez une photo.';
+      const decodee = envoi.contenu ? essayer(() => decoder(envoi.contenu), 'photo.') : null;
+      photo = { credits, decodee };
+    }
+    if (Object.keys(champs).length) throw new Refus('Certains champs sont à corriger.', statut, champs);
+    enregistrerFiche(id, creation, oeuvre, photo);
+    noter(req.admin.id, creation ? 'œuvre créée' : 'œuvre modifiée', id);
+    if (photo) noter(req.admin.id, photo.decodee ? 'photo remplacée' : 'crédits modifiés', `oeuvres/${id}`);
+    return lireOeuvre(id);
+  }
+
+  router.post('/oeuvres', express.json({ limit: '4200kb' }), (req, res) => {
+    res.status(201).json(fiche(req, validerId(req.body?.id), true));
+  });
+  router.put('/oeuvres/:id', express.json({ limit: '4200kb' }), (req, res) => {
+    const id = validerId(req.params.id);
+    // Une œuvre inconnue se dit avant toute vérification.
+    lireImage('oeuvres', id);
+    res.json(fiche(req, id, false));
+  });
+
   router.use(express.json({ limit: '100kb' }));
   router.use('/compte', routesCompte());
 
@@ -100,19 +154,8 @@ export default function routesAdmin() {
   // Chaque modification réussie est inscrite au journal.
   const noterEt = (req, action, cible) => noter(req.admin.id, action, cible);
 
-  router.post('/oeuvres', (req, res) => {
-    const id = validerId(req.body?.id);
-    const oeuvre = creerOeuvre(id, validerOeuvre(req.body, salleExiste));
-    noterEt(req, 'œuvre créée', id);
-    res.status(201).json(oeuvre);
-  });
-  router.put('/oeuvres/:id', (req, res) => {
-    const id = validerId(req.params.id);
-    const oeuvre = modifierOeuvre(id, validerOeuvre(req.body, salleExiste));
-    noterEt(req, 'œuvre modifiée', id);
-    res.json(oeuvre);
-  });
   router.get('/oeuvres/:id/consequences', (req, res) => res.json(consequencesOeuvre(validerId(req.params.id))));
+  router.get('/oeuvres/:id/modification', (req, res) => res.json(derniereModification(validerId(req.params.id))));
   router.delete('/oeuvres/:id', (req, res) => {
     const id = validerId(req.params.id);
     supprimerOeuvre(id);

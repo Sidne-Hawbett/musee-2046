@@ -114,7 +114,7 @@ describe('protection des routes', () => {
     const { demander } = await demarrer();
     const routes = [
       ['GET', '/api/admin/moi'], ['GET', '/api/admin/contenu'], ['GET', '/api/admin/tableau'],
-      ['GET', '/api/admin/oeuvres/smartphone/consequences'], ['GET', '/api/admin/journal'],
+      ['GET', '/api/admin/oeuvres/smartphone/consequences'], ['GET', '/api/admin/journal'], ['GET', '/api/admin/oeuvres/smartphone/modification'],
       ['POST', '/api/admin/oeuvres'], ['PUT', '/api/admin/oeuvres/smartphone'], ['DELETE', '/api/admin/oeuvres/smartphone'],
       ['POST', '/api/admin/salles'], ['DELETE', '/api/admin/salles/sante'], ['PUT', '/api/admin/photos/oeuvres/smartphone'],
     ];
@@ -341,6 +341,28 @@ describe('envois', () => {
     assert.deepEqual(await reponse.json(), { votes: 3, liens: attendu });
     assert.ok(attendu >= 1);
     assert.equal((await demander('GET', '/api/admin/oeuvres/inconnue/consequences', { cookie })).status, 404);
+  });
+
+  test('fiche et photo d\'un seul envoi : tout passe, ou rien', async () => {
+    const { demander } = await demarrer();
+    const cookie = session();
+    const avant = lireOeuvre('smartphone');
+    const corps = { ...avant, titre: 'Avec sa photo' };
+    const refus = await demander('PUT', '/api/admin/oeuvres/smartphone', { cookie, corps: { ...corps, photo: { ...credits, source: 'http://pas-sur', contenu: JPEG } } });
+    assert.equal(refus.status, 400);
+    assert.ok((await refus.json()).champs['photo.source']);
+    assert.equal(lireOeuvre('smartphone').titre, avant.titre);
+    assert.deepEqual(lireOeuvre('smartphone').image, avant.image);
+
+    const reponse = await demander('PUT', '/api/admin/oeuvres/smartphone', { cookie, corps: { ...corps, photo: { ...credits, alt: 'Nouvelle description', contenu: JPEG } } });
+    assert.equal(reponse.status, 200);
+    const apres = lireOeuvre('smartphone');
+    assert.equal(apres.titre, 'Avec sa photo');
+    assert.equal(apres.alt, 'Nouvelle description');
+    assert.equal(apres.image.fichier, 'smartphone.jpg');
+    assert.ok(existsSync(path.join(process.env.MUSEE_IMAGES, 'oeuvres', 'smartphone.jpg')));
+    const derniere = await (await demander('GET', '/api/admin/oeuvres/smartphone/modification', { cookie })).json();
+    assert.equal(derniere.identifiant, 'essai');
   });
 
   test('une modification est enregistrée et notée au journal', async () => {

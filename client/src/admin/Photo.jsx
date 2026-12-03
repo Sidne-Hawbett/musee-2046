@@ -51,9 +51,90 @@ function alertes(genre, mesures, fichier) {
   return liste;
 }
 
+// La photo en place et le fichier choisi (pas encore envoyé).
+export function usePhoto(genre, element) {
+  const { version } = useAdmin();
+  const [fichier, setFichier] = useState(null);
+  const [apercu, setApercu] = useState(null);
+  const [tour, setTour] = useState(0); // vide le choix de fichier après l'envoi
+
+  useEffect(() => {
+    if (!fichier) {
+      setApercu(null);
+      return undefined;
+    }
+    const url = URL.createObjectURL(fichier);
+    setApercu(url);
+    return () => URL.revokeObjectURL(url);
+  }, [fichier]);
+
+  const image = element?.image;
+  const nom = image?.fichier || `${element?.id}.jpg`;
+  const actuelle = image || element?.photo ? `/images/${genre}/${encodeURIComponent(nom)}?v=${version}` : null;
+  const montree = apercu ?? actuelle;
+  const mesures = useMesures(montree, apercu ? fichier : null);
+
+  return {
+    genre,
+    image,
+    fichier,
+    choisir: setFichier,
+    tour,
+    vider: () => {
+      setFichier(null);
+      setTour((t) => t + 1);
+    },
+    actuelle,
+    montree,
+    mesures,
+    aSignaler: montree ? alertes(genre, mesures, fichier) : [],
+    // Le fichier choisi, en base 64, pour l'envoi.
+    async contenu() {
+      if (!fichier) return undefined;
+      if (fichier.size > POIDS_MAX) throw new ErreurAdmin('Photo trop lourde.', 413, { fichier: 'Photo trop lourde : 3 Mo au maximum.', 'photo.fichier': 'Photo trop lourde : 3 Mo au maximum.' });
+      return lireFichier(fichier);
+    },
+  };
+}
+
+// La zone de dépôt, puis le poids, les dimensions et les alertes.
+export function ChampFichier({ photo, erreur, onChoisir, name = 'fichier' }) {
+  const [survol, setSurvol] = useState(false);
+  const { fichier, actuelle, montree, mesures, aSignaler, tour } = photo;
+  return (
+    <>
+      <Champ libelle={actuelle ? 'Remplacer la photo' : 'Ajouter une photo'} erreur={erreur}>
+        {(a) => (
+          <div className={`admin-depot${survol ? ' survol' : ''}`} onDragEnter={() => setSurvol(true)} onDragLeave={() => setSurvol(false)} onDrop={() => setSurvol(false)}>
+            {/* Le champ couvre toute la zone : clic, clavier et dépôt sont ceux du navigateur. */}
+            <input
+              key={tour}
+              type="file"
+              name={name}
+              accept={FORMATS.join(',')}
+              {...a}
+              onChange={(e) => { photo.choisir(e.target.files[0] ?? null); onChoisir?.(); }}
+            />
+            <p aria-hidden="true"><strong>Glissez une photo ici</strong> ou cliquez pour la choisir</p>
+            <p className="admin-aide">{fichier ? `Choisie : ${fichier.name} (pas encore enregistrée)` : 'JPEG, PNG ou WebP, 3 Mo au maximum.'}</p>
+          </div>
+        )}
+      </Champ>
+      <div role="status" className="admin-mesures">
+        {montree && (mesures.largeur || mesures.poids) && (
+          <p>{fichier ? 'Photo choisie' : 'Photo en place'} : {[mesures.largeur && `${mesures.largeur} × ${mesures.hauteur} points`, mesures.poids && poidsTexte(mesures.poids)].filter(Boolean).join(', ')}</p>
+        )}
+        {aSignaler.map((t) => <p key={t} className="admin-alerte"><Icone nom="alerte" taille={16} /> {t}</p>)}
+      </div>
+    </>
+  );
+}
+
 // La photo telle que le site la montre, avec les styles du site.
-function Apercu({ genre, element, src, cadrage, alt }) {
+export function Apercu({ photo, element, alt }) {
+  const { genre, montree: src, fichier, image } = photo;
   const ere = useEreDe(genre === 'oeuvres' ? element : undefined);
+  const cadrage = fichier ? undefined : image?.cadrage;
   if (!src) return <p className="admin-vide">Pas encore de photo : le site montre une tuile unie.</p>;
   const planche = (texte) => (
     <span className="planche" data-ere={ere}>
@@ -98,18 +179,18 @@ function Apercu({ genre, element, src, cadrage, alt }) {
   );
 }
 
-// La photo d'une œuvre, d'une salle ou d'une époque, avec ses crédits.
-export default function FormulairePhoto({ genre, element, altParDefaut = '', onEnregistre }) {
-  const { auDeconnecte, actualiser, version } = useAdmin();
-  const image = element.image;
+export const LICENCE_AIDE = 'Photos libres seulement : domaine public, CC BY, CC BY-SA…';
+
+// La photo d'une salle ou d'une époque, avec ses crédits. (Celle d'une œuvre s'enregistre avec
+// sa fiche.)
+export default function FormulairePhoto({ genre, element }) {
+  const { auDeconnecte, actualiser } = useAdmin();
+  const photo = usePhoto(genre, element);
+  const { image, fichier } = photo;
   const enPlace = () => ({
-    alt: image?.alt ?? altParDefaut, credit: image?.credit ?? '', licence: image?.licence ?? '', source: image?.source ?? '',
+    alt: image?.alt ?? '', credit: image?.credit ?? '', licence: image?.licence ?? '', source: image?.source ?? '',
   });
   const [credits, setCredits] = useState(enPlace);
-  const [fichier, setFichier] = useState(null);
-  const [apercu, setApercu] = useState(null);
-  const [survol, setSurvol] = useState(false);
-  const [tour, setTour] = useState(0); // vide le choix de fichier après l'envoi
   const envoi = useEnvoi(auDeconnecte);
   const modifie = Boolean(fichier) || JSON.stringify(credits) !== JSON.stringify(enPlace());
   useFiche(envoi.formulaire, modifie);
@@ -120,52 +201,21 @@ export default function FormulairePhoto({ genre, element, altParDefaut = '', onE
     onValeur: (v) => { setCredits((c) => ({ ...c, [nom]: v })); envoi.oublier(nom); },
   });
 
-  // La fiche et la photo partagent le texte de remplacement : modifié d'un côté, il suit ici.
-  const altConnu = image?.alt ?? altParDefaut;
-  useEffect(() => setCredits((c) => ({ ...c, alt: altConnu })), [altConnu]);
-
-  useEffect(() => {
-    if (!fichier) {
-      setApercu(null);
-      return undefined;
-    }
-    const url = URL.createObjectURL(fichier);
-    setApercu(url);
-    return () => URL.revokeObjectURL(url);
-  }, [fichier]);
-
-  const nom = image?.fichier || `${element.id}.jpg`;
-  const actuelle = image || element.photo ? `/images/${genre}/${encodeURIComponent(nom)}?v=${version}` : null;
-  const montree = apercu ?? actuelle;
-  const mesures = useMesures(montree, apercu ? fichier : null);
-  const aSignaler = alertes(genre, mesures, fichier);
-
-  const vider = () => {
-    setFichier(null);
-    setSurvol(false);
-    setTour((t) => t + 1);
-  };
-
   async function envoyer(e) {
     e.preventDefault();
     if (envoi.enCours || !modifie) return;
     const fait = await envoi.envoyer(async () => {
-      if (fichier && fichier.size > POIDS_MAX) {
-        throw new ErreurAdmin('Photo trop lourde.', 413, { fichier: 'Photo trop lourde : 3 Mo au maximum.' });
-      }
-      const contenu = fichier ? await lireFichier(fichier) : undefined;
-      const nouvelle = await appeler(`/photos/${genre}/${element.id}`, 'PUT', { ...credits, contenu });
+      const nouvelle = await appeler(`/photos/${genre}/${element.id}`, 'PUT', { ...credits, contenu: await photo.contenu() });
       await actualiser();
       return nouvelle;
     }, fichier ? 'Photo enregistrée.' : 'Crédits enregistrés.');
     if (!fait) return;
-    vider();
+    photo.vider();
     setCredits({ alt: fait.resultat.alt ?? '', credit: fait.resultat.credit ?? '', licence: fait.resultat.licence ?? '', source: fait.resultat.source ?? '' });
-    onEnregistre?.(fait.resultat);
   }
 
   function annuler() {
-    vider();
+    photo.vider();
     setCredits(enPlace());
     envoi.effacer();
   }
@@ -174,37 +224,12 @@ export default function FormulairePhoto({ genre, element, altParDefaut = '', onE
     <form ref={envoi.formulaire} className="admin-formulaire admin-photo" onSubmit={envoyer} noValidate aria-labelledby={`photo-${element.id}`}>
       <h2 id={`photo-${element.id}`}>Photo</h2>
       <Sommaire envoi={envoi} noms={NOMS} />
-      <Champ libelle={actuelle ? 'Remplacer la photo' : 'Ajouter une photo'} erreur={envoi.champs.fichier}>
-        {(a) => (
-          <div className={`admin-depot${survol ? ' survol' : ''}`} onDragEnter={() => setSurvol(true)} onDragLeave={() => setSurvol(false)} onDrop={() => setSurvol(false)}>
-            {/* Le champ couvre toute la zone : clic, clavier et dépôt sont ceux du navigateur. */}
-            <input
-              key={tour}
-              type="file"
-              name="fichier"
-              accept={FORMATS.join(',')}
-              {...a}
-              onChange={(e) => { setFichier(e.target.files[0] ?? null); envoi.oublier('fichier'); }}
-            />
-            <p aria-hidden="true"><strong>Glissez une photo ici</strong> ou cliquez pour la choisir</p>
-            <p className="admin-aide">{fichier ? `Choisie : ${fichier.name} (pas encore envoyée)` : 'JPEG, PNG ou WebP, 3 Mo au maximum.'}</p>
-          </div>
-        )}
-      </Champ>
-
-      <div role="status" className="admin-mesures">
-        {montree && (mesures.largeur || mesures.poids) && (
-          <p>{fichier ? 'Photo choisie' : 'Photo en place'} : {[mesures.largeur && `${mesures.largeur} × ${mesures.hauteur} points`, mesures.poids && poidsTexte(mesures.poids)].filter(Boolean).join(', ')}</p>
-        )}
-        {montree && aSignaler.map((t) => <p key={t} className="admin-alerte"><Icone nom="alerte" taille={16} /> {t}</p>)}
-      </div>
-
-      <Apercu genre={genre} element={element} src={montree} cadrage={fichier ? undefined : image?.cadrage} alt={credits.alt} />
-
+      <ChampFichier photo={photo} erreur={envoi.champs.fichier} onChoisir={() => envoi.oublier('fichier')} />
+      <Apercu photo={photo} element={element} alt={credits.alt} />
       <Texte libelle="Texte de remplacement de la photo" lignes={3} caracteres={500} {...champ('alt')} />
       <div className="admin-rang">
         <Texte libelle="Crédit (auteur)" {...champ('credit')} />
-        <Texte libelle="Licence" aide="Photos libres seulement : domaine public, CC BY, CC BY-SA…" {...champ('licence')} />
+        <Texte libelle="Licence" aide={LICENCE_AIDE} {...champ('licence')} />
       </div>
       <Texte libelle="Source de la photo (adresse https)" inputMode="url" {...champ('source')} />
       <Barre envoi={envoi} modifie={modifie} libelle="Enregistrer la photo" onAnnuler={annuler} />

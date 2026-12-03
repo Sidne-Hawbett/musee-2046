@@ -43,10 +43,10 @@ export function useEnvoi(auDeconnecte) {
 
 // En tête de formulaire : un échec général (verrou, serveur) ou, s'il y a plusieurs erreurs, leur
 // liste, chacune menant à son champ.
-export function Sommaire({ envoi, noms = {} }) {
+export function Sommaire({ envoi, noms = {}, onAller }) {
   const erreurs = Object.entries(envoi.champs);
   if (!envoi.message || erreurs.length === 1) return null;
-  const aller = (cle) => envoi.formulaire.current?.querySelector(`[name="${cle}"]`)?.focus();
+  const aller = onAller ?? ((cle) => envoi.formulaire.current?.querySelector(`[name="${cle}"]`)?.focus());
   return (
     <div className="admin-sommaire" role="alert" tabIndex={-1}>
       {erreurs.length === 0 ? <p>{envoi.message}</p> : (
@@ -85,6 +85,51 @@ export function Barre({ envoi, modifie, creation = false, libelle = 'Enregistrer
         <Envoyer envoi={envoi} inactif={!creation && !modifie} enCours={enCours} aria-describedby={idEtat}>{libelle}</Envoyer>
       </div>
     </div>
+  );
+}
+
+const DUREE_CONFIRMATION = 3000;
+
+/*
+ * La barre d'enregistrement d'une fiche : elle prend le haut de l'écran dès qu'il y a une
+ * modification, puis confirme « Enregistré ✓ » trois secondes. Placée à la fin du formulaire, elle
+ * suit le dernier champ au clavier. « enregistre » : compteur des enregistrements réussis.
+ */
+export function BarreHaute({ envoi, modifie, creation = false, libelle = 'Enregistrer', enCours, onAnnuler, enregistre }) {
+  const [confirme, setConfirme] = useState(false);
+  const idEtat = useId();
+  useEffect(() => {
+    if (!enregistre) return undefined;
+    setConfirme(true);
+    // Les boutons disparaissent : le focus ne doit pas se perdre.
+    if (document.activeElement === document.body || document.activeElement?.closest('.bo-enregistrer')) {
+      document.getElementById('contenu')?.focus({ preventScroll: true });
+    }
+    const t = setTimeout(() => setConfirme(false), DUREE_CONFIRMATION);
+    return () => clearTimeout(t);
+  }, [enregistre]);
+
+  const actif = creation || modifie || envoi.enCours;
+  let etat = '';
+  if (modifie) etat = 'Modifications non enregistrées';
+  else if (creation) etat = 'Remplissez la fiche, puis créez-la.';
+  else if (confirme) etat = 'Enregistré ✓';
+
+  return (
+    <>
+      <p className="visuellement-cache" role="status">{etat}</p>
+      {(actif || confirme) && (
+        <div className={`bo-enregistrer${modifie ? ' modifiee' : ''}${!actif ? ' faite' : ''}`}>
+          <p id={idEtat} aria-hidden="true">{etat}</p>
+          {actif && (
+            <div>
+              <button type="button" className="bouton" onClick={onAnnuler}>Annuler</button>
+              <Envoyer envoi={envoi} inactif={!creation && !modifie} enCours={enCours} aria-keyshortcuts="Control+S">{libelle}</Envoyer>
+            </div>
+          )}
+        </div>
+      )}
+    </>
   );
 }
 
@@ -210,18 +255,32 @@ export function Choix({ libelle, erreur, valeur, onValeur, children, ...props })
 }
 
 // Un bouton de suppression, confirmée dans une fenêtre qui dit ce qui disparaîtra ; le focus
-// commence sur « Annuler ».
-export function Supprimer({ libelle, question, consequence, onOuvrir, onConfirmer, enCours, raison }) {
+// commence sur « Annuler ». « aTaper » : un texte à recopier avant de pouvoir confirmer.
+export function Supprimer({ libelle, question, consequence, onOuvrir, onConfirmer, enCours, raison, aTaper }) {
   const dialogue = useRef(null);
   const annuler = useRef(null);
+  const saisieChamp = useRef(null);
+  const [saisie, setSaisie] = useState('');
   const idTitre = useId();
   const idRaison = useId();
+  const idSaisie = useId();
+  const idAttente = useId();
   const inactif = Boolean(raison) || enCours;
+  const pret = !aTaper || saisie.trim() === aTaper.trim();
   function ouvrir() {
     if (inactif) return;
     onOuvrir?.();
+    setSaisie('');
     dialogue.current.showModal();
-    annuler.current.focus();
+    (saisieChamp.current ?? annuler.current).focus();
+  }
+  function confirmer() {
+    if (!pret) {
+      saisieChamp.current?.focus();
+      return;
+    }
+    dialogue.current.close();
+    onConfirmer();
   }
   return (
     <div className="admin-suppression">
@@ -232,19 +291,28 @@ export function Supprimer({ libelle, question, consequence, onOuvrir, onConfirme
       <dialog ref={dialogue} className="dialogue admin-confirmation" aria-labelledby={idTitre}>
         <h2 id={idTitre}>{question}</h2>
         <div aria-live="polite">{consequence}</div>
+        {aTaper && (
+          <div className="champ">
+            <label htmlFor={idSaisie}>Pour confirmer, recopiez le titre : <strong className="bo-a-taper">{aTaper}</strong></label>
+            <input
+              ref={saisieChamp}
+              id={idSaisie}
+              type="text"
+              autoComplete="off"
+              spellCheck={false}
+              value={saisie}
+              onChange={(e) => setSaisie(e.target.value)}
+              onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); confirmer(); } }}
+            />
+          </div>
+        )}
         <div className="actions">
           <button ref={annuler} type="button" className="bouton" onClick={() => dialogue.current.close()}>Annuler</button>
-          <button
-            type="button"
-            className="bouton admin-danger-plein"
-            onClick={() => {
-              dialogue.current.close();
-              onConfirmer();
-            }}
-          >
+          <button type="button" className="bouton admin-danger-plein" aria-disabled={!pret} aria-describedby={pret ? undefined : idAttente} onClick={confirmer}>
             Oui, supprimer
           </button>
         </div>
+        {!pret && <p id={idAttente} className="admin-raison">Le bouton s'active quand le titre est recopié exactement.</p>}
       </dialog>
     </div>
   );
