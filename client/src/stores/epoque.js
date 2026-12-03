@@ -23,6 +23,10 @@ export const useEpoque = create(() => ({
   annonce: '',
   vue: null, // époque de l'œuvre regardée ; elle donne alors l'ambiance
   voyage: null, // dernier changement d'époque animé : { n, de, vers, sens, heure }
+  // Dans la visite : ce qu'on regarde. Une œuvre { id, annee, theme } : le cadran, l'ambiance
+  // et les couleurs la suivent. À l'entrée d'une salle : { plage: [première, dernière année] }.
+  visite: null,
+  demande: null, // dernier réglage fait sur un cadran : { n, epoque, annee, parEpoque }
 }));
 
 export const dansEpoque = (oeuvre, e) =>
@@ -77,20 +81,24 @@ function voyager(sens) {
 
 let departs = 0;
 
-export function regler(epoque, annee) {
+export function regler(epoque, annee, parEpoque = false) {
   const avant = useEpoque.getState();
-  const change = avant.id !== epoque.id || !avant.choisie;
+  // L'époque que le visiteur a sous les yeux : celle de l'œuvre regardée, sinon celle du cadran.
+  const montree = avant.visite?.id ?? avant.id;
+  const change = montree !== epoque.id || avant.id !== epoque.id || !avant.choisie;
   let voyage = null;
-  if (avant.id !== epoque.id) {
+  if (montree !== epoque.id) {
     const { epoques } = useMusee.getState();
-    const ancienne = epoques.find((e) => e.id === avant.id);
-    const de = avant.annee ?? (ancienne ? station(epoques, ancienne) : annee);
+    const ancienne = epoques.find((e) => e.id === montree);
+    const de = avant.visite?.annee ?? avant.annee ?? (ancienne ? station(epoques, ancienne) : annee);
     const sens = annee >= de ? 'futur' : 'passe';
     departs += 1;
     if (voyager(sens)) voyage = { n: departs, de, vers: annee, sens, heure: performance.now() };
   }
   useEpoque.setState({
-    ...(avant.id !== epoque.id ? { voyage } : {}),
+    ...(montree !== epoque.id ? { voyage } : {}),
+    visite: null, // le réglage l'emporte jusqu'à la prochaine œuvre regardée
+    demande: { n: (avant.demande?.n ?? 0) + 1, epoque: epoque.id, annee, parEpoque },
     id: epoque.id,
     vue: null, // un réglage au cadran se voit tout de suite
     annee,
@@ -107,10 +115,13 @@ export function regler(epoque, annee) {
 
 // L'époque ne fait que poser des attributs et des variables sur <html> ; styles/epoques.css
 // décide quand les appliquer (les réglages de couleurs du visiteur l'emportent).
-function appliquer({ id, vue, annee, theme, choisie }) {
+function appliquer({ id, vue, annee, theme: reglee, choisie, visite }) {
   const html = document.documentElement;
   html.dataset.epoque = vue ?? id; // styles/ambiance.css
-  const habiller = id !== EPOQUE_PAR_DEFAUT && theme;
+  // Dans la visite, les couleurs sont celles de l'époque de l'œuvre regardée.
+  const portee = visite?.id ?? id;
+  const theme = visite?.id ? visite.theme : reglee;
+  const habiller = portee !== EPOQUE_PAR_DEFAUT && theme;
   if (habiller) {
     html.dataset.epoqueTheme = theme.mode;
     html.dataset.texture = theme.texture;
@@ -122,7 +133,7 @@ function appliquer({ id, vue, annee, theme, choisie }) {
     if (habiller) html.style.setProperty(`--ep-${jeton}`, theme[jeton]);
     else html.style.removeProperty(`--ep-${jeton}`);
   }
-  if (choisie) ecrireStockage(CLE, { id, annee, theme });
+  if (choisie) ecrireStockage(CLE, { id, annee, theme: reglee });
 }
 appliquer(useEpoque.getState());
 useEpoque.subscribe(appliquer);
@@ -149,6 +160,34 @@ export function useEreVue(oeuvre) {
     return () => useEpoque.setState({ vue: null });
   }, [ere]);
 }
+
+// D'une œuvre à l'autre, un simple fondu quand l'époque change : ni voyage ni carte d'entrée.
+const DUREE_FONDU = 700; // ms, comme dans styles/epoques.css
+let fondu;
+function fondre() {
+  const html = document.documentElement;
+  clearTimeout(fondu);
+  html.classList.add('fondu-epoque');
+  fondu = setTimeout(() => html.classList.remove('fondu-epoque'), DUREE_FONDU);
+}
+
+// La visite dit ce qu'elle regarde : une œuvre, ou l'entrée d'une salle (ses œuvres).
+export function regarder(oeuvre, oeuvresSalle) {
+  const { epoques } = useMusee.getState();
+  const avant = useEpoque.getState();
+  let visite;
+  if (oeuvre) {
+    const e = epoques.find((x) => dansEpoque(oeuvre, x));
+    visite = { id: e?.id, theme: e?.theme, annee: oeuvre.annee ?? null };
+  } else {
+    const annees = oeuvresSalle.map((o) => o.annee).filter((a) => a != null);
+    visite = { plage: annees.length ? [Math.min(...annees), Math.max(...annees)] : null };
+  }
+  const montree = avant.vue ?? avant.visite?.id ?? avant.id;
+  if ((visite.id ?? avant.id) !== montree) fondre();
+  useEpoque.setState({ visite, vue: visite.id ?? null });
+}
+export const quitterVisite = () => useEpoque.setState({ visite: null, vue: null });
 
 export function useEpoqueCourante() {
   const id = useEpoque((s) => s.id);

@@ -8,13 +8,14 @@ const DUREE = 2400; // ms, fondu compris (styles/ambiance.css)
 
 /*
  * Carte d'entrée dans une époque : son nom, ses années, son accroche et un chiffre.
- * Elle paraît quand on règle le cadran sur une autre époque, ou quand on arrive devant une
+ * Elle paraît quand on règle le cadran sur une autre époque, ou quand on ouvre la page d'une
  * œuvre d'une autre époque ; un clic ou une touche la passe.
  */
 export default function CarteEpoque() {
   const dial = useEpoque((s) => s.id);
   const vue = useEpoque((s) => s.vue);
   const version = useEpoque((s) => s.version);
+  const enVisite = useEpoque((s) => Boolean(s.visite));
   const active = useReglages(ambianceActive);
   const affichee = vue ?? dial;
   const [carte, setCarte] = useState(null); // { id, n }
@@ -27,15 +28,17 @@ export default function CarteEpoque() {
     const auCadran = versionVue.current !== version;
     versionVue.current = version;
     // En quittant une œuvre, on revient sans bruit à l'époque du cadran.
-    if (!auCadran && !vue) {
-      derniere.current = dial;
+    // Dans la visite, passer d'une œuvre à l'autre ne rejoue pas la carte : elle est réservée
+    // aux choix faits sur le cadran.
+    if (!auCadran && (!vue || enVisite)) {
+      derniere.current = affichee;
       return;
     }
     if (affichee === derniere.current) return;
     derniere.current = affichee;
     numero.current += 1;
     setCarte({ id: affichee, n: numero.current });
-  }, [affichee, vue, dial, version]);
+  }, [affichee, vue, dial, version, enVisite]);
 
   useEffect(() => {
     if (!carte) return undefined;

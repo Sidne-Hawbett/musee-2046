@@ -15,7 +15,9 @@ import Tiroir from './Tiroir.jsx';
 import PanneauSalles from './PanneauSalles.jsx';
 import CadranTemps from '../CadranTemps.jsx';
 import CreditFond from '../CreditFond.jsx';
-import { useEreVue } from '../../stores/epoque.js';
+import { dansEpoque, quitterVisite, regarder, useEpoque } from '../../stores/epoque.js';
+import { useMusee } from '../../stores/musee.js';
+import AvisCadran from './AvisCadran.jsx';
 
 const ZOOM_MIN = 0.8;
 const ZOOM_MAX = 1.6;
@@ -104,7 +106,32 @@ export default function VisiteImmersive({
 
   const oeuvre = index > 0 ? oeuvres[index - 1] : null;
   const photo = usePhoto(oeuvre);
-  useEreVue(oeuvre);
+  // Le cadran, l'ambiance et les couleurs suivent l'œuvre regardée.
+  const [introuvable, setIntrouvable] = useState(null); // réglage sans œuvre dans la salle
+  const suivreOeuvre = () => {
+    setIntrouvable(null);
+    regarder(oeuvre, oeuvres);
+  };
+  useEffect(suivreOeuvre, [oeuvre?.id, salle.id]);
+  useEffect(() => quitterVisite, []);
+
+  // Un réglage sur le cadran mène à la première œuvre de cette année (ou de cette époque) dans
+  // la salle ; s'il n'y en a pas, le cadran le dit et indique où aller.
+  const demande = useEpoque((s) => s.demande);
+  const demandeVue = useRef(demande?.n);
+  useEffect(() => {
+    if (!demande || demande.n === demandeVue.current) return;
+    demandeVue.current = demande.n;
+    const epoque = useMusee.getState().epoques.find((e) => e.id === demande.epoque);
+    const convient = (o) => (demande.parEpoque || epoque.debut == null ? dansEpoque(o, epoque) : o.annee === demande.annee);
+    const cible = oeuvres.findIndex((o, i) => convient(o) && interactive(i + 1)) + 1;
+    if (!cible) setIntrouvable({ epoque, convient, annee: demande.annee, parEpoque: demande.parEpoque });
+    else if (cible === index) suivreOeuvre();
+    else {
+      setIntrouvable(null);
+      onChoisir(cible);
+    }
+  }, [demande]);
 
   // Regarder une œuvre restaure le souvenir.
   useEffect(() => {
@@ -191,7 +218,10 @@ export default function VisiteImmersive({
       <div className="hud-bas" ref={bas}>
         {legendes && <Legende etiquette={legende.etiquette} texte={legende.texte} onSuite={() => setTiroir(true)} />}
         <div className="hud-cadran" data-hud>
-          <CadranTemps />
+          <CadranTemps
+            avis={introuvable && <AvisCadran {...introuvable} salle={salle} oeuvresSalle={oeuvres} />}
+            onRepli={() => introuvable && suivreOeuvre()}
+          />
         </div>
         <div className="hud-barre" data-hud>
           <div className="hud-titre">

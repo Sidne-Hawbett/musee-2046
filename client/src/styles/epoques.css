@@ -84,6 +84,15 @@
 .cadran[hidden] { display: none; }
 @keyframes cadran-monte { from { opacity: 0; transform: translateY(1.5rem); } to { opacity: 1; transform: none; } }
 
+/* D'une œuvre à l'autre, l'époque change en fondu : les couleurs glissent, rien ne se rejoue. */
+:root.fondu-epoque :is(body, .visite, .scene, .decor-sol, .hud-haut, .hud-barre, .hud-lieu, .hud-titre, .hud-titre span, .cadran-resume, .cadran-resume-nom, .legende) { transition: background-color 0.7s ease, color 0.7s ease, border-color 0.7s ease; }
+.cadran-ligne > span { transition: width 0.45s ease, margin-left 0.45s ease; }
+.cadran-avis { color: var(--texte); }
+.cadran-avis:not(:empty) { padding-top: var(--e-3); border-top: 1px solid var(--filet); }
+.cadran-avis p { margin: 0; }
+.cadran-avis ul { display: flex; flex-wrap: wrap; gap: 0 var(--e-5); margin: 0; padding: 0; list-style: none; }
+.cadran-avis a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+.cadran-annee[hidden] { display: none; }
 .cadran-tete { display: flex; align-items: center; justify-content: space-between; gap: var(--e-4); padding-bottom: var(--e-3); border-bottom: 1px solid var(--filet); }
 .cadran-lecture { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-1) var(--e-4); min-width: 0; max-width: none; margin: 0; }
 .cadran-lecture .cadran-resume-annee { padding: 0 var(--e-4); font-size: var(--t-grand); line-height: 1.25; }
@@ -110,7 +119,7 @@
 .cadran-trait { position: absolute; top: 31px; width: 1px; height: 8px; margin-left: -0.5px; background: var(--bordure); }
 .cadran-trait-grand { top: 28px; height: 14px; background: var(--texte); }
 .cadran-repere { position: absolute; bottom: 0; transform: translateX(-50%); font-size: var(--t-petit); line-height: 1.3; font-variant-numeric: tabular-nums; color: var(--texte-doux); }
-.cadran-aiguille { position: absolute; top: 25px; height: 20px; width: 2px; margin-left: -1px; background: #ff6a4d; transition: left 0.25s ease; }
+.cadran-aiguille { position: absolute; top: 25px; height: 20px; width: 2px; margin-left: -1px; background: #ff6a4d; transition: left 0.45s ease; }
 
 /* Le curseur natif, transparent : seul son bouton rond reste visible */
 .cadran-molette { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; background: transparent; -webkit-appearance: none; appearance: none; cursor: grab; }

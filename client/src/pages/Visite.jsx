@@ -48,15 +48,17 @@ export default function Visite() {
     return aller(avant.id, oeuvresDeSalle(oeuvres, avant.id).at(-1)?.id);
   }, [aller, index, liste, salle, salles, rang, oeuvres]);
 
-  // Changer d'époque sur le cadran emmène la visite à sa première œuvre.
+  // Hors de la galerie (salle introuvable…), changer d'époque sur le cadran y ramène, à sa
+  // première œuvre. Dans la galerie, VisiteImmersive cherche dans la salle.
   const version = useEpoque((s) => s.version);
   const versionVue = useRef(version);
   useEffect(() => {
     if (versionVue.current === version) return;
     versionVue.current = version;
+    if (salle) return;
     const premiere = premiereOeuvre(oeuvres);
     if (premiere) aller(premiere.salle, premiere.id);
-  }, [version, oeuvres, aller]);
+  }, [version, oeuvres, aller, salle]);
 
   if (etat !== 'pret') return <EcranVisite><p role="status">Ouverture de la galerie…</p></EcranVisite>;
 
