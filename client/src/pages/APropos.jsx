@@ -51,9 +51,10 @@ export default function APropos() {
           restaure et fait monter la jauge de mémoire jusqu'à 100 %.
         </p>
         <p>
-          La ligne en bas d'écran règle l'époque du musée, des origines à 2046 : elle change la photo
-          d'accueil et l'accent, emmène la visite à la première œuvre de l'époque et préremplit la
-          recherche. Arrêtée sur une année, elle en donne le titre et mène à ses œuvres.
+          Le cadran du temps règle l'époque du musée, des origines à 2046 : déplié sur l'accueil,
+          replié dans l'en-tête ailleurs et sur l'axe de la collection. Il change la photo d'accueil
+          et l'accent, emmène la visite à la première œuvre de l'époque et préremplit la recherche.
+          Arrêté sur une année, il en donne le titre et mène à ses œuvres.
         </p>
       </section>
 
@@ -67,9 +68,8 @@ export default function APropos() {
         <p>
           Les photos affichées sont libres de droits et créditées sous chaque fiche, avec leur
           licence et leur source ; certaines sont recadrées dans leur cadre, et l'ambiance des époques
-          les teinte à l'affichage (réglage à désactiver dans le panneau d'accessibilité). Une œuvre sans photo
-          est illustrée par une composition géométrique créée par l'équipe, dessinée en SVG dans
-          le navigateur. Les films ne sont cités que par leur titre, sans reprendre d'images
+          les teinte à l'affichage (réglage à désactiver dans le panneau d'accessibilité). Si une photo
+          manque, une tuile unie avec l'année la remplace. Les films ne sont cités que par leur titre, sans reprendre d'images
           tirées de ces films.
         </p>
       </section>

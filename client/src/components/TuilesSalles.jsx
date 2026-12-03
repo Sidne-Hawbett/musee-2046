@@ -2,9 +2,9 @@ import { Link } from 'react-router-dom';
 import { useMusee } from '../stores/musee.js';
 import { prioritaires, useInterets } from '../stores/interets.js';
 import { useDecor } from '../utils/photo.js';
-import Planche from './Planche.jsx';
+import { Absente } from './Planche.jsx';
 
-function Tuile({ salle, pourVous, Titre }) {
+function Tuile({ salle, numero, pourVous, Titre }) {
   const decor = useDecor(salle);
   return (
     <li>
@@ -12,7 +12,7 @@ function Tuile({ salle, pourVous, Titre }) {
         <span className="tuile-image" aria-hidden="true">
           {decor
             ? <span style={{ '--image': `url("${decor}")` }} />
-            : <Planche oeuvre={{ id: `salle-${salle.id}` }} couleur={salle.couleur} decorative />}
+            : <span className="tuile-vide" style={{ '--teinte': salle.couleur }}><Absente marque={numero} /></span>}
         </span>
         <div className="cartel">
           <Titre className="cartel-titre"><Link to={`/salles/${salle.id}`} className="carte-lien">{salle.nom}</Link></Titre>
@@ -30,7 +30,7 @@ export default function TuilesSalles({ niveau = 3 }) {
   return (
     <ul className="tuiles">
       {prioritaires(salles, choisies).map((s) => (
-        <Tuile key={s.id} salle={s} pourVous={choisies.includes(s.id)} Titre={`h${niveau}`} />
+        <Tuile key={s.id} salle={s} numero={salles.indexOf(s) + 1} pourVous={choisies.includes(s.id)} Titre={`h${niveau}`} />
       ))}
     </ul>
   );

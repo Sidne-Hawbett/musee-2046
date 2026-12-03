@@ -8,7 +8,6 @@ import Entete from './components/Entete.jsx';
 import Pied from './components/Pied.jsx';
 import PanneauReglages from './components/PanneauReglages.jsx';
 import MessageFinal from './components/MessageFinal.jsx';
-import CadranTemps from './components/CadranTemps.jsx';
 import CarteEpoque from './components/CarteEpoque.jsx';
 import { ambianceActive, useReglages } from './stores/reglages.js';
 import { useEpoque } from './stores/epoque.js';
@@ -108,7 +107,6 @@ export default function App() {
       </main>
 
       {!immersive && <Pied />}
-      {!immersive && <CadranTemps />}
       {/* Avec l'ambiance, c'est la carte d'entrée qui annonce l'époque. */}
       <p className="visuellement-cache" aria-live="polite" aria-atomic="true">{ambiance ? '' : annonceEpoque}</p>
       <CarteEpoque />

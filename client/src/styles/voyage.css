@@ -39,7 +39,7 @@
 /* --- Écran de démarrage -------------------------------------------------------- */
 
 .demarrage { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.5rem; min-height: 70vh; padding: 2rem 1rem; background: var(--fond); color: var(--texte); text-align: center; }
-.demarrage-superpose { position: fixed; z-index: 28; inset: 0 0 var(--cadran-h, 0px) 0; min-height: 0; }
+.demarrage-superpose { position: fixed; z-index: 28; inset: 0; min-height: 0; }
 .demarrage p { margin: 0; font-size: var(--t-petit); color: var(--texte-doux); }
 .demarrage-appareil { width: min(26rem, 100%); }
 .demarrage-annee { display: block; margin-bottom: 1rem; font-size: min(6rem, 24vw); font-weight: 600; line-height: 1; letter-spacing: var(--serrage); font-variant-numeric: tabular-nums; }

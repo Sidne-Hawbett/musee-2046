@@ -1,6 +1,7 @@
 import { anneeTexte } from '../../stores/musee.js';
-import Planche from '../Planche.jsx';
+import Planche, { Absente } from '../Planche.jsx';
 import { useEreDe } from '../../stores/epoque.js';
+import { useMusee } from '../../stores/musee.js';
 import { altSansPhoto, useDecor, usePhoto } from '../../utils/photo.js';
 
 // Éléments de la galerie immersive : un mur nu, et les œuvres seules dessus.
@@ -18,9 +19,12 @@ export function Decor() {
 // Baie 0 : la photo de la salle et son nom en très grand. Décoratif : le texte réel est dans l'interface.
 export function BaieEntree({ salle, active }) {
   const decor = useDecor(salle);
+  const numero = useMusee((s) => s.salles.indexOf(salle) + 1);
   return (
     <div className={`baie baie-entree${active ? ' baie-active' : ''}`} aria-hidden="true">
-      {decor && <div className="baie-decor" style={{ '--image': `url("${decor}")` }}><div className="baie-decor-image" /></div>}
+      {decor
+        ? <div className="baie-decor" style={{ '--image': `url("${decor}")` }}><div className="baie-decor-image" /></div>
+        : <div className="baie-decor baie-decor-vide" style={{ '--teinte': salle.couleur }}><Absente marque={numero} /></div>}
       <div className="tableau">
         <p className="peint-nom">{salle.nom}</p>
         <p className="peint-sous-titre">{salle.sousTitre}</p>

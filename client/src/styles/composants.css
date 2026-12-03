@@ -82,7 +82,6 @@ main { display: block; flex: 1 0 auto; }
 }
 .grille-cartes > li { display: flex; }
 .carte { position: relative; display: flex; flex-direction: column; width: 100%; }
-.carte .planche-photo { transition: transform 0.4s ease; }
 .carte:hover .planche-photo { transform: scale(1.025); }
 .carte:hover .carte-lien { text-decoration: underline; }
 .cartel { padding-top: 0.9rem; }

@@ -69,8 +69,10 @@ voisines de la caméra chargent leur image.
 
 ## Le cadran du temps
 
-Une ligne fine en bas de chaque page et de la galerie indique l'année ; « Changer d'époque »
-déplie le cadran, qui règle l'époque du musée : Les origines (1796–2005, segment comprimé aux
+Le cadran du temps règle l'époque du musée. Il est déplié dans la tête de l'accueil ; ailleurs,
+une puce de l'en-tête (« 2021 · Aujourd'hui ▾ ») l'ouvre en volet ; dans la galerie, une ligne le
+déplie. Sur la collection, les époques au-dessus de l'axe jouent ce rôle, et un index des années
+suit la lecture. Les époques : Les origines (1796–2005, segment comprimé aux
 seules années qui ont une œuvre),
 L'ère du smartphone (2006–2015), Aujourd'hui (2016–2026, par défaut), La transition
 (2027–2036), L'horizon (2037–2046) et Hors du temps (les rêves sans date).
@@ -143,8 +145,9 @@ Facultatifs : sans eux, le musée garde la couleur de l'époque ou de la salle.
 **Remplacer une photo : déposer un fichier du même nom et recharger la page.** Le crédit se
 renseigne dans le champ `image` (`credit`, `licence`, `source`) de `epoques.json` ou
 `salles.json`, puis on relance le serveur ; il s'affiche sur la page « À propos » et derrière
-le bouton « Crédit photo ». Les titres sont placés hors des photos, et le thème « Contraste »
-retire les photos de décor.
+le bouton « Crédit photo ». Les titres sont placés hors des photos. Le thème « Contraste » retire
+les photos de fond (l'accueil) et garde les photos de contenu (salles, œuvres), sans retouche,
+cernées de blanc.
 
 ## Direction artistique
 
@@ -164,7 +167,8 @@ citations du Voyageur.
   `server/data/*.json`, modifiables sans toucher au code ; les votes sont conservés.
 - **Photos** : facultatives, libres de droits et créditées, dans
   `client/public/images/oeuvres/` (mode d'emploi dans ce dossier). Remplacer un fichier suffit,
-  sans recompiler. Une œuvre sans photo reçoit une composition SVG calculée dans le navigateur.
+  sans recompiler. Si une photo manque, une tuile unie avec l'année (ou le numéro de la salle) la
+  remplace.
 - **Éco-conception** : trois polices servies par le site (aucun service tiers), photos chargées
   seulement à l'approche de l'écran, pages chargées à la demande, pas de vidéo.
 - **Vie privée** : aucun compte, aucun cookie, aucune donnée personnelle, aucune saisie libre

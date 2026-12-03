@@ -5,6 +5,10 @@
 
 .affiche-photo { position: relative; height: clamp(14rem, 54svh, 40rem); overflow: hidden; background: var(--fond-4); isolation: isolate; }
 .affiche-salle .affiche-photo { height: clamp(12rem, 46svh, 32rem); }
+/* À l'accueil, la photo laisse la place au cadran et au titre. */
+.affiche-epoque { height: clamp(11rem, 36svh, 32rem); }
+@media (max-width: 40rem) { .affiche-epoque { height: clamp(10rem, 32svh, 20rem); } }
+.affiche-epoque + .cadran-bloc-hero + .affiche-texte { padding-top: 1.25rem; }
 .affiche-texte { display: grid; gap: 0.5rem 3rem; align-items: end; padding-top: clamp(1.5rem, 4vh, 2.5rem); }
 .affiche-texte h1 { font-size: var(--t-titre); font-weight: 600; max-width: 16ch; margin: 0; }
 .affiche-texte .chapeau { margin-bottom: 1rem; }
@@ -42,8 +46,11 @@
 .credit-fond-volet .credit-photo { margin: 0; color: var(--texte); }
 .credit-fond-volet .credit-photo + .credit-photo { margin-top: 0.4rem; }
 
-/* --- Contraste élevé et impression : aucune photo de décor -------------------------- */
+/* --- Contraste élevé : pas de photo de fond ; les photos de salle restent, cernées ---- */
 
-:root.contraste-eleve .affiche-photo { display: none; }
+.affiche-cadre { position: relative; }
+:root.contraste-eleve .affiche-epoque { display: none; }
+:root.contraste-eleve .affiche-salle .affiche-photo { border-block: 2px solid #fff; }
+:root.contraste-eleve .affiche-salle .credit-fond-page { position: static; align-items: flex-start; padding: 0.5rem var(--gouttiere) 0; }
 :root.contraste-eleve .credit-fond button { border: 2px solid #fff; }
 @media print { .affiche-photo, .credit-fond { display: none; } }

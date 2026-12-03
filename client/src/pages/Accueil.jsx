@@ -4,6 +4,7 @@ import { useProgression } from '../stores/memoire.js';
 import { anneesTexte, regler, station, useEpoque, useEpoqueCourante } from '../stores/epoque.js';
 import { useTitre } from '../hooks/useTitre.js';
 import FondEpoque from '../components/FondEpoque.jsx';
+import CadranTemps from '../components/CadranTemps.jsx';
 import AnneesGeantes from '../components/AnneesGeantes.jsx';
 import CreditFond from '../components/CreditFond.jsx';
 import TuilesSalles from '../components/TuilesSalles.jsx';
@@ -52,11 +53,12 @@ export default function Accueil() {
   return (
     <>
       <section aria-labelledby="titre-accueil">
-        <div className="affiche-photo">
+        <div className="affiche-photo affiche-epoque">
           <FondEpoque />
           <AnneesGeantes />
           <CreditFond epoque={epoque} />
         </div>
+        <CadranTemps variante="hero" />
         <div className="conteneur affiche-texte">
           <h1 id="titre-accueil">Quarante ans de réussites humaines</h1>
           <div>

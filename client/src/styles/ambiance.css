@@ -83,7 +83,8 @@
 :root.ambiance :is(.fond-epoque, .affiche-salle .affiche-photo, .baie-decor, .tuile-image)::before { background: var(--v1, none); mix-blend-mode: var(--v1m, normal); }
 :root.ambiance .planche[data-ere]::after,
 :root.ambiance :is(.fond-epoque, .affiche-salle .affiche-photo, .baie-decor, .tuile-image)::after { background: var(--v2, none); mix-blend-mode: var(--v2m, normal); }
-:root.ambiance .planche:empty::before, :root.ambiance .planche:empty::after { content: none; }
+:root.ambiance .planche:empty::before, :root.ambiance .planche:empty::after,
+:root.ambiance .planche.planche-vide::before, :root.ambiance .planche.planche-vide::after { content: none; }
 /* Un souvenir effacé reste d'abord sépia : l'étalonnage s'efface derrière lui. */
 :root.ambiance .planche-effacee[data-ere]::before { opacity: 0.35; }
 :root.ambiance .planche-effacee[data-ere='hors-du-temps']::after { opacity: 0.3; }
@@ -104,7 +105,7 @@
 
 :root.ambiance .planche:is([data-ere='origines'], [data-ere='2006-2015'], [data-ere='2027-2036'], [data-ere='2037-2046']) {
   border: var(--e) solid transparent;
-  background: linear-gradient(var(--fond-4), var(--fond-4)) padding-box, var(--matiere) border-box;
+  background: linear-gradient(var(--reserve), var(--reserve)) padding-box, var(--matiere) border-box;
 }
 :root.ambiance .planche[data-ere='origines'] { --e: var(--k); box-shadow: 0 0 0 1px #4a340d, 0 0.6rem 1.4rem rgb(60 38 8 / 0.3); }
 :root.ambiance .planche[data-ere='origines']::after { box-shadow: inset 0 0 0 2px #3b2a0c, inset 0 0 0 4px rgb(255 224 148 / 0.55); }
@@ -228,9 +229,11 @@
 :root.ambiance[data-epoque='2037-2046'] :is(.cadran-resume-annee, .cadran-annee strong) { background: #04202c; color: #9beeff; border: 1px solid #35b8de; box-shadow: 0 0 0.7rem rgb(30 168 224 / 0.5); letter-spacing: 0.1em; }
 :root.ambiance[data-epoque='hors-du-temps'] :is(.cadran-resume-annee, .cadran-annee strong) { background: #170d35; color: #ebdcff; border-radius: 999px; box-shadow: 0 0 0.9rem rgb(150 105 255 / 0.65); }
 
+:root.ambiance:not([data-epoque='2016-2026']) .cadran-lecture .cadran-resume-annee { padding: 0 0.9rem; }
+
 /* ===== 3. La carte d'entrée dans une époque ================================== */
 
-.carte-epoque-zone { position: fixed; z-index: 40; inset: 0 0 var(--cadran-h, 0px) 0; display: grid; place-items: center; padding: 1rem; pointer-events: none; }
+.carte-epoque-zone { position: fixed; z-index: 40; inset: 0; display: grid; place-items: center; padding: 1rem; pointer-events: none; }
 .carte-epoque {
   width: min(38rem, 100%);
   max-height: 100%;

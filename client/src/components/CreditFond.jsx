@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react';
-import { aUnCredit, useDecor } from '../utils/photo.js';
+import { aUnCredit, useDecor, useFond } from '../utils/photo.js';
 import { LigneCredit } from './CreditPhoto.jsx';
 
 /*
@@ -7,7 +7,7 @@ import { LigneCredit } from './CreditPhoto.jsx';
  * Rien s'il n'y a pas de photo, ou rien à créditer.
  */
 export default function CreditFond({ epoque, salle, variante = 'page' }) {
-  const fondEpoque = useDecor(epoque);
+  const fondEpoque = useFond(epoque);
   const fondSalle = useDecor(salle);
   const credits = [
     fondSalle && aUnCredit(salle) && { cle: 'salle', prefixe: `Salle ${salle.nom}`, image: salle.image },

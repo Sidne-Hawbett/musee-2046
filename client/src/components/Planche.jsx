@@ -1,48 +1,51 @@
-import { createElement, useMemo } from 'react';
+import { useState } from 'react';
 import { useEreDe } from '../stores/epoque.js';
-import { composer, HAUTEUR, LARGEUR } from '../utils/art.js';
 import { altSansPhoto, signalerPhotoAbsente, usePhoto } from '../utils/photo.js';
 
-// Planche d'une œuvre : sa photo si elle en a une, sinon une composition SVG générée ;
-// format fixe 4/3, sans rien d'écrit par-dessus.
+// Photo manquante : une tuile unie cernée de blanc, avec un grand repère (l'année d'une œuvre,
+// le numéro d'une salle). Jamais un cadre gris vide.
+export function Absente({ marque, libelle }) {
+  return (
+    <span className="planche-absente" {...(libelle ? { role: 'img', 'aria-label': libelle } : { 'aria-hidden': true })}>
+      <span aria-hidden="true">{marque}</span>
+    </span>
+  );
+}
+
+// Planche d'une œuvre : sa photo en format fixe 4/3, sans rien d'écrit par-dessus. En attendant
+// la photo, la réserve prend la teinte de la salle, puis l'image apparaît en fondu.
 // « effacee » met uniquement l'image en sépia avec du grain ; le texte ne change pas.
 // « restauration » rejoue une fois le retour des couleurs.
 export default function Planche({ oeuvre, couleur, effacee = false, restauration = false, decorative = false }) {
-  const { motif, formes } = useMemo(() => composer(oeuvre, couleur), [oeuvre, couleur]);
   const photo = usePhoto(oeuvre);
   const ere = useEreDe(oeuvre);
-  const classes = ['planche', effacee && 'planche-effacee', restauration && 'planche-restauration']
+  const [chargee, setChargee] = useState(null);
+  const classes = ['planche', !photo && 'planche-vide', photo && effacee && 'planche-effacee', photo && restauration && 'planche-restauration']
     .filter(Boolean)
     .join(' ');
 
   return (
-    <span className={classes} data-ere={ere} data-motif={photo ? 'photo' : motif}>
+    <span className={classes} data-ere={ere} style={couleur ? { '--teinte': couleur } : undefined}>
       {photo ? (
         <img
-          className="planche-dessin planche-photo"
+          // Déjà en mémoire : pas d'attente à montrer.
+          ref={(img) => img?.complete && img.naturalWidth && chargee !== photo.src && setChargee(photo.src)}
+          className={`planche-dessin planche-photo${chargee === photo.src ? ' planche-chargee' : ''}`}
           src={photo.src}
           alt={decorative ? '' : photo.alt}
           style={photo.cadrage ? { objectPosition: photo.cadrage } : undefined}
-          width={LARGEUR}
-          height={HAUTEUR}
+          width={800}
+          height={600}
           loading="lazy"
           decoding="async"
           draggable="false"
+          onLoad={() => setChargee(photo.src)}
           onError={() => signalerPhotoAbsente(photo.src)}
         />
       ) : (
-        <svg
-          className="planche-dessin"
-          viewBox={`0 0 ${LARGEUR} ${HAUTEUR}`}
-          preserveAspectRatio="xMidYMid slice"
-          focusable="false"
-          // Quand « alt » décrit une photo introuvable, la composition ne s'en réclame pas.
-          {...(decorative ? { 'aria-hidden': true } : { role: 'img', 'aria-label': altSansPhoto(oeuvre) })}
-        >
-          {formes.map(([balise, attributs], i) => createElement(balise, { key: i, ...attributs }))}
-        </svg>
+        <Absente marque={oeuvre.annee ?? 'Jamais'} libelle={decorative ? undefined : altSansPhoto(oeuvre)} />
       )}
-      {(effacee || restauration) && <span className="planche-grain" aria-hidden="true" />}
+      {photo && (effacee || restauration) && <span className="planche-grain" aria-hidden="true" />}
     </span>
   );
 }

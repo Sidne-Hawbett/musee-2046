@@ -3,6 +3,7 @@ import { oeuvresDeSalle, useMusee, useSalle } from '../stores/musee.js';
 import { useTitre } from '../hooks/useTitre.js';
 import { useDecor } from '../utils/photo.js';
 import CarteOeuvre from '../components/CarteOeuvre.jsx';
+import { Absente } from '../components/Planche.jsx';
 import CreditFond from '../components/CreditFond.jsx';
 
 export default function Salle() {
@@ -11,6 +12,7 @@ export default function Salle() {
   const oeuvres = useMusee((s) => s.oeuvres);
   const salle = useSalle(id);
   const decor = useDecor(salle);
+  const numero = useMusee((s) => s.salles.indexOf(salle) + 1);
   useTitre(salle ? `Salle ${salle.nom}` : 'Salle');
 
   if (etat !== 'pret') return <p className="etat-chargement" role="status">Chargement de la salle…</p>;
@@ -27,12 +29,15 @@ export default function Salle() {
   return (
     <>
       <header className="affiche-salle">
-        {decor && (
-          <div className="affiche-photo">
-            <div className="affiche-image" style={{ '--image': `url("${decor}")` }} aria-hidden="true" />
-            <CreditFond salle={salle} />
+        <div className="affiche-cadre">
+          <div className="affiche-photo" style={{ '--teinte': salle.couleur }}>
+            {decor
+              ? <div className="affiche-image" style={{ '--image': `url("${decor}")` }} aria-hidden="true" />
+              : <Absente marque={numero} />}
           </div>
-        )}
+          {/* Sur la photo ; en contraste élevé, dessous. */}
+          <CreditFond salle={salle} />
+        </div>
         <div className="conteneur affiche-texte">
           <nav className="fil-ariane" aria-label="Fil d'Ariane">
             <ol>

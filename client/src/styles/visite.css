@@ -240,13 +240,14 @@
 
 /* --- Écrans plein cadre (attente, fin de visite) ------------------------------------ */
 
-.ecran-visite { position: fixed; inset: 0; display: grid; overflow: auto; padding: 4rem var(--gouttiere) calc(var(--cadran-h, 0px) + 2rem); background: var(--fond); }
+.ecran-visite { position: fixed; inset: 0; display: grid; overflow: auto; padding: 4rem var(--gouttiere) 2rem; background: var(--fond); }
 .ecran-carte { margin: auto; width: min(40rem, 100%); }
 .ecran-fermer { position: fixed; right: var(--gouttiere); top: 0.5rem; }
 
 /* --- Contraste élevé : mur noir, contours blancs ------------------------------------- */
 
-:root.contraste-eleve .decor-parquet, :root.contraste-eleve .baie-decor { display: none; }
+:root.contraste-eleve .decor-parquet { display: none; }
+:root.contraste-eleve .baie-decor { box-shadow: 0 0 0 2px #fff; }
 :root.contraste-eleve .decor-sol { background: #000; border-top: 2px solid #fff; }
 :root.contraste-eleve .cadre { opacity: 1; box-shadow: 0 0 0 2px #fff; }
 :root.contraste-eleve .hud-haut { border-bottom: 2px solid #fff; }
