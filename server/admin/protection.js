@@ -49,6 +49,8 @@ export const limiteParAdresse = () => rateLimit({
   message: { erreur: TROP_D_ESSAIS },
 });
 
+export const TROP_D_ESSAIS_COMPTE = 'Trop d\'essais. Réessayez dans 15 minutes.';
+
 // … et un verrou par identifiant, quelle que soit l'adresse. Il vaut pour tout nom essayé,
 // existant ou non : il ne renseigne pas. En mémoire : un redémarrage le lève.
 export function verrouParNom() {

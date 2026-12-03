@@ -1,6 +1,9 @@
 // API de l'espace admin (/api/admin). Rien ici n'est mis en cache.
 import express, { Router } from 'express';
-import { fermerSession, lireJournal, noter, ouvrirSession, verifierConnexion, LONGUEUR_MAX } from '../admin/comptes.js';
+import {
+  fermerSession, lireJournal, noter, ouvrirSession, verifierConnexion, LONGUEUR_MAX,
+} from '../admin/comptes.js';
+import routesCompte from './compte.js';
 import {
   creerOeuvre, creerSalle, ecrireImage, lireImage, modifierOeuvre, modifierSalle, nombreSalles, salleExiste,
   supprimerOeuvre, supprimerSalle, GENRES,
@@ -76,6 +79,7 @@ export default function routesAdmin() {
   });
 
   router.use(express.json({ limit: '100kb' }));
+  router.use('/compte', routesCompte());
 
   router.get('/contenu', (_req, res) => res.json({
     oeuvres: lireOeuvres(),

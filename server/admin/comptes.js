@@ -40,6 +40,7 @@ const requetes = {
   parNom: db.prepare('SELECT id, identifiant, hash, sel FROM admins WHERE identifiant = ?'),
   creer: db.prepare('INSERT INTO admins (identifiant, hash, sel, cree_le) VALUES (?, ?, ?, ?)'),
   changer: db.prepare('UPDATE admins SET hash = ?, sel = ? WHERE id = ?'),
+  renommer: db.prepare('UPDATE admins SET identifiant = ? WHERE id = ?'),
   ouvrir: db.prepare('INSERT INTO sessions (jeton_hash, admin_id, expire_le) VALUES (?, ?, ?)'),
   session: db.prepare(`
     SELECT a.id, a.identifiant FROM sessions s JOIN admins a ON a.id = s.admin_id
@@ -90,6 +91,9 @@ export async function changerMotDePasse(identifiant, motDePasse) {
     requetes.fermerTout.run(admin.id);
   })();
 }
+
+// La nouvelle valeur est déjà vérifiée (page « Mon compte »).
+export const renommerAdmin = (id, identifiant) => requetes.renommer.run(identifiant, id);
 
 // Un identifiant inconnu coûte le même calcul qu'un mauvais mot de passe : le temps de
 // réponse ne dit pas lequel des deux est faux.

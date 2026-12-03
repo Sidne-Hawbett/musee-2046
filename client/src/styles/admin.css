@@ -66,6 +66,31 @@
 .admin-confirmation { padding: var(--e-5); }
 .admin-confirmation h2 { font-size: var(--t-moyen); }
 
+/* Mon compte : deux cartes, côte à côte sur grand écran. */
+.compte-cartes { display: grid; gap: var(--e-5); align-items: start; }
+@media (min-width: 62rem) { :root:not(.texte-grand) .compte-cartes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.compte-carte { grid-template-columns: minmax(0, 1fr); min-width: 0; max-width: 46rem; padding: var(--e-5); border: 1px solid var(--filet); }
+.compte-carte > .bouton-principal { max-width: 100%; }
+.compte-carte p { margin: 0; }
+.compte-carte > [role='status']:empty, .compte-egalite:empty { display: none; }
+.compte-sommaire { justify-self: stretch; padding: var(--e-3) var(--e-4); border: 2px solid var(--erreur); color: var(--erreur); font-weight: 600; }
+.compte-sommaire ul { margin: var(--e-1) 0 0; padding-left: var(--e-5); font-size: var(--t-petit); }
+.compte-outils { display: flex; flex-wrap: wrap; gap: var(--e-2); }
+.compte-force { justify-self: stretch; display: grid; gap: var(--e-1); font-size: var(--t-petit); }
+.compte-barre { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--e-1); }
+.compte-barre span { height: var(--e-2); border: 1px solid var(--bordure); }
+.compte-barre .pleine { border-color: var(--force); background: var(--force); }
+.compte-force { --force: var(--erreur); }
+.compte-force[data-niveau='2'] { --force: var(--texte-doux); }
+.compte-force:is([data-niveau='3'], [data-niveau='4']) { --force: var(--succes); }
+.compte-controles { margin: 0; padding: 0; list-style: none; font-size: var(--t-petit); color: var(--texte-doux); }
+.compte-controles .juste, .compte-egalite.juste { color: var(--succes); font-weight: 600; }
+.compte-egalite { font-size: var(--t-petit); }
+.compte-aide { margin-top: var(--e-6); color: var(--texte-doux); font-size: var(--t-petit); }
+.compte-aide code { color: var(--texte); font-size: var(--t-interface); overflow-wrap: anywhere; }
+.admin-erreur-champ .icone { vertical-align: text-bottom; }
+.admin-tete .bouton { text-decoration: none; }
+
 /* Sur téléphone, chaque ligne du tableau devient un bloc : rien ne dépasse. */
 @media (max-width: 40rem) {
   .admin-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }

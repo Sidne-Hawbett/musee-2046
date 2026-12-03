@@ -156,6 +156,102 @@ describe('protection des routes', () => {
   });
 });
 
+describe('mon compte', () => {
+  // Mots de passe d'essai tirés au hasard ; le compte retrouve celui du départ après chaque test.
+  const autre = randomBytes(18).toString('base64url');
+  const changer = (demander, cookie, corps) => demander('PUT', '/api/admin/compte/mot-de-passe', { cookie, corps: { actuel: motDePasse, nouveau: autre, confirmation: autre, ...corps } });
+  const renommer = (demander, cookie, corps) => demander('PUT', '/api/admin/compte/identifiant', { cookie, corps: { identifiant: 'nouveau-nom', actuel: motDePasse, ...corps } });
+
+  test('sans session : 401 ; autre origine : 403', async () => {
+    const { demander } = await demarrer();
+    assert.equal((await changer(demander)).status, 401);
+    assert.equal((await renommer(demander)).status, 401);
+    const reponse = await demander('PUT', '/api/admin/compte/mot-de-passe', { cookie: session(), origine: 'https://ailleurs.example' });
+    assert.equal(reponse.status, 403);
+  });
+
+  test('mot de passe actuel faux : refusé, rien ne change', async () => {
+    const { demander, connecter } = await demarrer();
+    const cookie = session();
+    for (const reponse of [await changer(demander, cookie, { actuel: 'ce-n-est-pas-le-bon' }), await renommer(demander, cookie, { actuel: 'ce-n-est-pas-le-bon' })]) {
+      assert.equal(reponse.status, 400);
+      assert.deepEqual(Object.keys((await reponse.json()).champs), ['actuel']);
+    }
+    assert.equal((await connecter('essai', motDePasse)).status, 200);
+  });
+
+  test('cinq mots de passe faux, puis verrou, même avec le bon', async () => {
+    const { demander } = await demarrer();
+    const cookie = session();
+    for (let i = 0; i < 5; i += 1) assert.equal((await changer(demander, cookie, { actuel: 'ce-n-est-pas-le-bon' })).status, 400);
+    const reponse = await renommer(demander, cookie);
+    assert.equal(reponse.status, 429);
+    assert.equal((await reponse.json()).erreur, 'Trop d\'essais. Réessayez dans 15 minutes.');
+  });
+
+  test('mot de passe trop court, identique, égal à l\'identifiant ou mal confirmé : refusé', async () => {
+    const { demander } = await demarrer();
+    const cookie = session();
+    for (const [corps, champ] of [
+      [{ nouveau: 'onze-signes', confirmation: 'onze-signes' }, 'nouveau'],
+      [{ nouveau: motDePasse, confirmation: motDePasse }, 'nouveau'],
+      [{ confirmation: `${autre}x` }, 'confirmation'],
+    ]) {
+      const reponse = await changer(demander, cookie, corps);
+      assert.equal(reponse.status, 400);
+      assert.deepEqual(Object.keys((await reponse.json()).champs), [champ]);
+    }
+    const nom = await renommer(demander, cookie, { identifiant: 'a b' });
+    assert.deepEqual(Object.keys((await nom.json()).champs), ['identifiant']);
+  });
+
+  test('mot de passe changé : anciennes sessions fermées, jeton renouvelé, journal muet sur le secret', async () => {
+    const { demander, connecter } = await demarrer();
+    const ici = session();
+    const ailleurs = session();
+    const reponse = await changer(demander, ici);
+    assert.equal(reponse.status, 200);
+    const neuf = reponse.headers.get('set-cookie').split(';')[0];
+    assert.notEqual(neuf, ici);
+    for (const ancien of [ici, ailleurs]) assert.equal((await demander('GET', '/api/admin/moi', { cookie: ancien })).status, 401);
+    assert.equal((await demander('GET', '/api/admin/moi', { cookie: neuf })).status, 200);
+    assert.equal((await connecter('essai', motDePasse)).status, 401);
+    assert.equal((await connecter('essai', autre)).status, 200);
+    const journal = JSON.stringify(db.prepare('SELECT * FROM journal').all());
+    assert.match(journal, /mot de passe changé/);
+    assert.ok(!journal.includes(autre) && !journal.includes(motDePasse));
+    assert.equal((await changer(demander, neuf, { actuel: autre, nouveau: motDePasse, confirmation: motDePasse })).status, 200);
+  });
+
+  test('identifiant changé : la session reste, l\'ancien nom ne connecte plus', async () => {
+    const { demander, connecter } = await demarrer();
+    const cookie = session();
+    const reponse = await renommer(demander, cookie, { identifiant: ' Nouveau-Nom ' });
+    assert.equal(reponse.status, 200);
+    assert.deepEqual(await (await demander('GET', '/api/admin/moi', { cookie })).json(), { identifiant: 'nouveau-nom' });
+    assert.equal((await connecter('essai', motDePasse)).status, 401);
+    assert.equal((await connecter('nouveau-nom', motDePasse)).status, 200);
+    assert.equal((await renommer(demander, cookie, { identifiant: 'essai' })).status, 200);
+  });
+});
+
+describe('règles du mot de passe (page et serveur)', () => {
+  test('force en quatre paliers, mot généré « Excellent » et accepté', async () => {
+    const { force, genererMotDePasse, refusNouveauMotDePasse, controlesMotDePasse } = await import('../client/src/admin/regles.js');
+    assert.equal(force(''), 0);
+    assert.equal(force('court'), 1);
+    assert.equal(force('a'.repeat(30)), 1);
+    assert.equal(force('abcdefghijkl'), 2);
+    assert.equal(force('Abcdefgh-jk1'), 3);
+    for (let i = 0; i < 200; i += 1) {
+      const mot = genererMotDePasse();
+      assert.equal(force(mot), 4);
+      assert.equal(refusNouveauMotDePasse(mot, '', 'essai'), null);
+    }
+    assert.deepEqual(controlesMotDePasse('Un-Nom-Assez-Long', '', 'un-nom-assez-long').map((c) => c.juste), [true, true, false]);
+  });
+});
+
 describe('envois', () => {
   const photo = async (chemin, contenu) => {
     const { demander } = await demarrer();

@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react';
+import Icone from '../components/Icone.jsx';
 
 // Un envoi : les erreurs du serveur vont sous leur champ, le focus à la première.
 export function useEnvoi(auDeconnecte) {
@@ -24,7 +25,14 @@ export function useEnvoi(auDeconnecte) {
     }
   }
 
-  return { formulaire, envoyer, ...etat };
+  // Un champ corrigé perd son message sans attendre le prochain envoi.
+  const oublier = (...noms) => setEtat((e) => {
+    if (!noms.some((nom) => e.champs[nom])) return e;
+    const champs = Object.fromEntries(Object.entries(e.champs).filter(([cle]) => !noms.includes(cle)));
+    return { ...e, champs, message: Object.keys(champs).length ? e.message : '' };
+  });
+
+  return { formulaire, envoyer, oublier, ...etat };
 }
 
 // Message d'un envoi : l'échec est annoncé tout de suite, la réussite poliment.
@@ -54,7 +62,7 @@ export function Champ({ libelle, erreur, aide, className = '', children }) {
       <label htmlFor={id}>{libelle}</label>
       {children({ id, 'aria-invalid': erreur ? true : undefined, 'aria-describedby': liens || undefined })}
       {aide && <p id={`${id}-aide`} className="admin-aide">{aide}</p>}
-      {erreur && <p id={`${id}-erreur`} className="admin-erreur-champ">{erreur}</p>}
+      {erreur && <p id={`${id}-erreur`} className="admin-erreur-champ"><Icone nom="alerte" taille={16} /> {erreur}</p>}
     </div>
   );
 }

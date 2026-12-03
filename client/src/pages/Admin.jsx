@@ -1,9 +1,10 @@
 // L'espace admin (/admin) : réservé à la personne propriétaire. Aucun lien du site n'y mène,
 // les moteurs de recherche sont priés de l'ignorer, et rien n'en est téléchargé avant qu'on y aille.
 import { useCallback, useEffect, useState } from 'react';
-import { NavLink, Route, Routes } from 'react-router-dom';
+import { Link, NavLink, Route, Routes } from 'react-router-dom';
 import { appeler } from '../admin/api.js';
 import { ContexteAdmin } from '../admin/contexte.js';
+import Compte from '../admin/Compte.jsx';
 import Connexion from '../admin/Connexion.jsx';
 import Tableau from '../admin/Tableau.jsx';
 import Oeuvres from '../admin/Oeuvres.jsx';
@@ -74,14 +75,15 @@ export default function Admin() {
         <h1>Espace admin</h1>
         {session && (
           <p>
-            Connecté : <strong>{session}</strong>
+            <span>Connecté en tant que <strong>{session}</strong></span>
+            <Link className="bouton bouton-petit" to="/admin/compte">Mon compte</Link>
             <button type="button" className="bouton bouton-petit" onClick={deconnecter}>Se déconnecter</button>
           </p>
         )}
       </div>
       {erreur && <p className="admin-erreur" role="alert">{erreur}</p>}
       {!contenu ? !erreur && <p role="status">Chargement…</p> : (
-        <ContexteAdmin.Provider value={{ contenu, version, actualiser, auDeconnecte }}>
+        <ContexteAdmin.Provider value={{ contenu, version, actualiser, auDeconnecte, session, renommer: setSession }}>
           <nav className="admin-nav" aria-label="Espace admin">
             <NavLink to="/admin" end>Tableau de bord</NavLink>
             <NavLink to="/admin/oeuvres">Œuvres</NavLink>
@@ -96,6 +98,7 @@ export default function Admin() {
             <Route path="salles/nouvelle" element={<Salle />} />
             <Route path="salles/:id" element={<Salle />} />
             <Route path="epoques/:id" element={<Epoque />} />
+            <Route path="compte" element={<Compte />} />
             <Route path="*" element={<p>Cette page n'existe pas.</p>} />
           </Routes>
         </ContexteAdmin.Provider>
