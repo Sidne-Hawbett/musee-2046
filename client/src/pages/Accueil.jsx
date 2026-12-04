@@ -45,7 +45,7 @@ export default function Accueil() {
             <p className="accueil-surtitre">
               <span>Musée 2046</span>
               <span className="accueil-trait" aria-hidden="true" />
-              <span>1796 · 2046</span>
+              <span>2006 · 2046</span>
             </p>
             <h1 id="titre-accueil">Quarante ans de réussites humaines</h1>
             <p className="chapeau">Visitez-les avant que nos souvenirs du futur ne s'effacent.</p>

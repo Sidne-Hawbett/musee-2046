@@ -7,7 +7,7 @@ export default function Logo({ taille = 32, devise = false }) {
       <Symbole taille={taille} />
       <span className="logo-texte">
         <span className="logo-nom">Musée 2046</span>
-        {devise && <span className="logo-devise">Les réussites de l'Humanité, des origines à 2046</span>}
+        {devise && <span className="logo-devise">Les réussites de l'Humanité, de 2006 à 2046</span>}
       </span>
     </span>
   );
