@@ -53,16 +53,18 @@ Les fragments et les décisions sont **dans les dossiers chiffrés** : rien n'es
 site avant l'ouverture du coffre.
 
 ## Design de la page
-- **Une**, façon grand musée (inspirée des pages sombres du site) : bandeau sombre limité à
-  l'en-tête, titre en capitales serif, la photo du coffre en grand derrière le titre (noir et
-  blanc tant qu'il est scellé), lien souligné « Commencer l'enquête », défileur « ← 1/5 → ».
-- **Galerie** dans le même bandeau : les 5 coffres accrochés, étiquette en capitales soulignée,
-  photos qui flottent doucement ; la couleur revient à l'ouverture.
-- **Le reste de la page garde le thème clair du musée** (jetons, Archivo, bleu d'accent) : scène
-  grise, panneau blanc, Voyageur, fragment, décision.
-- **Sons** discrets synthétisés dans le navigateur (cadran, échec, ouverture, décision), **coupés
-  par défaut** (bouton « Sons »).
-- **Contraste élevé** : noir, blanc et jaune du musée, sans photo de fond ni filtre.
+Une salle d'exposition de nuit, aux tons chauds (sépia, sable, ivoire) : **exception assumée au
+thème clair**, limitée à cette page (`.cyber` dans `cyber.css` redéfinit les jetons du musée, mêmes
+rôles). Inspirations : la une du Louvre, l'interface « Aeterna », la page « Épictète ».
+- **Une** : titre en capitales serif, photo du coffre en grand derrière le titre (sépia tant qu'il
+  est scellé), lien souligné « Commencer l'enquête », lignes fines qui ondulent, vignettes des
+  5 coffres avec flèches et « 1/5 ».
+- **Galerie** : les 5 coffres en cartes arrondies (étiquette en capitales soulignée), qui flottent
+  doucement ; la couleur revient à l'ouverture.
+- **Coffre en cours** : l'énigme dans un grand panneau ; à côté, la « pièce exposée » (le coffre et
+  sa fiche : domaine, état, essais, indices) et la « note du Voyageur », qui réagit au joueur.
+- **Sons** discrets synthétisés dans le navigateur, **coupés par défaut** (bouton « Sons »).
+- **Contraste élevé** : noir, blanc et jaune du musée, sans photo de fond, ni ombre, ni filtre.
 - **Mouvement réduit** : aucune animation ni transition. Aucun effet ne touche le texte.
 
 ## Choix de sécurité (pour le jury)

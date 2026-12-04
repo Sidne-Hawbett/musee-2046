@@ -1,20 +1,21 @@
 /* ==========================================================================
    Cyber Escape Challenge — « Brèche dans l'archive » (défi AMAN Technologies)
 
-   La salle des coffres, dans le thème clair du musée (mêmes jetons que les
-   autres pages) : des photos accrochées avec leur cartel, des filets fins plutôt
-   que des boîtes, un seul panneau par coffre. En contraste élevé : noir, blanc
-   et jaune du musée, sans filtre sur les photos. Toute animation se coupe avec
-   les réglages, et aucun effet ne touche le texte.
+   Une salle d'exposition de nuit, aux tons chauds (sépia, sable, ivoire) :
+   une une façon grand musée (titre en capitales serif, photo du coffre, vignettes),
+   puis l'énigme dans un grand panneau, avec à côté la fiche du coffre et la note du
+   Voyageur, comme le cartel et la note du conservateur d'une exposition.
+   Les jetons du musée sont redéfinis ici seulement (mêmes rôles, valeurs sombres) :
+   les composants partagés (cartes d'œuvres, boutons) suivent. En contraste élevé :
+   noir, blanc et jaune du musée, sans photo de fond ni filtre. Toute animation se
+   coupe avec les réglages, et aucun effet ne touche le texte.
    ========================================================================== */
 
 .cyber {
   --cyber-mono: ui-monospace, 'Cascadia Mono', 'SF Mono', Consolas, 'Liberation Mono', monospace;
   --cyber-or: var(--accent);
-  /* Panneau : en contraste élevé, un aplat sans transparence */
-  --verre: var(--fond);
-  --verre-bord: var(--texte);
-  --verre-flou: none;
+  --carte: var(--fond);
+  --carte-bord: var(--texte);
   --arrondi: 0;
 
   position: relative;
@@ -23,11 +24,44 @@
   color: var(--texte);
 }
 
-/* Thème clair du musée : seuls le panneau et les arrondis sont propres à la salle */
 :root:not(.contraste-eleve) .cyber {
-  --verre-bord: var(--filet);
-  --arrondi: var(--rayon);
+  --fond: #14110e;
+  --fond-2: #1d1915;
+  --fond-3: #27221c;
+  --fond-4: #3a332a;
+  --texte: #f2ece2;
+  --texte-doux: #c2b8a8;          /* 9:1 sur le fond, 8:1 sur les cartes */
+  --filet: rgba(242, 236, 226, 0.14);
+  --bordure: #8c8172;
+  --accent: #d6b48c;              /* sable : boutons et liens forts (10:1) */
+  --accent-hover: #ead0ae;
+  --accent-texte: #1a140d;
+  --cyber-or: #d6b48c;
+  --focus: #ffffff;
+  --succes: #95d8b0;
+  --erreur: #ffa69b;
+  --carte: rgba(36, 31, 26, 0.86);
+  --carte-bord: rgba(242, 236, 226, 0.12);
+  --arrondi: 14px;
+  --rayon: 8px;
+  color-scheme: dark;
 }
+
+/* Titres : la serif, ample, comme une affiche d'exposition */
+.cyber h2,
+.cyber h3 { font-family: var(--citation); font-weight: 500; letter-spacing: 0; }
+
+/* Les cartes de la salle (panneau, fiche, note du Voyageur) */
+.cyber-carte,
+.cyber-niveau-texte {
+  background: var(--carte);
+  border: 1px solid var(--carte-bord);
+  border-radius: var(--arrondi);
+}
+:root:not(.contraste-eleve) .cyber-carte,
+:root:not(.contraste-eleve) .cyber-niveau-texte { box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35); }
+.cyber-carte { padding: var(--e-5); }
+.cyber-carte-titre { margin: 0 0 var(--e-4); font-family: var(--citation); font-size: var(--t-moyen); color: var(--texte); }
 
 /* --- La une : une salle sombre, façon grand musée (le reste de la page reste clair) --- */
 
@@ -39,19 +73,6 @@
   background: var(--fond);
   color: var(--texte);
 }
-:root:not(.contraste-eleve) .cyber-une {
-  --fond: #161514;
-  --fond-2: #1f1d1b;
-  --fond-3: #262421;
-  --texte: #f3efe8;
-  --texte-doux: #c4bdb2;          /* 9:1 sur le fond */
-  --filet: rgba(243, 239, 232, 0.2);
-  --cyber-or: #d9a066;            /* cuivre : 7,9:1 sur le fond */
-  --succes: #8fd6ac;
-  --focus: #ffffff;
-  color-scheme: dark;
-}
-
 /* La photo du coffre, en grand derrière le titre, comme la statue de la une du Louvre */
 .cyber-une-fond {
   position: absolute;
@@ -59,21 +80,21 @@
   height: min(46rem, 100%);
   z-index: -1;
 }
-.cyber-une-fond img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+.cyber-une-photo { position: absolute; inset: 0; background: center 30% / cover no-repeat; }
 :root:not(.contraste-eleve) .cyber-une-fond::after {
   content: '';
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, var(--fond) 0%, rgba(22, 21, 20, 0.72) 30%, rgba(22, 21, 20, 0.25) 70%, rgba(22, 21, 20, 0.5) 100%),
+    linear-gradient(90deg, var(--fond) 0%, rgba(20, 17, 14, 0.72) 30%, rgba(20, 17, 14, 0.25) 70%, rgba(20, 17, 14, 0.5) 100%),
     linear-gradient(180deg, transparent 55%, var(--fond) 100%);
 }
-:root:not(.contraste-eleve) .cyber-une-fond:not(.est-ouvert) img { filter: grayscale(1) brightness(0.8); }
-:root:not(.contraste-eleve) .cyber-une-fond img { animation: cyber-apparition 1.2s ease both; transition: filter 1.4s ease; }
+:root:not(.contraste-eleve) .cyber-une-fond:not(.est-ouvert) .cyber-une-photo { filter: grayscale(1) sepia(0.35) brightness(0.8); }
+:root:not(.contraste-eleve) .cyber-une-photo { transition: filter 1.4s ease; }
 :root.contraste-eleve .cyber-une-fond { display: none; }
 @media (max-width: 52rem) {
   .cyber-une-fond { inset: 0; height: 100%; }
-  :root:not(.contraste-eleve) .cyber-une-fond::after { background: rgba(22, 21, 20, 0.82); }
+  :root:not(.contraste-eleve) .cyber-une-fond::after { background: rgba(20, 17, 14, 0.82); }
 }
 
 .cyber-une-contenu { position: relative; }
@@ -155,20 +176,50 @@
 .cyber-une-legende { display: grid; gap: 0; margin: 0; font-size: var(--t-petit); color: var(--texte-doux); }
 .cyber-une-legende strong { font-size: var(--t-moyen); color: var(--texte); }
 .cyber-une-etat { color: var(--cyber-or); }
-.cyber-defileur { display: flex; align-items: center; gap: var(--e-2); }
-.cyber-defileur p { min-width: 3.5em; margin: 0; font-family: var(--citation); font-size: var(--t-moyen); text-align: center; font-variant-numeric: tabular-nums; }
-.cyber-defileur button {
+.cyber-une-pied { align-items: center; }
+
+/* Les vignettes des coffres, en colonne à droite, comme les bustes d'Épictète */
+.cyber-vignettes { display: flex; align-items: center; gap: var(--e-2); }
+.cyber-vignettes ul { display: flex; gap: var(--e-2); margin: 0; padding: 0; list-style: none; }
+.cyber-vignette {
+  display: block;
+  width: 3.5rem;
+  height: 3.5rem;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--carte-bord);
+  border-radius: 10px;
+  background: var(--fond-3);
+  cursor: pointer;
+}
+.cyber-vignette img { display: block; width: 100%; height: 100%; object-fit: cover; }
+:root:not(.contraste-eleve) .cyber-vignette:not(.est-ouvert) img { filter: grayscale(1) sepia(0.35) brightness(0.8); }
+.cyber-vignette[aria-pressed='true'] { border: 2px solid var(--accent); }
+.cyber-vignette:hover { border-color: var(--texte); }
+.cyber-vignettes-fleche {
   display: inline-grid;
   place-items: center;
   width: 44px;
   height: 44px;
-  border: 0;
+  border: 1px solid var(--carte-bord);
+  border-radius: 50%;
   background: transparent;
   color: var(--texte);
-  font-size: 1.5rem;
+  font-size: 1.4rem;
   cursor: pointer;
 }
-.cyber-defileur button:hover { color: var(--cyber-or); }
+.cyber-vignettes-fleche:hover { border-color: var(--texte); }
+.cyber-vignettes-compte { min-width: 2.5em; margin: 0; font-family: var(--citation); font-size: var(--t-moyen); text-align: center; font-variant-numeric: tabular-nums; }
+@media (max-width: 30rem) {
+  .cyber-vignettes { flex-wrap: wrap; gap: var(--e-1); }
+  .cyber-vignettes ul { gap: var(--e-1); }
+  .cyber-vignette { width: 2.5rem; height: 2.5rem; border-radius: 8px; }
+  .cyber-vignettes-fleche { width: 40px; height: 40px; }
+}
+
+/* Lignes fines qui ondulent, en décor */
+.cyber-ondes { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; fill: none; stroke: rgba(214, 180, 140, 0.28); stroke-width: 1; }
+:root.contraste-eleve .cyber-ondes { display: none; }
 
 /* --- La galerie : les coffres accrochés, avec leur cartel ------------------------ */
 
@@ -206,7 +257,9 @@
 .cyber-oeuvre:nth-child(4) { animation-delay: -1s; animation-duration: 10s; }
 .cyber-oeuvre:nth-child(5) { animation-delay: -4s; animation-duration: 12s; }
 
-.cyber-oeuvre-cadre { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--fond-3); }
+.cyber-oeuvre { padding: var(--e-2) var(--e-2) var(--e-3); border: 1px solid var(--carte-bord); border-radius: var(--arrondi); background: var(--carte); }
+.cyber-oeuvre.est-courant { border-color: var(--accent); }
+.cyber-oeuvre-cadre { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: calc(var(--arrondi) - 6px); background: var(--fond-3); }
 .cyber-oeuvre-cadre img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .cyber-oeuvre-sceau { position: absolute; inset: 0; display: grid; place-items: center; color: var(--texte); }
 .cyber-oeuvre-sceau .cadenas { width: 2.5rem; height: 2.5rem; padding: var(--e-2); border-radius: 50%; background: rgba(22, 21, 20, 0.7); }
@@ -214,12 +267,12 @@
 :root.contraste-eleve .cyber-oeuvre-sceau .cadenas { background: var(--fond); }
 
 /* Scellé : noir et blanc ; ouvert : la couleur revient */
-:root:not(.contraste-eleve) .cyber-oeuvre:not(.est-ouvert) img { filter: grayscale(1) brightness(0.7); }
-:root:not(.contraste-eleve) .cyber-oeuvre.est-courant:not(.est-ouvert) img { filter: grayscale(1) brightness(0.95); }
+:root:not(.contraste-eleve) .cyber-oeuvre:not(.est-ouvert) img { filter: grayscale(1) sepia(0.35) brightness(0.7); }
+:root:not(.contraste-eleve) .cyber-oeuvre.est-courant:not(.est-ouvert) img { filter: grayscale(1) sepia(0.35) brightness(0.95); }
 :root:not(.contraste-eleve) .cyber-oeuvre img { transition: filter 1.6s ease, transform 1.6s ease; }
 :root:not(.contraste-eleve) .cyber-oeuvre.est-ouvert img { animation: cyber-couleur 1.6s ease; }
 
-.cyber-oeuvre-cartel { display: grid; gap: var(--e-1); margin: var(--e-3) 0 0; }
+.cyber-oeuvre-cartel { display: grid; gap: var(--e-1); margin: var(--e-3) var(--e-1) 0; }
 /* L'étiquette en capitales, soulignée d'un filet, comme « EVENT » ou « GUIDED TOURS » */
 .cyber-oeuvre-numero {
   justify-self: start;
@@ -239,50 +292,47 @@
 
 .cadenas { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: square; }
 
-/* --- La scène : une bande du « mur » du musée, l'énigme dans un panneau blanc --- */
+/* --- La scène : l'énigme dans un grand panneau, la fiche et le Voyageur à côté ------- */
 
-.cyber-scene {
-  padding-block: clamp(var(--e-7), 7vw, var(--e-9));
-  background: var(--fond-3);
-  border-bottom: 1px solid var(--filet);
+.cyber-scene { padding-block: clamp(var(--e-7), 6vw, var(--e-9)); }
+:root:not(.contraste-eleve) .cyber-scene {
+  background: radial-gradient(ellipse 60% 50% at 80% 10%, rgba(214, 180, 140, 0.08), transparent 70%);
 }
 
 .cyber-niveau {
   display: grid;
-  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
-  gap: var(--e-6) clamp(var(--e-6), 5vw, var(--e-8));
+  grid-template-columns: minmax(0, 8fr) minmax(16rem, 4fr);
+  gap: var(--e-5);
   align-items: start;
 }
 .cyber-niveau h2 { scroll-margin-top: var(--e-6); }
-.cyber-niveau-visuel { position: sticky; top: var(--e-6); display: flex; flex-direction: column; align-items: center; padding-top: var(--e-6); }
-.cyber-niveau-visuel .coffre { position: relative; z-index: 1; }
-/* Le socle : une ellipse de lumière sous le coffre, comme une statue sur son estrade */
-.cyber-niveau-visuel::before {
-  content: '';
-  width: 80%;
-  max-width: 18rem;
-  aspect-ratio: 5 / 1;
-  margin-top: calc(var(--e-5) * -1);
-  order: 1;
-  border-radius: 50%;
-  background: radial-gradient(ellipse at center, color-mix(in srgb, var(--texte) 14%, transparent), transparent 70%);
-}
-:root.contraste-eleve .cyber-niveau-visuel::before { background: none; border: 1px solid var(--texte); }
-.cyber-niveau-visuel > p { order: 2; }
-@media (max-width: 52rem) {
+.cyber-niveau-cote { position: sticky; top: var(--e-5); display: grid; gap: var(--e-5); }
+@media (max-width: 56rem) {
   .cyber-niveau { grid-template-columns: minmax(0, 1fr); }
-  .cyber-niveau-visuel { position: static; max-width: 14rem; margin-inline: auto; padding-top: 0; }
+  .cyber-niveau-cote { position: static; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
 }
 
-/* Le seul panneau de la page */
-.cyber-niveau-texte {
-  padding: clamp(var(--e-5), 4vw, var(--e-7));
-  background: var(--verre);
-  border: 1px solid var(--verre-bord);
-  border-radius: var(--arrondi);
-  -webkit-backdrop-filter: var(--verre-flou);
-  backdrop-filter: var(--verre-flou);
+/* La fiche du coffre : le coffre sur son socle, puis un cartel */
+.cyber-niveau-visuel { display: flex; flex-direction: column; align-items: center; padding: var(--e-3) 0; border-radius: calc(var(--arrondi) - 4px); background: var(--fond-3); }
+.cyber-niveau-visuel .coffre { position: relative; z-index: 1; max-width: 12rem; }
+.cyber-niveau-visuel::after {
+  content: '';
+  width: 70%;
+  aspect-ratio: 5 / 1;
+  margin-top: calc(var(--e-4) * -1);
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(214, 180, 140, 0.22), transparent 70%);
 }
+:root.contraste-eleve .cyber-niveau-visuel::after { background: none; border: 1px solid var(--texte); }
+.cyber-fiche-nom { margin: var(--e-4) 0 var(--e-3); font-family: var(--citation); font-size: var(--t-moyen); line-height: 1.3; }
+.cyber-fiche-details { display: grid; gap: var(--e-1); margin: 0; font-size: var(--t-petit); }
+.cyber-fiche-details div { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: var(--e-3); }
+.cyber-fiche-details dt { color: var(--texte-doux); }
+.cyber-fiche-details dd { margin: 0; font-variant-numeric: tabular-nums; }
+.cyber-fiche-details dd.est-ouvert { color: var(--succes); font-weight: 600; }
+
+/* Le grand panneau */
+.cyber-niveau-texte { padding: clamp(var(--e-5), 4vw, var(--e-7)); }
 
 .cyber-etat { display: flex; align-items: center; gap: var(--e-3); margin: var(--e-4) 0 0; font-size: var(--t-petit); color: var(--texte-doux); }
 .cyber-pastille {
@@ -516,31 +566,32 @@
 }
 @keyframes cyber-clignote { from { opacity: 1; } to { opacity: 0.25; } }
 
-/* --- Le Voyageur, guide de l'enquête ------------------------------------------- */
+/* --- La note du Voyageur, comme la note du conservateur -------------------------- */
 
-.cyber-voyageur {
-  display: grid;
-  grid-template-columns: 3.5rem minmax(0, 1fr);
-  gap: var(--e-4);
-  align-items: start;
-  margin: 0 0 var(--e-6);
-}
-.cyber-voyageur-portrait { width: 3.5rem; height: 3.5rem; fill: none; stroke: var(--texte); stroke-width: 2; stroke-linecap: round; }
+.cyber-voyageur-identite { display: flex; align-items: center; gap: var(--e-3); }
+.cyber-voyageur-portrait { flex: none; width: 3rem; height: 3rem; fill: none; stroke: var(--texte); stroke-width: 2; stroke-linecap: round; }
 .cyber-voyageur-portrait circle { fill: var(--fond-3); }
 .cyber-voyageur-sable { fill: var(--accent); stroke: none; }
-.cyber-voyageur-bulle {
-  position: relative;
-  padding: var(--e-3) var(--e-4);
-  border-left: 3px solid var(--accent);
+.cyber-voyageur-nom { display: grid; margin: 0; font-weight: 600; }
+.cyber-voyageur-nom span { font-size: var(--t-petit); font-weight: 400; color: var(--texte-doux); }
+.cyber-voyageur-texte { margin: var(--e-4) 0; font-family: var(--citation); font-size: var(--t-corps); line-height: 1.55; font-style: italic; }
+.cyber-voyageur { border-top: 3px solid var(--accent); }
+.cyber-voyageur-inquiet { border-top-color: var(--erreur); }
+.cyber-voyageur-joyeux { border-top-color: var(--succes); }
+
+/* Petit bouton en pastille, comme « View details » */
+.cyber-pastille-bouton {
+  min-height: 36px;
+  padding: 0 var(--e-4);
+  border: 1px solid var(--carte-bord);
+  border-radius: var(--rayon);
   background: var(--fond-3);
+  color: var(--texte);
+  font: 500 var(--t-petit) / 1 var(--sans);
+  cursor: pointer;
 }
-.cyber-voyageur-inquiet .cyber-voyageur-bulle { border-left-color: var(--erreur); }
-.cyber-voyageur-joyeux .cyber-voyageur-bulle { border-left-color: var(--succes); }
-.cyber-voyageur-nom { margin: 0; font-size: var(--t-petit); font-weight: 600; color: var(--texte-doux); }
-.cyber-voyageur-texte { margin: var(--e-1) 0 0; font-family: var(--citation); font-size: var(--t-moyen); line-height: 1.45; font-style: italic; }
-.cyber-voyageur-ecouter { min-height: 44px; font-size: var(--t-petit); }
-:root:not(.contraste-eleve) .cyber-voyageur-texte { animation: cyber-apparition 0.5s ease both; }
-@media (max-width: 30rem) { .cyber-voyageur { grid-template-columns: minmax(0, 1fr); } .cyber-voyageur-portrait { width: 2.5rem; height: 2.5rem; } }
+.cyber-pastille-bouton:hover { border-color: var(--texte); }
+@media (pointer: coarse) { .cyber-pastille-bouton { min-height: 44px; } }
 
 /* --- Le fragment retrouvé et la décision de sécurité ------------------------------ */
 
@@ -605,7 +656,7 @@ fieldset:disabled .cyber-choix { cursor: default; }
 @keyframes cyber-apparition { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 @keyframes cyber-derive { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
 @keyframes cyber-couleur { from { filter: grayscale(1) brightness(0.7); } to { filter: none; } }
-@keyframes cyber-papier { from { opacity: 0; transform: rotate(-14deg) scale(1.4); } to { opacity: 1; transform: rotate(-3deg); } }
+@keyframes cyber-papier { from { transform: rotate(-14deg) scale(1.25); } to { opacity: 1; transform: rotate(-3deg); } }
 
 /* Ceinture et bretelles : aucune animation en mouvement réduit, quelle qu'en soit l'origine */
 :root.mouvement-reduit .cyber *,

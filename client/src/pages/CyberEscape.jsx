@@ -71,9 +71,15 @@ export default function CyberEscape() {
   return (
     <div className="cyber">
       <header className="cyber-une">
+        {/* Lignes fines qui ondulent, en décor */}
+        <svg className="cyber-ondes" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <path d="M-20 520 C 260 380, 520 640, 820 420 S 1180 300, 1240 360" />
+          <path d="M-20 540 C 280 400, 540 660, 840 440 S 1180 320, 1240 380" />
+          <path d="M-20 80 C 300 180, 620 -20, 900 120 S 1150 200, 1240 140" />
+        </svg>
         {vedette?.visuel && (
           <div className={`cyber-une-fond${dossiers[vedette.n] ? ' est-ouvert' : ''}`} aria-hidden="true">
-            <img key={vedette.n} src={vedette.visuel.fichier} alt="" decoding="async" />
+            <div className="cyber-une-photo" style={{ backgroundImage: `url("${vedette.visuel.fichier}")` }} />
           </div>
         )}
         <div className="conteneur cyber-une-contenu">
@@ -107,10 +113,30 @@ export default function CyberEscape() {
                 <strong>{vedette.titre}</strong>
                 <span className="cyber-une-etat">{dossiers[vedette.n] ? 'Ouvert' : vedette.n === courant ? 'En cours' : 'Scellé'}</span>
               </p>
-              <div className="cyber-defileur">
-                <button type="button" onClick={() => defiler(-1)} aria-label="Coffre précédent">←</button>
-                <p aria-live="polite"><span className="visuellement-cache">Coffre </span>{vedette.n}<span aria-hidden="true">/</span><span className="visuellement-cache"> sur </span>{total}</p>
-                <button type="button" onClick={() => defiler(1)} aria-label="Coffre suivant">→</button>
+              {/* Le sélecteur de coffres : des vignettes, comme les bustes d'une galerie */}
+              <div className="cyber-vignettes">
+                <button type="button" className="cyber-vignettes-fleche" onClick={() => defiler(-1)} aria-label="Coffre précédent">
+                  <span aria-hidden="true">‹</span>
+                </button>
+                <ul>
+                  {mission.niveaux.map((v) => (
+                    <li key={v.n}>
+                      <button
+                        type="button"
+                        className={`cyber-vignette${dossiers[v.n] ? ' est-ouvert' : ''}`}
+                        aria-pressed={v.n === vedette.n}
+                        aria-label={`Voir le coffre ${v.n} : ${v.titre}`}
+                        onClick={() => setVue(v.n)}
+                      >
+                        {v.visuel && <img src={v.visuel.fichier} alt="" loading="lazy" decoding="async" />}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+                <button type="button" className="cyber-vignettes-fleche" onClick={() => defiler(1)} aria-label="Coffre suivant">
+                  <span aria-hidden="true">›</span>
+                </button>
+                <p className="cyber-vignettes-compte" aria-hidden="true">{vedette.n}/{total}</p>
               </div>
             </div>
           )}

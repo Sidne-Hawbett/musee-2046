@@ -10,7 +10,6 @@ export default function Rapport({ mission, dossiers, stats, onRecommencer }) {
 
   return (
     <section className="cyber-niveau cyber-fin" aria-labelledby="cyber-fin">
-      <div className="cyber-niveau-visuel"><Coffre etat="ouvert" /></div>
       <div className="cyber-niveau-texte">
         <p className="surtitre">Mission accomplie · rapport d'incident clos</p>
         <h2 id="cyber-fin" tabIndex={-1}>Mémoire restaurée</h2>
@@ -58,6 +57,13 @@ export default function Rapport({ mission, dossiers, stats, onRecommencer }) {
           <button type="button" className="bouton" onClick={onRecommencer}>Rejouer pour monter en grade</button>
         </div>
       </div>
+      <aside className="cyber-niveau-cote" aria-label="Le dernier coffre">
+        <div className="cyber-carte cyber-fiche">
+          <p className="cyber-carte-titre">Pièce exposée</p>
+          <div className="cyber-niveau-visuel"><Coffre etat="ouvert" /></div>
+          <p className="cyber-fiche-nom">Les {total} coffres sont ouverts</p>
+        </div>
+      </aside>
     </section>
   );
 }

@@ -114,21 +114,9 @@ export default function Niveau({ niveau, total, voix = {}, jetonPrecedent, onReu
 
   return (
     <section className="cyber-niveau" aria-labelledby={`titre-coffre-${n}`}>
-      <div className="cyber-niveau-visuel">
-        <Coffre etat={etat} numero={n} />
-        <p className="cyber-etat">
-          <span className={`cyber-pastille${ouvert ? ' cyber-pastille-ouverte' : ''}`}>{ouvert ? 'Ouvert' : 'Scellé'}</span>
-          {niveau.categorie}
-        </p>
-        <p className="cyber-compteurs">
-          {stat.essais} essai{stat.essais > 1 ? 's' : ''} · {indices} indice{indices > 1 ? 's' : ''}
-        </p>
-      </div>
-
       <div className="cyber-niveau-texte">
         <p className="surtitre">Coffre {n} sur {total} · {niveau.categorie}</p>
         <h2 id={`titre-coffre-${n}`} tabIndex={-1}>{niveau.titre}</h2>
-        <Voyageur replique={replique.texte} humeur={replique.humeur} />
         <p className="cyber-enonce">{niveau.enonce}</p>
 
         {niveau.message && (
@@ -230,6 +218,21 @@ export default function Niveau({ niveau, total, voix = {}, jetonPrecedent, onReu
           </div>
         )}
       </div>
+      {/* La colonne : la fiche du coffre, comme le cartel d'une œuvre, et la note du Voyageur */}
+      <aside className="cyber-niveau-cote" aria-label={`Coffre ${n} : fiche et Voyageur`}>
+        <div className="cyber-carte cyber-fiche">
+          <p className="cyber-carte-titre">Pièce exposée</p>
+          <div className="cyber-niveau-visuel"><Coffre etat={etat} numero={n} /></div>
+          <p className="cyber-fiche-nom">Coffre {n} · {niveau.titre}</p>
+          <dl className="cyber-fiche-details">
+            <div><dt>Domaine</dt><dd>{niveau.categorie}</dd></div>
+            <div><dt>État</dt><dd className={ouvert ? 'est-ouvert' : undefined}>{ouvert ? 'Ouvert' : 'Scellé'}</dd></div>
+            <div><dt>Essais</dt><dd>{stat.essais}</dd></div>
+            <div><dt>Indices</dt><dd>{indices} sur {niveau.indices?.length ?? 0}</dd></div>
+          </dl>
+        </div>
+        <Voyageur replique={replique.texte} humeur={replique.humeur} />
+      </aside>
     </section>
   );
 }
