@@ -12,6 +12,7 @@ import './styles/planche.css';
 import './styles/composants.css';
 import './styles/panneaux.css';
 import './styles/visite.css';
+import './styles/vitrine.css';
 import './styles/pages.css';
 import './styles/epoques.css';
 import './styles/fonds.css';
