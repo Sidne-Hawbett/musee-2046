@@ -172,7 +172,7 @@ export default function CyberEscape() {
             <li><strong>Pas de raccourci.</strong> Chaque coffre ouvert donne un jeton signé (HMAC-SHA256, comparé à temps constant) ; le coffre suivant l'exige. Le jeton est lié à la version des archives et expire au bout d'une semaine.</li>
             <li><strong>Pas d'acharnement.</strong> Dix essais par minute au plus, et quatre calculs de clé en même temps au maximum : le serveur ne peut pas être noyé sous les essais.</li>
             <li><strong>Des entrées sous contrôle.</strong> Requête de 1 ko au plus, réponse de 100 caractères au plus, sans caractère de contrôle, et aucun champ inattendu.</li>
-            <li><strong>Rien de vous.</strong> Votre réponse n'est ni stockée ni journalisée. Seuls votre progression et vos statistiques restent dans ce navigateur. Les outils d'analyse tournent ici, sans rien envoyer.</li>
+            <li><strong>Rien de vous.</strong> Votre réponse n'est ni stockée ni journalisée. Votre progression et vos statistiques ne vivent que dans cet onglet, le temps de votre visite : fermez-le et un autre visiteur retrouvera tous les coffres fermés. Les outils d'analyse tournent ici, sans rien envoyer.</li>
             <li><strong>Une politique de sécurité stricte.</strong> Le site ne charge que ses propres scripts et images (CSP « self ») : un script injecté ne pourrait pas lire votre progression.</li>
             <li><strong>Des failles simulées.</strong> La photo bavarde, le faux courriel et le journal d'accès sont des fichiers de jeu, avec des domaines et des adresses réservés à la documentation : le musée lui-même n'a pas ces failles.</li>
           </ul>

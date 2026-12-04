@@ -1,25 +1,43 @@
 import { create } from 'zustand';
-import { lireStockage, ecrireStockage } from '../utils/stockage.js';
+import { lireStockage, ecrireStockage, effacerStockage } from '../utils/stockage.js';
 
 const CLE = 'musee2046.cyber';
+const CLE_SONS = 'musee2046.cyber.sons';
 
-// Progression du Cyber Escape Challenge, dans ce navigateur seulement :
+// Progression du Cyber Escape Challenge, propre à chaque visiteur et à sa session :
+// gardée dans le sessionStorage de l'onglet, elle survit à un rechargement mais disparaît à la
+// fermeture de l'onglet. Un autre visiteur, ou un nouvel onglet, trouve tous les coffres fermés.
+// Le serveur ne garde rien : chaque coffre ouvert est prouvé par un jeton signé.
 // - jetons : la preuve signée de chaque coffre ouvert ;
 // - dossiers : ce que chaque coffre contenait ;
-// - stats : essais, indices demandés, décision de sécurité, heures de début et de fin ;
-// - sons : les petits effets sonores (désactivés tant que le joueur ne les active pas).
+// - stats : essais, indices demandés, décision de sécurité, heures de début et de fin.
+// Seule la préférence « sons » reste d'une visite à l'autre (localStorage).
 // Jamais la réponse tapée par le joueur.
 const VIDE = { jetons: {}, dossiers: {}, stats: {} };
-const lu = lireStockage(CLE, VIDE);
+
+// Ancienne version : la progression était dans le localStorage, partagée par tous les
+// visiteurs d'un même navigateur. On n'en garde que la préférence sons, puis on l'efface.
+const ancien = lireStockage(CLE, null);
+if (ancien) {
+  if (ancien.sons === true) ecrireStockage(CLE_SONS, true);
+  effacerStockage(CLE);
+}
+
+const lu = lireStockage(CLE, VIDE, 'session');
 const objet = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? v : {});
-const depart = { jetons: objet(lu?.jetons), dossiers: objet(lu?.dossiers), stats: objet(lu?.stats), sons: lu?.sons === true };
+const depart = {
+  jetons: objet(lu?.jetons),
+  dossiers: objet(lu?.dossiers),
+  stats: objet(lu?.stats),
+  sons: lireStockage(CLE_SONS, false) === true,
+};
 
 const STAT_VIDE = { essais: 0, indices: 0, decision: null, debut: null, fin: null };
 
 export const useCyber = create((set, get) => {
   const enregistrer = (partiel) => {
     const etat = { ...get(), ...partiel };
-    ecrireStockage(CLE, { jetons: etat.jetons, dossiers: etat.dossiers, stats: etat.stats, sons: etat.sons });
+    ecrireStockage(CLE, { jetons: etat.jetons, dossiers: etat.dossiers, stats: etat.stats }, 'session');
     set(partiel);
   };
   const modifierStat = (n, f) => {
@@ -43,7 +61,9 @@ export const useCyber = create((set, get) => {
       if (typeof get().stats[n]?.decision !== 'boolean') modifierStat(n, () => ({ decision: Boolean(bonne) }));
     },
     basculerSons() {
-      enregistrer({ sons: !get().sons });
+      const sons = !get().sons;
+      ecrireStockage(CLE_SONS, sons);
+      set({ sons });
     },
     reussir(n, jeton, dossier) {
       const { jetons, dossiers } = get();

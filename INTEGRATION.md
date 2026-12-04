@@ -89,6 +89,12 @@ capsule). `.cyber` dans `cyber.css` reprend ces valeurs et ajoute l'or de la gal
   car chaque essai coûte du calcul au serveur.
 - **Démarrage sûr** : des archives incomplètes ou mal numérotées désactivent le jeu (503) au lieu
   de servir un état incohérent.
+- **Progression par visiteur et par session** : le serveur ne garde aucun état d'ouverture ;
+  jetons, dossiers et statistiques vivent dans le `sessionStorage` de l'onglet (clé
+  `musee2046.cyber`). Ils survivent à un rechargement mais disparaissent à la fermeture de
+  l'onglet : un autre visiteur, même sur le même ordinateur, trouve les 5 coffres fermés. Seule la
+  préférence « sons » reste en `localStorage` (`musee2046.cyber.sons`). L'ancienne progression
+  partagée en `localStorage` est effacée au premier chargement.
 - **Outils côté client** : l'inspecteur de fichier et l'analyseur de journal tournent dans le
   navigateur ; aucun fichier du joueur n'est envoyé. Les liens du faux courriel ne sont jamais
   cliquables, et ses domaines sont réservés (`.example`, RFC 2606).
