@@ -14,7 +14,7 @@ const LIENS = [
 ];
 
 const DEFIS_SECONDAIRES = [
-  { to: '/defis#cyber', texte: 'Cyber Escape Challenge' },
+  { to: '/cyber', texte: 'Cyber Escape Challenge' },
   { to: '/defis#televora', texte: 'Televora' },
 ];
 

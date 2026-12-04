@@ -17,8 +17,8 @@ export default function Defis() {
           <h2>Défi 1 · Cyber Escape Challenge</h2>
           <p>Relevez les épreuves de cybersécurité et débloquez les accès du musée du futur.</p>
           <p className="actions">
-            <Link to="/salles/numerique" className="bouton bouton-principal">
-              Explorer la salle Numérique <Icone nom="fleche" taille={18} />
+            <Link to="/cyber" className="bouton bouton-principal">
+              Lancer Cyber Escape <Icone nom="fleche" taille={18} />
             </Link>
           </p>
         </article>

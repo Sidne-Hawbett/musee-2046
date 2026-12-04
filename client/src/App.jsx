@@ -16,6 +16,7 @@ const estPageSombre = (chemin) =>
   chemin === '/'
   || chemin === '/recherche'
   || chemin === '/frise'
+  || /^\/cyber\/?$/.test(chemin)
   || /^\/salles(\/|$)/.test(chemin)
   || /^\/visite(\/|$)/.test(chemin);
 
