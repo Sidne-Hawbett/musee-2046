@@ -15,6 +15,7 @@ import { useEpoque } from './stores/epoque.js';
 const estPageSombre = (chemin) =>
   chemin === '/'
   || chemin === '/recherche'
+  || chemin === '/quiz'
   || chemin === '/frise'
   || /^\/cyber\/?$/.test(chemin)
   || /^\/salles(\/|$)/.test(chemin)
@@ -23,6 +24,7 @@ const estPageSombre = (chemin) =>
 // Pages sans bouton « Retour à l'accueil ».
 const sansRetour = (chemin) =>
   chemin === '/'
+  || chemin === '/quiz'
   || chemin === '/salles'
   || chemin === '/frise'
   || chemin === '/recherche'

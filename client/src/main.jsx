@@ -32,7 +32,7 @@ import { routes } from './routes.jsx';
   racine.toggle('page-recherche', chemin === '/recherche');
   racine.toggle(
     'page-sombre',
-    chemin === '/' || chemin === '/recherche' || chemin === '/frise' || /^\/cyber\/?$/.test(chemin) || /^\/salles(\/|$)/.test(chemin),
+    chemin === '/' || chemin === '/recherche' || chemin === '/quiz' || chemin === '/frise' || /^\/cyber\/?$/.test(chemin) || /^\/salles(\/|$)/.test(chemin),
   );
 }
 
