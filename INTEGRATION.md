@@ -66,6 +66,11 @@ capsule). `.cyber` dans `cyber.css` reprend ces valeurs et ajoute l'or de la gal
   raccourcis (énigme, archives, sons).
 - **Panneaux en verre dépoli** (flou, bord blanc translucide, coins de 24 px, boutons en pilule)
   posés sur la photo du coffre en cours, très assombrie.
+- **Énigme et archives**, avec les motifs des autres pages : bouton principal en pilule dorée
+  (« Visiter la salle » de la visite guidée), boutons secondaires en pilules de verre, champs
+  soulignés d'un filet (page « Rechercher »), surtitres dorés espacés, « Archives restaurées » en
+  capitales serif avec un court filet, note du Voyageur au cadre doré, et les œuvres de chaque
+  dossier en rail horizontal avec flèches (« Toutes les œuvres de la salle »).
 - **Coffre en cours** : l'énigme dans un grand panneau ; à côté, la « pièce exposée » (le coffre et
   sa fiche : domaine, état, essais, indices) et la « note du Voyageur », qui réagit au joueur.
 - **Sons** discrets synthétisés dans le navigateur, **coupés par défaut** (bouton « Sons »).
