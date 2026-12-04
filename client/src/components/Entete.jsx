@@ -1,5 +1,4 @@
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { useInterface } from '../stores/interface.js';
 import Icone from './Icone.jsx';
 import Logo from './Logo.jsx';
 
@@ -93,16 +92,11 @@ export function MenuPrincipal() {
 }
 
 export default function Entete() {
-  const ouvrirReglages = useInterface((s) => s.ouvrirReglages);
-
   return (
     <header className="entete">
       <div className="conteneur entete-haut">
         <Link to="/" className="entete-accueil" aria-label="Musée 2046, accueil"><Logo taille={40} devise /></Link>
         <NavPrincipale />
-        <button type="button" className="entete-reglages" aria-haspopup="dialog" onClick={ouvrirReglages}>
-          Accessibilité
-        </button>
         <MenuDefis />
         <MenuPrincipal />
       </div>
