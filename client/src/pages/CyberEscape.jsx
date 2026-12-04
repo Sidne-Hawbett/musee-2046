@@ -126,8 +126,7 @@ export default function CyberEscape() {
       )}
 
       {mission && (
-        // La scène : la photo du coffre devient le décor de la salle.
-        <div className="cyber-scene" style={vedette?.visuel ? { '--scene': `url("${vedette.visuel.fichier}")` } : undefined}>
+        <div className="cyber-scene">
           <div className="conteneur">
             {niveau && (
               <Niveau
