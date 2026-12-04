@@ -1,0 +1,271 @@
+/* ==========================================================================
+   Panneau « Réglages d'accessibilité » — habillage « grand musée » : panneau anthracite,
+   titres en petites capitales numérotées, taille du texte en sélecteur segmenté, cases
+   devenues interrupteurs. Style seulement : les champs, leur ordre et leur logique ne
+   changent pas. Le contraste élevé garde la main (voir la fin du fichier).
+   ========================================================================== */
+
+:root:not(.contraste-eleve) .panneau-reglages {
+  --fond: #1a1a19;
+  --fond-3: #232322;
+  --fond-4: #2e2e2c;
+  --texte: #f2efe8;
+  --texte-doux: #b9b5ac;
+  --filet: #3a3936;
+  --bordure: #8d8a83;
+  --accent: #e9e3d5;
+  --accent-hover: #ffffff;
+  --accent-texte: #141414;
+  --focus: #ffffff;
+  color-scheme: dark;
+  background:
+    radial-gradient(ellipse 90% 40% at 100% 0%, #262624 0%, transparent 70%),
+    var(--fond);
+  border-left-color: var(--filet);
+}
+.panneau-reglages { width: min(32rem, 100vw); counter-reset: reglage; }
+.panneau-reglages::backdrop { background: rgb(10 10 10 / 0.6); backdrop-filter: blur(2px); }
+
+/* --- En-tête : titre en serif capitales, « Fermer » en lien souligné ----------- */
+.panneau-reglages .panneau-entete { padding: var(--e-5) var(--e-6) var(--e-4); }
+.panneau-reglages .panneau-titre {
+  font-family: var(--citation);
+  font-size: clamp(1.15rem, 1rem + 0.6vw, 1.45rem);
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+.panneau-reglages .panneau-fermer {
+  padding: 0;
+  border: 0;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.45em;
+}
+.panneau-reglages .panneau-fermer:hover { text-decoration-thickness: 2px; }
+.panneau-reglages .panneau-corps { padding: var(--e-4) var(--e-6) 0; }
+.panneau-reglages .panneau-corps > .discret:first-child {
+  margin: 0;
+  font-family: var(--citation);
+  font-style: italic;
+  font-size: var(--t-corps);
+}
+
+/* --- Chaque groupe : un filet, un titre numéroté « 01 — Taille du texte » ------- */
+.panneau-reglages fieldset { margin-top: var(--e-6); padding-top: var(--e-5); }
+.panneau-reglages legend {
+  margin-bottom: var(--e-4);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--texte-doux);
+}
+.panneau-reglages legend::before {
+  counter-increment: reglage;
+  content: counter(reglage, decimal-leading-zero) ' — ';
+  color: var(--accent);
+}
+.panneau-reglages .discret {
+  margin: var(--e-1) 0 var(--e-3);
+  padding-left: var(--e-3);
+  border-left: 1px solid var(--filet);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+/* --- Taille du texte : sélecteur segmenté ------------------------------------ */
+.panneau-reglages .segments { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border: 1px solid var(--filet); }
+.panneau-reglages .segment + .segment { border-left: 1px solid var(--filet); }
+.panneau-reglages .segment span {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  font-size: var(--t-petit);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--texte-doux);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.panneau-reglages .segment:hover span { color: var(--texte); background: var(--fond-3); }
+.panneau-reglages .segment input:checked + span { background: var(--accent); color: var(--accent-texte); font-weight: 600; }
+.panneau-reglages .segment input:focus-visible + span { outline-offset: -3px; }
+
+/* --- Lignes d'options : un filet fin entre chacune ---------------------------- */
+.panneau-reglages .option {
+  align-items: center;
+  gap: var(--e-4);
+  min-height: 48px;
+  padding: var(--e-3) 0;
+  border-bottom: 1px solid var(--filet);
+  font-size: var(--t-petit);
+  line-height: 1.45;
+  color: var(--texte);
+}
+.panneau-reglages .option:hover span { color: var(--accent-hover); }
+.panneau-reglages input:is([type='radio'], [type='checkbox']) {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: none;
+  margin: 0;
+  cursor: pointer;
+  transition: background-color 0.2s ease, background-position 0.2s ease, border-color 0.2s ease;
+}
+.panneau-reglages input:is([type='radio'], [type='checkbox']):focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+/* Couleurs : des pastilles rondes, pleines au choix. */
+.panneau-reglages input[type='radio'] {
+  width: 1.15rem;
+  height: 1.15rem;
+  border: 1px solid var(--bordure);
+  border-radius: 50%;
+  background: transparent;
+}
+.panneau-reglages input[type='radio']:checked {
+  border-color: var(--accent);
+  background: radial-gradient(circle, var(--accent) 0 0.3rem, transparent 0.32rem);
+}
+
+/* Cases à cocher : des interrupteurs, placés à droite du texte. */
+.panneau-reglages .option:has(input[type='checkbox']) { flex-direction: row-reverse; justify-content: space-between; }
+.panneau-reglages input[type='checkbox'] {
+  width: 2.5rem;
+  height: 1.4rem;
+  border: 1px solid var(--bordure);
+  border-radius: 999px;
+  background: radial-gradient(circle, var(--texte-doux) 0 0.42rem, transparent 0.45rem) no-repeat;
+  background-size: 1.4rem 1.4rem;
+  background-position: 0 50%;
+}
+.panneau-reglages input[type='checkbox']:checked {
+  border-color: var(--accent);
+  background-color: var(--accent);
+  background-image: radial-gradient(circle, var(--accent-texte) 0 0.42rem, transparent 0.45rem);
+  background-position: 100% 50%;
+}
+
+/* --- Boutons du bas : collés en bas du panneau ------------------------------- */
+.panneau-reglages .panneau-actions {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: var(--e-4);
+  margin: var(--e-6) calc(-1 * var(--e-6)) 0;
+  padding: var(--e-3) var(--e-6);
+  border-top: 1px solid var(--filet);
+  background: rgb(26 26 25 / 0.92);
+  backdrop-filter: blur(6px);
+}
+.panneau-reglages .panneau-actions .bouton:not(.bouton-principal) {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--texte-doux);
+  font-weight: 500;
+  font-size: 0.8125rem;
+  line-height: 1.25;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
+}
+.panneau-reglages .panneau-actions .bouton:not(.bouton-principal):hover { color: var(--texte); background: none; }
+.panneau-reglages .panneau-actions .bouton-principal { flex: none; margin-left: auto; min-height: 44px; padding: 0 var(--e-5); border-radius: 0; letter-spacing: 0.08em; text-transform: uppercase; font-size: var(--t-petit); }
+
+:root.mouvement-reduit .panneau-reglages :is(input, .segment span) { transition: none; }
+
+/* --- Contraste élevé : traits épais et blancs, pas de teinte ------------------ */
+:root.contraste-eleve .panneau-reglages input[type='radio'] { border: 2px solid #fff; }
+:root.contraste-eleve .panneau-reglages input[type='checkbox'] { border: 2px solid #fff; }
+:root.contraste-eleve .panneau-reglages .segments { border: 2px solid #fff; }
+:root.contraste-eleve .panneau-reglages .option { border-bottom-color: #fff; }
+
+/* ==========================================================================
+   Aperçus : on voit ce que l'on choisit avant de le choisir
+   ========================================================================== */
+
+/* Taille du texte : un « Aa » qui grandit au-dessus de chaque pourcentage. */
+.panneau-reglages .segment span { gap: 0.15rem; min-height: 4.5rem; padding-block: var(--e-2); align-content: center; }
+.panneau-reglages .segment span::before {
+  content: 'Aa';
+  font-family: var(--citation);
+  font-weight: 400;
+  line-height: 1;
+  color: var(--texte);
+}
+.panneau-reglages .segment:nth-child(1) span::before { font-size: 1rem; }
+.panneau-reglages .segment:nth-child(2) span::before { font-size: 1.25rem; }
+.panneau-reglages .segment:nth-child(3) span::before { font-size: 1.5rem; }
+.panneau-reglages .segment:nth-child(4) span::before { font-size: 1.75rem; }
+.panneau-reglages .segment input:checked + span::before { color: var(--accent-texte); }
+.panneau-reglages .segment span { font-size: 0.75rem; letter-spacing: 0.04em; }
+
+/* Couleurs : des cartes avec un échantillon du thème, en grille de deux. */
+.panneau-reglages fieldset:has(input[name='theme']) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--e-3);
+}
+.panneau-reglages fieldset:has(input[name='theme']) > :is(legend, .discret) { grid-column: 1 / -1; }
+.panneau-reglages fieldset:has(input[name='theme']) > .discret { margin-top: var(--e-2); }
+.panneau-reglages .option:has(input[name='theme']) {
+  position: relative;
+  display: block;
+  min-height: 0;
+  padding: var(--e-2) var(--e-2) var(--e-3);
+  border: 1px solid var(--filet);
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+.panneau-reglages .option:has(input[name='theme']):hover { border-color: var(--bordure); background: var(--fond-3); }
+.panneau-reglages .option:has(input[name='theme']:checked) { border-color: var(--accent); background: var(--fond-3); }
+.panneau-reglages .option:has(input[name='theme']) input { position: absolute; top: calc(var(--e-2) + 0.45rem); right: calc(var(--e-2) + 0.45rem); z-index: 1; background-color: rgb(0 0 0 / 0.35); }
+.panneau-reglages .option:has(input[name='theme']) span { display: grid; gap: var(--e-2); padding-right: var(--e-1); }
+/* L'échantillon : fond, texte (trois lignes) et pastille d'accent du thème. */
+.panneau-reglages .option:has(input[name='theme']) span::before {
+  content: '';
+  height: 3.25rem;
+  border: 1px solid rgb(255 255 255 / 0.08);
+  background:
+    linear-gradient(var(--ech-texte), var(--ech-texte)) 0.6rem 0.75rem / 45% 3px no-repeat,
+    linear-gradient(var(--ech-doux), var(--ech-doux)) 0.6rem 1.3rem / 62% 2px no-repeat,
+    linear-gradient(var(--ech-doux), var(--ech-doux)) 0.6rem 1.7rem / 52% 2px no-repeat,
+    linear-gradient(var(--ech-accent), var(--ech-accent)) 0.6rem 2.3rem / 1.6rem 0.4rem no-repeat,
+    var(--ech-fond);
+}
+.panneau-reglages .option:nth-of-type(1):has(input[name='theme']) { --ech-fond: linear-gradient(90deg, #f6f3ec 60%, #b4552d 60% 64%, #f6f3ec 64%); --ech-texte: #1c1c1b; --ech-doux: #8a857b; --ech-accent: #b4552d; }
+.panneau-reglages .option:nth-of-type(2):has(input[name='theme']) { --ech-fond: #ffffff; --ech-texte: #141414; --ech-doux: #9a958b; --ech-accent: #1c1c1b; }
+.panneau-reglages .option:nth-of-type(3):has(input[name='theme']) { --ech-fond: #1a1a19; --ech-texte: #f2efe8; --ech-doux: #6f6b64; --ech-accent: #e9e3d5; }
+.panneau-reglages .option:nth-of-type(4):has(input[name='theme']) { --ech-fond: #000000; --ech-texte: #ffffff; --ech-doux: #ffffff; --ech-accent: #ffff00; }
+
+/* Lignes à interrupteur : un léger fond au survol, sur toute la largeur. */
+.panneau-reglages .option:has(input[type='checkbox']) { margin-inline: calc(-1 * var(--e-3)); padding-inline: var(--e-3); transition: background-color 0.2s ease; }
+.panneau-reglages .option:has(input[type='checkbox']):hover { background: var(--fond-3); }
+.panneau-reglages .option:has(input[type='checkbox']:checked) span { color: var(--texte); }
+.panneau-reglages .option:has(input[type='checkbox']:not(:checked)) span { color: var(--texte-doux); }
+
+/* À l'ouverture, les groupes montent l'un après l'autre. */
+.panneau-reglages[open] fieldset { animation: reglage-entree 0.45s ease both; }
+.panneau-reglages[open] fieldset:nth-of-type(2) { animation-delay: 0.05s; }
+.panneau-reglages[open] fieldset:nth-of-type(3) { animation-delay: 0.1s; }
+.panneau-reglages[open] fieldset:nth-of-type(4) { animation-delay: 0.15s; }
+.panneau-reglages[open] fieldset:nth-of-type(5) { animation-delay: 0.2s; }
+@keyframes reglage-entree { from { opacity: 0; transform: translateY(10px); } }
+:root.mouvement-reduit .panneau-reglages[open] fieldset { animation: none; }
+:root.mouvement-reduit .panneau-reglages .option { transition: none; }
+@media (prefers-reduced-motion: reduce) { .panneau-reglages[open] fieldset { animation: none; } }
+
+:root.contraste-eleve .panneau-reglages .option:has(input[name='theme']) { border: 2px solid #fff; }
+:root.contraste-eleve .panneau-reglages .option:has(input[name='theme']:checked) { outline: 3px solid #ff0; outline-offset: -5px; }
+
+@media (max-width: 30rem) {
+  .panneau-reglages .panneau-entete, .panneau-reglages .panneau-corps { padding-inline: var(--e-4); }
+  .panneau-reglages .panneau-actions { margin-inline: calc(-1 * var(--e-4)); padding-inline: var(--e-4); }
+}
