@@ -27,6 +27,7 @@ export const routes = [
       { path: 'a-propos', lazy: differee(() => import('./pages/APropos.jsx')) },
       { path: 'accessibilite', lazy: differee(() => import('./pages/Accessibilite.jsx')) },
       { path: 'vingt-ans', lazy: differee(() => import('./pages/VingtAns.jsx')) },
+      { path: 'admin/*', lazy: differee(() => import('./pages/Admin.jsx')) },
       { path: '*', Component: Introuvable },
     ],
   },

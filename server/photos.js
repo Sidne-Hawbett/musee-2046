@@ -3,7 +3,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 // Photos servies directement depuis le dossier source (voir index.js).
-export const PHOTOS = fileURLToPath(new URL('../client/public/images/', import.meta.url));
+// MUSEE_IMAGES permet aux tests d'écrire dans un dossier à part.
+export const PHOTOS = process.env.MUSEE_IMAGES || fileURLToPath(new URL('../client/public/images/', import.meta.url));
 
 // Décors (époques et salles) : « photo » n'est renvoyée que si le fichier existe, vérifié à
 // chaque requête. Déposer ou remplacer un fichier suffit donc, sans recompiler ni redémarrer.

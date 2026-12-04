@@ -6,13 +6,37 @@
 //   crédits ; au-delà de 400 Ko, seule la copie est recompressée (sous Windows) ;
 // - n'écrit jamais dans contenu/, et peut être relancé autant de fois qu'on veut ;
 // - ne touche pas une photo remplacée à la main (sauf avec « npm run contenu -- --forcer »).
+// - « npm run contenu -- --reinitialiser » recharge ensuite la base depuis ces fichiers.
 //
 // Pour les œuvres venues de contenu/, c'est contenu/ qui fait foi : corrigez les textes là-bas.
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
+import { createInterface } from 'node:readline/promises';
 import { fileURLToPath } from 'node:url';
+import { enregistrer } from './json.js';
+
+// « npm run contenu -- --reinitialiser » : la base reprend le contenu des fichiers JSON.
+if (process.argv.includes('--reinitialiser')) {
+  console.log('La base va reprendre le contenu de server/data/*.json.');
+  console.log('Les modifications faites dans l\'espace admin et non exportées seront perdues.');
+  console.log('Les votes et le compte admin sont conservés.');
+  const lecture = createInterface({ input: process.stdin, output: process.stdout });
+  const reponse = await Promise.race([
+    lecture.question('Tapez « oui » pour confirmer : '),
+    new Promise((ok) => lecture.once('close', () => ok(''))),
+  ]);
+  lecture.close();
+  if (reponse.trim().toLowerCase() !== 'oui') {
+    console.log('\nRien n\'a changé.');
+    process.exit(1);
+  }
+  const { reinitialiser } = await import('../server/db.js');
+  reinitialiser();
+  console.log('Base réinitialisée.');
+  process.exit(0);
+}
 
 const RACINE = fileURLToPath(new URL('..', import.meta.url));
 const CONTENU = path.join(RACINE, 'contenu');
@@ -57,30 +81,6 @@ function exiger(fichier) {
     process.exit(1);
   }
   return valeur;
-}
-
-// Même présentation que les fichiers écrits à la main : « sources » et « visite » sur une ligne.
-function ecrireJson(valeur, retrait = '', cle = '') {
-  if (valeur === null || typeof valeur !== 'object') return JSON.stringify(valeur);
-  const liste = Array.isArray(valeur);
-  const entrees = liste ? valeur.map((v) => [cle, v]) : Object.entries(valeur);
-  if (!entrees.length) return liste ? '[]' : '{}';
-  if (!liste && (cle === 'sources' || cle === 'visite' || cle === 'source')) {
-    return `{ ${entrees.map(([k, v]) => `${JSON.stringify(k)}: ${ecrireJson(v, retrait, k)}`).join(', ')} }`;
-  }
-  if (liste && cle === 'oeuvres' && valeur.every((v) => typeof v === 'string')) {
-    return `[${valeur.map((v) => JSON.stringify(v)).join(', ')}]`;
-  }
-  const plus = `${retrait}  `;
-  const lignes = entrees.map(([k, v]) => `${plus}${liste ? '' : `${JSON.stringify(k)}: `}${ecrireJson(v, plus, k)}`);
-  return `${liste ? '[' : '{'}\n${lignes.join(',\n')}\n${retrait}${liste ? ']' : '}'}`;
-}
-
-function enregistrer(fichier, valeur) {
-  const avant = existsSync(fichier) ? readFileSync(fichier, 'utf8') : '';
-  const fin = avant.includes('\r\n') ? '\r\n' : '\n';
-  const apres = `${ecrireJson(valeur)}\n`.replace(/\n/g, fin);
-  if (apres !== avant) writeFileSync(fichier, apres);
 }
 
 // --- Photos ---------------------------------------------------------------------
@@ -299,4 +299,4 @@ if (bilan.gardees.length) console.log(`Remplacées à la main, conservées : ${b
 if (bilan.manquantes.length) console.log(`Absentes de contenu/ : ${bilan.manquantes.join(', ')}`);
 const muettes = oeuvres.filter((o) => !o.narration).map((o) => o.id);
 if (muettes.length) console.log(`Sans récit du Voyageur : ${muettes.join(', ')}`);
-console.log('Relancez le serveur (npm start) pour recharger le contenu.');
+console.log('Pour que la base reprenne ces fichiers : npm run contenu -- --reinitialiser');

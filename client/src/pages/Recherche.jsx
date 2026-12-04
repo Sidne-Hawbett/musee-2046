@@ -4,6 +4,7 @@ import { anneesTexte, dansEpoque, useEpoque } from '../stores/epoque.js';
 import { useMusee } from '../stores/musee.js';
 import { useTitre } from '../hooks/useTitre.js';
 import { OeuvreRiche } from '../components/ElementRiche.jsx';
+import ListeDeroulante from '../components/ListeDeroulante.jsx';
 
 // Recherche insensible à la casse et aux accents
 const normaliser = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
@@ -68,29 +69,35 @@ export default function Recherche() {
           <input id="q" type="search" autoComplete="off" placeholder="Ex. : vaccin, Mars, fusion…" value={requete} onChange={(e) => setRequete(e.target.value)} />
         </div>
         <div className="champ">
-          <label htmlFor="salle">Salle</label>
-          <span className="deroulant">
-            <select id="salle" value={salle} onChange={(e) => setSalle(e.target.value)}>
-              <option value="">Toutes les salles</option>
-              {salles.map((x) => <option key={x.id} value={x.id}>{x.nom}</option>)}
-            </select>
-          </span>
+          <span className="champ-etiquette" id="salle-etiquette">Salle</span>
+          <ListeDeroulante
+            id="salle"
+            etiquette="Salle"
+            valeur={salle}
+            onChange={setSalle}
+            options={[{ valeur: '', texte: 'Toutes les salles' }, ...salles.map((x) => ({ valeur: x.id, texte: x.nom }))]}
+          />
         </div>
         <div className="champ">
-          <label htmlFor="periode">Période</label>
-          <span className="deroulant">
-            <select id="periode" value={periode} onChange={(e) => setPeriode(e.target.value)}>
-              <option value="">Toutes les périodes</option>
-              <optgroup label="Par nature">
-                <option value="reel">Réel (jusqu'en 2026)</option>
-                <option value="futur">Futur plausible (2026–2046)</option>
-                <option value="jamais">Jamais réalisé</option>
-              </optgroup>
-              <optgroup label="Par époque">
-                {datees.map((e) => <option key={e.id} value={e.id}>{anneesTexte(e)} · {e.nom}</option>)}
-              </optgroup>
-            </select>
-          </span>
+          <span className="champ-etiquette" id="periode-etiquette">Période</span>
+          <ListeDeroulante
+            id="periode"
+            etiquette="Période"
+            valeur={periode}
+            onChange={setPeriode}
+            options={[
+              { valeur: '', texte: 'Toutes les périodes' },
+              {
+                groupe: 'Par nature',
+                options: [
+                  { valeur: 'reel', texte: "Réel (jusqu'en 2026)" },
+                  { valeur: 'futur', texte: 'Futur plausible (2026–2046)' },
+                  { valeur: 'jamais', texte: 'Jamais réalisé' },
+                ],
+              },
+              { groupe: 'Par époque', options: datees.map((e) => ({ valeur: e.id, texte: `${anneesTexte(e)} · ${e.nom}` })) },
+            ]}
+          />
         </div>
         <button type="button" className="bouton" onClick={effacer}>Effacer les filtres</button>
       </form>

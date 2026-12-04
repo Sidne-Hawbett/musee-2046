@@ -1,12 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
 import { anneesTexte, dansEpoque, regler, station, useEpoque, useEpoqueCourante } from '../stores/epoque.js';
-import { mouvementReduitEffectif, useReglages } from '../stores/reglages.js';
+import { effacementActif, mouvementReduitEffectif, useReglages } from '../stores/reglages.js';
 import { Link, useLocation } from 'react-router-dom';
 import { anneeTexte, trouverSalle, useMusee } from '../stores/musee.js';
+import { useEstVisitee } from '../stores/memoire.js';
 import { useInterets, useNomsInterets } from '../stores/interets.js';
 import { useTitre } from '../hooks/useTitre.js';
-import CarteOeuvre from '../components/CarteOeuvre.jsx';
-import { AnneeRiche } from '../components/ElementRiche.jsx';
+import { texteAffiche } from '../utils/lecture.js';
+import { usePhoto } from '../utils/photo.js';
+import Planche from '../components/Planche.jsx';
+import Icone from '../components/Icone.jsx';
 
 const DEBUT = 2006;
 const FIN = 2046;
@@ -14,7 +17,7 @@ const REPERES = [2006, 2011, 2016, 2021, 2026, 2031, 2036, 2041, 2046];
 const part = (annee) => Math.min(100, Math.max(0, ((annee - DEBUT) / (FIN - DEBUT)) * 100));
 const position = (annee) => `${part(annee)}%`;
 
-// Les époques au-dessus de l'axe : sur la frise, ce sont elles le sélecteur.
+// Sélecteur d'époques au-dessus de l'axe chronologique.
 function ChoixEpoque({ epoques }) {
   const id = useEpoque((s) => s.id);
   const bouton = (e, style) => (
@@ -23,12 +26,10 @@ function ChoixEpoque({ epoques }) {
       <span>{anneesTexte(e)}</span>
     </button>
   );
-  const origines = epoques.find((e) => e.comprimee);
   const datees = epoques.filter((e) => e.debut != null && !e.comprimee);
   const hors = epoques.find((e) => e.debut == null);
   return (
     <div className="axe-selecteur" role="group" aria-label="Choisir une époque">
-      {origines && <div className="axe-selecteur-origines">{bouton(origines)}</div>}
       <div className="axe-selecteur-temps">
         {datees.map((e) => {
           const gauche = part(e.debut - 0.5);
@@ -40,23 +41,22 @@ function ChoixEpoque({ epoques }) {
   );
 }
 
-// Nuage de points : une œuvre = un point-lien, empilé par année, à la couleur de sa salle.
+// Nuage de points interactif 2006 → 2046.
 function Axe({ oeuvres, salles, epoques, choisies, epoque }) {
-  const anciennes = oeuvres.filter((o) => o.annee && o.annee < DEBUT);
   const [survol, setSurvol] = useState(null);
   const defilement = useRef(null);
   const mouvementReduit = useReglages(mouvementReduitEffectif);
 
-  // Sur écran étroit, l'axe défile jusqu'à l'époque réglée.
   useEffect(() => {
     const cadre = defilement.current;
     if (!epoque || !cadre) return;
     const temps = cadre.querySelector('.axe-temps');
     const gauche = epoque.debut == null
       ? cadre.scrollWidth
-      : epoque.debut < DEBUT ? 0 : temps.offsetLeft + temps.offsetWidth * (part(epoque.debut) / 100) - 24;
+      : temps.offsetLeft + temps.offsetWidth * (part(epoque.debut) / 100) - 24;
     cadre.scrollTo({ left: Math.max(0, gauche), behavior: mouvementReduit ? 'auto' : 'smooth' });
   }, [epoque, mouvementReduit]);
+
   const piles = new Map();
   const points = oeuvres.map((o) => {
     const colonne = o.annee ?? 'jamais';
@@ -64,12 +64,7 @@ function Axe({ oeuvres, salles, epoques, choisies, epoque }) {
     piles.set(colonne, rang + 1);
     return { o, rang, salle: trouverSalle(salles, o.salle) };
   });
-  // Avant 2006, l'axe est comprimé : les œuvres se suivent à égale distance.
-  const placeAncienne = (o) => `${((anciennes.indexOf(o) + 0.5) / anciennes.length) * 100}%`;
-  const abscisse = (o) => {
-    if (!o.annee) return '50%';
-    return o.annee < DEBUT ? placeAncienne(o) : position(o.annee);
-  };
+  const abscisse = (o) => (!o.annee ? '50%' : position(o.annee));
 
   const point = ({ o, rang, salle }) => {
     const pourVous = choisies.includes(o.salle);
@@ -91,18 +86,9 @@ function Axe({ oeuvres, salles, epoques, choisies, epoque }) {
 
   return (
     <figure className="axe">
-      <div ref={defilement} className="axe-defilement" tabIndex={0} role="region" aria-label="Axe chronologique des œuvres, des origines à 2046">
+      <div ref={defilement} className="axe-defilement" tabIndex={0} role="region" aria-label="Axe chronologique des œuvres, de 2006 à 2046">
         <ChoixEpoque epoques={epoques} />
         <div className="axe-toile">
-          {anciennes.length > 0 && (
-            <div className={`axe-origines${epoque && epoque.debut != null && epoque.debut < DEBUT ? ' axe-jamais-reglee' : ''}`}>
-              <ul className="liste-nue">{points.filter((p) => p.o.annee && p.o.annee < DEBUT).map(point)}</ul>
-              <div className="axe-reperes" aria-hidden="true">
-                <span style={{ left: placeAncienne(anciennes[0]) }}>{anciennes[0].annee}</span>
-                <span style={{ left: placeAncienne(anciennes.at(-1)) }}>{anciennes.at(-1).annee}</span>
-              </div>
-            </div>
-          )}
           <div className="axe-temps">
             {epoque && epoque.debut != null && epoque.debut >= DEBUT && (
               <span
@@ -112,7 +98,7 @@ function Axe({ oeuvres, salles, epoques, choisies, epoque }) {
               />
             )}
             <span className="axe-aujourdhui" style={{ left: position(2026) }} aria-hidden="true">
-              <span>2026 · aujourd'hui</span>
+              <span>2026 · seuil du futur</span>
             </span>
             <ul className="liste-nue">{points.filter((p) => p.o.annee >= DEBUT).map(point)}</ul>
             <div className="axe-reperes" aria-hidden="true">
@@ -125,138 +111,189 @@ function Axe({ oeuvres, salles, epoques, choisies, epoque }) {
           </div>
         </div>
       </div>
-      <figcaption className="axe-lecture" aria-hidden="true">{survol ?? 'Chaque point est une œuvre. Les époques, au-dessus, règlent le musée.'}</figcaption>
+      <figcaption className="axe-lecture" aria-hidden="true">{survol ?? 'Chaque point est une œuvre. Cliquez sur une époque ou faites défiler le temps.'}</figcaption>
     </figure>
   );
 }
 
-// L'index des années : à côté de la liste (au-dessus sur petit écran), il suit la lecture.
-function IndexAnnees({ annees, oeuvres }) {
-  const [courant, setCourant] = useState(null);
-  const nav = useRef(null);
+// Carte cinématique 3D façon « 1950 / Joseph Wilson » :
+// fond sépia atmosphérique, photo + couches fantômes et titre doré à gauche,
+// grand millésime lumineux + barre biseautée + texte éditorial à droite.
+function CarteChronique({ oeuvre, salles, rang, total, actif, onActiver }) {
+  const facileALire = useReglages((s) => s.r.facileALire);
+  const effacement = useReglages(effacementActif);
+  const mouvementReduit = useReglages(mouvementReduitEffectif);
+  const visitee = useEstVisitee(oeuvre.id);
+  const pourVous = useInterets((s) => s.salles.includes(oeuvre.salle));
+  const salle = trouverSalle(salles, oeuvre.salle);
+  const photo = usePhoto(oeuvre);
+  const effacee = !visitee && effacement;
+  const carteRef = useRef(null);
 
-  useEffect(() => {
-    let image = 0;
-    const mesurer = () => {
-      image = 0;
-      let cle = null;
-      for (const s of document.querySelectorAll('.frise-corps [data-index]')) {
-        if (s.getBoundingClientRect().top < window.innerHeight * 0.35) cle = s.dataset.index;
-      }
-      setCourant(cle);
-    };
-    const suivre = () => { image ||= requestAnimationFrame(mesurer); };
-    mesurer();
-    window.addEventListener('scroll', suivre, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', suivre);
-      cancelAnimationFrame(image);
-    };
-  }, []);
+  function surMouvement(e) {
+    if (mouvementReduit) return;
+    const el = carteRef.current;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width;
+    const py = (e.clientY - r.top) / r.height;
+    el.style.setProperty('--rx', `${((0.5 - py) * 7).toFixed(2)}deg`);
+    el.style.setProperty('--ry', `${((px - 0.5) * 9).toFixed(2)}deg`);
+    el.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
+    el.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
+  }
 
-  // L'année lue reste visible dans l'index, sans faire bouger la page.
-  useEffect(() => {
-    const cadre = nav.current;
-    const lien = cadre.querySelector('[aria-current]');
-    if (!lien) return;
-    const c = cadre.getBoundingClientRect();
-    const l = lien.getBoundingClientRect();
-    if (l.left < c.left || l.right > c.right) cadre.scrollLeft += l.left - c.left - (c.width - l.width) / 2;
-    if (l.top < c.top || l.bottom > c.bottom) cadre.scrollTop += l.top - c.top - (c.height - l.height) / 2;
-  }, [courant]);
-
-  const lien = (cle, texte, liste) => liste.length > 0 && (
-    <li key={cle}>
-      <AnneeRiche
-        comme={Link}
-        to={`#annee-${cle}`}
-        replace
-        titre={texte}
-        oeuvres={liste}
-        courant={String(cle) === courant}
-        aria-current={String(cle) === courant ? 'location' : undefined}
-      />
-    </li>
-  );
+  function surSortie() {
+    const el = carteRef.current;
+    if (!el) return;
+    el.style.setProperty('--rx', '0deg');
+    el.style.setProperty('--ry', '0deg');
+  }
 
   return (
-    <nav ref={nav} className="frise-index" aria-label="Index des années">
-      <ul className="liste-nue">
-        {lien('origines', 'Origines', oeuvres.filter((o) => o.annee && o.annee < DEBUT))}
-        {annees.map((a) => lien(a, a, oeuvres.filter((o) => o.annee === a)))}
-        {lien('jamais', 'Jamais', oeuvres.filter((o) => !o.annee))}
-      </ul>
-    </nav>
+    <article
+      ref={carteRef}
+      className={`chronique-carte${actif ? ' est-active' : ''}`}
+      style={{ '--i': rang, '--total': total }}
+      onMouseEnter={onActiver}
+      onMouseMove={surMouvement}
+      onMouseLeave={surSortie}
+      onFocus={onActiver}
+    >
+      {photo?.src && (
+        <div
+          className="chronique-fond"
+          style={{ '--image': `url("${photo.src}")` }}
+          aria-hidden="true"
+        />
+      )}
+      <span className="chronique-lueur" aria-hidden="true" />
+
+      <div className="chronique-gauche">
+        <div className="chronique-cadre">
+          <div className="chronique-ombre-1" aria-hidden="true" />
+          <div className="chronique-ombre-2" aria-hidden="true" />
+          <div className="chronique-media">
+            <Planche oeuvre={oeuvre} couleur={salle?.couleur} effacee={effacee} decorative />
+            <span className="chronique-reflet" aria-hidden="true" />
+          </div>
+        </div>
+        <h4 className="chronique-titre">
+          <Link to={`/oeuvres/${oeuvre.id}`} className="chronique-lien">
+            {oeuvre.titre}
+            {effacee && <span className="visuellement-cache"> (souvenir à restaurer)</span>}
+            {visitee && <span className="visuellement-cache"> (déjà visitée)</span>}
+          </Link>
+        </h4>
+        <span className="chronique-salle">
+          {salle?.nom}
+          {pourVous ? ' · Pour vous' : ''}
+        </span>
+      </div>
+
+      <div className="chronique-droite">
+        <div className="chronique-barre" aria-hidden="true" />
+        <div className="chronique-recit">
+          <p className="chronique-extrait">{texteAffiche(oeuvre, facileALire)}</p>
+          <Link to={`/oeuvres/${oeuvre.id}`} className="chronique-cta">
+            Voir l'œuvre <Icone nom="fleche" taille={15} />
+          </Link>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+// Un chapitre par année : révélation au défilement + mise en scène 3D des œuvres de l'année.
+function ChapitreAnnee({ cle, liste, titre, ancre, salles }) {
+  const ref = useRef(null);
+  const [visible, setVisible] = useState(false);
+  const [actif, setActif] = useState(0);
+  const jamais = cle === 'jamais';
+  const idTitre = `titre-annee-${cle}${ancre ? '' : '-bis'}`;
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return undefined;
+    const obs = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true);
+          obs.disconnect();
+        }
+      },
+      { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+
+  return (
+    <section
+      ref={ref}
+      id={ancre ? `annee-${cle}` : undefined}
+      data-annee={ancre ? cle : undefined}
+      className={`chronique-annee${visible ? ' est-visible' : ''}${liste.length === 1 ? ' chronique-unique' : ''}`}
+      tabIndex={-1}
+      aria-labelledby={idTitre}
+    >
+      <header className="chronique-repere">
+        <h3 id={idTitre} className="chronique-millesime">
+          <span className="chronique-numero">{jamais ? 'Jamais' : cle}</span>
+          <span className="chronique-filet" aria-hidden="true" />
+        </h3>
+        <div className="chronique-meta">
+          {titre && <p className="chronique-sous-titre">{titre}</p>}
+          <span className="chronique-compte">
+            {liste.length} {liste.length > 1 ? 'œuvres' : 'œuvre'}
+          </span>
+        </div>
+      </header>
+
+      <ol className={`chronique-grille chronique-n-${Math.min(liste.length, 4)}`}>
+        {liste.map((o, i) => (
+          <li key={o.id}>
+            <CarteChronique
+              oeuvre={o}
+              salles={salles}
+              rang={i}
+              total={liste.length}
+              actif={actif === i}
+              onActiver={() => setActif(i)}
+            />
+          </li>
+        ))}
+      </ol>
+    </section>
   );
 }
 
 const PERIODES = [
-  { type: 'reel', repere: '2006 → 2026', titre: 'Le réel', filtre: (o) => o.type === 'reel' && o.annee >= DEBUT },
-  { type: 'futur', repere: '2026 → 2046', titre: 'Le futur plausible', filtre: (o) => o.type === 'futur' },
-  { type: 'jamais', repere: 'Hors du temps', titre: 'Ce qui n\'arrivera sans doute jamais', filtre: (o) => o.type === 'jamais' },
+  { type: 'reel', repere: '2006 → 2026', badge: 'Époque Classique', titre: 'Le réel', filtre: (o) => o.type === 'reel' && o.annee >= DEBUT && o.annee <= 2026 },
+  { type: 'futur', repere: '2027 → 2046', badge: 'Horizon Futur', titre: 'Le futur plausible', filtre: (o) => o.type === 'futur' && o.annee >= 2027 },
+  { type: 'jamais', repere: 'Hors du temps', badge: 'Imaginaire', titre: 'Ce qui n\'arrivera sans doute jamais', filtre: (o) => o.type === 'jamais' },
 ];
 
 const cleDe = (o) => o.annee ?? 'jamais';
 
-/*
- * Les œuvres d'une période, année par année. À gauche, le grand millésime, qui reste en vue ;
- * à droite les œuvres : une seule en vedette, deux ou trois côte à côte, au-delà une vedette
- * puis les autres. « ancres » : les années dont cette liste porte l'adresse (#annee-2021).
- */
-function ParAnnee({ oeuvres, titres, ancres, index }) {
+function ParAnnee({ oeuvres, titres, ancres, salles }) {
   const groupes = new Map();
   for (const o of oeuvres) groupes.set(cleDe(o), [...(groupes.get(cleDe(o)) ?? []), o]);
   return [...groupes].map(([cle, liste]) => {
-    const n = liste.length;
     const jamais = cle === 'jamais';
     const titre = jamais ? 'Hors du temps' : titres.find((a) => a.annee === cle)?.titre;
     const ancre = !ancres || ancres.has(cle);
-    const idTitre = `titre-annee-${cle}${ancre ? '' : '-bis'}`;
-    const forme = n === 1 ? 'une' : n === 2 ? 'deux' : n === 3 ? 'trois' : 'plusieurs';
-    // Après la vedette : une rangée de trois ou quatre.
-    const colonnes = n - 1 <= 4 ? n - 1 : (n - 1) % 4 === 0 ? 4 : 3;
     return (
-      <section
+      <ChapitreAnnee
         key={cle}
-        id={ancre ? `annee-${cle}` : undefined}
-        data-annee={ancre ? cle : undefined}
-        data-index={index ?? cle}
-        className={`frise-annee annee-${forme}`}
-        tabIndex={-1}
-        aria-labelledby={idTitre}
-      >
-        <div className="frise-repere">
-          <h3 id={idTitre}>
-            <span className="frise-numero">{jamais ? 'Jamais' : cle}</span>
-            {titre && <span className="frise-titre">{titre}</span>}
-          </h3>
-        </div>
-        <ol className="frise-oeuvres" style={forme === 'plusieurs' ? { '--colonnes': colonnes } : undefined}>
-          {liste.map((o, i) => (
-            <li key={o.id}>
-              <CarteOeuvre oeuvre={o} niveau={4} vedette={n === 1 || (n >= 4 && i === 0)} />
-            </li>
-          ))}
-        </ol>
-      </section>
+        cle={cle}
+        liste={liste}
+        titre={titre}
+        ancre={ancre}
+        salles={salles}
+      />
     );
   });
-}
-
-// L'époque des origines : son introduction, trois chiffres sourcés, puis ses œuvres.
-function Origines({ epoque, oeuvres, titres }) {
-  if (!epoque || !oeuvres.length) return null;
-  return (
-    <section id="annee-origines" data-annee="origines" data-index="origines" tabIndex={-1} className="frise-periode" aria-labelledby="titre-origines">
-      <div className="section-titre">
-        <h2 id="titre-origines">{epoque.nom}</h2>
-        <p>{anneesTexte(epoque)}</p>
-      </div>
-      <p className="chapeau">{epoque.intro}</p>
-      <Chiffres chiffres={epoque.chiffres} />
-      <ParAnnee oeuvres={oeuvres} titres={titres} index="origines" />
-    </section>
-  );
 }
 
 function Chiffres({ chiffres = [] }) {
@@ -291,11 +328,10 @@ export default function Frise() {
   const courante = useEpoqueCourante();
   const reglee = useEpoque((s) => s.choisie);
   const epoque = reglee ? courante : undefined;
-  const origines = epoques.find((e) => e.comprimee);
 
-  // « /frise#annee-2021 » (ou -origines, -jamais) mène à cet endroit de la liste.
+  // « /frise#annee-2021 » (ou -jamais) mène à cet endroit de la liste.
   useEffect(() => {
-    const cle = /^#annee-(\d{4}|origines|jamais)$/.exec(hash)?.[1];
+    const cle = /^#annee-(\d{4}|jamais)$/.exec(hash)?.[1];
     if (etat !== 'pret' || !cle) return undefined;
     const attente = setTimeout(() => {
       const cible = document.querySelector(`[data-annee="${cle}"]`);
@@ -305,7 +341,6 @@ export default function Frise() {
     return () => clearTimeout(attente);
   }, [etat, hash, key]);
 
-  // Une année partagée entre le réel et le futur n'a qu'une adresse : la première.
   const prises = new Set();
   const periodes = PERIODES.map((p) => {
     const liste = oeuvres.filter(p.filtre);
@@ -313,12 +348,26 @@ export default function Frise() {
     ancres.forEach((c) => prises.add(c));
     return { ...p, liste, ancres };
   });
-  const indexees = [...prises].filter((c) => typeof c === 'number').sort((a, b) => a - b);
+
+  const imageBandeau = epoque?.image?.fichier
+    ? `/images/epoques/${epoque.image.fichier}`
+    : '/images/epoques/origines.jpg';
 
   return (
-    <div className="conteneur page">
-      <h1>La frise du temps</h1>
-      <p className="chapeau">Les origines, le réel jusqu'en 2026, puis un futur plausible.</p>
+    <div className="conteneur page collection-ecran">
+      <div className="collection-bandeau">
+        <div
+          className="collection-bandeau-image"
+          style={{ '--image': `url("${imageBandeau}")` }}
+          aria-hidden="true"
+        />
+        <div className="collection-bandeau-voile" aria-hidden="true" />
+        <div className="conteneur collection-bandeau-contenu">
+          <span className="vitrine-monde-pill">2006–2046 · Musée du Temps</span>
+          <h1>La frise du temps</h1>
+          <p className="chapeau">Quarante ans de réussites humaines, du réel jusqu'en 2026 au futur plausible jusqu'en 2046.</p>
+        </div>
+      </div>
 
       {choisies.length > 0 && (
         <p>
@@ -338,20 +387,24 @@ export default function Frise() {
             </p>
           )}
           {epoque && !epoque.comprimee && <Chiffres chiffres={epoque.chiffres} />}
-          <div className="frise-corps">
-            <IndexAnnees annees={indexees} oeuvres={oeuvres} />
-            <div className="frise-liste">
-              <Origines epoque={origines} oeuvres={oeuvres.filter((o) => o.annee && o.annee < DEBUT)} titres={annees} />
-              {periodes.map((p) => (
-                <section key={p.type} className="frise-periode" aria-labelledby={`titre-${p.type}`}>
-                  <div className="section-titre">
+
+          <div className="chronique-corps">
+            {periodes.map((p) => (
+              <section
+                key={p.type}
+                className="frise-periode"
+                aria-labelledby={`titre-${p.type}`}
+              >
+                <div className="section-titre chronique-periode-entete">
+                  <div>
+                    <span className="chronique-periode-badge">{p.badge}</span>
                     <h2 id={`titre-${p.type}`}>{p.titre}</h2>
-                    <p>{p.repere}</p>
                   </div>
-                  <ParAnnee oeuvres={p.liste} titres={annees} ancres={p.ancres} />
-                </section>
-              ))}
-            </div>
+                  <p className="chronique-periode-repere">{p.repere}</p>
+                </div>
+                <ParAnnee oeuvres={p.liste} titres={annees} ancres={p.ancres} salles={salles} />
+              </section>
+            ))}
           </div>
         </>
       )}

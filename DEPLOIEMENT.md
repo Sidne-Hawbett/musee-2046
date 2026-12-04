@@ -10,9 +10,9 @@ Guide pour la personne qui héberge le site.
 | Type d'application | Une seule application Node.js (Express). Elle sert le site React compilé et l'API `/api/*` sur le même port. |
 | Prérequis | Node.js **20 LTS**, git, nginx. Pour compiler SQLite si besoin : `build-essential` et `python3`. |
 | Port | `3000` par défaut, modifiable avec la variable `PORT`. |
-| Secrets / `.env` | **Aucun.** Pas de clé, pas de base externe, pas de compte. |
-| Données | `server/data/musee.db` (SQLite, créé tout seul). Seuls les votes « coup de cœur » y sont conservés ; les œuvres sont rechargées depuis les JSON à chaque démarrage. |
-| Données personnelles | Aucune n'est stockée. Pour la limite de vote, l'adresse IP est gardée en mémoire pendant une minute, jamais écrite sur disque. |
+| Secrets / `.env` | **Aucun.** Pas de clé, pas de base externe. Un seul compte, l'admin, créé en ligne de commande (étape 2 bis). |
+| Données | `server/data/musee.db` (SQLite, créé tout seul). **Il contient le contenu du musée**, les votes et le compte admin : **à sauvegarder**, avec les photos de `client/public/images/`. |
+| Données personnelles | Aucune pour les visiteurs. Pour les limites (vote, essais de connexion), l'adresse IP est gardée en mémoire quelques minutes, jamais écrite sur disque. |
 | Espace disque | Environ 35 Mo de photos, plus `node_modules`. |
 | Inutile sur le serveur | Le dossier `contenu/` (il n'est pas dans le dépôt). |
 
@@ -57,6 +57,17 @@ sudo systemctl enable --now musee-2046
 curl http://127.0.0.1:3000/api/salles   # doit renvoyer du JSON
 ```
 
+## 2 bis. Créer le compte admin
+
+```bash
+cd /home/musee/app
+sudo -u musee npm run admin:creer          # identifiant puis mot de passe (12 caractères au moins)
+sudo -u musee npm run admin:mot-de-passe   # pour le changer plus tard
+```
+
+La connexion se fait sur `https://musee.exemple.fr/admin`. En production (`NODE_ENV=production`)
+le cookie de session n'est envoyé qu'en **HTTPS**.
+
 ## 3. Nginx (reverse proxy)
 
 L'application compte **un vote par minute et par visiteur** à partir de l'IP du client.
@@ -92,7 +103,17 @@ server {
     ssl_certificate     /etc/ssl/cloudflare/musee.pem;
     ssl_certificate_key /etc/ssl/cloudflare/musee.key;
 
-    client_max_body_size 4k;   # l'API n'accepte que de très petits JSON
+    client_max_body_size 4k;   # l'API publique n'accepte que de très petits JSON
+
+    # Espace admin : l'envoi d'une photo (3 Mo, soit 4 Mo une fois encodée) a besoin de place.
+    location /api/admin/ {
+        client_max_body_size 5m;
+        proxy_pass http://127.0.0.1:3000;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
 
     location / {
         proxy_pass http://127.0.0.1:3000;
@@ -155,5 +176,16 @@ sudo -u musee npm run build
 sudo systemctl restart musee-2046
 ```
 
-Pour garder les votes en cas de réinstallation, sauvegarder `server/data/musee.db` (et ses
-fichiers `-wal` / `-shm` éventuels).
+La mise à jour garde la base : un contenu nouveau arrivé par git (`server/data/*.json`) n'y
+entre qu'avec `sudo -u musee npm run contenu -- --reinitialiser`, **qui efface les
+modifications faites dans l'espace admin**.
+
+Les photos envoyées par l'admin modifient des fichiers de `client/public/images/` : si
+`git pull` refuse pour cette raison, sauvegarder ces fichiers avant de choisir lesquels garder.
+
+## 8. Sauvegarder
+
+À copier régulièrement, service arrêté (ou avec `sqlite3 musee.db ".backup copie.db"`) :
+
+- `server/data/musee.db` (et ses fichiers `-wal` / `-shm` éventuels) : contenu, votes, compte admin ;
+- `client/public/images/` : les photos, y compris celles envoyées par l'admin.

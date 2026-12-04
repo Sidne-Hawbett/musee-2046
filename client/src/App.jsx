@@ -5,19 +5,34 @@ import { useMusee } from './stores/musee.js';
 import { useMemoire, useProgression } from './stores/memoire.js';
 import Entete from './components/Entete.jsx';
 import Pied from './components/Pied.jsx';
-import PanneauReglages from './components/PanneauReglages.jsx';
+import BoutonRetour from './components/BoutonRetour.jsx';
 import MessageFinal from './components/MessageFinal.jsx';
 import CarteEpoque from './components/CarteEpoque.jsx';
 import { ambianceActive, useReglages } from './stores/reglages.js';
 import { useEpoque } from './stores/epoque.js';
 
+// Pages à l'habillage sombre (fond noir).
+const estPageSombre = (chemin) =>
+  chemin === '/'
+  || chemin === '/recherche'
+  || chemin === '/frise'
+  || /^\/cyber\/?$/.test(chemin)
+  || /^\/salles(\/|$)/.test(chemin);
+
+// Pages sans bouton « Retour à l'accueil ».
+const sansRetour = (chemin) =>
+  chemin === '/'
+  || chemin === '/salles'
+  || chemin === '/frise'
+  || chemin === '/recherche';
+
 // Les routes immersives occupent tout l'écran, sans en-tête ni pied de page.
-const estImmersive = (chemin) => /^\/visite(\/|$)|^\/visite-guidee\/[^/]+/.test(chemin);
+const estImmersive = (chemin) => /^\/visite(\/|$)|^\/visite-guidee(\/|$)/.test(chemin);
 
 // Se déplacer dans la visite ne change pas de « page » : le focus y reste en place.
 const cleDeVue = (chemin) => {
   if (/^\/visite(\/|$)/.test(chemin)) return '/visite';
-  if (/^\/visite-guidee\/[^/]+/.test(chemin)) return '/visite-guidee/*';
+  if (/^\/visite-guidee(\/|$)/.test(chemin)) return '/visite-guidee';
   return chemin;
 };
 
@@ -50,11 +65,12 @@ export default function App() {
   const charger = useMusee((s) => s.charger);
   const { complete } = useProgression();
   const messageFinalVu = useMemoire((s) => s.messageFinalVu);
-  const principal = useRef(null);
   const [annonce, setAnnonce] = useState('');
   const vue = cleDeVue(pathname);
   const vuePrecedente = useRef(vue);
   const immersive = estImmersive(pathname);
+  // L'espace admin a sa propre coquille : ni en-tête ni pied du musée, et son propre « main ».
+  const admin = /^\/admin(\/|$)/.test(pathname);
   const annonceEpoque = useEpoque((s) => s.annonce);
   const ambiance = useReglages(ambianceActive);
   useKonami();
@@ -65,6 +81,14 @@ export default function App() {
   useEffect(() => {
     charger();
   }, [charger]);
+
+  // L'accueil, les salles, la collection et la recherche ont un fond noir.
+  useEffect(() => {
+    const racine = document.documentElement.classList;
+    racine.toggle('page-accueil', pathname === '/');
+    racine.toggle('page-recherche', pathname === '/recherche');
+    racine.toggle('page-sombre', estPageSombre(pathname));
+  }, [pathname]);
 
   // Les données et la première page sont là : l'écran de démarrage (index.html) peut partir.
   useEffect(() => {
@@ -81,46 +105,46 @@ export default function App() {
     const t = setTimeout(() => {
       setAnnonce(document.title);
       // Un lien vers une ancre a pu placer le focus plus bas dans la page : on l'y laisse.
-      const cible = window.location.hash && principal.current?.contains(document.activeElement);
-      if (!cible) principal.current?.focus({ preventScroll: true });
+      const contenu = document.getElementById('contenu');
+      const cible = window.location.hash && contenu?.contains(document.activeElement);
+      if (!cible) contenu?.focus({ preventScroll: true });
     }, 80);
     return () => clearTimeout(t);
   }, [vue]);
 
   function allerAuContenu(e) {
     e.preventDefault();
-    principal.current?.focus();
+    document.getElementById('contenu')?.focus();
   }
+
+  let page = <Outlet />;
+  if (etat === 'erreur') {
+    page = (
+      <div className="conteneur page etroit" role="alert">
+        <h1>Les souvenirs n'ont pas pu être chargés</h1>
+        <p>Le serveur du musée ne répond pas. Vérifiez votre connexion puis réessayez.</p>
+        <button className="bouton bouton-principal" type="button" onClick={charger}>Réessayer</button>
+      </div>
+    );
+  } else if (chargement) page = <div className="attente-contenu" />;
 
   return (
     <>
       <a href="#contenu" className="lien-evitement" onClick={allerAuContenu}>Aller au contenu</a>
       <div className="ambiance-fond" aria-hidden="true" />
-      {!immersive && <Entete />}
+      {!immersive && !admin && <Entete />}
+      {!immersive && !admin && !sansRetour(pathname) && <BoutonRetour />}
 
-      <main id="contenu" ref={principal} tabIndex={-1}>
-        {etat === 'erreur' ? (
-          <div className="conteneur page etroit" role="alert">
-            <h1>Les souvenirs n'ont pas pu être chargés</h1>
-            <p>Le serveur du musée ne répond pas. Vérifiez votre connexion puis réessayez.</p>
-            <button className="bouton bouton-principal" type="button" onClick={charger}>Réessayer</button>
-          </div>
-        ) : chargement ? (
-          <div className="attente-contenu" />
-        ) : (
-          <Outlet />
-        )}
-      </main>
+      {admin && !chargement && etat !== 'erreur' ? page : <main id="contenu" tabIndex={-1}>{page}</main>}
       {attente && (
         <div className="progression-page" role="status"><span className="visuellement-cache">Chargement…</span></div>
       )}
 
-      {!immersive && <Pied />}
+      {!immersive && !admin && <Pied />}
       {/* Avec l'ambiance, c'est la carte d'entrée qui annonce l'époque. */}
       <p className="visuellement-cache" aria-live="polite" aria-atomic="true">{ambiance ? '' : annonceEpoque}</p>
       <CarteEpoque />
-      <PanneauReglages />
-      {complete && !messageFinalVu && <MessageFinal />}
+      {complete && !messageFinalVu && !admin && <MessageFinal />}
 
       <p className="visuellement-cache" aria-live="polite" aria-atomic="true">{annonce}</p>
       <ScrollRestoration getKey={(emplacement) => emplacement.key} />

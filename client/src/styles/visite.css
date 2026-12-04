@@ -1,119 +1,475 @@
 /* ==========================================================================
-   Visite immersive : un mur clair, les œuvres seules, une interface minimale.
+   Visite immersive : galerie horizontale cinétique sombre (palette MUSEU)
+   Fond obsidienne, accents terre cuite / cuivre, typographie ivoire.
    ========================================================================== */
 
 .visite {
+  --v-fond: #171614;
+  --v-surface: #201f1c;
+  --v-texte: #f0ede8;
+  --v-doux: #9a958d;
+  --v-accent: #d9d4cb;
+  --v-accent-2: #918c83;
+  --v-accent-hover: #f0ede8;
+  --v-accent-texte: #161513;
+  --v-accent-rgb: 217, 212, 203;
+  --v-or: #cfc6b4;
+  --v-filet: rgba(217, 212, 203, 0.2);
+  --v-bordure: rgba(207, 198, 180, 0.42);
   --libre: calc(100vh - var(--hud-haut) - var(--hud-bas));
   position: fixed;
   inset: 0;
   overflow: hidden;
   overflow: clip;
-  background: var(--fond-3);
-  color: var(--texte);
+  background:
+    radial-gradient(ellipse 85% 75% at 50% 38%, #262421 0%, #1a1917 52%, #161513 100%);
+  color: var(--v-texte);
+  color-scheme: dark;
 }
 @supports (height: 100dvh) {
   .visite { --libre: calc(100dvh - var(--hud-haut) - var(--hud-bas)); }
 }
 
-/* --- La galerie ------------------------------------------------------------- */
+/* Assure la lisibilité du cadran dans la visite sombre */
+.visite .hud-cadran {
+  --fond: var(--v-surface);
+  --fond-2: #1f1d1c;
+  --fond-3: #242120;
+  --texte: var(--v-texte);
+  --texte-doux: var(--v-doux);
+  --filet: var(--v-filet);
+  --bordure: var(--v-bordure);
+  --accent: var(--v-accent);
+  --accent-texte: var(--v-accent-texte);
+}
 
-.scene { position: absolute; inset: 0; overflow: hidden; overflow: clip; touch-action: pan-y pinch-zoom; cursor: grab; user-select: none; -webkit-user-select: none; }
+/* --- La galerie cinétique --------------------------------------------------- */
+
+.scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  overflow: clip;
+  touch-action: pan-y pinch-zoom;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
 .scene-glisse { cursor: grabbing; }
 
 .camera {
-  --cadre-l: max(96px, min(84vw, calc((var(--libre) - 2rem) * 1.333), 64rem));
-  --baie: calc(var(--cadre-l) + clamp(2.5rem, 10vw, 10rem));
-  --centre: calc(var(--hud-haut) + var(--libre) / 2);
-  --sol: calc(var(--hud-haut) + var(--libre) - 0.25rem);
+  --cadre-l: clamp(140px, 16.5vw, 205px);
+  --rayon: clamp(470px, 54vw, 700px);
+  --pas: 20deg;
+  --centre: calc(var(--hud-haut) + var(--libre) * 0.52);
   position: absolute;
   inset: 0;
-  transform: scale(var(--zoom));
-  transform-origin: 50% var(--centre);
-  transition: transform 0.45s ease;
+  perspective: 820px;
+  perspective-origin: 50% var(--centre);
 }
 
+/* --- Fond atmosphérique de salle + trame ------------------------------------ */
+
 .decor, .decor > div { position: absolute; pointer-events: none; }
-.decor { inset: 0; }
-.decor-sol { left: -60vw; right: -60vw; top: var(--sol); bottom: -60vh; background: var(--fond-4); }
-/* Les lames du sol glissent un peu moins vite que le mur : l'effet de profondeur. */
-.decor-parquet { left: -30vw; right: -30vw; top: var(--sol); bottom: -60vh; overflow: hidden; perspective: 420px; perspective-origin: 50% 0; }
-.decor-parquet > div {
-  position: absolute;
-  left: -60%; width: 220%; top: 0; height: 160%;
-  transform-origin: 50% 0;
-  transform: rotateX(58deg);
-  background: repeating-linear-gradient(90deg, var(--fond-3) 0 2px, transparent 2px 120px);
-  background-position: calc((var(--index, 0) * var(--baie) * -0.35 + var(--glisse, 0px) * 0.35) * var(--parallaxe, 0)) 0;
-  transition: background-position 0.9s cubic-bezier(0.65, 0, 0.25, 1);
+.decor { inset: 0; overflow: hidden; }
+
+.decor-fond-salle {
+  inset: -8% -18%;
+  background: var(--image) center / cover no-repeat;
+  opacity: 0.18;
+  filter: grayscale(100%) contrast(1.15);
+  transform: translate3d(
+    calc((var(--index, 0) * -18px + var(--glisse, 0px) * 0.08) * var(--parallaxe, 1)),
+    0,
+    0
+  ) scale(1.06);
+  transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
 }
+
+/* Faisceau lumineux argenté + touche dorée au centre */
+.decor-rayon {
+  inset: -20% -10%;
+  background:
+    radial-gradient(ellipse 40% 58% at 50% 42%, rgba(207, 198, 180, 0.14), transparent 72%),
+    linear-gradient(122deg, transparent 22%, rgba(217, 212, 203, 0.18) 37%, rgba(207, 198, 180, 0.08) 50%, transparent 64%);
+  mix-blend-mode: screen;
+}
+
+.decor-voile {
+  inset: 0;
+  background:
+    radial-gradient(ellipse 75% 65% at 50% 48%, rgba(22, 21, 19, 0.18) 20%, rgba(7, 5, 4, 0.92) 100%),
+    linear-gradient(180deg, rgba(22, 21, 19, 0.9) 0%, transparent 18%, transparent 80%, rgba(22, 21, 19, 0.96) 100%);
+}
+
+.decor-lignes {
+  inset: 0;
+  background-image: linear-gradient(90deg, rgba(217, 212, 203, 0.05) 1px, transparent 1px);
+  background-size: 20vw 100%;
+  background-position: calc((var(--index, 0) * -40px + var(--glisse, 0px) * 0.25) * var(--parallaxe, 1)) 0;
+  transition: background-position 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* --- Vrai cylindre 3D concave (arc circulaire panoramique façon Unbound) ---- */
 
 .piste {
   position: absolute;
-  top: 0; bottom: 0; left: 50%;
-  display: flex;
-  transform: translateX(calc((var(--index) + 0.5) * var(--baie) * -1 + var(--glisse)));
-  transition: transform 0.9s cubic-bezier(0.65, 0, 0.25, 1);
-  animation: entrer-salle 0.7s ease both;
-}
-.scene-glisse .piste, .scene-glisse .decor-parquet > div { transition: none; }
-@keyframes entrer-salle { from { opacity: 0; } to { opacity: 1; } }
-
-.baie { position: relative; flex: none; width: var(--baie); height: 100%; }
-.tableau { position: absolute; left: 50%; top: var(--centre); width: var(--cadre-l); transform: translate(-50%, -50%); }
-
-.cadre { display: block; width: 100%; padding: 0; margin: 0; border: 0; background: var(--fond-4); cursor: pointer; opacity: 0.35; transition: opacity 0.8s ease; }
-.cadre:disabled { cursor: default; }
-.cadre:focus-visible { outline: 3px solid var(--focus); outline-offset: 5px; opacity: 1; }
-.cadre:hover:not(:disabled), .baie-active .cadre { opacity: 1; }
-
-/* Entrée de salle : sa photo, puis son nom */
-.baie-entree .tableau { top: var(--centre); display: contents; }
-.baie-entree .baie-decor {
-  position: absolute;
   left: 50%;
-  top: calc(var(--centre) - var(--cadre-l) * 0.375);
-  width: var(--cadre-l);
-  height: calc(var(--cadre-l) * 0.5);
-  transform: translateX(-50%);
+  top: var(--centre);
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  transform:
+    scale(var(--zoom))
+    translateZ(calc(var(--rayon) * 0.68))
+    rotateY(calc(var(--index) * var(--pas) + var(--glisse-deg, 0deg) + var(--cam-x, 0deg)))
+    rotateX(var(--cam-y, 0deg));
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
 }
-.baie-decor-image { position: absolute; inset: 0; background: var(--image) center / cover no-repeat; }
-.baie-entree .peint-nom, .baie-entree .peint-sous-titre { position: absolute; left: 50%; width: var(--cadre-l); transform: translateX(-50%); margin: 0; max-width: none; line-height: 1.1; }
-.baie-entree .peint-nom { top: calc(var(--centre) + var(--cadre-l) * 0.155); font-size: calc(var(--cadre-l) * var(--mur-titre)); font-weight: 600; letter-spacing: var(--serrage); }
-.baie-entree .peint-sous-titre { top: calc(var(--centre) + var(--cadre-l) * 0.28); font-size: max(var(--t-petit), calc(var(--cadre-l) * var(--mur-sous-titre))); color: var(--texte-doux); }
+.scene-glisse .piste,
+.scene-glisse .decor-fond-salle,
+.scene-glisse .decor-lignes { transition: none; }
 
-/* --- Bandeau du haut ---------------------------------------------------------- */
+.baie {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--cadre-l);
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  transform:
+    translate(-50%, -50%)
+    rotateY(calc(var(--pos, 0) * var(--pas) * -1))
+    translateZ(calc(var(--rayon) * -1));
+}
+
+/* Format galerie vertical harmonieux, sans cadre épais (façon Unbound) */
+.baie-oeuvre .cadre-media .planche {
+  aspect-ratio: 4 / 5;
+  border: 0 !important;
+  border-radius: 3px;
+  box-shadow: none !important;
+}
+.baie-oeuvre .cadre-media .planche::after {
+  box-shadow: none !important;
+  background: none !important;
+}
+
+.cadre {
+  display: block;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  color: var(--v-texte);
+  text-align: left;
+  cursor: pointer;
+  opacity: 0.78;
+  transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.cadre:disabled { cursor: default; }
+.cadre:focus-visible { outline: 3px solid var(--v-accent); outline-offset: 6px; opacity: 1; }
+.cadre:hover:not(:disabled) {
+  opacity: 1;
+  transform: translateY(-8px) scale(1.03);
+}
+.baie-active .cadre {
+  opacity: 1;
+}
+
+.cadre-media {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  border-radius: 3px;
+  background: #1d1c1a;
+  box-shadow: 0 24px 54px -16px rgba(0, 0, 0, 0.88);
+  transition: box-shadow 0.45s ease;
+}
+.baie-active .cadre-media {
+  box-shadow:
+    0 30px 68px -16px rgba(0, 0, 0, 0.96),
+    0 0 0 1px rgba(217, 212, 203, 0.42);
+}
+
+.cadre-media .planche-photo {
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.cadre:hover .cadre-media .planche-photo {
+  transform: scale(1.06);
+}
+
+.cadre-cartel {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--e-2);
+  margin-top: var(--e-2);
+  padding-inline: 2px;
+}
+.cadre-titre {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--v-texte);
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cadre-annee {
+  flex: none;
+  font-size: 0.75rem;
+  color: var(--v-doux);
+  font-variant-numeric: tabular-nums;
+}
+.baie-active .cadre-annee {
+  color: var(--v-accent);
+  font-weight: 600;
+}
+
+/* --- Entrée de salle : posée comme première toile du cylindre --------------- */
+
+.entree-carte {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 3px;
+  background: #1d1c1a;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: var(--e-4);
+  box-shadow: 0 24px 54px -16px rgba(0, 0, 0, 0.88);
+}
+.baie-decor { position: absolute; inset: 0; }
+.baie-decor-image { position: absolute; inset: 0; background: var(--image) center / cover no-repeat; }
+.baie-decor-vide { display: grid; place-items: center; background: var(--teinte, #262321); }
+.entree-voile {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(22, 21, 19, 0.1) 0%, rgba(22, 21, 19, 0.88) 100%);
+}
+.entree-texte { position: relative; z-index: 1; }
+.entree-numero {
+  display: block;
+  margin-bottom: var(--e-1);
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--v-accent);
+}
+.baie-entree .peint-nom {
+  margin: 0;
+  font-family: var(--citation);
+  font-size: 1.35rem;
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--v-texte);
+}
+
+/* --- Bandeau du haut : capsule flottante centrée + grand titre (façon Unbound) */
 
 .hud-haut, .hud-bas { position: absolute; z-index: 2; left: 0; right: 0; }
 .hud-haut {
   top: 0;
   z-index: 7;
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   align-items: center;
-  gap: 0 var(--e-5);
-  min-height: 3.5rem;
-  padding: var(--e-1) var(--gouttiere);
-  background: var(--fond);
+  gap: clamp(var(--e-4), 3vh, var(--e-6));
+  padding: var(--e-4) var(--gouttiere) var(--e-2);
+  pointer-events: none;
   transition: opacity 0.4s ease;
 }
-.hud-marque { text-decoration: none; }
-.hud-marque .logo { font-size: var(--t-corps); }
-.hud-lieu { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: var(--t-petit); color: var(--texte-doux); }
+.hud-capsule {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: clamp(var(--e-3), 3vw, var(--e-6));
+  padding: 0.35rem 0.45rem 0.35rem 1rem;
+  border-radius: 999px;
+  background: rgba(24, 23, 21, 0.86);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(217, 212, 203, 0.16);
+  box-shadow: 0 16px 40px -16px rgba(0, 0, 0, 0.85);
+}
+.hud-marque { text-decoration: none; color: var(--v-texte); }
+.hud-marque .logo { font-size: var(--t-petit); color: var(--v-texte); }
+.hud-marque .logo-nom { font-family: var(--citation); font-size: var(--t-corps); font-weight: 500; }
+.hud-marque .symbole-fond { fill: transparent; stroke: none; }
 
-/* --- Commandes : du texte, et des icônes là où elles remplacent un mot --------- */
+.hud-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(var(--e-3), 2vw, var(--e-5));
+}
+.hud-nav .hud-texte {
+  padding: 0;
+  min-height: 36px;
+  border: 0;
+  background: none;
+  font-size: var(--t-petit);
+  font-weight: 500;
+  color: var(--v-doux);
+  transition: color 0.2s ease;
+}
+.hud-nav .hud-texte:hover {
+  color: var(--v-texte);
+  text-decoration: none;
+}
+.hud-quitter {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 36px;
+  padding: 0 0.9rem;
+  border-radius: 999px;
+  border: 1px solid rgba(217, 212, 203, 0.22);
+  background: rgba(217, 212, 203, 0.08);
+  color: var(--v-texte);
+  font-size: var(--t-petit);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+.hud-quitter:hover {
+  background: rgba(217, 212, 203, 0.18);
+  border-color: rgba(217, 212, 203, 0.45);
+  text-decoration: none;
+}
 
-.hud-texte { min-height: 44px; padding: 0; border: 0; background: none; font-size: var(--t-interface); font-weight: 600; cursor: pointer; }
-.hud-texte:hover { text-decoration: underline; text-underline-offset: 0.35em; }
-.hud-texte[aria-pressed='true'] { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 0.35em; }
-.hud-icone { display: inline-grid; place-items: center; flex: none; width: min(2.75rem, 52px); height: min(2.75rem, 52px); padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
-.hud-icone:hover { background: var(--fond-3); }
-.hud-icone[aria-disabled='true'] { opacity: 0.35; cursor: default; }
-.visite .hud-icone:focus-visible, .visite .hud-texte:focus-visible { outline-offset: 0; }
+.hud-expo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: min(44rem, 90vw);
+}
+.hud-expo-titre {
+  font-family: var(--citation);
+  font-size: clamp(1.85rem, 3.4vw, 3rem);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  color: var(--v-texte);
+}
+.hud-expo-sous {
+  margin-top: var(--e-2);
+  font-size: var(--t-petit);
+  color: var(--v-doux);
+}
+.hud-lien {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
 
-/* --- Bandeau du bas ------------------------------------------------------------ */
+/* --- Commandes -------------------------------------------------------------- */
+
+.hud-texte {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--v-texte);
+  font-size: var(--t-interface);
+  font-weight: 600;
+  cursor: pointer;
+}
+.hud-texte:hover { color: var(--v-accent); text-decoration: underline; text-underline-offset: 0.35em; }
+.hud-texte[aria-pressed='true'] {
+  text-decoration: underline;
+  text-decoration-color: var(--v-accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.35em;
+}
+.hud-icone {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: min(2.75rem, 52px);
+  height: min(2.75rem, 52px);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--v-texte);
+  cursor: pointer;
+}
+.hud-icone:hover { background: rgba(255, 255, 255, 0.08); }
+.hud-icone[aria-disabled='true'] { opacity: 0.32; cursor: default; }
+.visite .hud-icone:focus-visible, .visite .hud-texte:focus-visible, .visite .hud-cta:focus-visible { outline: 3px solid var(--v-accent); outline-offset: 2px; }
+
+.hud-fleche-ronde {
+  border: 1px solid var(--v-bordure);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+.hud-fleche-ronde:hover:not([aria-disabled='true']) {
+  border-color: var(--v-accent);
+  background: rgba(217, 212, 203, 0.14);
+}
+
+.hud-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.25rem 0.3rem 0.25rem 0.3rem;
+  border: 1px solid rgba(207, 198, 180, 0.56);
+  border-radius: 999px;
+  background: rgba(217, 212, 203, 0.1);
+  color: var(--v-accent-texte);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 10px 28px -12px rgba(207, 198, 180, 0.42);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+.hud-cta-texte {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.48rem 1.15rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f0ede8 0%, #d9d4cb 48%, #cfc6b4 100%);
+  color: var(--v-accent-texte);
+  transition: filter 0.2s ease;
+}
+.hud-cta-fleche {
+  display: inline-grid;
+  place-items: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 50%;
+  border: 1px solid rgba(207, 198, 180, 0.65);
+  color: #e8e1d5;
+  transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+}
+.hud-cta:hover {
+  border-color: var(--v-accent);
+  box-shadow: 0 14px 34px -10px rgba(var(--v-accent-rgb), 0.6);
+  text-decoration: none;
+}
+.hud-cta:hover .hud-cta-texte { filter: brightness(1.06); }
+.hud-cta:hover .hud-cta-fleche {
+  background: var(--v-accent);
+  color: var(--v-accent-texte);
+  transform: translateX(2px);
+}
+
+/* --- Bandeau du bas : sous-titres, cadran, salles et outils ----------------- */
 
 .hud-bas { bottom: 0; display: flex; flex-direction: column; pointer-events: none; }
 .hud-bas > * { pointer-events: auto; }
+
 .legende {
   display: flex;
   flex-direction: column;
@@ -121,12 +477,15 @@
   align-self: center;
   width: min(100%, 52rem);
   padding: var(--e-2) var(--gouttiere) var(--e-1);
-  background: var(--fond);
+  background: rgba(20, 19, 19, 0.92);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid var(--v-filet);
+  color: var(--v-texte);
   text-align: center;
 }
 .legende p {
   max-width: none;
-  min-height: 3em;          /* hauteur constante : la scène ne saute pas d'une œuvre à l'autre */
+  min-height: 3em;
   margin: 0;
   font-size: var(--t-corps);
   line-height: 1.5;
@@ -140,31 +499,101 @@
 .hud-barre {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-areas: 'titre fleches' 'outils outils';
+  grid-template-areas:
+    'titre centre'
+    'outils outils';
   align-items: center;
-  gap: 0 var(--e-5);
-  padding: var(--e-2) var(--gouttiere);
-  background: var(--fond);
+  gap: var(--e-2) var(--e-5);
+  margin: 0 auto var(--e-4);
+  width: min(calc(100% - 2 * var(--gouttiere)), 76rem);
+  padding: var(--e-3) var(--e-5);
+  border-radius: 999px;
+  background: rgba(22, 21, 19, 0.84);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(217, 212, 203, 0.24);
+  box-shadow: 0 24px 60px -18px rgba(0, 0, 0, 0.88);
   transition: opacity 0.4s ease;
 }
 .hud-titre { grid-area: titre; min-width: 0; }
-.hud-titre p { max-width: none; margin: 0; font-size: var(--t-moyen); font-weight: 600; letter-spacing: -0.015em; line-height: 1.2; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
-.hud-titre span { font-size: var(--t-petit); color: var(--texte-doux); font-variant-numeric: tabular-nums; }
-.hud-fleches { grid-area: fleches; display: flex; gap: var(--e-2); }
-.hud-fleches .hud-icone { width: min(3.25rem, 60px); height: min(3.25rem, 60px); }
-.hud-outils { grid-area: outils; display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--e-5); }
-.zoom { display: flex; margin-left: auto; }
-.hud-titre .credit-fond { position: relative; display: inline-block; margin-left: var(--e-4); vertical-align: baseline; }
-.hud-titre .credit-fond button { padding: 0; min-height: 24px; font-size: var(--t-petit); text-decoration: underline; }
-.hud-titre .credit-fond-volet { position: absolute; bottom: 100%; left: 0; width: max-content; text-align: left; }
-.hud-titre .credit-fond-volet span { font-size: inherit; color: inherit; }
-@media (min-width: 68rem) {
-  .hud-barre { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); grid-template-areas: 'titre fleches outils'; }
-  .hud-outils { justify-content: flex-end; }
-  .zoom { margin-left: 0; }
+.hud-titre p {
+  max-width: none;
+  margin: 0;
+  font-family: var(--citation);
+  font-size: var(--t-corps);
+  font-weight: 500;
+  color: var(--v-texte);
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hud-titre span { font-size: 0.8125rem; color: var(--v-doux); font-variant-numeric: tabular-nums; }
+
+.hud-centre {
+  grid-area: centre;
+  display: flex;
+  align-items: center;
+  gap: var(--e-4);
+}
+.hud-fleches { display: flex; gap: var(--e-2); }
+.hud-fleches .hud-icone { width: 2.65rem; height: 2.65rem; }
+
+.hud-progression {
+  display: none;
+  width: 6.5rem;
+  height: 2px;
+  border-radius: 999px;
+  background: rgba(217, 212, 203, 0.22);
+  overflow: hidden;
+}
+.hud-progression > span {
+  display: block;
+  height: 100%;
+  background: var(--v-accent);
+  transition: width 0.55s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* --- Interface au repos : elle s'efface, sans quitter l'ordre de tabulation ------ */
+.hud-outils {
+  grid-area: outils;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e-2);
+}
+.hud-outil-pill {
+  padding: 0 0.95rem;
+  min-height: 38px;
+  border-radius: 999px;
+  border: 1px solid rgba(217, 212, 203, 0.24);
+  background: rgba(217, 212, 203, 0.06);
+  font-size: var(--t-petit);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+.hud-outil-pill:hover {
+  border-color: var(--v-accent);
+  background: rgba(217, 212, 203, 0.16);
+  color: var(--v-texte);
+  text-decoration: none;
+}
+
+.hud-titre .credit-fond { position: relative; display: inline-block; margin-left: var(--e-3); vertical-align: baseline; }
+.hud-titre .credit-fond button { padding: 0; min-height: 24px; font-size: 0.8125rem; text-decoration: underline; color: var(--v-doux); }
+.hud-titre .credit-fond-volet { position: absolute; bottom: 100%; left: 0; width: max-content; text-align: left; }
+.hud-titre .credit-fond-volet span { font-size: inherit; color: inherit; }
+
+@media (min-width: 64rem) {
+  .hud-barre {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    grid-template-areas: 'titre centre outils';
+  }
+  .hud-progression { display: block; }
+  .hud-outils { justify-content: flex-end; flex-wrap: nowrap; }
+}
+@media (max-width: 63.99rem) {
+  .hud-barre { border-radius: 20px; padding: var(--e-3) var(--e-4); }
+}
+
+/* --- Interface au repos : elle s'efface, sans quitter l'ordre de tabulation -- */
 
 .visite-calme { cursor: none; }
 .visite-calme .scene { cursor: none; }
@@ -172,46 +601,86 @@
 .visite-calme [data-hud], .visite-calme [data-hud] * { pointer-events: none !important; }
 [data-hud] { transition: opacity 0.4s ease; }
 
-/* --- Texte agrandi et petits écrans -------------------------------------------- */
+/* --- Petits écrans et texte agrandi ----------------------------------------- */
 
+@media (max-width: 56rem) {
+  .entree-carte { grid-template-columns: 1fr; }
+  .hud-expositions { display: none; }
+}
 @media (max-width: 47.99rem) {
-  .camera { --cadre-l: max(96px, min(90vw, calc((var(--libre) - 2rem) * 1.333))); --baie: calc(var(--cadre-l) + 12vw); }
-  .hud-haut { gap: 0 var(--e-3); }
-  .hud-titre p { font-size: var(--t-corps); }
-  .hud-outils { gap: 0 var(--e-4); }
-  .zoom { display: none; }          /* au doigt : pincer ; au clavier : + et − */
+  .camera {
+    --cadre-l: max(150px, min(78vw, calc((var(--libre) - 5rem) * 1.15)));
+    --baie: calc(var(--cadre-l) + 10vw);
+  }
+  .baie-haut, .baie-large, .baie-bas, .baie-portrait, .baie-centre { --decalage-y: 0px; }
+  .baie-haut .tableau, .baie-large .tableau, .baie-bas .tableau, .baie-portrait .tableau, .baie-centre .tableau { width: var(--cadre-l); }
+  .hud-haut { gap: var(--e-2) var(--e-3); }
+  .hud-expo-sous, .hud-lien, .hud-monde-badge { display: none; }
+  .hud-outils { gap: var(--e-1) var(--e-3); }
+  .zoom { display: none; }
   .legende p { font-size: var(--t-petit); }
 }
-:root.texte-grand .hud-lieu { display: none; }
-:root.texte-grand .hud-salles { margin-left: auto; }
+
+:root.texte-grand .hud-expo-sous,
+:root.texte-grand .hud-expositions { display: none; }
 :root.texte-grand .hud-titre p { -webkit-line-clamp: 1; }
 @media (max-width: 47.99rem) {
   :root.texte-grand .hud-marque { display: none; }
   :root.texte-grand .hud-titre span, :root.texte-grand .cadran-resume .cadran-resume-nom { display: none; }
 }
-/* Écrans bas (téléphone couché) */
-@media (max-height: 30rem) {
+@media (max-height: 32rem) {
   .legende p { min-height: 1.5em; -webkit-line-clamp: 1; }
-  .hud-haut { min-height: 3rem; }
-  .hud-titre p { -webkit-line-clamp: 1; }
+  .hud-haut { padding-block: var(--e-2); }
+  .hud-expo-sous, .hud-expositions { display: none; }
 }
 
-/* --- Écrans plein cadre (attente, fin de visite) ------------------------------------ */
+/* --- Écrans plein cadre (attente, fin de visite) ---------------------------- */
 
-.ecran-visite { position: fixed; inset: 0; display: grid; overflow: auto; padding: var(--e-8) var(--gouttiere) var(--e-6); background: var(--fond); }
+.ecran-visite { position: fixed; inset: 0; display: grid; overflow: auto; padding: var(--e-8) var(--gouttiere) var(--e-6); background: #0e0e0f; color: #f3f1ed; }
 .ecran-carte { margin: auto; width: min(40rem, 100%); }
 .ecran-fermer { position: fixed; right: var(--gouttiere); top: 0.5rem; }
 .ecran-visite .cadran-bloc { position: fixed; left: 0; right: 0; bottom: 0; }
 
-/* --- Contraste élevé : mur noir, contours blancs ------------------------------------- */
+/* --- Mouvement réduit ------------------------------------------------------- */
 
-:root.contraste-eleve .decor-parquet { display: none; }
-:root.contraste-eleve .baie-decor { box-shadow: 0 0 0 2px #fff; }
-:root.contraste-eleve .decor-sol { background: #000; border-top: 2px solid #fff; }
-:root.contraste-eleve .cadre { opacity: 1; box-shadow: 0 0 0 2px #fff; }
-:root.contraste-eleve .hud-haut { border-bottom: 2px solid #fff; }
-:root.contraste-eleve .hud-barre { border-top: 2px solid #fff; }
-:root.contraste-eleve .legende { border: 2px solid #fff; }
+:root.mouvement-reduit .scene-elan .cadre-media .planche,
+:root.mouvement-reduit .baie-active .cadre,
+:root.mouvement-reduit .piste,
+:root.mouvement-reduit .decor-fond-salle,
+:root.mouvement-reduit .decor-lignes {
+  filter: none !important;
+  transform-style: flat;
+  transition: none !important;
+  animation: none !important;
+  translate: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene-elan .cadre-media .planche { filter: none !important; transform: none !important; }
+  .baie-active .cadre { animation: none !important; translate: none !important; }
+}
 
-.baie-entree:not(.baie-active) .peint-nom,
-.baie-entree:not(.baie-active) .peint-sous-titre { visibility: hidden; }
+/* --- Contraste élevé : noir pur, contours blancs, jaune --------------------- */
+
+:root.contraste-eleve .visite {
+  --v-fond: #000000;
+  --v-surface: #000000;
+  --v-texte: #ffffff;
+  --v-doux: #ffffff;
+  --v-accent: #ffff00;
+  --v-accent-hover: #ffffff;
+  --v-accent-texte: #000000;
+  --v-filet: #ffffff;
+  --v-bordure: #ffffff;
+}
+:root.contraste-eleve .decor-fond-salle,
+:root.contraste-eleve .decor-rayon,
+:root.contraste-eleve .decor-voile,
+:root.contraste-eleve .decor-lignes { display: none; }
+:root.contraste-eleve .scene-elan .cadre-media .planche { filter: none !important; transform: none !important; }
+:root.contraste-eleve .cadre { opacity: 1; }
+:root.contraste-eleve .cadre-media { box-shadow: 0 0 0 2px #fff; }
+:root.contraste-eleve .entree-carte { background: #000; border: 2px solid #fff; opacity: 1; }
+:root.contraste-eleve .hud-haut { background: #000; border-bottom: 2px solid #fff; }
+:root.contraste-eleve .hud-barre { background: #000; border-top: 2px solid #fff; }
+:root.contraste-eleve .legende { background: #000; border: 2px solid #fff; }
+:root.contraste-eleve .hud-fleche-ronde { border: 2px solid #fff; }

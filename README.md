@@ -21,7 +21,7 @@ npm install && npm run build && npm start
 Le musée est alors sur <http://localhost:3000>.
 
 Développement : `npm run dev:server` (API sur :3000) et `npm run dev:client` (Vite sur :5173,
-avec proxy vers l'API).
+avec proxy vers l'API). Tests de sécurité de l'espace admin : `npm test`.
 
 ## Fonctions
 
@@ -142,8 +142,9 @@ Le script (`scripts/importer-contenu.js`) lit `contenu/` sans jamais l'écrire. 
 `client/public/images/` et recopie leurs crédits. **Pour les œuvres venues de `contenu/`, c'est
 `contenu/` qui fait foi.** On peut le relancer à volonté : une photo remplacée à la main est
 conservée (`npm run contenu -- --forcer` pour l'écraser). Une copie de plus de 400 Ko est
-recompressée (sous Windows ; ailleurs elle est copiée telle quelle et signalée). Relancer ensuite
-le serveur. Une photo mal cadrée se corrige avec `image.cadrage` dans `oeuvres.json` (valeur CSS
+recompressée (sous Windows ; ailleurs elle est copiée telle quelle et signalée). La base ne relit
+pas ces fichiers d'elle-même : `npm run contenu -- --reinitialiser` (voir « Espace admin »).
+Une photo mal cadrée se corrige avec `image.cadrage` dans `oeuvres.json` (valeur CSS
 `object-position`, par exemple `"50% 0%"`).
 
 `contenu/` n'est pas versionné : le site se construit à partir de `server/data/` et
@@ -160,7 +161,7 @@ Facultatifs : sans eux, le musée garde la couleur de l'époque ou de la salle.
 
 **Remplacer une photo : déposer un fichier du même nom et recharger la page.** Le crédit se
 renseigne dans le champ `image` (`credit`, `licence`, `source`) de `epoques.json` ou
-`salles.json`, puis on relance le serveur ; il s'affiche sur la page « À propos » et derrière
+`salles.json`, puis `npm run contenu -- --reinitialiser` (ou depuis l'espace admin) ; il s'affiche sur la page « À propos » et derrière
 le bouton « Crédit photo ». Les titres sont placés hors des photos. Le thème « Contraste » retire
 les photos de fond (l'accueil) et garde les photos de contenu (salles, œuvres), sans retouche,
 cernées de blanc.
@@ -178,17 +179,59 @@ citations du Voyageur.
   Zustand (œuvres visitées, réglages et époque, sauvegardés dans `localStorage`).
 - **Serveur** : Node.js + Express, helmet (en-têtes de sécurité), compression,
   express-rate-limit (un vote par visiteur et par minute).
-- **Données** : SQLite via `better-sqlite3` (`server/data/musee.db`, créée au démarrage).
-  Les salles et les œuvres y sont rechargées à chaque démarrage depuis
-  `server/data/*.json`, modifiables sans toucher au code ; les votes sont conservés.
+- **Données** : SQLite via `better-sqlite3` (`server/data/musee.db`). Elle est remplie depuis
+  `server/data/*.json` au premier démarrage, puis fait référence : contenu, votes et compte
+  admin y sont conservés.
 - **Photos** : facultatives, libres de droits et créditées, dans
   `client/public/images/oeuvres/` (mode d'emploi dans ce dossier). Remplacer un fichier suffit,
   sans recompiler. Si une photo manque, une tuile unie avec l'année (ou le numéro de la salle) la
   remplace.
 - **Éco-conception** : trois polices servies par le site (aucun service tiers), photos chargées
   seulement à l'approche de l'écran, pages chargées à la demande, pas de vidéo.
-- **Vie privée** : aucun compte, aucun cookie, aucune donnée personnelle, aucune saisie libre
-  enregistrée.
+- **Vie privée** : pour les visiteurs, aucun compte, aucun cookie, aucune donnée personnelle,
+  aucune saisie libre enregistrée. Seul le compte admin (la personne propriétaire) utilise un
+  cookie de session.
+
+## Espace admin
+
+Un seul compte, celui de la personne propriétaire : il modifie les œuvres, les salles et les
+photos. Pas d'inscription, pas de mot de passe par défaut, pas de connexion par un tiers.
+
+```bash
+npm run admin:creer          # crée le compte (mot de passe tapé sans s'afficher, 12 caractères au moins)
+npm run admin:mot-de-passe   # le change et ferme les sessions ouvertes
+```
+
+La page est `/admin` ; aucun lien du site n'y mène et elle est marquée `noindex`. On y trouve :
+
+- un tableau de bord : chiffres cliquables, liste « À faire », dernières modifications, répartition
+  par salle et par époque, journal complet sur sa page ;
+- la liste des œuvres : vues en onglets, filtres et page gardés dans l'adresse, sélection multiple
+  (changer de salle, exporter en JSON) ;
+- une fiche en deux colonnes : le texte et la photo s'enregistrent d'un seul envoi, les sources se
+  réordonnent, la suppression demande de recopier le titre ;
+- les salles, les époques et « Mon compte » (identifiant et mot de passe).
+
+Au clavier : Ctrl+K cherche une page ou une fiche, Ctrl+S enregistre, « ? » liste les raccourcis
+(désactivable). Quitter une fiche modifiée demande confirmation. Le tableau de bord compte les votes
+par jour (un total, rien sur les visiteurs).
+
+| Commande | Effet |
+|----------|-------|
+| `npm run exporter` | recopie la base dans `server/data/*.json` (pour garder les modifications dans git) |
+| `npm run contenu -- --reinitialiser` | la base reprend les fichiers JSON, après confirmation : les modifications non exportées sont perdues |
+
+- **Sauvegarde** : `server/data/musee.db` contient le contenu ; les photos envoyées sont dans
+  `client/public/images/`. Sauvegarder les deux. Sur Render (offre gratuite), tout est effacé à
+  chaque déploiement : l'espace admin est fait pour un serveur dont le disque est conservé.
+- **Sécurité** : mot de passe haché avec scrypt ; session de 8 heures dans un cookie
+  `HttpOnly`, `SameSite=Strict` (et `Secure` en HTTPS) ; cinq essais ratés par quart d'heure
+  (par adresse et par identifiant) ; origine vérifiée sur chaque modification ; contrôle de
+  tous les champs côté serveur ; photos JPEG, PNG ou WebP de 3 Mo au plus, reconnues à leur
+  contenu ; chaque action est inscrite au journal.
+- **Variables facultatives** : `TRUST_PROXY` (nombre de proxys devant l'application, 1 par
+  défaut ; 0 si elle est exposée directement) ; `SITE_ORIGINE` (par exemple
+  `https://musee.exemple.fr`, si un proxy ne transmet pas le nom d'hôte).
 
 ## Accessibilité
 
@@ -207,12 +250,14 @@ Vérifié à la main à 375 × 812, 800 × 600, 1280 × 800 et 1366 × 768. Les 
 - `GET /api/oeuvres` (filtre `?salle=`) · `GET /api/oeuvres/:id`
 - `GET /api/salles` · `GET /api/recit` · `GET /api/epoques` · `GET /api/annees`
 - `GET /api/votes` · `POST /api/votes` (`{ "oeuvreId": "..." }`)
+- `/api/admin/*` : réservé au compte admin (connexion, contenu, œuvres, salles, photos, journal)
 
 ## Hébergement (Render)
 
 Service web Node décrit par `render.yaml` : build `npm install --include=dev && npm run build`
 (Vite est une dépendance de développement), démarrage `npm start`. Sur l'offre gratuite, le
-disque est effacé à chaque déploiement : les votes repartent de zéro.
+disque est effacé à chaque déploiement : le contenu repart des fichiers JSON, les votes de
+zéro, et les modifications faites dans l'espace admin sont perdues.
 
 ## Licence
 

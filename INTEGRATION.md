@@ -53,16 +53,14 @@ Les fragments et les décisions sont **dans les dossiers chiffrés** : rien n'es
 site avant l'ouverture du coffre.
 
 ## Design de la page
-Une salle d'exposition de nuit aux couleurs du sponsor : **exception assumée au thème clair**,
-limitée à cette page (`.cyber` dans `cyber.css` redéfinit les jetons du musée, mêmes rôles).
-Palette et typographie inspirées du site d'AMAN Technologies (aman.mr) : gris neutre très sombre,
-vert « sécurité » comme accent, titres serif serrés, étiquettes en capitales monospace. Mise en
-page inspirée de la une du Louvre, de l'interface « Aeterna » et de la page « Épictète ».
-- **Une** : anneau vert devant « Défi AMAN Technologies », titre serif dont le dernier mot est en
-  vert, bouton-pilule vert « Commencer l'enquête », grille fine et orbite qui tourne lentement en
-  fond, photo du coffre en grand (noir et blanc tant qu'il est scellé), vignettes des 5 coffres
-  avec flèches et « 1/5 ».
-- **Galerie** : les 5 coffres en cartes arrondies (étiquette en pilule cerclée), qui flottent
+Même habillage que le site principal : `/cyber` fait partie des pages « sombres » (classe
+`.page-sombre` posée par `App.jsx` et `main.jsx` : fond noir, texte ivoire, barre de navigation en
+capsule). `.cyber` dans `cyber.css` reprend ces valeurs et ajoute l'or de la galerie des salles
+(`#c9a67d`) pour les repères et les cartes arrondies de cette galerie.
+- **Une** : comme l'accueil, titre en capitales serif et lien souligné « Commencer l'enquête → » ;
+  photo du coffre en grand (noir et blanc tant qu'il est scellé), vignettes des 5 coffres avec
+  flèches et « 1/5 ».
+- **Galerie** : les 5 coffres en cartes arrondies (étiquette en pastille dorée), qui flottent
   doucement ; la couleur revient à l'ouverture.
 - **Coffre en cours** : l'énigme dans un grand panneau ; à côté, la « pièce exposée » (le coffre et
   sa fiche : domaine, état, essais, indices) et la « note du Voyageur », qui réagit au joueur.

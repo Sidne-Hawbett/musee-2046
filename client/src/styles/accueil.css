@@ -1,0 +1,484 @@
+/* ==========================================================================
+   Accueil — habillage sombre de « grand musée » : fond anthracite, menu fin posé sur
+   la photo, titre en serif capitales, liens soulignés plutôt que boutons pleins.
+   Les couleurs, le fond et le menu valent pour toutes les pages « sombres »
+   (classe .page-sombre : accueil et recherche) ; le reste est propre à chaque page
+   (.page-accueil, .page-recherche). Classes posées sur <html> par App.jsx ;
+   le contraste élevé garde la main.
+   ========================================================================== */
+
+:root.page-sombre:not(.contraste-eleve),
+:root.ambiance.page-sombre[data-theme][data-epoque]:not(.contraste-eleve) {
+  --fond: #000000;
+  --fond-2: #0d0d0c;
+  --fond-3: #141413;
+  --fond-4: #1e1e1c;
+  --texte: #f2efe8;
+  --texte-doux: #b9b5ac;
+  --filet: #2b2a28;
+  --bordure: #8d8a83;
+  --accent: #e9e3d5;
+  --accent-hover: #ffffff;
+  --accent-texte: #141414;
+  --focus: #ffffff;
+  color-scheme: dark;
+}
+
+/* Fond noir pur pour l'accueil, les salles, la collection et la recherche. */
+:root.page-sombre:not(.contraste-eleve) body,
+:root.ambiance.page-sombre[data-theme][data-epoque]:not(.contraste-eleve) body {
+  background: #000000;
+}
+
+:root.page-sombre:not(.contraste-eleve) .entete-visite {
+  background: #000000;
+}
+
+:root.page-accueil:not(.contraste-eleve) .entete-visite {
+  background: transparent;
+}
+
+/* Le décor d'époque de l'« ambiance » est pensé pour le fond clair : les pages sombres s'en passent. */
+:root.page-sombre:not(.contraste-eleve) .ambiance-fond { display: none; }
+
+/* --- En-tête posé sur la photo ------------------------------------------------ */
+
+:root.page-accueil:not(.contraste-eleve) .entete { position: absolute; z-index: 5; top: 0; left: 0; right: 0; }
+.page-sombre .entete-nav a, .page-sombre .entete-reglages { font-size: var(--t-petit); font-weight: 400; letter-spacing: 0.02em; }
+.page-sombre .entete-nav a.active { font-weight: 600; border-bottom-width: 1px; }
+.page-sombre .entete-nav ul { gap: 0 var(--e-5); }
+.page-sombre .logo-nom { font-family: var(--citation); font-weight: 400; text-transform: uppercase; letter-spacing: 0.12em; }
+
+/* --- Grande affiche ------------------------------------------------------------ */
+
+:root.page-accueil:not(.contraste-eleve) body,
+:root.ambiance.page-accueil[data-theme][data-epoque]:not(.contraste-eleve) body,
+:root.page-sombre:not(.contraste-eleve) body:has(.collection-ecran),
+:root.ambiance.page-sombre[data-theme][data-epoque]:not(.contraste-eleve) body:has(.collection-ecran) {
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.34) 0%, rgba(0, 0, 0, 0.72) 48%, rgba(0, 0, 0, 0.92) 100%),
+    url('/images/fond-accueil-collection.jpg') center top / cover no-repeat fixed,
+    #000000;
+}
+
+:root.page-sombre:not(.contraste-eleve) body:has(.collection-ecran) .entete-visite {
+  background: transparent;
+}
+
+:root.page-accueil:not(.contraste-eleve) .accueil-hero .fond-epoque {
+  display: none;
+}
+
+.accueil-hero .affiche-epoque {
+  display: flex;
+  align-items: center;
+  height: auto;
+  min-height: clamp(34rem, 92svh, 54rem);
+  background: url('/images/fond-accueil-collection.jpg') center / cover no-repeat;
+}
+/* Voile : sombre à gauche sous le texte, la photo se dévoile vers la droite ; fondu vers le bas. */
+.accueil-hero .affiche-epoque::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.84) 0%, rgba(0, 0, 0, 0.45) 44%, rgba(0, 0, 0, 0.08) 80%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.58) 0%, transparent 22%, transparent 70%, #000000 100%);
+  pointer-events: none;
+}
+.accueil-hero .affiche-epoque:has(.annees-geantes)::after { display: none; }
+
+.accueil-hero-texte { position: relative; z-index: 1; width: 100%; padding-block: 7rem 6rem; color: var(--texte); }
+.accueil-surtitre { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-2) var(--e-4); margin: 0 0 var(--e-5); font-size: var(--t-petit); letter-spacing: 0.04em; color: var(--texte-doux); }
+.accueil-trait { display: inline-block; width: 3.5rem; height: 1px; background: currentColor; }
+.accueil-hero h1 {
+  max-width: 17ch;
+  margin: 0 0 var(--e-5);
+  font-family: var(--citation);
+  font-size: clamp(2.25rem, 1.1rem + 4.2vw, 4.75rem);
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.accueil-hero .chapeau { max-width: 34ch; margin-bottom: var(--e-6); color: #d6d2c9; }
+
+/* L'entrée : un lien souligné, comme une invitation, et non un gros bouton. */
+.lien-entree {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-2);
+  min-height: 44px;
+  color: var(--texte);
+  font-size: var(--t-corps);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.45em;
+}
+.lien-entree:hover { text-decoration-thickness: 2px; }
+.lien-entree .icone { transition: transform 0.2s ease; }
+.lien-entree:hover .icone { transform: translateX(4px); }
+:root.mouvement-reduit .lien-entree .icone { transition: none; }
+
+/* Les millésimes deviennent un repère discret en bas à droite, précédé d'un trait. */
+.accueil-hero .annees-geantes {
+  left: auto;
+  right: max(var(--gouttiere), calc((100% - var(--largeur)) / 2));
+  bottom: 4.25rem;
+  z-index: 1;
+  font-family: var(--citation);
+  font-size: var(--t-grand);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: rgb(255 255 255 / 0.88);
+}
+.accueil-hero .annees-geantes::before { content: ''; display: inline-block; width: 2.5rem; height: 1px; margin-right: var(--e-3); background: currentColor; vertical-align: middle; }
+
+/* --- Suite de la page : titres en serif, salles en cartes « exposition » ------- */
+
+.page-sombre main h2 { font-family: var(--citation); font-weight: 400; letter-spacing: 0.02em; }
+.page-accueil .accueil-suite { padding-top: var(--e-6); }
+
+/* Salles : toutes les images au même format, en colonnes égales (3 sur grand écran).
+   Le cadre impose le format et recadre au centre : toute photo ajoutée plus tard s'y aligne ;
+   sans photo, la planche géométrique occupe le même cadre. */
+.page-accueil .tuiles { counter-reset: salle; gap: var(--e-7) var(--e-6); }
+@media (min-width: 40rem) {
+  .page-accueil .tuiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .page-accueil .tuiles > li, .page-accueil .tuiles > li:nth-child(n) { grid-column: auto; }
+}
+@media (min-width: 62rem) {
+  .page-accueil .tuiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.page-accueil .tuile-image { aspect-ratio: 16 / 10; }
+.page-accueil .tuile-image > span { background-size: cover; background-position: center; }
+.page-accueil .tuile .cartel { padding-top: var(--e-4); }
+.page-accueil .tuile .cartel-meta { font-size: var(--t-petit); }
+.page-accueil .tuile .tuile-jauge { height: 2px; }
+.page-accueil .tuile .cartel::before {
+  counter-increment: salle;
+  content: 'Salle ' counter(salle, decimal-leading-zero);
+  display: inline-block;
+  margin-bottom: var(--e-3);
+  padding-bottom: var(--e-1);
+  border-bottom: 1px solid var(--bordure);
+  font-size: var(--t-petit);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--texte-doux);
+}
+.page-accueil .tuile .cartel-titre { font-size: var(--t-corps); font-weight: 600; }
+.page-accueil .tuile:hover .tuile-image { outline: 1px solid var(--accent); outline-offset: 4px; }
+
+/* --- Le Voyageur et son journal (style seulement : la logique ne change pas) ---- */
+
+/* La bande : plus de fond gris, deux filets fins comme une salle d'exposition. */
+.page-accueil .bande {
+  margin-top: var(--rythme);
+  background: transparent;
+  border-block: 1px solid var(--filet);
+}
+/* « Le Voyageur, revenu de 2046 » devient une étiquette, comme « Salle 01 ». */
+.page-accueil .voyageur p {
+  display: inline-block;
+  margin-top: var(--e-2);
+  padding-bottom: var(--e-1);
+  border-bottom: 1px solid var(--bordure);
+  font-size: var(--t-petit);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.page-accueil .voyageur-silhouette { width: clamp(5.5rem, 14vw, 9rem); opacity: 0.92; }
+.page-accueil .chapitre-texte p { font-size: clamp(1.25rem, 1rem + 0.9vw, 1.75rem); line-height: 1.45; color: var(--texte); }
+.page-accueil .chapitre-texte p[aria-current] span { background: var(--accent); color: var(--accent-texte); }
+
+/* Commandes du récit : des liens soulignés plutôt que des boîtes. */
+.page-accueil .chapitre-commandes { gap: var(--e-2) var(--e-6); }
+.page-accueil .chapitre-commandes .actions { display: flex; flex-wrap: wrap; gap: var(--e-2) var(--e-6); }
+.page-accueil :is(.chapitre-commandes, .chapitre-appel) .bouton {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--texte);
+  font-weight: 500;
+  font-size: var(--t-corps);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.45em;
+}
+.page-accueil :is(.chapitre-commandes, .chapitre-appel) .bouton:hover { background: none; text-decoration-thickness: 2px; }
+
+/* Journal : des cartels alignés sous un filet, sans cadres pointillés. */
+.page-accueil .journal { padding-top: var(--e-7); border-top: 1px solid var(--filet); }
+.page-accueil .journal-tete { margin-bottom: var(--e-6); }
+.page-accueil .journal-tete h3 { font-family: var(--citation); font-size: var(--t-grand); font-weight: 400; letter-spacing: 0.02em; }
+.page-accueil .journal-tete p { font-size: var(--t-petit); color: var(--texte-doux); }
+.page-accueil .journal-tete strong { color: var(--texte); font-weight: 600; }
+.page-accueil .journal-pages { grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: var(--e-6) var(--e-6); }
+.page-accueil .journal-page,
+.page-accueil .journal-effacee {
+  padding: var(--e-4) 0 0;
+  border: 0;
+  border-top: 1px solid var(--bordure);
+  background: none;
+}
+.page-accueil .journal-page h4 {
+  margin-bottom: var(--e-3);
+  font-size: var(--t-petit);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--texte-doux);
+}
+/* Page retrouvée : le souvenir en serif clair, un trait clair au-dessus. */
+.page-accueil .journal-page:not(.journal-effacee) { border-top-color: var(--accent); }
+.page-accueil .journal-page:not(.journal-effacee) h4 { color: var(--accent); }
+.page-accueil .journal-souvenir { font-size: var(--t-corps); line-height: 1.5; color: var(--texte); }
+/* Page effacée : texte en serif italique, comme un souvenir qui s'estompe. */
+.page-accueil .journal-effacee { border-top-style: dashed; border-top-color: var(--filet); }
+.page-accueil .journal-effacee > p:not(.journal-condition) { font-family: var(--citation); font-style: italic; font-size: var(--t-chapeau); color: var(--texte-doux); }
+.page-accueil .journal-condition { font-size: var(--t-petit); color: var(--texte-doux); }
+
+/* --- De 2006 à 2046 : galerie de photos qui défile sur une courbe --------------- */
+
+.temps { padding-block: var(--rythme); overflow: hidden; }
+.temps-tete { margin-bottom: var(--e-6); }
+.temps-tete h2 { margin-bottom: var(--e-2); }
+.temps-sous-titre { max-width: 52ch; color: var(--texte-doux); }
+.temps .lien-fleche { margin-top: var(--e-5); }
+
+.galerie { position: relative; }
+/* La perspective est sur la fenêtre ; la piste garde la 3D (pas de filter ni de mask sur elle). */
+.galerie-fenetre {
+  overflow: hidden;
+  padding-block: var(--e-6) var(--e-5);
+  perspective: 1000px;
+  perspective-origin: 50% 45%;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%);
+}
+.galerie-fenetre { cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.galerie-fenetre.galerie-saisie { cursor: grabbing; }
+.galerie-fenetre img { -webkit-user-drag: none; }
+.galerie-piste {
+  display: flex;
+  gap: clamp(0.75rem, 1.6vw, 1.5rem);
+  width: max-content;
+  margin: 0;
+  padding: 0 var(--gouttiere);
+  list-style: none;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.galerie-item { flex: none; width: clamp(10.5rem, 17vw, 18rem); transform-style: preserve-3d; will-change: transform; }
+.galerie-carte { display: block; color: var(--texte); text-decoration: none; }
+.galerie-carte .planche {
+  aspect-ratio: 3 / 4;
+  border-radius: 2px;
+  box-shadow: 0 1.2rem 2.4rem -1rem rgb(0 0 0 / 0.65);
+  transition: outline-offset 0.2s ease;
+}
+.galerie-carte .planche img, .galerie-carte .planche .planche-photo { width: 100%; height: 100%; object-fit: cover; }
+.galerie-carte:hover .planche, .galerie-carte:focus-visible .planche { outline: 1px solid var(--accent); outline-offset: 5px; }
+.galerie-legende { display: grid; gap: var(--e-1); padding-top: var(--e-3); }
+.galerie-annee { font-family: var(--citation); font-size: var(--t-grand); line-height: 1; letter-spacing: 0.03em; font-variant-numeric: tabular-nums; }
+.galerie-titre {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: var(--t-petit);
+  line-height: 1.35;
+  color: var(--texte-doux);
+}
+.galerie-pause {
+  margin-left: max(var(--gouttiere), calc((100% - var(--largeur)) / 2));
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-2);
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--texte-doux);
+  font: inherit;
+  font-size: var(--t-petit);
+  text-decoration: underline;
+  text-underline-offset: 0.4em;
+  cursor: pointer;
+}
+.galerie-pause:hover { color: var(--texte); }
+
+
+:root.contraste-eleve .galerie-fenetre { -webkit-mask-image: none; mask-image: none; }
+:root.contraste-eleve .galerie-carte .planche { box-shadow: 0 0 0 2px #fff; }
+
+@media (max-width: 40rem) {
+  .galerie-item { width: 9.5rem; }
+  .galerie-fenetre { perspective: 700px; }
+}
+@media print { .galerie-pause { display: none; } .galerie-fenetre { overflow: visible; mask-image: none; } }
+
+/* --- Recherche : même habillage que l'accueil, champs transparents ------------- */
+
+.page-recherche main h1 {
+  margin-bottom: var(--e-3);
+  font-family: var(--citation);
+  font-size: clamp(1.75rem, 1.1rem + 1.8vw, 2.75rem);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+/* Un trait fin sous le titre, comme le surtitre de l'accueil. */
+.page-recherche main h1::after { content: ''; display: block; width: 3.5rem; height: 1px; margin-top: var(--e-5); background: var(--texte-doux); }
+
+.page-recherche .filtres { gap: var(--e-6) var(--e-7); margin-top: var(--e-7); }
+.page-recherche .champ label { font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--texte-doux); }
+/* Barre de recherche et listes : transparentes, un seul filet en dessous. */
+.page-recherche :is(input[type='search'], select) {
+  padding-left: 0;
+  border: 0;
+  border-bottom: 1px solid var(--bordure);
+  background: transparent;
+  color: var(--texte);
+  font-size: var(--t-corps);
+  transition: border-color 0.2s ease;
+}
+.page-recherche input[type='search'] { padding-right: 0; }
+.page-recherche input[type='search']::placeholder { color: var(--texte-doux); opacity: 0.8; font-style: italic; font-family: var(--citation); }
+.page-recherche :is(input[type='search'], select):hover { border-bottom-color: var(--texte); }
+/* Au clic, pas de cadre autour du champ : seul le filet du dessous s'éclaire et s'épaissit. */
+.page-recherche :is(input[type='search'], select):focus,
+.page-recherche :is(input[type='search'], select):focus-visible { outline: none; border-bottom: 2px solid var(--accent); }
+.page-recherche .deroulant::after { right: var(--e-1); color: var(--texte-doux); }
+:root.page-recherche:not(.contraste-eleve) select option,
+:root.page-recherche:not(.contraste-eleve) select optgroup { background: var(--fond-2); color: var(--texte); }
+:root.mouvement-reduit.page-recherche :is(input[type='search'], select) { transition: none; }
+
+/* Listes « Salle » et « Période » (composant ListeDeroulante) : le bouton ressemble au champ
+   de recherche (transparent, un filet dessous) ; la liste s'ouvre en panneau sombre, en fondu. */
+.champ-etiquette { font-size: var(--t-petit); color: var(--texte-doux); }
+.page-recherche .champ-etiquette { font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; }
+.deroule { position: relative; }
+.deroule-bouton {
+  display: flex;
+  align-items: center;
+  gap: var(--e-3);
+  width: 100%;
+  height: max(44px, 2.75rem);
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--bordure);
+  background: transparent;
+  color: var(--texte);
+  font: inherit;
+  font-size: var(--t-corps);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+.deroule-bouton:hover { border-bottom-color: var(--texte); }
+.deroule-bouton:focus-visible, .deroule-ouverte .deroule-bouton { outline: none; border-bottom: 2px solid var(--accent); }
+.deroule-valeur { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.deroule-fleche { flex: none; width: 0.5em; height: 0.5em; margin-right: var(--e-1); border: solid var(--texte-doux); border-width: 0 1.5px 1.5px 0; transform: translateY(-25%) rotate(45deg); transition: transform 0.2s ease; }
+.deroule-ouverte .deroule-fleche { transform: translateY(25%) rotate(-135deg); border-color: var(--texte); }
+
+.deroule-liste {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + var(--e-2));
+  left: 0;
+  right: 0;
+  max-height: min(22rem, 55vh);
+  margin: 0;
+  padding: var(--e-2) 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+  background: #1f1f1e;
+  border: 1px solid var(--filet);
+  box-shadow: 0 1.75rem 3.5rem -1rem rgb(0 0 0 / 0.75);
+  scrollbar-width: thin;
+  scrollbar-color: var(--bordure) transparent;
+  animation: deroule-entree 0.18s ease-out;
+}
+.deroule-liste:focus { outline: none; }
+.deroule-liste:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+@keyframes deroule-entree { from { opacity: 0; transform: translateY(-6px); } }
+.deroule-liste ul { margin: 0; padding: 0; list-style: none; }
+
+.deroule-option {
+  display: flex;
+  align-items: center;
+  gap: var(--e-2);
+  min-height: 44px;
+  padding: var(--e-2) var(--e-4) var(--e-2) var(--e-3);
+  color: var(--texte-doux);
+  font-size: var(--t-petit);
+  line-height: 1.35;
+  cursor: pointer;
+  border-left: 2px solid transparent;
+}
+.deroule-active { background: #2c2c2a; color: var(--texte); border-left-color: var(--accent); }
+.deroule-option[aria-selected='true'] { color: var(--texte); font-weight: 600; }
+.deroule-coche { display: inline-grid; place-items: center; flex: none; width: 1.25rem; color: var(--accent); }
+.deroule-coche .icone { width: 14px; height: 14px; }
+
+.deroule-groupe + .deroule-groupe, .deroule-option + .deroule-groupe { margin-top: var(--e-2); padding-top: var(--e-2); border-top: 1px solid var(--filet); }
+.deroule-groupe-titre { display: block; padding: var(--e-2) var(--e-4) var(--e-1) calc(var(--e-3) + 2px + var(--e-2) + 1.25rem); font-size: 0.7rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--texte-doux); opacity: 0.75; }
+
+:root.mouvement-reduit .deroule-liste { animation: none; }
+:root.mouvement-reduit :is(.deroule-fleche, .deroule-bouton) { transition: none; }
+:root.contraste-eleve .deroule-bouton { border-bottom: 2px solid #fff; }
+:root.contraste-eleve .deroule-bouton:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+:root.contraste-eleve .deroule-liste { background: #000; border: 2px solid #fff; box-shadow: none; }
+:root.contraste-eleve .deroule-active { background: #fff; color: #000; }
+
+/* « Effacer les filtres » : un lien souligné, comme « Entrer dans le musée ». */
+.page-recherche .filtres .bouton {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--texte);
+  font-weight: 500;
+  font-size: var(--t-petit);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.45em;
+}
+.page-recherche .filtres .bouton:hover { background: none; text-decoration-thickness: 2px; }
+
+.page-recherche .resultats-compte { margin-block: var(--e-7) var(--e-5); padding-bottom: var(--e-3); border-bottom: 1px solid var(--filet); font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; }
+/* Résultats : des cartels d'exposition, image plus grande, filet clair au survol. */
+.page-recherche .resultats { gap: var(--e-3) var(--e-6); }
+.page-recherche .resultats .riche { gap: var(--e-4); padding: var(--e-3) var(--e-2); border-left: 0; }
+.page-recherche .resultats .riche:hover { background: var(--fond-3); }
+.page-recherche .resultats .riche-vignette { width: 104px; height: 78px; }
+.page-recherche .resultats .riche:hover .riche-vignette { outline: 1px solid var(--accent); outline-offset: 3px; }
+.page-recherche .resultats .riche-meta { letter-spacing: 0.04em; }
+.page-recherche .resultats .riche-titre { font-family: var(--citation); font-size: var(--t-corps); font-weight: 400; line-height: 1.25; }
+
+/* --- Contraste élevé : pas de photo ni de voile, le texte reste ---------------- */
+
+:root.contraste-eleve .accueil-hero .affiche-epoque { display: flex; min-height: 0; }
+:root.contraste-eleve .accueil-hero .affiche-epoque::before,
+:root.contraste-eleve .accueil-hero .fond-epoque { display: none; }
+:root.contraste-eleve .accueil-hero-texte { padding-block: var(--e-6); }
+:root.contraste-eleve .accueil-hero .chapeau { color: var(--texte); }
+:root.contraste-eleve.page-accueil .journal-page { border-top: 2px solid #fff; }
+:root.contraste-eleve.page-recherche :is(input[type='search'], select) { border-bottom: 2px solid #fff; }
+:root.contraste-eleve.page-recherche :is(input[type='search'], select):focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+@media (max-width: 40rem) {
+  /* Petit écran : le nom garde la police normale, sinon le menu passe à la ligne. */
+  .page-sombre .logo-nom { font-family: inherit; font-weight: 700; text-transform: none; letter-spacing: normal; }
+  .accueil-hero-texte { padding-block: 7rem 7rem; }
+  .accueil-hero .annees-geantes { bottom: 4.5rem; font-size: var(--t-moyen); }
+}
+@media print { .accueil-hero .affiche-epoque::before { display: none; } }
