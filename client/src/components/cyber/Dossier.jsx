@@ -1,16 +1,17 @@
-import { useState } from 'react';
+import { useRef } from 'react';
 import { trouverOeuvre, useMusee } from '../../stores/musee.js';
 import CarteOeuvre from '../CarteOeuvre.jsx';
+import Icone from '../Icone.jsx';
 
-const APERCU = 6;
-
-// Un dossier rouvert : le souvenir du Voyageur et les œuvres qu'il gardait.
+// Un dossier rouvert : le souvenir du Voyageur, puis les œuvres qu'il gardait, en rail
+// horizontal avec deux flèches, comme « Toutes les œuvres de la salle » dans les salles.
 export default function Dossier({ n, dossier }) {
   const tout = useMusee((s) => s.oeuvres);
-  const [toutes, setToutes] = useState(false);
+  const rail = useRef(null);
   const oeuvres = (dossier.oeuvres || []).map((id) => trouverOeuvre(tout, id)).filter(Boolean);
-  const visibles = toutes ? oeuvres : oeuvres.slice(0, APERCU);
   const idTitre = `dossier-${n}`;
+  // Le défilement suit « scroll-behavior » du CSS : fluide, ou instantané en mouvement réduit.
+  const defiler = (sens) => rail.current?.scrollBy({ left: sens * rail.current.clientWidth * 0.8 });
 
   return (
     <section className="cyber-dossier" aria-labelledby={idTitre}>
@@ -37,17 +38,24 @@ export default function Dossier({ n, dossier }) {
 
       {oeuvres.length > 0 && (
         <>
-          <p className="discret">
-            {oeuvres.length} œuvre{oeuvres.length > 1 ? 's' : ''} retrouvée{oeuvres.length > 1 ? 's' : ''} dans ce coffre.
-          </p>
-          <ul className="grille-cartes cyber-cartes">
-            {visibles.map((o) => <li key={o.id}><CarteOeuvre oeuvre={o} niveau={4} /></li>)}
+          <div className="cyber-rail-tete">
+            <p className="discret">
+              {oeuvres.length} œuvre{oeuvres.length > 1 ? 's' : ''} retrouvée{oeuvres.length > 1 ? 's' : ''} dans ce coffre.
+            </p>
+            {oeuvres.length > 1 && (
+              <div className="cyber-rail-fleches">
+                <button type="button" className="cyber-rond" onClick={() => defiler(-1)} aria-label={`Œuvres précédentes du coffre ${n}`}>
+                  <Icone nom="gauche" taille={16} />
+                </button>
+                <button type="button" className="cyber-rond" onClick={() => defiler(1)} aria-label={`Œuvres suivantes du coffre ${n}`}>
+                  <Icone nom="droite" taille={16} />
+                </button>
+              </div>
+            )}
+          </div>
+          <ul ref={rail} className="cyber-rail" aria-label={`Œuvres du coffre ${n}`}>
+            {oeuvres.map((o) => <li key={o.id}><CarteOeuvre oeuvre={o} niveau={4} /></li>)}
           </ul>
-          {oeuvres.length > APERCU && (
-            <button type="button" className="bouton cyber-plus" aria-expanded={toutes} onClick={() => setToutes(!toutes)}>
-              {toutes ? 'Montrer moins d\'œuvres' : `Voir les ${oeuvres.length} œuvres`}
-            </button>
-          )}
         </>
       )}
     </section>

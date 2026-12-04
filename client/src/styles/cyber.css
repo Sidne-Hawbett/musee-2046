@@ -654,8 +654,6 @@
 .cyber-dossier h3 { font-size: var(--t-grand); margin-bottom: var(--e-5); }
 .cyber-souvenir { margin-bottom: var(--e-6); padding-left: var(--e-5); border-left: 1px solid var(--cyber-or); }
 .cyber-souvenir p { max-width: 52ch; margin-bottom: var(--e-2); font-style: italic; }
-.cyber-cartes { margin-top: var(--e-5); }
-.cyber-plus { margin-top: var(--e-6); }
 
 .cyber-reflexe { margin: 0 0 var(--e-6); max-width: 46rem; }
 .cyber-reflexe-surtitre { margin: 0; font-size: var(--t-petit); font-weight: 600; color: var(--succes); }
@@ -819,3 +817,136 @@ fieldset:disabled .cyber-choix { cursor: default; }
 :root.mouvement-reduit .cyber *,
 :root.mouvement-reduit .cyber *::before,
 :root.mouvement-reduit .cyber *::after { animation: none !important; transition: none !important; }
+
+/* ==========================================================================
+   Motifs repris des autres pages du site principal
+   ========================================================================== */
+
+/* Bouton principal : la pilule dorée « Visiter la salle » de la visite guidée */
+.cyber .bouton-principal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 1.4rem;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #eedbb0 0%, #d9be83 100%);
+  color: #16130d;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: filter 0.2s ease;
+}
+.cyber .bouton-principal:hover:not(:disabled) { background: linear-gradient(180deg, #eedbb0 0%, #d9be83 100%); color: #16130d; filter: brightness(1.06); }
+.cyber .bouton-principal:disabled { cursor: not-allowed; opacity: 0.55; }
+:root.contraste-eleve .cyber .bouton-principal { background: var(--accent); color: var(--accent-texte); border: 2px solid var(--accent); }
+
+/* Boutons secondaires : les pilules de verre « Fiche » et « Écouter » */
+.cyber .bouton:not(.bouton-principal),
+.cyber-pastille-bouton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0 1.1rem;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--texte);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+.cyber .bouton:not(.bouton-principal):hover,
+.cyber-pastille-bouton:hover { border-color: rgba(255, 255, 255, 0.4); background: rgba(255, 255, 255, 0.18); color: var(--texte); }
+:root.contraste-eleve .cyber .bouton:not(.bouton-principal),
+:root.contraste-eleve .cyber-pastille-bouton { border-color: #ffffff; background: #000000; }
+
+/* Champs : une ligne fine, comme les filtres de la page « Rechercher une œuvre » */
+.cyber .cyber-saisie input[type='text'],
+.cyber .cyber-outil input[type='text'],
+.cyber .cyber-outil textarea {
+  padding-inline: 0;
+  border: 0;
+  border-bottom: 1px solid var(--bordure);
+  border-radius: 0;
+  background: transparent;
+  transition: border-color 0.2s ease;
+}
+.cyber .cyber-saisie input[type='text']::placeholder,
+.cyber .cyber-outil :is(input, textarea)::placeholder { color: var(--texte-doux); opacity: 0.8; font-family: var(--citation); font-style: italic; }
+.cyber .cyber-saisie input[type='text']:hover,
+.cyber .cyber-outil :is(input[type='text'], textarea):hover { border-bottom-color: var(--texte); }
+.cyber .cyber-saisie input[type='text']:focus-visible,
+.cyber .cyber-outil :is(input[type='text'], textarea):focus-visible { outline: none; border-bottom: 2px solid var(--cyber-or); }
+.cyber .cyber-saisie input[aria-invalid='true'] { border-bottom-color: var(--erreur); }
+:root.contraste-eleve .cyber .cyber-saisie input[type='text'],
+:root.contraste-eleve .cyber .cyber-outil :is(input[type='text'], textarea) { border: 0; border-bottom: 2px solid #ffffff; }
+:root.contraste-eleve .cyber .cyber-saisie input[type='text']:focus-visible,
+:root.contraste-eleve .cyber .cyber-outil :is(input[type='text'], textarea):focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.cyber-formulaire label { font-family: var(--citation); font-size: var(--t-moyen); font-weight: 400; }
+.cyber-saisie { align-items: end; gap: var(--e-5); }
+
+/* Surtitres dorés et espacés, comme « Visite guidée par Archi · 10 étapes » */
+.cyber-niveau-texte .surtitre,
+.cyber-dossier .surtitre,
+.cyber-decision-surtitre,
+.cyber .cyber-surtitre { color: #e2cb96; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; }
+:root.contraste-eleve .cyber-niveau-texte .surtitre,
+:root.contraste-eleve .cyber-dossier .surtitre,
+:root.contraste-eleve .cyber-decision-surtitre,
+:root.contraste-eleve .cyber .cyber-surtitre { color: var(--accent); }
+
+/* Titre de section : capitales serif et court filet, comme « Rechercher une œuvre » */
+.cyber .cyber-archives > h2 {
+  font-family: var(--citation);
+  font-size: clamp(2rem, 1.2rem + 2.6vw, 3.2rem);
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+.cyber .cyber-archives > h2::after { content: ''; display: block; width: 3.5rem; height: 1px; margin-top: var(--e-5); background: var(--texte-doux); }
+
+/* Note du Voyageur : cadre doré, comme la carte active de la visite guidée */
+.cyber-voyageur { border-top: 1px solid rgba(226, 203, 150, 0.55); border-color: rgba(226, 203, 150, 0.55); }
+.cyber-voyageur-inquiet { border-color: rgba(255, 170, 162, 0.6); }
+.cyber-voyageur-joyeux { border-color: rgba(143, 220, 176, 0.6); }
+:root.contraste-eleve .cyber-voyageur { border: 2px solid var(--texte); }
+
+/* Les œuvres d'un dossier : un rail horizontal, comme « Toutes les œuvres de la salle » */
+.cyber-rail-tete { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--e-3); margin-top: var(--e-5); }
+.cyber-rail-tete .discret { margin: 0; }
+.cyber-rail-fleches { display: flex; gap: var(--e-2); }
+.cyber-rail {
+  display: flex;
+  gap: var(--e-5);
+  margin: var(--e-4) 0 0;
+  padding: var(--e-2) var(--e-1) var(--e-5);
+  overflow-x: auto;
+  list-style: none;
+  scroll-snap-type: x proximity;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(229, 198, 155, 0.4) transparent;
+}
+.cyber-rail > li { flex: 0 0 clamp(15rem, 26vw, 20rem); scroll-snap-align: start; }
+.cyber-rail .carte {
+  height: 100%;
+  padding: var(--e-3);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 20px;
+  background: linear-gradient(160deg, rgba(42, 42, 46, 0.72), rgba(22, 22, 25, 0.92));
+}
+.cyber-rail .carte :is(.planche, img, .tuile-vide) { border-radius: 14px; }
+:root.contraste-eleve .cyber-rail .carte { border: 2px solid #ffffff; background: #000000; }
+:root.mouvement-reduit .cyber-rail { scroll-behavior: auto; }
+
+/* Les coulisses : un panneau de verre qui se déplie */
+.cyber-coulisses {
+  padding: 0 var(--e-5);
+  border: 1px solid var(--carte-bord);
+  border-radius: var(--arrondi);
+  background: var(--carte);
+}
+.cyber-coulisses summary { display: flex; align-items: center; min-height: 56px; }
