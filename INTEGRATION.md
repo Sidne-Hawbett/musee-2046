@@ -42,6 +42,16 @@ Chaque coffre rouvert donne un souvenir du Voyageur, les œuvres de la période 
 « réflexe de défense ». À la fin : rapport de mission (essais, indices, durée, rang).
 
 
+## Design de la page
+La page `/cyber` est une « salle des coffres » de nuit : **exception assumée au thème clair**,
+limitée à cette page (`.cyber` dans `cyber.css`). Les jetons du musée y sont redéfinis avec des
+valeurs sombres (mêmes rôles), plus quelques jetons propres à la salle (`--verre`, `--arrondi`,
+or `--accent: #dcbb85`). Fond : la photo déjà créditée de la salle « numérique », assombrie.
+- **Contraste élevé** : aucune redéfinition (noir, blanc, jaune du musée), ni verre ni flou.
+- **Mouvement réduit** : aucune animation ; la 3D du carrousel suit le réglage « effet de
+  profondeur » (`parallaxeActive`) et laisse place à une grille à plat.
+- Textes au moins 6:1 sur le verre ; aucun effet ne touche le texte.
+
 ## Choix de sécurité (pour le jury)
 - **Aucune réponse dans le code ni dans le dépôt**, pas même un hash : la réponse normalisée est
   la clé (PBKDF2), et une mauvaise clé fait échouer l'authentification GCM.

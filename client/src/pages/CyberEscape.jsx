@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
 import { useTitre } from '../hooks/useTitre.js';
 import { coffreCourant, useCyber } from '../stores/cyber.js';
 import { Cadenas } from '../components/cyber/Coffre.jsx';
 import Niveau from '../components/cyber/Niveau.jsx';
 import Dossier from '../components/cyber/Dossier.jsx';
 import Rapport from '../components/cyber/Rapport.jsx';
+import Carrousel from '../components/cyber/Carrousel.jsx';
 import '../styles/cyber.css';
 
 // Défi AMAN Technologies : « Brèche dans l'archive ». Un pirate a scellé les souvenirs du
@@ -64,7 +64,11 @@ export default function CyberEscape() {
     <div className="cyber">
       <header className="cyber-entete">
         <div className="conteneur">
-          <p className="surtitre">Défi AMAN Technologies · Cyber Escape Challenge</p>
+          <p className="cyber-surtitre">
+            <span>Défi AMAN Technologies</span>
+            <span className="cyber-surtitre-trait" aria-hidden="true" />
+            <span>Cyber Escape Challenge</span>
+          </p>
           <h1>{mission?.titre ?? 'Brèche dans l\'archive'}</h1>
           {mission && (
             <blockquote className="cyber-intro">
@@ -72,28 +76,24 @@ export default function CyberEscape() {
               <footer>Le Voyageur</footer>
             </blockquote>
           )}
-          {mission && (
-            <div className="cyber-bilan">
-              <p className="cyber-compte"><strong>{ouverts}</strong> coffre{ouverts > 1 ? 's' : ''} ouvert{ouverts > 1 ? 's' : ''} sur {total}</p>
-              <ol className="cyber-progression" aria-label="Progression de la mission">
-                {mission.niveaux.map((v) => {
-                  const ouvert = Boolean(dossiers[v.n]);
-                  const enCours = v.n === courant;
-                  return (
-                    <li key={v.n} className={`${ouvert ? 'est-ouvert' : ''}${enCours ? ' est-courant' : ''}`} aria-current={enCours ? 'step' : undefined}>
-                      <Cadenas ouvert={ouvert} />
-                      <span>
-                        <span className="cyber-progression-n">Coffre {v.n}</span>
-                        <span className="cyber-progression-cat">{v.categorie}</span>
-                      </span>
-                      <span className="visuellement-cache">{ouvert ? ' : ouvert' : enCours ? ' : en cours' : ' : scellé'}</span>
-                    </li>
-                  );
-                })}
-              </ol>
-            </div>
-          )}
         </div>
+        {mission && (
+          <>
+            <Carrousel niveaux={mission.niveaux} dossiers={dossiers} courant={courant} />
+            <div className="conteneur">
+              <div className="cyber-dock">
+                <Cadenas ouvert={ouverts === total} />
+                <p className="cyber-compte">
+                  <strong>{ouverts}</strong> coffre{ouverts > 1 ? 's' : ''} ouvert{ouverts > 1 ? 's' : ''} sur {total}
+                </p>
+                <span className="cyber-dock-jauge" aria-hidden="true"><span style={{ width: `${(ouverts / total) * 100}%` }} /></span>
+                <a href={courant > total ? '#cyber-fin' : `#titre-coffre-${courant}`} className="cyber-dock-lien">
+                  {courant > total ? 'Lire le rapport' : ouverts ? 'Reprendre l\'enquête' : 'Commencer l\'enquête'}
+                </a>
+              </div>
+            </div>
+          </>
+        )}
       </header>
 
       <div className="conteneur page cyber-corps">
@@ -147,6 +147,10 @@ export default function CyberEscape() {
             <button type="button" className="lien-bouton" onClick={reprendre}>Effacer ma progression et recommencer</button>
           )}
         </details>
+        <p className="cyber-credit">
+          Photo de fond : traînées de lumière dorée, par A S M Jobaer, licence CC BY-SA 4.0,{' '}
+          <a href="https://commons.wikimedia.org/wiki/File:Long-exposure_golden_light_trails_and_motion_blur_at_night,_Bangladesh.jpg">source sur Wikimedia Commons</a>.
+        </p>
       </div>
     </div>
   );
