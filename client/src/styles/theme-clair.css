@@ -1,0 +1,157 @@
+/* ==========================================================================
+   Thème « Clair » choisi dans les réglages.
+   Les habillages sombres (accueil, recherche, salles, visite, œuvre, collection,
+   panneau de réglages) restent le rendu « Par défaut » ; « Clair » les repasse sur
+   fond blanc en redéfinissant leurs couleurs. Le texte posé sur une photo reste clair.
+   ========================================================================== */
+
+/* --- Accueil et recherche ---------------------------------------------------- */
+
+:root[data-theme='clair'].page-sombre:not(.contraste-eleve),
+:root[data-theme='clair']:not(.contraste-eleve) body:has(.vitrine-ecran),
+:root[data-theme='clair']:not(.contraste-eleve) body:has(.collection-ecran),
+:root[data-theme='clair']:not(.contraste-eleve) .panneau-reglages {
+  --fond: #ffffff;
+  --fond-2: #ffffff;
+  --fond-3: #f1f1ef;
+  --fond-4: #dddddb;
+  --texte: #141414;
+  --texte-doux: #55544f;
+  --filet: #dddddb;
+  --bordure: #75746f;
+  --accent: #141414;
+  --accent-hover: #3a3936;
+  --accent-texte: #ffffff;
+  --focus: #0070b5;
+  --or: #6b5d45;
+  color: var(--texte);
+  color-scheme: light;
+}
+
+:root[data-theme='clair'].page-sombre:not(.contraste-eleve) body,
+:root[data-theme='clair']:not(.contraste-eleve) body:has(.vitrine-ecran),
+:root[data-theme='clair']:not(.contraste-eleve) body:has(.collection-ecran),
+:root[data-theme='clair']:not(.contraste-eleve) .panneau-reglages { background: var(--fond); }
+
+:root[data-theme='clair']:not(.contraste-eleve) .panneau-reglages .panneau-actions { background: rgba(255, 255, 255, 0.94); }
+
+/* La grande affiche de l'accueil est une photo : son texte et son menu restent clairs. */
+:root[data-theme='clair'].page-accueil:not(.contraste-eleve) .entete,
+:root[data-theme='clair'].page-accueil:not(.contraste-eleve) .accueil-hero {
+  --fond: #1a1a19;
+  --texte: #f2efe8;
+  --texte-doux: #d8d4cb;
+  --filet: #3a3936;
+  --bordure: #8d8a83;
+  --accent: #e9e3d5;
+  --accent-hover: #ffffff;
+  --accent-texte: #141414;
+  --focus: #ffffff;
+  color: var(--texte);
+  color-scheme: dark;
+}
+
+/* --- Œuvre et Collection ------------------------------------------------------ */
+
+:root[data-theme='clair']:not(.contraste-eleve) .vitrine-ecran,
+:root[data-theme='clair']:not(.contraste-eleve) .vitrine-ecran[data-monde='futur'] {
+  --vit-fond: #ffffff;
+  --vit-surface: #f6f6f4;
+  --vit-texte: #141414;
+  --vit-doux: #55544f;
+  --vit-or: #5c4f38;
+  --vit-or-2: #75746f;
+  --vit-or-hover: #141414;
+  --vit-or-texte: #ffffff;
+  --vit-rgb: 92, 79, 56;
+  --vit-or-doux: rgba(92, 79, 56, 0.42);
+  --vit-filet: rgba(20, 20, 20, 0.14);
+  --vit-bordure: rgba(20, 20, 20, 0.36);
+  --vit-carte-active: rgba(20, 20, 20, 0.07);
+  background: var(--vit-fond);
+  color-scheme: light;
+}
+:root[data-theme='clair']:not(.contraste-eleve) .vitrine-rayon { display: none; }
+:root[data-theme='clair']:not(.contraste-eleve) .vitrine-ecran .vitrine-contexte :is(.vitrine-contexte-texte, .vitrine-contexte-lien) {
+  color: var(--vit-texte);
+  text-shadow: none;
+}
+/* Le grand cercle porte les repères de l'œuvre : un voile clair garde leur texte lisible. */
+:root[data-theme='clair']:not(.contraste-eleve) .vitrine-ecran .vitrine-cercle-voile {
+  background: radial-gradient(circle at 38% 36%, rgba(255, 255, 255, 0.9), rgba(241, 241, 239, 0.95) 78%);
+}
+/* Le bandeau de la collection est une photo assombrie : son texte reste clair. */
+:root[data-theme='clair']:not(.contraste-eleve) .collection-bandeau {
+  --texte: #f0ede8;
+  --texte-doux: #d8d4cc;
+  --accent: #d9d4cb;
+  --filet: rgba(217, 212, 203, 0.3);
+  --bordure: rgba(207, 198, 180, 0.5);
+  --vit-texte: #f0ede8;
+  --vit-doux: #d8d4cc;
+  --vit-or: #cfc6b4;
+  --vit-filet: rgba(217, 212, 203, 0.3);
+  color: var(--texte);
+  color-scheme: dark;
+}
+:root[data-theme='clair']:not(.contraste-eleve) .collection-bandeau :is(h1, .chapeau) { color: var(--texte); }
+:root[data-theme='clair']:not(.contraste-eleve) .chronique-ombre-1,
+:root[data-theme='clair']:not(.contraste-eleve) .chronique-ombre-2 { background: rgba(255, 255, 255, 0.72); }
+
+/* --- Les salles --------------------------------------------------------------- */
+
+:root[data-theme='clair']:not(.contraste-eleve) .salles-galerie-ecrin {
+  --sg-fond: #f1f1ef;
+  --sg-surface: #ffffff;
+  --sg-surface-2: #f6f6f4;
+  --sg-bordure: rgba(20, 20, 20, 0.12);
+  --sg-bordure-forte: rgba(20, 20, 20, 0.3);
+  --sg-texte: #141414;
+  --sg-texte-doux: #55544f;
+  --sg-or: #7a5a2e;
+  --sg-or-hover: #5e441f;
+  --sg-or-encre: #ffffff;
+  color-scheme: light;
+}
+:root[data-theme='clair']:not(.contraste-eleve) .salles-galerie-cadre { background: rgba(255, 255, 255, 0.94); }
+
+/* --- Salle : les cartes restent des photos, le décor autour s'éclaircit -------- */
+
+:root[data-theme='clair']:not(.contraste-eleve) .salle-spatiale-ecrin { background: #f1f1ef; }
+
+/* --- Visite immersive --------------------------------------------------------- */
+
+:root[data-theme='clair']:not(.contraste-eleve) .visite {
+  --v-fond: #f1f1ef;
+  --v-surface: #ffffff;
+  --v-texte: #141414;
+  --v-doux: #55544f;
+  --v-accent: #141414;
+  --v-accent-2: #75746f;
+  --v-accent-hover: #3a3936;
+  --v-accent-texte: #ffffff;
+  --v-accent-rgb: 20, 20, 20;
+  --v-or: #5c4f38;
+  --v-filet: rgba(20, 20, 20, 0.14);
+  --v-bordure: rgba(20, 20, 20, 0.4);
+  background: radial-gradient(ellipse 85% 75% at 50% 38%, #ffffff 0%, #f4f4f2 52%, #e7e7e4 100%);
+  color-scheme: light;
+}
+:root[data-theme='clair']:not(.contraste-eleve) .visite .decor-fond-salle { opacity: 0.1; }
+:root[data-theme='clair']:not(.contraste-eleve) .visite .decor-rayon { display: none; }
+:root[data-theme='clair']:not(.contraste-eleve) .visite .decor-voile {
+  background: linear-gradient(180deg, rgba(241, 241, 239, 0.92) 0%, transparent 22%, transparent 78%, rgba(241, 241, 239, 0.96) 100%);
+}
+:root[data-theme='clair']:not(.contraste-eleve) .visite .cadre-media { background: #dddddb; }
+:root[data-theme='clair']:not(.contraste-eleve) .visite :is(.hud-capsule, .hud-barre, .legende) {
+  background: rgba(255, 255, 255, 0.94);
+}
+:root[data-theme='clair']:not(.contraste-eleve) .visite .hud-cta-texte { background: var(--v-accent); color: var(--v-accent-texte); }
+:root[data-theme='clair']:not(.contraste-eleve) .visite .hud-cta-fleche { color: var(--v-accent); }
+/* La carte d'entrée de salle est une photo voilée : son texte reste clair. */
+:root[data-theme='clair']:not(.contraste-eleve) .visite .entree-carte {
+  --v-texte: #f0ede8;
+  --v-doux: #d8d4cc;
+  --v-or: #e0d8c8;
+  color: var(--v-texte);
+}

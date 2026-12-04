@@ -20,6 +20,7 @@ import './styles/voyage.css';
 import './styles/ambiance.css';
 import './styles/accueil.css';
 import './styles/reglages.css';
+import './styles/theme-clair.css'; // en dernier : repasse les habillages sombres en clair
 import './stores/reglages.js'; // applique les réglages avant le premier affichage
 import './stores/epoque.js'; // puis l'époque mémorisée
 import { routes } from './routes.jsx';
