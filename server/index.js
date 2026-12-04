@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { existsSync } from 'node:fs';
 import oeuvresRouter from './routes/oeuvres.js';
 import votesRouter from './routes/votes.js';
+import cyber from './routes/cyber.js';
 import { PHOTOS } from './photos.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -34,6 +35,7 @@ app.use(express.json({ limit: '1kb' }));
 
 app.use('/api', oeuvresRouter);
 app.use('/api/votes', votesRouter);
+app.use('/api/cyber', cyber);
 app.use('/api', (_req, res) => res.status(404).json({ erreur: 'Ressource introuvable' }));
 
 // Photos des œuvres, lues directement dans le dossier source : remplacer un fichier suffit,

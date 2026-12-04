@@ -1,0 +1,87 @@
+import { test, before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import express from 'express';
+import { creerRouteurCyber, erreursCyber } from '../routes/cyber.js';
+import { creerJeton, sceller } from './coffre.js';
+
+const SECRET = 'secret-de-test';
+let serveur;
+let base;
+
+before(async () => {
+  const archives = {
+    niveaux: [
+      { n: 1, message: 'XYZ', coffre: await sceller('un', { souvenir: 'A', oeuvres: [] }, 1000) },
+      { n: 2, coffre: await sceller('deux', { souvenir: 'B', oeuvres: [] }, 1000) },
+      { n: 3, coffre: await sceller('trois', { souvenir: 'C', oeuvres: [] }, 1000) },
+    ],
+  };
+  const mission = { titre: 'T', niveaux: [{ n: 1 }, { n: 2 }, { n: 3 }] };
+  const app = express();
+  app.use(express.json({ limit: '1kb' }));
+  app.use('/api/cyber', creerRouteurCyber({ mission, archives, secret: SECRET, limite: 1000 }), erreursCyber);
+  await new Promise((ok) => { serveur = app.listen(0, ok); });
+  base = `http://127.0.0.1:${serveur.address().port}/api/cyber`;
+});
+after(() => serveur.close());
+
+const envoyer = (n, corps) => fetch(`${base}/niveaux/${n}`, {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: typeof corps === 'string' ? corps : JSON.stringify(corps),
+});
+
+test('mission publique : énoncés et message, aucun coffre', async () => {
+  const m = await (await fetch(`${base}/mission`)).json();
+  assert.equal(m.niveaux[0].message, 'XYZ');
+  assert.ok(!JSON.stringify(m).includes('coffre'));
+});
+
+test('parcours complet, jeton par jeton', async () => {
+  const r1 = await (await envoyer(1, { reponse: ' UN ' })).json();
+  assert.equal(r1.reussi, true);
+  assert.equal(r1.dossier.souvenir, 'A');
+  const r2 = await (await envoyer(2, { reponse: 'deux', jeton: r1.jeton })).json();
+  assert.equal(r2.reussi, true);
+  const r3 = await (await envoyer(3, { reponse: 'trois', jeton: r2.jeton })).json();
+  assert.deepEqual([r3.reussi, r3.fin], [true, true]);
+});
+
+test('mauvaise réponse : échec, sans jeton', async () => {
+  assert.deepEqual(await (await envoyer(1, { reponse: 'faux' })).json(), { reussi: false });
+});
+
+test('niveau sauté : 403', async () => {
+  assert.equal((await envoyer(2, { reponse: 'deux' })).status, 403);
+  // Le jeton du niveau 1 ne permet pas d'ouvrir le niveau 3.
+  assert.equal((await envoyer(3, { reponse: 'trois', jeton: creerJeton(1, SECRET) })).status, 403);
+});
+
+test('jeton falsifié : 403', async () => {
+  assert.equal((await envoyer(2, { reponse: 'deux', jeton: creerJeton(1, 'autre-secret') })).status, 403);
+  assert.equal((await envoyer(2, { reponse: 'deux', jeton: '1.99999999999999.abc' })).status, 403);
+});
+
+test('requêtes invalides : 400', async () => {
+  assert.equal((await envoyer(9, { reponse: 'x' })).status, 400);
+  assert.equal((await envoyer('abc', { reponse: 'x' })).status, 400);
+  assert.equal((await envoyer(1, { reponse: '' })).status, 400);
+  assert.equal((await envoyer(1, { reponse: 'x'.repeat(101) })).status, 400);
+  assert.equal((await envoyer(1, { reponse: 'un', role: 'admin' })).status, 400);
+  assert.equal((await envoyer(1, ['un'])).status, 400);
+  assert.equal((await envoyer(1, '{pas du json')).status, 400);
+});
+
+test('limite d\'essais : 429', async () => {
+  const app = express();
+  app.use(express.json());
+  const archives = { niveaux: [{ n: 1, coffre: await sceller('un', {}, 1000) }] };
+  app.use('/c', creerRouteurCyber({ mission: { niveaux: [] }, archives, secret: SECRET, limite: 2 }));
+  const s = await new Promise((ok) => { const x = app.listen(0, () => ok(x)); });
+  const url = `http://127.0.0.1:${s.address().port}/c/niveaux/1`;
+  const essai = () => fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{"reponse":"x"}' });
+  await essai();
+  await essai();
+  assert.equal((await essai()).status, 429);
+  s.close();
+});
