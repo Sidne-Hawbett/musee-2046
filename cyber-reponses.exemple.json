@@ -13,7 +13,7 @@
     },
     {
       "reponse": "192.0.2.1",
-      "journal": { "sortie": "client/public/cyber/journal-acces.log" },
+      "journal": { "sortie": "client/public/cyber/journal-acces.txt" },
       "dossier": { "titre": "…", "souvenir": "…", "type": "jamais", "fin": "…" }
     }
   ]

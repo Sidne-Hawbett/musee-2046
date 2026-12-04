@@ -41,7 +41,7 @@
         "Regardez les requêtes vers /api/billets/ : chez le pirate, les numéros se suivent.",
         "Répondez avec l'adresse IP complète, par exemple 192.0.2.1."
       ],
-      "ressources": [{ "fichier": "/cyber/journal-acces.log", "texte": "Ouvrir le journal d'accès (texte)" }]
+      "ressources": [{ "fichier": "/cyber/journal-acces.txt", "texte": "Ouvrir le journal d'accès (texte)" }]
     }
   ]
 }
