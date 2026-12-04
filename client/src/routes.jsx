@@ -23,6 +23,7 @@ export const routes = [
       { path: 'recherche', lazy: differee(() => import('./pages/Recherche.jsx')) },
       { path: 'quiz', lazy: differee(() => import('./pages/Quiz.jsx')) },
       { path: 'coup-de-coeur', lazy: differee(() => import('./pages/CoupDeCoeur.jsx')) },
+      { path: 'defis', lazy: differee(() => import('./pages/Defis.jsx')) },
       { path: 'a-propos', lazy: differee(() => import('./pages/APropos.jsx')) },
       { path: 'accessibilite', lazy: differee(() => import('./pages/Accessibilite.jsx')) },
       { path: 'vingt-ans', lazy: differee(() => import('./pages/VingtAns.jsx')) },

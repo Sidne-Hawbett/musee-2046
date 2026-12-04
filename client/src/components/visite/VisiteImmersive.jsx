@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { anneeTexte, useMusee } from '../../stores/musee.js';
 import { useMemoire } from '../../stores/memoire.js';
 import { useReglages } from '../../stores/reglages.js';
@@ -9,6 +9,7 @@ import { segmentsOeuvre } from '../../utils/lecture.js';
 import { altSansPhoto, usePhoto } from '../../utils/photo.js';
 import Icone from '../Icone.jsx';
 import Logo from '../Logo.jsx';
+import Entete from '../Entete.jsx';
 import Scene from './Scene.jsx';
 import Tiroir from './Tiroir.jsx';
 import CreditFond from '../CreditFond.jsx';
@@ -87,6 +88,7 @@ export default function VisiteImmersive({
   const narrateur = useReglages((s) => s.r.narrateur);
   const facileALire = useReglages((s) => s.r.facileALire);
   const legendes = useReglages((s) => s.r.legendes);
+  const { pathname } = useLocation();
   const [zoom, setZoom] = useState(1);
   const [tiroir, setTiroir] = useState(false);
   const [restauree, setRestauree] = useState(null);
@@ -180,23 +182,29 @@ export default function VisiteImmersive({
       <h1 className="visuellement-cache">Visite immersive : {salle.nom}</h1>
       <p className="visuellement-cache" role="status">{annonce}</p>
 
-      <header ref={haut} className="hud-haut" data-hud>
-        <div className="hud-capsule">
-          <Link to="/" className="hud-marque" aria-label="Musée 2046, accueil"><Logo /></Link>
-          <nav className="hud-nav" aria-label="Navigation de la visite">
-            <Link to="/salles" className="hud-texte hud-lien">Salles</Link>
-            <Link to="/frise" className="hud-texte hud-lien">Collection</Link>
-          </nav>
-          <Link to="/" className="hud-quitter" aria-label="Quitter la visite" title="Quitter la visite">
-            <span>Quitter</span>
-            <Icone nom="fermer" taille={16} />
-          </Link>
-        </div>
+      <div ref={haut} className="hud-haut" data-hud>
+        {pathname.startsWith('/visite-guidee') ? (
+          <header className="hud-capsule">
+            <Link to="/" className="hud-marque" aria-label="Musée 2046, accueil"><Logo /></Link>
+            <nav className="hud-nav" aria-label="Navigation de la visite">
+              <Link to="/salles" className="hud-texte hud-lien">Salles</Link>
+              <Link to="/frise" className="hud-texte hud-lien">Collection</Link>
+            </nav>
+            <Link to="/" className="hud-quitter" aria-label="Quitter la visite" title="Quitter la visite">
+              <span>Quitter</span>
+              <Icone nom="fermer" taille={16} />
+            </Link>
+          </header>
+        ) : (
+          <div style={{ width: '100%', pointerEvents: 'auto' }}>
+            <Entete />
+          </div>
+        )}
         <div className="hud-expo">
           <span className="hud-expo-titre">{salle.nom}</span>
           <span className="hud-expo-sous">{index > 0 ? surtitreBarre : `${oeuvres.length} œuvres`} · {salle.sousTitre}</span>
         </div>
-      </header>
+      </div>
 
       <Scene
         salle={salle}

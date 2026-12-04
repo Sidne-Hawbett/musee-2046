@@ -16,7 +16,8 @@ const estPageSombre = (chemin) =>
   chemin === '/'
   || chemin === '/recherche'
   || chemin === '/frise'
-  || /^\/salles(\/|$)/.test(chemin);
+  || /^\/salles(\/|$)/.test(chemin)
+  || /^\/visite(\/|$)/.test(chemin);
 
 // Pages sans bouton « Retour à l'accueil ».
 const sansRetour = (chemin) =>
@@ -132,7 +133,7 @@ export default function App() {
       <a href="#contenu" className="lien-evitement" onClick={allerAuContenu}>Aller au contenu</a>
       <div className="ambiance-fond" aria-hidden="true" />
       {!immersive && !admin && <Entete />}
-      {!immersive && !admin && !sansRetour(pathname) && <BoutonRetour />}
+      {!immersive && !admin && !sansRetour(pathname) && !/^\/salles(\/|$)/.test(pathname) && <BoutonRetour />}
 
       {admin && !chargement && etat !== 'erreur' ? page : <main id="contenu" tabIndex={-1}>{page}</main>}
       {attente && (

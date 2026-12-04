@@ -32,13 +32,13 @@
 
 .ss-scene {
   position: relative;
-  min-height: calc(100dvh - 4.5rem);
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: var(--e-5);
-  padding: clamp(var(--e-5), 4vw, var(--e-7)) clamp(var(--e-4), 4vw, var(--e-7));
+  padding: clamp(5rem, 8vh, 6rem) clamp(var(--e-4), 4vw, var(--e-7)) clamp(var(--e-5), 4vw, var(--e-7));
   overflow: hidden;
   isolation: isolate;
 }

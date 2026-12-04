@@ -587,7 +587,7 @@
 :root:not(.contraste-eleve) body:has(.collection-ecran) {
   background:
     linear-gradient(180deg, rgba(0, 0, 0, 0.48) 0%, rgba(0, 0, 0, 0.8) 45%, rgba(0, 0, 0, 0.92) 100%),
-    url('/images/fond-accueil-collection.jpg') center top / cover no-repeat fixed,
+    url('/images/fond-site.jpg') center top / cover no-repeat fixed,
     #000000;
 }
 
@@ -614,7 +614,7 @@
 :root:not(.contraste-eleve) .collection-bandeau-image {
   position: absolute;
   inset: 0;
-  background: url('/images/fond-accueil-collection.jpg') center / cover no-repeat;
+  background: url('/images/fond-site.jpg') center / cover no-repeat;
   opacity: 0.9;
   filter: contrast(1.04) brightness(0.9);
   z-index: 0;

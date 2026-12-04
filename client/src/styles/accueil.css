@@ -57,7 +57,7 @@
 :root.ambiance.page-sombre[data-theme][data-epoque]:not(.contraste-eleve) body:has(.collection-ecran) {
   background:
     linear-gradient(180deg, rgba(0, 0, 0, 0.34) 0%, rgba(0, 0, 0, 0.72) 48%, rgba(0, 0, 0, 0.92) 100%),
-    url('/images/fond-accueil-collection.jpg') center top / cover no-repeat fixed,
+    url('/images/fond-site.jpg') center top / cover no-repeat fixed,
     #000000;
 }
 
@@ -74,7 +74,7 @@
   align-items: center;
   height: auto;
   min-height: clamp(34rem, 92svh, 54rem);
-  background: url('/images/fond-accueil-collection.jpg') center / cover no-repeat;
+  background: url('/images/fond-site.jpg') center / cover no-repeat;
 }
 /* Voile : sombre à gauche sous le texte, la photo se dévoile vers la droite ; fondu vers le bas. */
 .accueil-hero .affiche-epoque::before {
