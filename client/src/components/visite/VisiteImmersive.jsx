@@ -1,8 +1,8 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { anneeTexte } from '../../stores/musee.js';
+import { anneeTexte, useMusee } from '../../stores/musee.js';
 import { useMemoire } from '../../stores/memoire.js';
-import { changerReglage, useReglages } from '../../stores/reglages.js';
+import { useReglages } from '../../stores/reglages.js';
 import { useInterface } from '../../stores/interface.js';
 import { useParole, paroleDisponible } from '../../hooks/useParole.js';
 import { useCalme } from '../../hooks/useCalme.js';
@@ -13,11 +13,8 @@ import Logo from '../Logo.jsx';
 import Scene from './Scene.jsx';
 import Tiroir from './Tiroir.jsx';
 import PanneauSalles from './PanneauSalles.jsx';
-import CadranTemps from '../CadranTemps.jsx';
 import CreditFond from '../CreditFond.jsx';
 import { dansEpoque, quitterVisite, regarder, useEpoque } from '../../stores/epoque.js';
-import { useMusee } from '../../stores/musee.js';
-import AvisCadran from './AvisCadran.jsx';
 
 const ZOOM_MIN = 0.8;
 const ZOOM_MAX = 1.6;
@@ -177,8 +174,9 @@ export default function VisiteImmersive({
   else if (oeuvre) legende = { etiquette: 'Description', texte: photo?.alt ?? altSansPhoto(oeuvre) };
   else legende = { etiquette: 'Entrée de la salle', texte: salle.description };
 
-  const titre = oeuvre ? oeuvre.titre : 'Entrée de la salle';
+  const titre = oeuvre ? oeuvre.titre : salle.nom;
   const repere = oeuvre ? `${anneeTexte(oeuvre)} · ${surtitreBarre}` : `${oeuvres.length} œuvres`;
+  const progression = oeuvres.length > 0 ? (index / oeuvres.length) * 100 : 0;
   const annonce = oeuvre
     ? `Œuvre ${index} sur ${oeuvres.length} : ${oeuvre.titre}, ${anneeTexte(oeuvre)}`
     : `Entrée de la salle ${salle.nom}`;
@@ -186,20 +184,32 @@ export default function VisiteImmersive({
   return (
     <div
       className={`visite${calme ? ' visite-calme' : ''}`}
-      style={{ '--hud-haut': `${hauteurHaut}px`, '--hud-bas': `${hauteurBas}px` }}
+      style={{ '--hud-haut': `${hauteurHaut}px`, '--hud-bas': `${hauteurBas}px`, '--teinte': salle.couleur }}
     >
       <h1 className="visuellement-cache">Visite immersive : {salle.nom}</h1>
       <p className="visuellement-cache" role="status">{annonce}</p>
 
       <header ref={haut} className="hud-haut" data-hud>
-        <Link to="/" className="hud-marque" aria-label="Musée 2046, accueil"><Logo /></Link>
-        <span className="hud-lieu">{salle.nom}</span>
-        <button type="button" className="hud-texte hud-salles" aria-haspopup="dialog" onClick={() => setMenu(true)}>
-          Salles
-        </button>
-        <Link to="/" className="hud-icone" aria-label="Quitter la visite" title="Quitter la visite">
-          <Icone nom="fermer" taille={24} />
-        </Link>
+        <div className="hud-capsule">
+          <Link to="/" className="hud-marque" aria-label="Musée 2046, accueil"><Logo /></Link>
+          <nav className="hud-nav" aria-label="Navigation de la visite">
+            <button type="button" className="hud-texte hud-salles" aria-haspopup="dialog" onClick={() => setMenu(true)}>
+              Salles
+            </button>
+            <Link to="/frise" className="hud-texte hud-lien">Collection</Link>
+            <button type="button" className="hud-texte" aria-haspopup="dialog" onClick={ouvrirReglages}>
+              Réglages
+            </button>
+          </nav>
+          <Link to="/" className="hud-quitter" aria-label="Quitter la visite" title="Quitter la visite">
+            <span>Quitter</span>
+            <Icone nom="fermer" taille={16} />
+          </Link>
+        </div>
+        <div className="hud-expo">
+          <span className="hud-expo-titre">{salle.nom}</span>
+          <span className="hud-expo-sous">{index > 0 ? surtitreBarre : `${oeuvres.length} œuvres`} · {salle.sousTitre}</span>
+        </div>
       </header>
 
       <Scene
@@ -217,44 +227,34 @@ export default function VisiteImmersive({
 
       <div className="hud-bas" ref={bas}>
         {legendes && <Legende etiquette={legende.etiquette} texte={legende.texte} onSuite={() => setTiroir(true)} />}
-        <div className="hud-cadran" data-hud>
-          <CadranTemps
-            avis={introuvable && <AvisCadran {...introuvable} salle={salle} oeuvresSalle={oeuvres} />}
-            onRepli={() => introuvable && suivreOeuvre()}
-          />
-        </div>
         <div className="hud-barre" data-hud>
           <div className="hud-titre">
             <p>{titre}</p>
             <span>{repere}</span>
             {index === 0 && <CreditFond salle={salle} variante="visite" />}
           </div>
-          <nav className="hud-fleches" aria-label="Déplacement dans la visite">
-            <button type="button" className="hud-icone" aria-label="Précédent" title="Précédent" aria-disabled={!onPrecedent} onClick={() => onPrecedent?.()}>
-              <Icone nom="gauche" taille={32} />
-            </button>
-            <button type="button" className="hud-icone" aria-label={libelleSuivant} title={libelleSuivant} onClick={() => onSuivant?.()}>
-              <Icone nom="droite" taille={32} />
-            </button>
-          </nav>
+
+          <div className="hud-centre">
+            <nav className="hud-fleches" aria-label="Déplacement dans la visite">
+              <button type="button" className="hud-icone hud-fleche-ronde" aria-label="Précédent" title="Précédent" aria-disabled={!onPrecedent} onClick={() => onPrecedent?.()}>
+                <Icone nom="gauche" taille={22} />
+              </button>
+              <button type="button" className="hud-icone hud-fleche-ronde" aria-label={libelleSuivant} title={libelleSuivant} onClick={() => onSuivant?.()}>
+                <Icone nom="droite" taille={22} />
+              </button>
+            </nav>
+            <div className="hud-progression" aria-hidden="true">
+              <span style={{ width: `${progression}%` }} />
+            </div>
+          </div>
+
           <div className="hud-outils" role="group" aria-label="Outils de visite">
-            <button type="button" className="hud-texte" aria-haspopup="dialog" title="Touche F" onClick={() => setTiroir(true)}>Fiche</button>
-            <button type="button" className="hud-texte" aria-pressed={legendes} onClick={() => changerReglage('legendes', !legendes)}>Sous-titres</button>
+            <button type="button" className="hud-texte hud-outil-pill" aria-haspopup="dialog" title="Touche F" onClick={() => setTiroir(true)}>Fiche</button>
             {paroleDisponible && (
-              <button type="button" className="hud-texte" onClick={parole.etat === 'arret' ? parole.lire : parole.arreter}>
+              <button type="button" className="hud-texte hud-outil-pill" onClick={parole.etat === 'arret' ? parole.lire : parole.arreter}>
                 {parole.etat === 'arret' ? 'Écouter' : 'Arrêter'}
               </button>
             )}
-            <button type="button" className="hud-texte" aria-haspopup="dialog" onClick={ouvrirReglages}>Réglages</button>
-            <div className="zoom" role="group" aria-label="Zoom">
-              <button type="button" className="hud-icone" aria-label="Dézoomer" aria-disabled={zoom <= ZOOM_MIN} onClick={() => zoomer(-1)}>
-                <Icone nom="moins" />
-              </button>
-              <button type="button" className="hud-icone" aria-label="Zoomer" aria-disabled={zoom >= ZOOM_MAX} onClick={() => zoomer(1)}>
-                <Icone nom="plus" />
-              </button>
-              <span className="visuellement-cache" role="status">Zoom {Math.round(zoom * 100)} %</span>
-            </div>
             {ecran.disponible && (
               <button
                 type="button"
@@ -264,6 +264,17 @@ export default function VisiteImmersive({
                 onClick={ecran.basculer}
               >
                 <Icone nom={ecran.plein ? 'quitterEcran' : 'pleinEcran'} />
+              </button>
+            )}
+            {oeuvre ? (
+              <Link to={`/oeuvres/${oeuvre.id}`} className="hud-cta">
+                <span className="hud-cta-texte">Voir l'œuvre</span>
+                <span className="hud-cta-fleche" aria-hidden="true"><Icone nom="droite" taille={15} /></span>
+              </Link>
+            ) : (
+              <button type="button" className="hud-cta" onClick={() => onSuivant?.()}>
+                <span className="hud-cta-texte">Explorer</span>
+                <span className="hud-cta-fleche" aria-hidden="true"><Icone nom="droite" taille={15} /></span>
               </button>
             )}
           </div>

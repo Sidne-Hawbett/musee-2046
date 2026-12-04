@@ -1,0 +1,682 @@
+/* ==========================================================================
+   Page Salle & Les Salles — Éventail spatial VisionOS plein écran
+   Portée strictement limitée à .salle-spatiale-ecrin.
+   ========================================================================== */
+
+.salle-spatiale-ecrin {
+  --ss-verre: rgba(68, 66, 63, 0.52);
+  --ss-verre-pilule: rgba(98, 96, 92, 0.54);
+  --ss-bordure: rgba(255, 255, 255, 0.34);
+  --ss-bordure-douce: rgba(255, 255, 255, 0.18);
+  --ss-texte: #ffffff;
+  --ss-texte-doux: rgba(255, 255, 255, 0.88);
+  --ss-courbe: cubic-bezier(0.22, 1, 0.36, 1);
+
+  background: #141416;
+  color: var(--ss-texte);
+}
+
+/* Supprimer tout cadre jaune/focus disgracieux au clic sur la navigation */
+.salle-spatiale-ecrin button:focus,
+.salle-spatiale-ecrin a:focus {
+  outline: none;
+}
+
+.salle-spatiale-ecrin button:focus-visible,
+.salle-spatiale-ecrin a:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.72);
+  outline-offset: 2px;
+}
+
+/* --- Scène plein cadre agrandie -------------------------------------------- */
+
+.ss-scene {
+  position: relative;
+  min-height: calc(100dvh - 4.5rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--e-5);
+  padding: clamp(var(--e-5), 4vw, var(--e-7)) clamp(var(--e-4), 4vw, var(--e-7));
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.ss-fond {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  transition: background-image 0.5s ease;
+}
+
+.ss-fond-voile {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 75% 65% at 50% 48%, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 0.45) 100%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.18) 0%, rgba(0, 0, 0, 0.08) 50%, rgba(0, 0, 0, 0.48) 100%);
+  pointer-events: none;
+}
+
+/* --- Zone centrale : barre verticale gauche + éventail agrandi ------------ */
+
+.ss-plateau {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 88rem;
+}
+
+.ss-barre-gauche {
+  display: none;
+}
+
+@media (min-width: 58rem) {
+  .ss-barre-gauche {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 0.45rem;
+    border-radius: 999px;
+    background: var(--ss-verre-pilule);
+    border: 1px solid var(--ss-bordure);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+    z-index: 4;
+  }
+}
+
+.ss-barre-gauche a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: var(--ss-texte);
+  text-decoration: none;
+  transition: background-color 0.2s ease, transform 0.2s var(--ss-courbe);
+}
+
+.ss-barre-gauche a:hover {
+  background: rgba(255, 255, 255, 0.24);
+  transform: scale(1.06);
+}
+
+/* Éventail de cartes agrandi */
+.ss-eventail {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: clamp(28rem, 58vh, 36rem);
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.ss-eventail.est-glisse {
+  cursor: grabbing;
+}
+
+.ss-carte-arriere {
+  display: none;
+  position: absolute;
+  width: clamp(16rem, 23vw, 22rem);
+  height: clamp(22rem, 45vh, 29rem);
+  padding: 0;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid var(--ss-bordure);
+  background: rgba(45, 45, 48, 0.55);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.38);
+  cursor: pointer;
+  transition: transform 0.45s var(--ss-courbe), filter 0.35s ease, opacity 0.35s ease;
+}
+
+.ss-carte-arriere .planche {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+}
+
+@media (min-width: 48rem) {
+  .ss-carte-arriere.pos-g1,
+  .ss-carte-arriere.pos-d1 {
+    display: block;
+    z-index: 2;
+    filter: brightness(0.84);
+  }
+  .ss-carte-arriere.pos-g1 {
+    transform: translateX(-14.5rem) scale(0.9);
+  }
+  .ss-carte-arriere.pos-d1 {
+    transform: translateX(14.5rem) scale(0.9);
+  }
+  .ss-carte-arriere.pos-g1:hover {
+    transform: translateX(-15.3rem) scale(0.93);
+    filter: brightness(0.98);
+  }
+  .ss-carte-arriere.pos-d1:hover {
+    transform: translateX(15.3rem) scale(0.93);
+    filter: brightness(0.98);
+  }
+}
+
+@media (min-width: 68rem) {
+  .ss-carte-arriere.pos-g2,
+  .ss-carte-arriere.pos-d2 {
+    display: block;
+    z-index: 1;
+    filter: brightness(0.68);
+  }
+  .ss-carte-arriere.pos-g2 {
+    transform: translateX(-22.5rem) scale(0.8);
+  }
+  .ss-carte-arriere.pos-d2 {
+    transform: translateX(22.5rem) scale(0.8);
+  }
+  .ss-carte-arriere.pos-g2:hover {
+    transform: translateX(-23.3rem) scale(0.83);
+    filter: brightness(0.88);
+  }
+  .ss-carte-arriere.pos-d2:hover {
+    transform: translateX(23.3rem) scale(0.83);
+    filter: brightness(0.88);
+  }
+}
+
+/* Carte centrale agrandie : photo plein cadre + texte direct sans background */
+.ss-carte-centrale {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: min(100%, 34rem);
+  min-height: clamp(27rem, 56vh, 35rem);
+  border-radius: 28px;
+  overflow: hidden;
+  border: 1px solid var(--ss-bordure);
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.55);
+  animation: ss-carte-pop 0.45s var(--ss-courbe) both;
+}
+
+@keyframes ss-carte-pop {
+  from { opacity: 0.45; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.ss-carte-fond-photo {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.ss-carte-fond-photo .planche,
+.ss-carte-fond-photo .tuile-vide {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+}
+
+/* Léger fondu transparent uniquement pour la lisibilité du texte blanc, sans boîte */
+.ss-carte-fond-voile {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.14) 0%, transparent 38%, rgba(0, 0, 0, 0.58) 100%);
+  pointer-events: none;
+}
+
+.ss-carte-controles {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--e-4);
+}
+
+.ss-rond-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(30, 30, 34, 0.48);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: var(--ss-texte);
+  text-decoration: none;
+  font-size: 0.85rem;
+  line-height: 1;
+  transition: background-color 0.2s ease, transform 0.2s var(--ss-courbe);
+}
+
+.ss-rond-btn:hover {
+  background: rgba(255, 255, 255, 0.28);
+  transform: scale(1.06);
+}
+
+.ss-pilule-expand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 34px;
+  padding: 0.25rem 1rem;
+  border-radius: 999px;
+  background: rgba(30, 30, 34, 0.48);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: var(--ss-texte);
+  font-size: 0.84rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.ss-pilule-expand:hover {
+  background: rgba(255, 255, 255, 0.26);
+  text-decoration: none;
+}
+
+/* Texte posé directement sur la photo, sans fond opaque */
+.ss-carte-corps {
+  position: relative;
+  z-index: 2;
+  padding: var(--e-5);
+  background: transparent;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+}
+
+.ss-carte-ligne-titre {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--e-3);
+  margin-bottom: var(--e-2);
+}
+
+.ss-carte-titre {
+  margin: 0;
+  font-size: clamp(1.2rem, 1rem + 0.5vw, 1.5rem);
+  font-weight: 650;
+  line-height: 1.2;
+  color: var(--ss-texte);
+}
+
+.ss-carte-titre a {
+  text-decoration: none;
+}
+
+.ss-carte-titre a:hover {
+  text-decoration: underline;
+}
+
+.ss-carte-annee {
+  flex: none;
+  font-size: 0.86rem;
+  color: var(--ss-texte-doux);
+  font-variant-numeric: tabular-nums;
+}
+
+.ss-carte-texte {
+  margin: 0 0 var(--e-3);
+  font-size: 0.96rem;
+  line-height: 1.5;
+  color: #ffffff;
+}
+
+.ss-carte-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e-2);
+  font-size: 0.86rem;
+  color: var(--ss-texte-doux);
+}
+
+.ss-carte-meta a {
+  color: #ffffff;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.ss-carte-meta a:hover {
+  text-decoration: underline;
+}
+
+/* --- Pilule inférieure (Salle / Navigation) ------------------------------- */
+
+.ss-bas {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--e-2);
+  z-index: 3;
+}
+
+.ss-dock-salle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-3);
+  padding: 0.5rem 0.75rem;
+  border-radius: 999px;
+  background: var(--ss-verre-pilule);
+  border: 1px solid var(--ss-bordure);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.3);
+}
+
+.ss-dock-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: var(--ss-texte);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s var(--ss-courbe);
+}
+
+.ss-dock-btn:hover {
+  background: rgba(255, 255, 255, 0.28);
+  transform: scale(1.06);
+}
+
+.ss-dock-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid var(--ss-bordure);
+  font-size: 1.3rem;
+}
+
+.ss-dock-info {
+  display: flex;
+  flex-direction: column;
+  padding-right: var(--e-2);
+}
+
+.ss-dock-info strong {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ss-texte);
+  line-height: 1.2;
+}
+
+.ss-dock-info span {
+  font-size: 0.78rem;
+  color: var(--ss-texte-doux);
+}
+
+.ss-barre-fenetre {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.ss-barre-point {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.ss-barre-trait {
+  width: 5.5rem;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.65);
+}
+
+/* --- Rail horizontal navigable & cadres créatifs (/salles/:id) ------------- */
+
+.ss-collection {
+  padding-block: var(--e-7);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.ss-collection-tete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--e-4);
+  margin-bottom: var(--e-5);
+}
+
+.ss-collection-tete h2 {
+  font-family: var(--citation);
+  color: var(--ss-texte);
+  margin: 0 0 var(--e-1);
+}
+
+.ss-collection-tete p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.ss-collection-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-2);
+}
+
+.ss-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: var(--ss-texte);
+  cursor: pointer;
+  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s var(--ss-courbe);
+}
+
+.ss-nav-btn:hover {
+  background: rgba(229, 198, 155, 0.22);
+  border-color: #e5c69b;
+  transform: scale(1.06);
+}
+
+.ss-rail {
+  display: flex;
+  gap: var(--e-5);
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-behavior: smooth;
+  padding: var(--e-3) var(--e-1) var(--e-5);
+  margin: 0;
+  list-style: none;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(229, 198, 155, 0.4) transparent;
+  cursor: grab;
+  user-select: none;
+}
+
+.ss-rail.est-glisse {
+  cursor: grabbing;
+  scroll-behavior: auto;
+  scroll-snap-type: none;
+}
+
+.ss-rail > li {
+  flex: 0 0 clamp(17rem, 28vw, 22rem);
+  scroll-snap-align: start;
+  animation: ss-rail-entree 0.55s var(--ss-courbe) both;
+  animation-delay: calc(var(--rang, 0) * 60ms);
+}
+
+@keyframes ss-rail-entree {
+  from { opacity: 0; transform: translateY(16px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+
+.ss-cadre-oeuvre {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: var(--e-3);
+  border-radius: 20px;
+  background: linear-gradient(160deg, rgba(42, 42, 46, 0.72), rgba(22, 22, 25, 0.92));
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+  transition: transform 0.38s var(--ss-courbe), border-color 0.3s ease, box-shadow 0.38s ease;
+}
+
+/* Reflet lumineux créatif au survol */
+.ss-cadre-oeuvre::before {
+  content: '';
+  position: absolute;
+  inset: -40%;
+  background: linear-gradient(115deg, transparent 35%, rgba(229, 198, 155, 0.18) 50%, transparent 65%);
+  transform: translateX(-100%);
+  transition: transform 0.75s var(--ss-courbe);
+  pointer-events: none;
+}
+
+.ss-cadre-oeuvre:hover::before {
+  transform: translateX(100%);
+}
+
+.ss-cadre-oeuvre:hover {
+  transform: translateY(-8px) scale(1.015);
+  border-color: rgba(229, 198, 155, 0.65);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(229, 198, 155, 0.25);
+}
+
+.ss-cadre-visuel {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  margin-bottom: var(--e-3);
+  background: #101012;
+}
+
+.ss-cadre-visuel .planche {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  box-shadow: none;
+  transition: transform 0.6s var(--ss-courbe);
+}
+
+.ss-cadre-oeuvre:hover .ss-cadre-visuel .planche {
+  transform: scale(1.06);
+}
+
+.ss-cadre-annee {
+  position: absolute;
+  top: var(--e-2);
+  right: var(--e-2);
+  z-index: 2;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(18, 18, 21, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  backdrop-filter: blur(10px);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #e5c69b;
+  font-variant-numeric: tabular-nums;
+}
+
+.ss-cadre-titre {
+  margin: 0 0 var(--e-1);
+  font-size: var(--t-interface);
+  font-weight: 650;
+  line-height: 1.3;
+  color: var(--ss-texte);
+}
+
+.ss-cadre-titre a {
+  text-decoration: none;
+}
+
+.ss-cadre-titre a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.ss-cadre-oeuvre:hover .ss-cadre-titre {
+  color: #e5c69b;
+}
+
+.ss-cadre-etat {
+  margin: auto 0 0;
+  padding-top: var(--e-2);
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+/* --- Accessibilité : mouvement réduit & contraste élevé --------------------- */
+
+:root.mouvement-reduit .ss-carte-centrale,
+:root.mouvement-reduit .ss-rail > li {
+  animation: none;
+}
+
+:root.mouvement-reduit .ss-carte-arriere,
+:root.mouvement-reduit .ss-rond-btn,
+:root.mouvement-reduit .ss-pilule-expand,
+:root.mouvement-reduit .ss-dock-btn,
+:root.mouvement-reduit .ss-barre-gauche a,
+:root.mouvement-reduit .ss-fond,
+:root.mouvement-reduit .ss-nav-btn,
+:root.mouvement-reduit .ss-cadre-oeuvre,
+:root.mouvement-reduit .ss-cadre-oeuvre::before,
+:root.mouvement-reduit .ss-cadre-visuel .planche {
+  transition: none;
+}
+
+:root.contraste-eleve .salle-spatiale-ecrin {
+  --ss-verre: #000000;
+  --ss-verre-pilule: #000000;
+  --ss-bordure: #ffffff;
+  --ss-bordure-douce: #ffffff;
+  --ss-texte: #ffffff;
+  --ss-texte-doux: #ffffff;
+  background: #000000;
+}
+
+:root.contraste-eleve .ss-carte-centrale,
+:root.contraste-eleve .ss-dock-salle,
+:root.contraste-eleve .ss-barre-gauche,
+:root.contraste-eleve .ss-rond-btn,
+:root.contraste-eleve .ss-pilule-expand {
+  backdrop-filter: none;
+}

@@ -12,7 +12,8 @@ export const EPOQUE_PAR_DEFAUT = '2016-2026';
 export const DUREE_VOYAGE = 800; // ms, comme dans styles/voyage.css
 const JETONS = ['fond', 'fond-2', 'texte', 'texte-doux', 'accent', 'accent-texte', 'ligne', 'nuit', 'nuit-accent'];
 
-const memorise = lireStockage(CLE, null);
+const memoriseBrut = lireStockage(CLE, null);
+const memorise = memoriseBrut?.id === 'origines' ? null : memoriseBrut;
 
 export const useEpoque = create(() => ({
   id: memorise?.id ?? EPOQUE_PAR_DEFAUT,

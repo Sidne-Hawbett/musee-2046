@@ -5,11 +5,15 @@ import { useMusee } from './stores/musee.js';
 import { useMemoire, useProgression } from './stores/memoire.js';
 import Entete from './components/Entete.jsx';
 import Pied from './components/Pied.jsx';
+import BoutonRetour from './components/BoutonRetour.jsx';
 import PanneauReglages from './components/PanneauReglages.jsx';
 import MessageFinal from './components/MessageFinal.jsx';
 import CarteEpoque from './components/CarteEpoque.jsx';
 import { ambianceActive, useReglages } from './stores/reglages.js';
 import { useEpoque } from './stores/epoque.js';
+
+// Pages à l'habillage sombre de « grand musée ».
+const PAGES_SOMBRES = ['/', '/recherche'];
 
 // Les routes immersives occupent tout l'écran, sans en-tête ni pied de page.
 const estImmersive = (chemin) => /^\/visite(\/|$)|^\/visite-guidee\/[^/]+/.test(chemin);
@@ -67,6 +71,14 @@ export default function App() {
     charger();
   }, [charger]);
 
+  // L'accueil et la recherche ont un habillage sombre (voir styles/accueil.css).
+  useEffect(() => {
+    const racine = document.documentElement.classList;
+    racine.toggle('page-accueil', pathname === '/');
+    racine.toggle('page-recherche', pathname === '/recherche');
+    racine.toggle('page-sombre', PAGES_SOMBRES.includes(pathname));
+  }, [pathname]);
+
   // Les données et la première page sont là : l'écran de démarrage (index.html) peut partir.
   useEffect(() => {
     if (chargement) return undefined;
@@ -110,6 +122,7 @@ export default function App() {
       <a href="#contenu" className="lien-evitement" onClick={allerAuContenu}>Aller au contenu</a>
       <div className="ambiance-fond" aria-hidden="true" />
       {!immersive && !admin && <Entete />}
+      {!immersive && !admin && pathname !== '/' && <BoutonRetour />}
 
       {admin && !chargement && etat !== 'erreur' ? page : <main id="contenu" tabIndex={-1}>{page}</main>}
       {attente && (
