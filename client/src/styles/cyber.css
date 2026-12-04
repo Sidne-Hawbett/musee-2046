@@ -25,31 +25,33 @@
 }
 
 :root:not(.contraste-eleve) .cyber {
-  --fond: #14110e;
-  --fond-2: #1d1915;
-  --fond-3: #27221c;
-  --fond-4: #3a332a;
-  --texte: #f2ece2;
-  --texte-doux: #c2b8a8;          /* 9:1 sur le fond, 8:1 sur les cartes */
-  --filet: rgba(242, 236, 226, 0.14);
-  --bordure: #8c8172;
-  --accent: #d6b48c;              /* sable : boutons et liens forts (10:1) */
-  --accent-hover: #ead0ae;
-  --accent-texte: #1a140d;
-  --cyber-or: #d6b48c;
-  --focus: #ffffff;
-  --succes: #95d8b0;
-  --erreur: #ffa69b;
-  --carte: rgba(36, 31, 26, 0.86);
-  --carte-bord: rgba(242, 236, 226, 0.12);
-  --arrondi: 14px;
-  --rayon: 8px;
+  /* Palette inspirée du site d'AMAN Technologies : gris neutre très sombre, vert « sécurité » */
+  --fond: oklch(16% 0.008 90);
+  --fond-2: oklch(20% 0.01 90);
+  --fond-3: oklch(25% 0.012 90);
+  --fond-4: oklch(32% 0.01 90);
+  --texte: oklch(96% 0.006 90);
+  --texte-doux: oklch(76% 0.008 90);   /* 9:1 sur le fond */
+  --filet: oklch(30% 0.01 90);
+  --bordure: oklch(52% 0.01 90);
+  --accent: oklch(72% 0.148 158);      /* vert AMAN : boutons, liens forts (8:1) */
+  --accent-hover: oklch(80% 0.14 158);
+  --accent-texte: oklch(16% 0.008 90);
+  --cyber-or: oklch(72% 0.148 158);
+  --cyber-signal: oklch(80% 0.14 85);  /* jaune : le coffre en cours */
+  --focus: oklch(80% 0.14 158);
+  --succes: oklch(78% 0.15 158);
+  --erreur: oklch(72% 0.17 25);
+  --carte: oklch(20% 0.01 90 / 0.9);
+  --carte-bord: oklch(30% 0.01 90);
+  --arrondi: 18px;
+  --rayon: 999px;
   color-scheme: dark;
 }
 
 /* Titres : la serif, ample, comme une affiche d'exposition */
 .cyber h2,
-.cyber h3 { font-family: var(--citation); font-weight: 500; letter-spacing: 0; }
+.cyber h3 { font-family: var(--citation); font-weight: 400; letter-spacing: -0.02em; }
 
 /* Les cartes de la salle (panneau, fiche, note du Voyageur) */
 .cyber-carte,
@@ -61,7 +63,23 @@
 :root:not(.contraste-eleve) .cyber-carte,
 :root:not(.contraste-eleve) .cyber-niveau-texte { box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35); }
 .cyber-carte { padding: var(--e-5); }
-.cyber-carte-titre { margin: 0 0 var(--e-4); font-family: var(--citation); font-size: var(--t-moyen); color: var(--texte); }
+.cyber-carte-titre,
+.cyber-surtitre,
+.cyber-oeuvre-numero,
+.cyber-decision-surtitre,
+.cyber-reflexe-surtitre,
+.cyber-rang-surtitre,
+.cyber-piece-titre,
+.cyber-message figcaption,
+.cyber-niveau-texte .surtitre,
+.cyber-dossier .surtitre {
+  font-family: var(--cyber-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.cyber-carte-titre { margin: 0 0 var(--e-4); color: var(--texte-doux); }
 
 /* --- La une : une salle sombre, façon grand musée (le reste de la page reste clair) --- */
 
@@ -86,15 +104,15 @@
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, var(--fond) 0%, rgba(20, 17, 14, 0.72) 30%, rgba(20, 17, 14, 0.25) 70%, rgba(20, 17, 14, 0.5) 100%),
+    linear-gradient(90deg, var(--fond) 0%, oklch(16% 0.008 90 / 0.72) 30%, oklch(16% 0.008 90 / 0.2) 70%, oklch(16% 0.008 90 / 0.5) 100%),
     linear-gradient(180deg, transparent 55%, var(--fond) 100%);
 }
-:root:not(.contraste-eleve) .cyber-une-fond:not(.est-ouvert) .cyber-une-photo { filter: grayscale(1) sepia(0.35) brightness(0.8); }
+:root:not(.contraste-eleve) .cyber-une-fond:not(.est-ouvert) .cyber-une-photo { filter: grayscale(1) brightness(0.8); }
 :root:not(.contraste-eleve) .cyber-une-photo { transition: filter 1.4s ease; }
 :root.contraste-eleve .cyber-une-fond { display: none; }
 @media (max-width: 52rem) {
   .cyber-une-fond { inset: 0; height: 100%; }
-  :root:not(.contraste-eleve) .cyber-une-fond::after { background: rgba(20, 17, 14, 0.82); }
+  :root:not(.contraste-eleve) .cyber-une-fond::after { background: oklch(16% 0.008 90 / 0.84); }
 }
 
 .cyber-une-contenu { position: relative; }
@@ -112,16 +130,21 @@
 .cyber-trait { width: var(--e-8); height: 1px; background: currentColor; }
 .cyber-une .cyber-surtitre { color: var(--texte); }
 
+/* Le logo d'AMAN est un anneau vert : on le reprend en tête du surtitre */
+.cyber-anneau { width: 1.1rem; height: 1.1rem; border: 2px solid var(--accent); border-radius: 50%; }
+:root.contraste-eleve .cyber-anneau { border-color: currentColor; }
+
+/* Titre serré, à la manière d'aman.mr : le mot clé en vert */
 .cyber-une h1 {
-  max-width: 13ch;
+  max-width: 12ch;
   margin-bottom: var(--e-6);
   font-family: var(--citation);
-  font-size: clamp(2.6rem, 6.6vw, 5.4rem);
+  font-size: clamp(3rem, 8vw, 6.4rem);
   font-weight: 400;
-  line-height: 1.02;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
 }
+.cyber-titre-cle { color: var(--accent); font-style: italic; }
 
 .cyber-intro,
 .cyber-souvenir {
@@ -139,29 +162,34 @@
 
 .cyber-une-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-4) var(--e-6); margin-top: var(--e-6); }
 
-/* L'appel : un lien souligné, comme « Buy ticket » */
+/* L'appel : une pilule verte, comme « Discuss your project » */
 .cyber-cta {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
-  font-size: var(--t-chapeau);
-  color: var(--texte);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.35em;
+  gap: var(--e-2);
+  min-height: 48px;
+  padding: 0 var(--e-6);
+  border: 2px solid var(--accent);
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-texte);
+  font-weight: 600;
+  text-decoration: none;
 }
-.cyber-cta:hover { color: var(--cyber-or); }
+.cyber-cta::after { content: '→'; }
+.cyber-cta:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: var(--accent-texte); }
 
 .cyber-sons {
-  min-height: 44px;
-  padding: 0 var(--e-4);
-  border: 1px solid var(--filet);
+  min-height: 48px;
+  padding: 0 var(--e-5);
+  border: 1px solid var(--carte-bord);
+  border-radius: 999px;
   background: transparent;
   color: var(--texte-doux);
   font: 500 var(--t-petit) / 1 var(--sans);
   cursor: pointer;
 }
-.cyber-sons[aria-pressed='true'] { border-color: var(--cyber-or); color: var(--texte); }
+.cyber-sons[aria-pressed='true'] { border-color: var(--accent); color: var(--texte); }
 .cyber-sons:hover { color: var(--texte); border-color: var(--texte); }
 
 /* Pied de la une : la légende du coffre affiché et le défileur « ← 1/5 → » */
@@ -193,7 +221,7 @@
   cursor: pointer;
 }
 .cyber-vignette img { display: block; width: 100%; height: 100%; object-fit: cover; }
-:root:not(.contraste-eleve) .cyber-vignette:not(.est-ouvert) img { filter: grayscale(1) sepia(0.35) brightness(0.8); }
+:root:not(.contraste-eleve) .cyber-vignette:not(.est-ouvert) img { filter: grayscale(1) brightness(0.8); }
 .cyber-vignette[aria-pressed='true'] { border: 2px solid var(--accent); }
 .cyber-vignette:hover { border-color: var(--texte); }
 .cyber-vignettes-fleche {
@@ -217,9 +245,31 @@
   .cyber-vignettes-fleche { width: 40px; height: 40px; }
 }
 
-/* Lignes fines qui ondulent, en décor */
-.cyber-ondes { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; fill: none; stroke: rgba(214, 180, 140, 0.28); stroke-width: 1; }
-:root.contraste-eleve .cyber-ondes { display: none; }
+/* En décor : la grille fine et l'orbite lente du site d'AMAN */
+:root:not(.contraste-eleve) .cyber-une {
+  background:
+    radial-gradient(ellipse 50% 45% at 20% 0%, oklch(72% 0.148 158 / 0.12), transparent 70%),
+    repeating-linear-gradient(90deg, transparent 0 calc(12.5% - 1px), oklch(96% 0.006 90 / 0.04) calc(12.5% - 1px) 12.5%),
+    var(--fond);
+}
+.cyber-orbite {
+  position: absolute;
+  top: 50%;
+  left: 62%;
+  z-index: -1;
+  width: min(62rem, 120vw);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  pointer-events: none;
+  fill: none;
+  stroke: oklch(96% 0.006 90 / 0.1);
+  stroke-width: 1;
+}
+.cyber-orbite-trace { stroke: oklch(72% 0.148 158 / 0.45); stroke-dasharray: 2 10; }
+.cyber-orbite-astre { fill: var(--accent); stroke: none; }
+:root:not(.contraste-eleve) .cyber-orbite-tourne { transform-origin: 500px 500px; animation: cyber-orbite 60s linear infinite; }
+:root.contraste-eleve .cyber-orbite { display: none; }
+@keyframes cyber-orbite { to { transform: rotate(360deg); } }
 
 /* --- La galerie : les coffres accrochés, avec leur cartel ------------------------ */
 
@@ -262,28 +312,28 @@
 .cyber-oeuvre-cadre { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: calc(var(--arrondi) - 6px); background: var(--fond-3); }
 .cyber-oeuvre-cadre img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .cyber-oeuvre-sceau { position: absolute; inset: 0; display: grid; place-items: center; color: var(--texte); }
-.cyber-oeuvre-sceau .cadenas { width: 2.5rem; height: 2.5rem; padding: var(--e-2); border-radius: 50%; background: rgba(22, 21, 20, 0.7); }
+.cyber-oeuvre-sceau .cadenas { width: 2.5rem; height: 2.5rem; padding: var(--e-2); border-radius: 50%; background: oklch(16% 0.008 90 / 0.75); }
 :root.contraste-eleve .cyber-oeuvre-sceau { place-items: start end; padding: var(--e-2); }
 :root.contraste-eleve .cyber-oeuvre-sceau .cadenas { background: var(--fond); }
 
 /* Scellé : noir et blanc ; ouvert : la couleur revient */
-:root:not(.contraste-eleve) .cyber-oeuvre:not(.est-ouvert) img { filter: grayscale(1) sepia(0.35) brightness(0.7); }
-:root:not(.contraste-eleve) .cyber-oeuvre.est-courant:not(.est-ouvert) img { filter: grayscale(1) sepia(0.35) brightness(0.95); }
+:root:not(.contraste-eleve) .cyber-oeuvre:not(.est-ouvert) img { filter: grayscale(1) brightness(0.7); }
+:root:not(.contraste-eleve) .cyber-oeuvre.est-courant:not(.est-ouvert) img { filter: grayscale(1) brightness(0.95); }
 :root:not(.contraste-eleve) .cyber-oeuvre img { transition: filter 1.6s ease, transform 1.6s ease; }
 :root:not(.contraste-eleve) .cyber-oeuvre.est-ouvert img { animation: cyber-couleur 1.6s ease; }
 
 .cyber-oeuvre-cartel { display: grid; gap: var(--e-1); margin: var(--e-3) var(--e-1) 0; }
 /* L'étiquette en capitales, soulignée d'un filet, comme « EVENT » ou « GUIDED TOURS » */
+/* Étiquette en pilule cerclée, comme « BEFORE GO-LIVE » sur aman.mr */
 .cyber-oeuvre-numero {
   justify-self: start;
-  padding-bottom: var(--e-1);
-  border-bottom: 1px solid currentColor;
-  font-family: var(--citation);
-  font-size: var(--t-petit);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--carte-bord);
+  border-radius: 0.9rem;
+  line-height: 1.5;
   color: var(--texte-doux);
 }
+.cyber-oeuvre.est-courant .cyber-oeuvre-numero { border-color: var(--accent); }
 .cyber-oeuvre-titre { margin-top: var(--e-2); font-weight: 650; line-height: 1.3; }
 .cyber-oeuvre-etat { font-size: var(--t-petit); color: var(--texte-doux); }
 .cyber-oeuvre.est-courant .cyber-oeuvre-numero,
@@ -296,7 +346,7 @@
 
 .cyber-scene { padding-block: clamp(var(--e-7), 6vw, var(--e-9)); }
 :root:not(.contraste-eleve) .cyber-scene {
-  background: radial-gradient(ellipse 60% 50% at 80% 10%, rgba(214, 180, 140, 0.08), transparent 70%);
+  background: radial-gradient(ellipse 60% 50% at 80% 10%, oklch(72% 0.148 158 / 0.07), transparent 70%);
 }
 
 .cyber-niveau {
@@ -321,7 +371,7 @@
   aspect-ratio: 5 / 1;
   margin-top: calc(var(--e-4) * -1);
   border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(214, 180, 140, 0.22), transparent 70%);
+  background: radial-gradient(ellipse at center, oklch(72% 0.148 158 / 0.22), transparent 70%);
 }
 :root.contraste-eleve .cyber-niveau-visuel::after { background: none; border: 1px solid var(--texte); }
 .cyber-fiche-nom { margin: var(--e-4) 0 var(--e-3); font-family: var(--citation); font-size: var(--t-moyen); line-height: 1.3; }

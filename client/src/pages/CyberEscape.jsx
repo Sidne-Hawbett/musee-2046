@@ -9,6 +9,13 @@ import '../styles/cyber.css';
 
 const deux = (n) => String(n).padStart(2, '0');
 
+// Le dernier mot du titre en vert, comme le mot clé des titres d'aman.mr.
+function TitreUne({ titre }) {
+  const i = titre.lastIndexOf(' ');
+  if (i < 0) return titre;
+  return <>{titre.slice(0, i + 1)}<span className="cyber-titre-cle">{titre.slice(i + 1)}</span></>;
+}
+
 // Défi AMAN Technologies : « Brèche dans l'archive ». Un pirate a scellé les souvenirs du
 // Voyageur (2027 → 2046) dans quatre coffres ; chaque bonne réponse en rouvre un.
 export default function CyberEscape() {
@@ -71,11 +78,14 @@ export default function CyberEscape() {
   return (
     <div className="cyber">
       <header className="cyber-une">
-        {/* Lignes fines qui ondulent, en décor */}
-        <svg className="cyber-ondes" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-          <path d="M-20 520 C 260 380, 520 640, 820 420 S 1180 300, 1240 360" />
-          <path d="M-20 540 C 280 400, 540 660, 840 440 S 1180 320, 1240 380" />
-          <path d="M-20 80 C 300 180, 620 -20, 900 120 S 1150 200, 1240 140" />
+        {/* En décor : une orbite lente, clin d'œil au site d'AMAN Technologies */}
+        <svg className="cyber-orbite" viewBox="0 0 1000 1000" aria-hidden="true" focusable="false">
+          <circle cx="500" cy="500" r="480" />
+          <circle cx="500" cy="500" r="340" />
+          <g className="cyber-orbite-tourne">
+            <circle className="cyber-orbite-trace" cx="500" cy="500" r="410" />
+            <circle className="cyber-orbite-astre" cx="910" cy="500" r="5" />
+          </g>
         </svg>
         {vedette?.visuel && (
           <div className={`cyber-une-fond${dossiers[vedette.n] ? ' est-ouvert' : ''}`} aria-hidden="true">
@@ -84,11 +94,12 @@ export default function CyberEscape() {
         )}
         <div className="conteneur cyber-une-contenu">
           <p className="cyber-surtitre">
+            <span className="cyber-anneau" aria-hidden="true" />
             <span>Défi AMAN Technologies</span>
             <span className="cyber-trait" aria-hidden="true" />
             <span>{total || 5} coffres, {total || 5} énigmes, un pirate</span>
           </p>
-          <h1>{mission?.titre ?? 'Brèche dans l\'archive'}</h1>
+          <h1><TitreUne titre={mission?.titre ?? 'Brèche dans l\'archive'} /></h1>
           {mission && (
             <blockquote className="cyber-intro">
               <p>{mission.intro}</p>
