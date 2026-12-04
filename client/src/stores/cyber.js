@@ -6,19 +6,20 @@ const CLE = 'musee2046.cyber';
 // Progression du Cyber Escape Challenge, dans ce navigateur seulement :
 // - jetons : la preuve signée de chaque coffre ouvert ;
 // - dossiers : ce que chaque coffre contenait ;
-// - stats : essais, indices demandés, heures de début et de fin, pour le rapport final.
+// - stats : essais, indices demandés, décision de sécurité, heures de début et de fin ;
+// - sons : les petits effets sonores (désactivés tant que le joueur ne les active pas).
 // Jamais la réponse tapée par le joueur.
 const VIDE = { jetons: {}, dossiers: {}, stats: {} };
 const lu = lireStockage(CLE, VIDE);
 const objet = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? v : {});
-const depart = { jetons: objet(lu?.jetons), dossiers: objet(lu?.dossiers), stats: objet(lu?.stats) };
+const depart = { jetons: objet(lu?.jetons), dossiers: objet(lu?.dossiers), stats: objet(lu?.stats), sons: lu?.sons === true };
 
-const STAT_VIDE = { essais: 0, indices: 0, debut: null, fin: null };
+const STAT_VIDE = { essais: 0, indices: 0, decision: null, debut: null, fin: null };
 
 export const useCyber = create((set, get) => {
   const enregistrer = (partiel) => {
     const etat = { ...get(), ...partiel };
-    ecrireStockage(CLE, { jetons: etat.jetons, dossiers: etat.dossiers, stats: etat.stats });
+    ecrireStockage(CLE, { jetons: etat.jetons, dossiers: etat.dossiers, stats: etat.stats, sons: etat.sons });
     set(partiel);
   };
   const modifierStat = (n, f) => {
@@ -37,13 +38,20 @@ export const useCyber = create((set, get) => {
     demanderIndice(n) {
       modifierStat(n, (s) => ({ indices: s.indices + 1 }));
     },
+    // La décision de sécurité qui suit chaque coffre : bonne (true) ou non (false), une fois.
+    decider(n, bonne) {
+      if (typeof get().stats[n]?.decision !== 'boolean') modifierStat(n, () => ({ decision: Boolean(bonne) }));
+    },
+    basculerSons() {
+      enregistrer({ sons: !get().sons });
+    },
     reussir(n, jeton, dossier) {
       const { jetons, dossiers } = get();
       enregistrer({ jetons: { ...jetons, [n]: jeton }, dossiers: { ...dossiers, [n]: dossier } });
       modifierStat(n, () => ({ fin: Date.now() }));
     },
     recommencer() {
-      enregistrer(VIDE);
+      enregistrer({ ...VIDE, sons: get().sons });
     },
   };
 });
@@ -54,7 +62,7 @@ export const coffreCourant = (dossiers, total) => {
   return total + 1;
 };
 
-// Bilan de la mission : essais ratés et indices coûtent chacun un point.
+// Bilan de la mission : essais ratés, indices et mauvaises décisions coûtent chacun un point.
 export function bilan(stats, total) {
   const liste = Array.from({ length: total }, (_, i) => ({ ...STAT_VIDE, ...stats[i + 1] }));
   const essais = liste.reduce((t, s) => t + s.essais, 0);
@@ -63,13 +71,15 @@ export function bilan(stats, total) {
   const debuts = liste.map((s) => s.debut).filter(Boolean);
   const fins = liste.map((s) => s.fin).filter(Boolean);
   const duree = debuts.length && fins.length ? Math.max(0, Math.max(...fins) - Math.min(...debuts)) : 0;
-  const penalites = rates + indices;
+  const decisions = liste.filter((s) => typeof s.decision === 'boolean');
+  const bonnes = decisions.filter((s) => s.decision).length;
+  const penalites = rates + indices + (decisions.length - bonnes);
   const rang = penalites <= 2
     ? { nom: 'Sentinelle', texte: 'Presque aucun faux pas : vous lisez une attaque comme un livre ouvert.' }
-    : penalites <= 6
+    : penalites <= 7
       ? { nom: 'Analyste', texte: 'Méthodique et tenace : vous avez remonté la piste jusqu\'au bout.' }
       : { nom: 'Recrue prometteuse', texte: 'Vous avez tenu bon jusqu\'au dernier coffre. Rejouez sans indice pour monter en grade !' };
-  return { essais, rates, indices, duree, rang, liste };
+  return { essais, rates, indices, duree, rang, liste, decisions: { bonnes, total: decisions.length }, penalites };
 }
 
 export const formaterDuree = (ms) => {

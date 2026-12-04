@@ -5,17 +5,26 @@ import { useCyber } from '../../stores/cyber.js';
 import Coffre from './Coffre.jsx';
 import Courriels from './Courriels.jsx';
 import BoiteAOutils from './Outils.jsx';
+import Voyageur from './Voyageur.jsx';
+import Decision from './Decision.jsx';
+import { jouer } from './sons.js';
 import Icone from '../Icone.jsx';
 
 const pause = (ms) => new Promise((ok) => { setTimeout(ok, ms); });
 
 // Un coffre : l'énoncé, les pièces à examiner, les outils, les indices et la réponse.
 // La réponse part au serveur, qui seul peut ouvrir le coffre ; elle n'est gardée nulle part.
-export default function Niveau({ niveau, total, jetonPrecedent, onReussite, onBrecheFermee, onSuivant }) {
+// Le Voyageur réagit à chaque étape ; une fois le coffre ouvert, il montre le fragment trouvé
+// et pose une décision de sécurité avant de passer au coffre suivant.
+export default function Niveau({ niveau, total, voix = {}, jetonPrecedent, onReussite, onBrecheFermee, onSuivant }) {
   const { n } = niveau;
   const anime = useReglages((s) => !mouvementReduitEffectif(s) && !contrasteEffectif(s));
   const stat = useCyber((s) => s.stats[n]) || { essais: 0, indices: 0 };
-  const { commencer, compterEssai, demanderIndice } = useCyber.getState();
+  const { commencer, compterEssai, demanderIndice, decider } = useCyber.getState();
+  const dejaDecide = useCyber((s) => s.stats[n]?.decision);
+  const [dossier, setDossier] = useState(null);
+  const [replique, setReplique] = useState({ texte: niveau.voyageur?.arrivee, humeur: 'calme' });
+  const echecs = useRef(0);
   const [reponse, setReponse] = useState('');
   const [etat, setEtat] = useState('scelle'); // scelle | essai | echec | ouvert
   const [retour, setRetour] = useState('');
@@ -26,16 +35,29 @@ export default function Niveau({ niveau, total, jetonPrecedent, onReussite, onBr
 
   useEffect(() => { commencer(n); }, [commencer, n]);
 
-  // Le bouton pour continuer reçoit le focus dès que le coffre est ouvert.
+  // Le bouton pour continuer reçoit le focus quand la décision est prise.
+  const decide = typeof dejaDecide === 'boolean' || !dossier?.decision;
   useEffect(() => {
-    if (etat === 'ouvert') suivant.current?.focus();
-  }, [etat]);
+    if (etat === 'ouvert' && decide) suivant.current?.focus();
+  }, [etat, decide]);
+
+  function indice() {
+    demanderIndice(n);
+    setReplique({ texte: voix.indice, humeur: 'calme' });
+  }
+
+  function choisir(bonne) {
+    decider(n, bonne);
+    jouer(bonne ? 'bonne' : 'ratee');
+    setReplique({ texte: bonne ? voix.decisionBonne : voix.decisionRatee, humeur: bonne ? 'joyeux' : 'inquiet' });
+  }
 
   async function tenter(e) {
     e.preventDefault();
     if (!reponse.trim() || etat === 'essai') return;
     setEtat('essai');
     setRetour('Le cadran tourne…');
+    jouer('cadran');
     try {
       const [res] = await Promise.all([
         fetch(`/api/cyber/niveaux/${n}`, {
@@ -51,17 +73,24 @@ export default function Niveau({ niveau, total, jetonPrecedent, onReussite, onBr
         return;
       }
       if (!res.ok) {
+        jouer('echec');
         setEtat('echec');
         setRetour(corps.erreur || 'Le coffre ne répond pas. Réessayez dans un instant.');
         return;
       }
       compterEssai(n);
       if (!corps.reussi) {
+        jouer('echec');
+        const liste = voix.echecs || [];
+        if (liste.length) setReplique({ texte: liste[echecs.current++ % liste.length], humeur: 'inquiet' });
         setEtat('echec');
         setRetour('✘ Le coffre résiste : ce n\'est pas la bonne combinaison. Relisez les pièces, ou demandez un indice.');
         return;
       }
       setReponse('');
+      setDossier(corps.dossier);
+      jouer('ouverture');
+      setReplique({ texte: niveau.voyageur?.reussite, humeur: 'joyeux' });
       setEtat('ouvert');
       setRetour(`✔ Coffre ${n} ouvert ! Un souvenir revient : « ${corps.dossier.titre} ».`);
       onReussite(n, corps.jeton, corps.dossier);
@@ -99,6 +128,7 @@ export default function Niveau({ niveau, total, jetonPrecedent, onReussite, onBr
       <div className="cyber-niveau-texte">
         <p className="surtitre">Coffre {n} sur {total} · {niveau.categorie}</p>
         <h2 id={`titre-coffre-${n}`} tabIndex={-1}>{niveau.titre}</h2>
+        <Voyageur replique={replique.texte} humeur={replique.humeur} />
         <p className="cyber-enonce">{niveau.enonce}</p>
 
         {niveau.message && (
@@ -149,7 +179,7 @@ export default function Niveau({ niveau, total, jetonPrecedent, onReussite, onBr
               ))}
             </ol>
             {indices < niveau.indices.length && (
-              <button type="button" className="lien-bouton" onClick={() => demanderIndice(n)}>
+              <button type="button" className="lien-bouton" onClick={indice}>
                 Demander un indice au Voyageur ({indices + 1} sur {niveau.indices.length}, compte dans le bilan)
               </button>
             )}
@@ -181,10 +211,22 @@ export default function Niveau({ niveau, total, jetonPrecedent, onReussite, onBr
         ) : (
           <div className="cyber-reussite">
             <p role="status" className="cyber-retour cyber-retour-reussite">{retour}</p>
-            <button ref={suivant} type="button" className="bouton bouton-principal" onClick={onSuivant}>
-              {dernier ? 'Lire le rapport de mission' : `Passer au coffre ${n + 1}`}
-              <Icone nom="fleche" taille={18} />
-            </button>
+            {dossier?.fragment && (
+              <figure className="cyber-fragment">
+                <p className="cyber-fragment-piece" aria-hidden="true">{dossier.fragment.piece}</p>
+                <figcaption>
+                  <span className="cyber-fragment-titre">Fragment retrouvé : <span className="visuellement-cache">{dossier.fragment.piece}</span></span>
+                  {dossier.fragment.texte}
+                </figcaption>
+              </figure>
+            )}
+            {dossier?.decision && <Decision decision={dossier.decision} dejaPrise={dejaDecide} onDecider={choisir} />}
+            {decide && (
+              <button ref={suivant} type="button" className="bouton bouton-principal" onClick={onSuivant}>
+                {dernier ? 'Lire le rapport de mission' : `Passer au coffre ${n + 1}`}
+                <Icone nom="fleche" taille={18} />
+              </button>
+            )}
           </div>
         )}
       </div>

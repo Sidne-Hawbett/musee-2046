@@ -1,6 +1,6 @@
 {
   "titre": "Brèche dans l'archive",
-  "intro": "Je reviens de 2046, et quelqu'un a forcé mes archives. Un pirate a scellé quatre coffres : derrière eux, mes souvenirs de 2027 à 2046. Aidez-moi à les rouvrir, un par un.",
+  "intro": "Je reviens de 2046, et quelqu'un a forcé mes archives. Un pirate a scellé mes souvenirs de 2006 à 2046 dans cinq coffres. Il a laissé des traces : aidez-moi à les rouvrir, un par un, et à découvrir qui il est.",
   "niveaux": [
     {
       "n": 1,
@@ -25,6 +25,10 @@
         "alt": "Photo : une rangée d'éoliennes en mer calme, sous un ciel gris bleuté.",
         "credit": "Kim Hansen, retouches de Richard Bartz et Kim Hansen, CC BY-SA 3.0",
         "source": "https://commons.wikimedia.org/wiki/File:Middelgrunden_wind_farm_2009-07-01_edit_filtered.jpg"
+      },
+      "voyageur": {
+        "arrivee": "Le premier coffre. Le pirate m'a laissé un message brouillé, comme pour se moquer de moi. Un chiffre ancien… mais la clé, c'est moi qui l'ai gravée.",
+        "reussite": "Le premier verrou saute ! Et regardez : un morceau de papier, au fond du coffre."
       }
     },
     {
@@ -52,6 +56,10 @@
         "alt": "Illustration d'artiste : des astronautes et des installations sur le sol de la Lune.",
         "credit": "NASA/SAIC/Pat Rawlings, domaine public",
         "source": "https://commons.wikimedia.org/wiki/File:Mooncolony.jpg"
+      },
+      "voyageur": {
+        "arrivee": "Une seule photo dans ce coffre. Elle a l'air banale. Les fichiers ont pourtant une mémoire que les yeux ne voient pas.",
+        "reussite": "La photo a parlé ! Le pirate a été négligent, et il a encore laissé un morceau de papier."
       }
     },
     {
@@ -112,6 +120,10 @@
         "alt": "Photo prise de la Station spatiale : un fin croissant de Lune au-dessus de l'atmosphère terrestre.",
         "credit": "NASA, domaine public",
         "source": "https://commons.wikimedia.org/wiki/File:ISS-59_Waxing_Crescent_Moon_just_above_Earth%27s_limb_(1).jpg"
+      },
+      "voyageur": {
+        "arrivee": "Ma boîte de réception, la nuit de l'attaque. Un de ces messages m'a trahi. Lequel ?",
+        "reussite": "Démasqué ! Ce faux courriel était la porte d'entrée de toute l'attaque."
       }
     },
     {
@@ -137,7 +149,45 @@
         "alt": "Image du télescope James-Webb : les falaises cosmiques de la nébuleuse de la Carène.",
         "credit": "NASA, ESA, CSA, STScI, domaine public",
         "source": "https://commons.wikimedia.org/wiki/File:NASA%E2%80%99s_Webb_Reveals_Cosmic_Cliffs,_Glittering_Landscape_of_Star_Birth.jpg"
+      },
+      "voyageur": {
+        "arrivee": "Le dernier coffre de mes souvenirs. Le pirate est passé par l'API du musée : le serveur, lui, a tout noté.",
+        "reussite": "Je tiens son adresse ! Et le dernier morceau de sa signature."
+      }
+    },
+    {
+      "n": 5,
+      "categorie": "Synthèse",
+      "titre": "Le nom du pirate",
+      "enonce": "Quatre coffres, quatre morceaux de papier déchirés, tous de la même main. Remis dans l'ordre des coffres, ils forment la signature de celui qui a forcé mes archives : un nom qui dit ce qu'il voulait faire de nos souvenirs.",
+      "question": "Quel est le nom du pirate ?",
+      "indices": [
+        "Ouvrez la boîte à outils : les morceaux retrouvés y sont rangés dans l'ordre des coffres.",
+        "Mettez les quatre morceaux bout à bout, sans espace.",
+        "Le nom vient du grec : khronos, le temps, et phagein, manger."
+      ],
+      "outil": "fragments",
+      "visuel": {
+        "fichier": "/images/oeuvres/ordinateur-eniac.jpg",
+        "alt": "Photo en noir et blanc : deux femmes manipulent les panneaux et les câbles de l'ordinateur ENIAC.",
+        "credit": "U.S. Army, domaine public",
+        "source": "https://commons.wikimedia.org/wiki/File:Two_women_operating_ENIAC_(full_resolution).jpg"
+      },
+      "voyageur": {
+        "arrivee": "Quatre morceaux de papier, la même écriture. Remettons-les dans l'ordre : le pirate va enfin avoir un nom.",
+        "reussite": "Son nom est tombé : le mangeur de temps. Mes archives sont libres."
       }
     }
-  ]
+  ],
+  "voyageur": {
+    "echecs": [
+      "Hum… ce n'est pas ça. Le pirate aime les détails : relisons la pièce ensemble.",
+      "Le cadran a résisté. Pas de panique : chaque erreur élimine une piste.",
+      "Toujours fermé. Un indice ne serait pas une honte, vous savez.",
+      "Le coffre tient bon. Respirez, et reprenons depuis l'énoncé."
+    ],
+    "indice": "Je fouille ma mémoire… Voilà ce dont je me souviens.",
+    "decisionBonne": "Exactement. C'est ce réflexe qui aurait protégé mes archives.",
+    "decisionRatee": "Pas tout à fait. Retenez bien celui-ci : il sert tous les jours."
+  }
 }

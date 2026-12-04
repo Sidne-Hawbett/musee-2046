@@ -13,10 +13,16 @@ import { creerJeton, ouvrir, verifierJeton } from '../cyber/coffre.js';
 //   3. au plus 4 dérivations PBKDF2 en même temps (déni de service par le calcul) ;
 //   4. jeton signé exigé du coffre précédent (pas de saut d'étape), lié à la version des
 //      archives (un rescellement invalide les anciens jetons) ;
-//   5. aucune information divulguée : même réponse, même durée, qu'elle soit fausse ou juste
+//   5. verrou progressif : après 5 échecs sur un même coffre, l'IP attend 30 s, puis 1 min,
+//      2 min… (5 min au plus) avant de pouvoir réessayer ce coffre ;
+//   6. aucune information divulguée : même réponse, même durée, qu'elle soit fausse ou juste
 //      au premier octet (PBKDF2 s'exécute toujours en entier).
 
 const MAX_CALCULS = 4;
+const ECHECS_MAX = 5;
+const PAUSE_BASE = 30 * 1000;
+const PAUSE_MAX = 5 * 60 * 1000;
+const MAX_SUIVIS = 10000;
 const CONTROLE = /[\u0000-\u001f\u007f]/;
 
 const lire = (nom) => {
@@ -34,7 +40,10 @@ export function verifierArchives(archives) {
     && Number.isInteger(v.coffre.iterations) && v.coffre.iterations >= 1000);
 }
 
-export function creerRouteurCyber({ mission, archives, secret, limite = 10, maxCalculs = MAX_CALCULS }) {
+export function creerRouteurCyber({
+  mission, archives, secret, limite = 10, maxCalculs = MAX_CALCULS,
+  echecsMax = ECHECS_MAX, pauseBase = PAUSE_BASE, maintenant = () => Date.now(),
+}) {
   if (!verifierArchives(archives)) throw new Error('Archives du Cyber Escape invalides');
   const router = Router();
   const total = archives.niveaux.length;
@@ -42,6 +51,21 @@ export function creerRouteurCyber({ mission, archives, secret, limite = 10, maxC
   const version = crypto.createHash('sha256').update(JSON.stringify(archives)).digest('hex').slice(0, 12);
   const etape = (n) => `${version}-${n}`;
   let calculs = 0;
+
+  // Échecs par IP et par coffre (en mémoire, rien d'autre que l'adresse et un compteur).
+  const echecs = new Map();
+  const cle = (req, n) => `${req.ip}|${n}`;
+  function noterEchec(k) {
+    const t = maintenant();
+    if (echecs.size >= MAX_SUIVIS) {
+      for (const [c, v] of echecs) if (v.jusqua <= t) echecs.delete(c);
+      if (echecs.size >= MAX_SUIVIS) echecs.delete(echecs.keys().next().value);
+    }
+    const e = echecs.get(k) || { nombre: 0, jusqua: 0 };
+    e.nombre += 1;
+    if (e.nombre >= echecsMax) e.jusqua = t + Math.min(pauseBase * 2 ** (e.nombre - echecsMax), PAUSE_MAX);
+    echecs.set(k, e);
+  }
 
   // Énoncés publics, et le message chiffré du niveau 1 (fabriqué au scellement).
   const publique = {
@@ -82,6 +106,13 @@ export function creerRouteurCyber({ mission, archives, secret, limite = 10, maxC
     if (n > 1 && !verifierJeton(jeton, etape(n - 1), secret)) {
       return res.status(403).json({ erreur: 'Ouvrez d\'abord le coffre précédent' });
     }
+    const k = cle(req, n);
+    const verrou = echecs.get(k);
+    if (verrou && verrou.jusqua > maintenant()) {
+      const secondes = Math.ceil((verrou.jusqua - maintenant()) / 1000);
+      res.set('Retry-After', String(secondes));
+      return res.status(429).json({ erreur: `Trop d'erreurs sur ce coffre : il se verrouille ${secondes} s. Profitez-en pour relire les pièces.`, attente: secondes });
+    }
     if (calculs >= maxCalculs) {
       res.set('Retry-After', '5');
       return res.status(503).json({ erreur: 'Les coffres sont très demandés. Réessayez dans quelques secondes.' });
@@ -89,7 +120,11 @@ export function creerRouteurCyber({ mission, archives, secret, limite = 10, maxC
     calculs++;
     try {
       const dossier = await ouvrir(reponse, niveau.coffre);
-      if (!dossier) return res.json({ reussi: false });
+      if (!dossier) {
+        noterEchec(k);
+        return res.json({ reussi: false });
+      }
+      echecs.delete(k);
       return res.json({ reussi: true, niveau: n, jeton: creerJeton(etape(n), secret), dossier, fin: n === total });
     } catch (err) {
       return next(err);

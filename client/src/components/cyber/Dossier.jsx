@@ -21,6 +21,12 @@ export default function Dossier({ n, dossier }) {
         <footer>Le Voyageur</footer>
       </blockquote>
 
+      {dossier.fragment && (
+        <p className="cyber-dossier-fragment">
+          Fragment de la signature du pirate : <strong>{dossier.fragment.piece}</strong>
+        </p>
+      )}
+
       {dossier.reflexe && (
         <aside className="cyber-reflexe" aria-labelledby={`${idTitre}-reflexe`}>
           <p className="cyber-reflexe-surtitre">Le réflexe de défense</p>

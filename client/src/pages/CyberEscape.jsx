@@ -18,7 +18,8 @@ export default function CyberEscape() {
   const [affiche, setAffiche] = useState(null); // coffre montré ; null = le premier scellé
   const [alerte, setAlerte] = useState('');
   const deplacerFocus = useRef(false);
-  const { jetons, dossiers, stats, reussir, recommencer } = useCyber();
+  const { jetons, dossiers, stats, sons, reussir, recommencer, basculerSons } = useCyber();
+  const [vue, setVue] = useState(null); // photo choisie avec les flèches de la une
 
   useEffect(() => {
     let actif = true;
@@ -61,57 +62,67 @@ export default function CyberEscape() {
   }
 
   const niveau = mission?.niveaux.find((v) => v.n === courant);
-  // L'image de la une et le décor de la scène : le coffre en cours (le dernier une fois fini).
-  const vedette = mission?.niveaux.find((v) => v.n === Math.min(courant, total));
+  // L'image de la une : celle choisie avec les flèches, sinon le coffre en cours.
+  const numeroVedette = vue ?? Math.min(courant, total);
+  const vedette = mission?.niveaux.find((v) => v.n === numeroVedette);
+  const defiler = (pas) => setVue(((numeroVedette - 1 + pas + total) % total) + 1);
   const cible = fini ? '#cyber-fin' : `#titre-coffre-${courant}`;
 
   return (
     <div className="cyber">
       <header className="cyber-une">
-        <div className="conteneur cyber-une-grille">
-          <div className="cyber-une-texte">
-            <p className="cyber-surtitre">
-              <span>Défi AMAN Technologies</span>
-              <span className="cyber-trait" aria-hidden="true" />
-              <span>{total || 4} coffres, {total || 4} énigmes</span>
-            </p>
-            <h1>{mission?.titre ?? 'Brèche dans l\'archive'}</h1>
-            {mission && (
-              <blockquote className="cyber-intro">
-                <p>{mission.intro}</p>
-                <footer>Le Voyageur</footer>
-              </blockquote>
-            )}
-            {mission && (
-              <div className="cyber-une-actions">
-                <a href={cible} className="cyber-cta">
-                  {fini ? 'Lire le rapport de mission' : ouverts ? 'Reprendre l\'enquête' : 'Commencer l\'enquête'}
-                </a>
-                <p className="cyber-pagination">
-                  <span className="visuellement-cache">{ouverts} coffre{ouverts > 1 ? 's' : ''} ouvert{ouverts > 1 ? 's' : ''} sur {total}</span>
-                  <span aria-hidden="true"><strong>{deux(ouverts)}</strong> / {deux(total)}</span>
-                  <span className="cyber-pagination-jauge" aria-hidden="true"><span style={{ width: `${(ouverts / total) * 100}%` }} /></span>
-                  <span aria-hidden="true">ouverts</span>
-                </p>
-              </div>
-            )}
+        {vedette?.visuel && (
+          <div className={`cyber-une-fond${dossiers[vedette.n] ? ' est-ouvert' : ''}`} aria-hidden="true">
+            <img key={vedette.n} src={vedette.visuel.fichier} alt="" decoding="async" />
           </div>
+        )}
+        <div className="conteneur cyber-une-contenu">
+          <p className="cyber-surtitre">
+            <span>Défi AMAN Technologies</span>
+            <span className="cyber-trait" aria-hidden="true" />
+            <span>{total || 5} coffres, {total || 5} énigmes, un pirate</span>
+          </p>
+          <h1>{mission?.titre ?? 'Brèche dans l\'archive'}</h1>
+          {mission && (
+            <blockquote className="cyber-intro">
+              <p>{mission.intro}</p>
+              <footer>Le Voyageur</footer>
+            </blockquote>
+          )}
+          {mission && (
+            <div className="cyber-une-actions">
+              <a href={cible} className="cyber-cta">
+                {fini ? 'Lire le rapport de mission' : ouverts ? 'Reprendre l\'enquête' : 'Commencer l\'enquête'}
+              </a>
+              <button type="button" className="cyber-sons" aria-pressed={sons} onClick={basculerSons}>
+                Sons {sons ? 'activés' : 'coupés'}
+              </button>
+            </div>
+          )}
 
-          {vedette?.visuel && (
-            <figure className={`cyber-une-image${dossiers[vedette.n] ? ' est-ouvert' : ''}`}>
-              <div className="cyber-une-cadre">
-                <img src={vedette.visuel.fichier} alt={vedette.visuel.alt} decoding="async" />
+          {vedette && (
+            <div className="cyber-une-pied">
+              <p className="cyber-une-legende">
+                <span>Coffre {deux(vedette.n)} · {vedette.categorie}</span>
+                <strong>{vedette.titre}</strong>
+                <span className="cyber-une-etat">{dossiers[vedette.n] ? 'Ouvert' : vedette.n === courant ? 'En cours' : 'Scellé'}</span>
+              </p>
+              <div className="cyber-defileur">
+                <button type="button" onClick={() => defiler(-1)} aria-label="Coffre précédent">←</button>
+                <p aria-live="polite"><span className="visuellement-cache">Coffre </span>{vedette.n}<span aria-hidden="true">/</span><span className="visuellement-cache"> sur </span>{total}</p>
+                <button type="button" onClick={() => defiler(1)} aria-label="Coffre suivant">→</button>
               </div>
-              <figcaption>
-                <span>Coffre {deux(vedette.n)} · {vedette.titre}</span>
-                <span className="cyber-une-etat">{dossiers[vedette.n] ? 'Ouvert' : 'Scellé'}</span>
-              </figcaption>
-            </figure>
+            </div>
           )}
         </div>
 
         {mission && (
-          <div className="conteneur">
+          <div className="conteneur cyber-une-galerie">
+            <p className="cyber-pagination">
+              <span className="visuellement-cache">{ouverts} coffre{ouverts > 1 ? 's' : ''} ouvert{ouverts > 1 ? 's' : ''} sur {total}</span>
+              <span aria-hidden="true"><strong>{deux(ouverts)}</strong> / {deux(total)} ouverts</span>
+              <span className="cyber-pagination-jauge" aria-hidden="true"><span style={{ width: `${(ouverts / total) * 100}%` }} /></span>
+            </p>
             <Galerie niveaux={mission.niveaux} dossiers={dossiers} courant={courant} />
           </div>
         )}
@@ -133,6 +144,7 @@ export default function CyberEscape() {
                 key={niveau.n}
                 niveau={niveau}
                 total={total}
+                voix={mission.voyageur}
                 jetonPrecedent={jetons[niveau.n - 1]}
                 onReussite={(n, jeton, dossier) => { setAffiche(n); reussir(n, jeton, dossier); }}
                 onBrecheFermee={brecheFermee}

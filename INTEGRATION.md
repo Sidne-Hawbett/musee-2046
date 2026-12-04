@@ -26,34 +26,43 @@ Sur Render : Environment → ajouter `CYBER_SECRET` (valeur longue et aléatoire
 - `scripts/sceller-archives.js` : lit `cyber-reponses.local.json` (non versionné), chiffre les
   coffres et fabrique `client/public/cyber/` (photo au commentaire JPEG, journal d'accès).
 - Interface : `client/src/pages/CyberEscape.jsx`, `client/src/components/cyber/` (Coffre, Galerie,
-  Niveau, Courriels, Outils, Dossier, Rapport), `client/src/stores/cyber.js`, `client/src/styles/cyber.css`.
-- Tests : `node --test server/cyber/` (19 tests : crypto, jeton falsifié, niveau sauté, jeton d'une
-  autre version, archives invalides, 400, 403, 429, 503).
+  Niveau, Voyageur, Decision, Courriels, Outils, Dossier, Rapport, `sons.js`), `client/src/stores/cyber.js`, `client/src/styles/cyber.css`.
+- Tests : `node --test server/cyber/` (20 tests : crypto, jeton falsifié, niveau sauté, jeton d'une
+  autre version, archives invalides, verrou progressif, 400, 403, 429, 503).
 
-## Le jeu : 4 coffres, 4 domaines de la cybersécurité
+## Le jeu : une enquête en 5 coffres
+Un pirate a scellé les souvenirs du Voyageur (2006 → 2046). Chaque coffre ouvert rend une période
+du musée et un **fragment** de la signature du pirate ; le 5e coffre demande de les assembler.
+
 | Coffre | Domaine | Énigme | Outil intégré |
 |---|---|---|---|
 | 1 | Cryptographie | Message Vigenère, clé dans la frise du musée | Déchiffreur de Vigenère |
 | 2 | Forensique | Mot caché (Base64) dans le commentaire JPEG d'une photo d'œuvre | Inspecteur JPEG + décodeur Base64 |
 | 3 | Ingénierie sociale | Repérer le faux courriel et son domaine sosie (rn au lieu de m) | Vraie destination des liens |
 | 4 | Réseau et Web | Trouver l'IP qui énumère les billets (IDOR) dans un journal d'accès | Filtre et comptage du journal |
+| 5 | Synthèse | Assembler les 4 fragments : le nom du pirate | Les fragments retrouvés, dans l'ordre |
 
-Chaque coffre rouvert donne un souvenir du Voyageur, les œuvres de la période et une fiche
-« réflexe de défense ». À la fin : rapport de mission (essais, indices, durée, rang).
+Après chaque coffre : le souvenir du Voyageur, les œuvres de la période, le fragment, une fiche
+« réflexe de défense » et une **décision de sécurité** (question à choix, avec explication).
+Le Voyageur guide le joueur : il réagit à l'arrivée, aux erreurs, aux indices, à la réussite et
+aux décisions (texte écrit à la main, à relire ; lecture à voix haute possible).
+À la fin : rapport de mission (essais, indices, bonnes décisions, durée) et rang (Sentinelle,
+Analyste, Recrue prometteuse) : chaque essai raté, indice ou mauvaise décision coûte un point.
 
+Les fragments et les décisions sont **dans les dossiers chiffrés** : rien n'est visible dans le
+site avant l'ouverture du coffre.
 
 ## Design de la page
-La page `/cyber` suit le **thème clair du musée** (mêmes jetons, police Archivo, bleu d'accent),
-comme les autres pages ; `cyber.css` n'ajoute que la mise en page de la salle.
-- **Une** : titre, citation du Voyageur, lien « Commencer l'enquête », progression « 01 / 04 »,
-  et la photo du coffre en cours.
-- **Galerie** : les 4 coffres accrochés avec leur cartel. Scellé, la photo est en noir et blanc
-  et pâlie, avec un cadenas ; ouvert, elle retrouve ses couleurs. L'état est toujours écrit.
-- **Scène** : une bande grise (le « mur ») avec le coffre et l'énigme dans un seul panneau blanc,
-  découpé par des filets fins.
-- Photos déjà présentes dans le musée et créditées (`visuel` dans `cyber-mission.json`, crédits
-  en bas de page).
-- **Contraste élevé** : noir, blanc et jaune du musée, sans filtre sur les photos.
+- **Une**, façon grand musée (inspirée des pages sombres du site) : bandeau sombre limité à
+  l'en-tête, titre en capitales serif, la photo du coffre en grand derrière le titre (noir et
+  blanc tant qu'il est scellé), lien souligné « Commencer l'enquête », défileur « ← 1/5 → ».
+- **Galerie** dans le même bandeau : les 5 coffres accrochés, étiquette en capitales soulignée,
+  photos qui flottent doucement ; la couleur revient à l'ouverture.
+- **Le reste de la page garde le thème clair du musée** (jetons, Archivo, bleu d'accent) : scène
+  grise, panneau blanc, Voyageur, fragment, décision.
+- **Sons** discrets synthétisés dans le navigateur (cadran, échec, ouverture, décision), **coupés
+  par défaut** (bouton « Sons »).
+- **Contraste élevé** : noir, blanc et jaune du musée, sans photo de fond ni filtre.
 - **Mouvement réduit** : aucune animation ni transition. Aucun effet ne touche le texte.
 
 ## Choix de sécurité (pour le jury)
@@ -71,6 +80,9 @@ comme les autres pages ; `cyber.css` n'ajoute que la mise en page de la salle.
 - **Outils côté client** : l'inspecteur de fichier et l'analyseur de journal tournent dans le
   navigateur ; aucun fichier du joueur n'est envoyé. Les liens du faux courriel ne sont jamais
   cliquables, et ses domaines sont réservés (`.example`, RFC 2606).
+- **Verrou progressif** : après 5 échecs sur un même coffre, l'IP attend 30 s, puis 1 min,
+  2 min… (5 min au plus) avant de réessayer ce coffre (429 + Retry-After) ; une réussite remet
+  le compteur à zéro. Seuls l'adresse et un compteur sont gardés, en mémoire.
 - **10 essais/min/IP**, compteur en mémoire. La réponse n'est jamais stockée ni journalisée
   (y compris un JSON mal formé : géré par `erreursCyber` avant le gestionnaire général).
 - **Aucune vraie faille** : la « fuite » des métadonnées et le journal d'accès sont des fichiers

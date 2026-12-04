@@ -1,3 +1,4 @@
+import { useCyber } from '../../stores/cyber.js';
 import { useEffect, useId, useMemo, useState } from 'react';
 
 // Boîte à outils de l'analyste : de vrais outils, qui tournent entièrement dans le navigateur.
@@ -178,6 +179,28 @@ function OutilJournal({ fichier }) {
   );
 }
 
+// Coffre final : les morceaux de signature retrouvés, dans l'ordre des coffres.
+function OutilFragments() {
+  const dossiers = useCyber((s) => s.dossiers);
+  const pieces = [1, 2, 3, 4].map((n) => ({ n, piece: dossiers[n]?.fragment?.piece }));
+  return (
+    <div className="cyber-outil">
+      <h4>Les morceaux de la signature</h4>
+      <ol className="cyber-fragments">
+        {pieces.map(({ n, piece }) => (
+          <li key={n} className={piece ? 'est-trouve' : undefined}>
+            <span className="cyber-fragment-coffre">Coffre {n}</span>
+            <span className="cyber-fragment-piece">{piece ?? '?'}</span>
+          </li>
+        ))}
+      </ol>
+      {pieces.some((p) => !p.piece) && (
+        <p className="discret">Un morceau manque : il a été perdu avec la progression. Recommencez la mission pour le retrouver.</p>
+      )}
+    </div>
+  );
+}
+
 export default function BoiteAOutils({ niveau }) {
   const fichier = niveau.ressources?.find((r) => r.fichier)?.fichier;
   const [ouverte, setOuverte] = useState(false);
@@ -196,6 +219,7 @@ export default function BoiteAOutils({ niveau }) {
         {niveau.outil === 'vigenere' && <OutilVigenere message={niveau.message} />}
         {niveau.outil === 'fichier' && <OutilFichier fichier={fichier} />}
         {niveau.outil === 'journal' && <OutilJournal fichier={fichier} />}
+        {niveau.outil === 'fragments' && <OutilFragments />}
       </div>
     </section>
   );

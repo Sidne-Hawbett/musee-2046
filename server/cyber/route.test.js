@@ -19,7 +19,7 @@ before(async () => {
   const mission = { titre: 'T', niveaux: [{ n: 1 }, { n: 2 }, { n: 3 }] };
   const app = express();
   app.use(express.json({ limit: '1kb' }));
-  app.use('/api/cyber', creerRouteurCyber({ mission, archives, secret: SECRET, limite: 1000 }), erreursCyber);
+  app.use('/api/cyber', creerRouteurCyber({ mission, archives, secret: SECRET, limite: 1000, echecsMax: 1000 }), erreursCyber);
   await new Promise((ok) => { serveur = app.listen(0, ok); });
   base = `http://127.0.0.1:${serveur.address().port}/api/cyber`;
 });
@@ -113,5 +113,32 @@ test('limite d\'essais : 429', async () => {
   await essai();
   await essai();
   assert.equal((await essai()).status, 429);
+  s.close();
+});
+
+test('verrou progressif après plusieurs échecs, levé par le temps et par la bonne réponse', async () => {
+  const app = express();
+  app.use(express.json());
+  const archives = { niveaux: [{ n: 1, coffre: await sceller('un', { souvenir: 'A' }, 1000) }] };
+  let t = 0;
+  app.use('/c', creerRouteurCyber({
+    mission: { niveaux: [] }, archives, secret: SECRET, limite: 100, echecsMax: 2, pauseBase: 1000, maintenant: () => t,
+  }));
+  const s = await new Promise((ok) => { const x = app.listen(0, () => ok(x)); });
+  const url = `http://127.0.0.1:${s.address().port}/c/niveaux/1`;
+  const essai = (reponse) => fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ reponse }) });
+  assert.equal((await essai('x')).status, 200);
+  assert.equal((await essai('x')).status, 200); // 2e échec : verrou de 1 s
+  const bloque = await essai('un');
+  assert.equal(bloque.status, 429);
+  assert.equal(bloque.headers.get('retry-after'), '1');
+  t = 1500; // le verrou est levé
+  assert.equal((await essai('x')).status, 200); // 3e échec : verrou de 2 s
+  t = 2600;
+  assert.equal((await essai('un')).status, 429);
+  t = 3600;
+  assert.equal((await (await essai('un')).json()).reussi, true);
+  assert.equal((await essai('x')).status, 200); // compteur remis à zéro par la réussite
+  assert.equal((await essai('x')).status, 200);
   s.close();
 });

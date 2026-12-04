@@ -29,6 +29,55 @@
   --arrondi: var(--rayon);
 }
 
+/* --- La une : une salle sombre, façon grand musée (le reste de la page reste clair) --- */
+
+.cyber-une {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: clamp(var(--e-7), 8vw, var(--e-9)) var(--e-8);
+  background: var(--fond);
+  color: var(--texte);
+}
+:root:not(.contraste-eleve) .cyber-une {
+  --fond: #161514;
+  --fond-2: #1f1d1b;
+  --fond-3: #262421;
+  --texte: #f3efe8;
+  --texte-doux: #c4bdb2;          /* 9:1 sur le fond */
+  --filet: rgba(243, 239, 232, 0.2);
+  --cyber-or: #d9a066;            /* cuivre : 7,9:1 sur le fond */
+  --succes: #8fd6ac;
+  --focus: #ffffff;
+  color-scheme: dark;
+}
+
+/* La photo du coffre, en grand derrière le titre, comme la statue de la une du Louvre */
+.cyber-une-fond {
+  position: absolute;
+  inset: 0 0 auto 38%;
+  height: min(46rem, 100%);
+  z-index: -1;
+}
+.cyber-une-fond img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+:root:not(.contraste-eleve) .cyber-une-fond::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, var(--fond) 0%, rgba(22, 21, 20, 0.72) 30%, rgba(22, 21, 20, 0.25) 70%, rgba(22, 21, 20, 0.5) 100%),
+    linear-gradient(180deg, transparent 55%, var(--fond) 100%);
+}
+:root:not(.contraste-eleve) .cyber-une-fond:not(.est-ouvert) img { filter: grayscale(1) brightness(0.8); }
+:root:not(.contraste-eleve) .cyber-une-fond img { animation: cyber-apparition 1.2s ease both; transition: filter 1.4s ease; }
+:root.contraste-eleve .cyber-une-fond { display: none; }
+@media (max-width: 52rem) {
+  .cyber-une-fond { inset: 0; height: 100%; }
+  :root:not(.contraste-eleve) .cyber-une-fond::after { background: rgba(22, 21, 20, 0.82); }
+}
+
+.cyber-une-contenu { position: relative; }
+
 .cyber-surtitre {
   display: flex;
   flex-wrap: wrap;
@@ -40,26 +89,17 @@
   color: var(--cyber-or);
 }
 .cyber-trait { width: var(--e-8); height: 1px; background: currentColor; }
-
-.cadenas { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: square; }
-
-/* --- La une : le titre à gauche, le coffre en cours accroché à droite ------------ */
-
-.cyber-une { padding-block: clamp(var(--e-7), 7vw, var(--e-9)) var(--e-7); border-bottom: 1px solid var(--filet); }
-
-.cyber-une-grille {
-  display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  gap: var(--e-7) clamp(var(--e-6), 6vw, var(--e-9));
-  align-items: end;
-}
-@media (max-width: 52rem) { .cyber-une-grille { grid-template-columns: minmax(0, 1fr); } }
+.cyber-une .cyber-surtitre { color: var(--texte); }
 
 .cyber-une h1 {
-  max-width: 12ch;
+  max-width: 13ch;
   margin-bottom: var(--e-6);
-  font-size: clamp(2.6rem, 6.4vw, 5.6rem);
-  line-height: 0.98;
+  font-family: var(--citation);
+  font-size: clamp(2.6rem, 6.6vw, 5.4rem);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
 }
 
 .cyber-intro,
@@ -69,117 +109,135 @@
   font-size: var(--t-chapeau);
   line-height: 1.55;
 }
-.cyber-intro { max-width: 36rem; padding-left: var(--e-5); border-left: 1px solid var(--cyber-or); }
-.cyber-intro p { margin: 0 0 var(--e-2); color: var(--texte-doux); font-style: italic; }
+.cyber-intro { max-width: 34rem; }
+.cyber-intro p { margin: 0 0 var(--e-2); color: var(--texte-doux); }
 .cyber-intro footer,
 .cyber-souvenir footer { font: 500 var(--t-petit) / 1.4 var(--sans); color: var(--cyber-or); }
 .cyber-intro footer::before,
 .cyber-souvenir footer::before { content: '— '; }
 
-.cyber-une-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--e-4) var(--e-7);
-  margin-top: var(--e-7);
-}
+.cyber-une-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-4) var(--e-6); margin-top: var(--e-6); }
 
-/* L'appel : un lien souligné et une flèche, pas une pilule */
+/* L'appel : un lien souligné, comme « Buy ticket » */
 .cyber-cta {
   display: inline-flex;
   align-items: center;
-  gap: var(--e-3);
   min-height: 44px;
-  font-size: var(--t-petit);
-  font-weight: 600;
+  font-size: var(--t-chapeau);
   color: var(--texte);
   text-decoration: underline;
   text-decoration-thickness: 1px;
-  text-underline-offset: 0.6em;
+  text-underline-offset: 0.35em;
 }
-.cyber-cta::after { content: '→'; font-size: 1.2em; letter-spacing: 0; text-decoration: none; }
 .cyber-cta:hover { color: var(--cyber-or); }
+
+.cyber-sons {
+  min-height: 44px;
+  padding: 0 var(--e-4);
+  border: 1px solid var(--filet);
+  background: transparent;
+  color: var(--texte-doux);
+  font: 500 var(--t-petit) / 1 var(--sans);
+  cursor: pointer;
+}
+.cyber-sons[aria-pressed='true'] { border-color: var(--cyber-or); color: var(--texte); }
+.cyber-sons:hover { color: var(--texte); border-color: var(--texte); }
+
+/* Pied de la une : la légende du coffre affiché et le défileur « ← 1/5 → » */
+.cyber-une-pied {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: var(--e-4);
+  margin-top: clamp(var(--e-7), 8vw, var(--e-9));
+}
+.cyber-une-legende { display: grid; gap: 0; margin: 0; font-size: var(--t-petit); color: var(--texte-doux); }
+.cyber-une-legende strong { font-size: var(--t-moyen); color: var(--texte); }
+.cyber-une-etat { color: var(--cyber-or); }
+.cyber-defileur { display: flex; align-items: center; gap: var(--e-2); }
+.cyber-defileur p { min-width: 3.5em; margin: 0; font-family: var(--citation); font-size: var(--t-moyen); text-align: center; font-variant-numeric: tabular-nums; }
+.cyber-defileur button {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--texte);
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+.cyber-defileur button:hover { color: var(--cyber-or); }
+
+/* --- La galerie : les coffres accrochés, avec leur cartel ------------------------ */
+
+.cyber-une-galerie { position: relative; margin-top: var(--e-7); }
 
 .cyber-pagination {
   display: flex;
   align-items: center;
-  gap: var(--e-3);
-  margin: 0;
+  gap: var(--e-4);
+  margin: 0 0 var(--e-5);
   font-size: var(--t-petit);
   color: var(--texte-doux);
   font-variant-numeric: tabular-nums;
 }
-.cyber-pagination strong { font-size: var(--t-grand); font-weight: 650; letter-spacing: 0; color: var(--texte); }
-.cyber-pagination-jauge { width: clamp(4rem, 10vw, 7rem); height: 1px; background: var(--filet); }
-.cyber-pagination-jauge span { display: block; height: 100%; background: var(--texte); }
-:root.contraste-eleve .cyber-pagination-jauge { height: 2px; border: 1px solid var(--texte); }
-
-/* La photo du coffre en cours */
-.cyber-une-image { margin: 0; }
-.cyber-une-cadre { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--fond-3); }
-.cyber-une-cadre img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.cyber-une-image figcaption {
-  display: flex;
-  justify-content: space-between;
-  gap: var(--e-3);
-  padding-top: var(--e-3);
-  border-top: 1px solid var(--filet);
-  margin-top: var(--e-3);
-  font-size: var(--t-petit);
-  color: var(--texte-doux);
-}
-.cyber-une-etat { color: var(--cyber-or); }
-.cyber-une-image.est-ouvert .cyber-une-etat { color: var(--succes); }
-@media (max-width: 52rem) { .cyber-une-cadre { aspect-ratio: 16 / 10; } }
-
-/* Scellé : la photo est éteinte (noir et blanc, voilée). Ouverte : ses couleurs. */
-:root:not(.contraste-eleve) .cyber-une-image:not(.est-ouvert) img,
-:root:not(.contraste-eleve) .cyber-oeuvre:not(.est-ouvert) img { filter: grayscale(1); opacity: 0.6; }
-:root:not(.contraste-eleve) .cyber-une-image img,
-:root:not(.contraste-eleve) .cyber-oeuvre img { transition: filter 1.2s ease, opacity 1.2s ease; }
-
-/* --- La galerie : les quatre coffres accrochés, chacun avec son cartel -------- */
+.cyber-pagination strong { font-family: var(--citation); font-size: var(--t-grand); font-weight: 400; color: var(--texte); }
+.cyber-pagination-jauge { flex: 1; max-width: 16rem; height: 2px; background: var(--filet); }
+.cyber-pagination-jauge span { display: block; height: 100%; background: var(--cyber-or); transition: width 1s ease; }
+:root.contraste-eleve .cyber-pagination-jauge { border: 1px solid var(--texte); }
 
 .cyber-galerie {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: var(--e-5);
-  margin: var(--e-8) 0 0;
+  margin: 0;
   padding: 0;
   list-style: none;
-  counter-reset: none;
 }
-@media (max-width: 52rem) { .cyber-galerie { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 64rem) { .cyber-galerie { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 40rem) { .cyber-galerie { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Les tableaux flottent doucement, chacun à son rythme (coupé en mouvement réduit) */
+:root:not(.contraste-eleve) .cyber-oeuvre { animation: cyber-derive 9s ease-in-out infinite; }
+.cyber-oeuvre:nth-child(2) { animation-delay: -2s; animation-duration: 11s; }
+.cyber-oeuvre:nth-child(3) { animation-delay: -5s; }
+.cyber-oeuvre:nth-child(4) { animation-delay: -1s; animation-duration: 10s; }
+.cyber-oeuvre:nth-child(5) { animation-delay: -4s; animation-duration: 12s; }
 
 .cyber-oeuvre-cadre { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--fond-3); }
 .cyber-oeuvre-cadre img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.cyber-oeuvre-sceau {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  color: var(--texte);
-}
-.cyber-oeuvre-sceau .cadenas { width: 2.75rem; height: 2.75rem; padding: var(--e-2); border-radius: 50%; background: var(--fond); }
+.cyber-oeuvre-sceau { position: absolute; inset: 0; display: grid; place-items: center; color: var(--texte); }
+.cyber-oeuvre-sceau .cadenas { width: 2.5rem; height: 2.5rem; padding: var(--e-2); border-radius: 50%; background: rgba(22, 21, 20, 0.7); }
 :root.contraste-eleve .cyber-oeuvre-sceau { place-items: start end; padding: var(--e-2); }
 :root.contraste-eleve .cyber-oeuvre-sceau .cadenas { background: var(--fond); }
 
-.cyber-oeuvre-cartel {
-  display: grid;
-  gap: var(--e-1);
-  margin: 0;
-  padding-top: var(--e-3);
-  border-top: 1px solid var(--filet);
-  margin-top: var(--e-3);
+/* Scellé : noir et blanc ; ouvert : la couleur revient */
+:root:not(.contraste-eleve) .cyber-oeuvre:not(.est-ouvert) img { filter: grayscale(1) brightness(0.7); }
+:root:not(.contraste-eleve) .cyber-oeuvre.est-courant:not(.est-ouvert) img { filter: grayscale(1) brightness(0.95); }
+:root:not(.contraste-eleve) .cyber-oeuvre img { transition: filter 1.6s ease, transform 1.6s ease; }
+:root:not(.contraste-eleve) .cyber-oeuvre.est-ouvert img { animation: cyber-couleur 1.6s ease; }
+
+.cyber-oeuvre-cartel { display: grid; gap: var(--e-1); margin: var(--e-3) 0 0; }
+/* L'étiquette en capitales, soulignée d'un filet, comme « EVENT » ou « GUIDED TOURS » */
+.cyber-oeuvre-numero {
+  justify-self: start;
+  padding-bottom: var(--e-1);
+  border-bottom: 1px solid currentColor;
+  font-family: var(--citation);
+  font-size: var(--t-petit);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--texte-doux);
 }
-.cyber-oeuvre-numero { font-size: var(--t-petit); color: var(--texte-doux); }
-.cyber-oeuvre-titre { font-size: var(--t-moyen); line-height: 1.25; }
-.cyber-oeuvre-etat { font-size: var(--t-petit); font-weight: 600; color: var(--texte-doux); }
-.cyber-oeuvre.est-ouvert .cyber-oeuvre-etat { color: var(--succes); }
-.cyber-oeuvre.est-courant .cyber-oeuvre-cartel { border-top: 2px solid var(--cyber-or); padding-top: calc(var(--e-3) - 1px); }
+.cyber-oeuvre-titre { margin-top: var(--e-2); font-weight: 650; line-height: 1.3; }
+.cyber-oeuvre-etat { font-size: var(--t-petit); color: var(--texte-doux); }
+.cyber-oeuvre.est-courant .cyber-oeuvre-numero,
 .cyber-oeuvre.est-courant .cyber-oeuvre-etat { color: var(--cyber-or); }
 .cyber-oeuvre.est-ouvert .cyber-oeuvre-etat { color: var(--succes); }
-:root:not(.contraste-eleve) .cyber-oeuvre.est-courant:not(.est-ouvert) img { filter: grayscale(0.5); opacity: 0.85; }
+
+.cadenas { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: square; }
 
 /* --- La scène : une bande du « mur » du musée, l'énigme dans un panneau blanc --- */
 
@@ -458,6 +516,98 @@
 }
 @keyframes cyber-clignote { from { opacity: 1; } to { opacity: 0.25; } }
 
+/* --- Le Voyageur, guide de l'enquête ------------------------------------------- */
+
+.cyber-voyageur {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr);
+  gap: var(--e-4);
+  align-items: start;
+  margin: 0 0 var(--e-6);
+}
+.cyber-voyageur-portrait { width: 3.5rem; height: 3.5rem; fill: none; stroke: var(--texte); stroke-width: 2; stroke-linecap: round; }
+.cyber-voyageur-portrait circle { fill: var(--fond-3); }
+.cyber-voyageur-sable { fill: var(--accent); stroke: none; }
+.cyber-voyageur-bulle {
+  position: relative;
+  padding: var(--e-3) var(--e-4);
+  border-left: 3px solid var(--accent);
+  background: var(--fond-3);
+}
+.cyber-voyageur-inquiet .cyber-voyageur-bulle { border-left-color: var(--erreur); }
+.cyber-voyageur-joyeux .cyber-voyageur-bulle { border-left-color: var(--succes); }
+.cyber-voyageur-nom { margin: 0; font-size: var(--t-petit); font-weight: 600; color: var(--texte-doux); }
+.cyber-voyageur-texte { margin: var(--e-1) 0 0; font-family: var(--citation); font-size: var(--t-moyen); line-height: 1.45; font-style: italic; }
+.cyber-voyageur-ecouter { min-height: 44px; font-size: var(--t-petit); }
+:root:not(.contraste-eleve) .cyber-voyageur-texte { animation: cyber-apparition 0.5s ease both; }
+@media (max-width: 30rem) { .cyber-voyageur { grid-template-columns: minmax(0, 1fr); } .cyber-voyageur-portrait { width: 2.5rem; height: 2.5rem; } }
+
+/* --- Le fragment retrouvé et la décision de sécurité ------------------------------ */
+
+.cyber-fragment {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--e-4);
+  align-items: center;
+  margin: var(--e-5) 0;
+  padding: var(--e-4);
+  border: 1px dashed var(--bordure);
+  background: var(--fond-3);
+}
+.cyber-fragment-piece {
+  margin: 0;
+  padding: var(--e-2) var(--e-4);
+  background: var(--fond);
+  box-shadow: 2px 3px 0 var(--fond-4);
+  font: 700 var(--t-grand) / 1 var(--cyber-mono);
+  letter-spacing: 0.12em;
+  transform: rotate(-3deg);
+}
+.cyber-fragment-titre { display: block; font-weight: 600; }
+:root:not(.contraste-eleve) .cyber-fragment-piece { animation: cyber-papier 0.8s cubic-bezier(0.2, 0.8, 0.3, 1.2) both; }
+@media (max-width: 30rem) { .cyber-fragment { grid-template-columns: minmax(0, 1fr); } }
+
+.cyber-fragments { display: flex; flex-wrap: wrap; gap: var(--e-3); margin: 0; padding: 0; list-style: none; }
+.cyber-fragments li { display: grid; gap: var(--e-1); min-width: 6rem; padding: var(--e-3); border: 1px dashed var(--bordure); text-align: center; }
+.cyber-fragments .cyber-fragment-coffre { font-size: var(--t-petit); color: var(--texte-doux); }
+.cyber-fragments .cyber-fragment-piece { justify-self: center; font-size: var(--t-moyen); animation: none; }
+.cyber-fragments li:not(.est-trouve) .cyber-fragment-piece { color: var(--texte-doux); box-shadow: none; }
+
+.cyber-decision { margin: var(--e-6) 0; padding-top: var(--e-5); border-top: 1px solid var(--filet); }
+.cyber-decision-surtitre { margin: 0 0 var(--e-2); font-size: var(--t-petit); font-weight: 600; color: var(--accent); }
+.cyber-decision fieldset { margin: 0 0 var(--e-4); padding: 0; border: 0; }
+.cyber-decision legend { margin-bottom: var(--e-3); font-size: var(--t-moyen); font-weight: 650; }
+.cyber-choix {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--e-1) var(--e-3);
+  align-items: start;
+  min-height: 44px;
+  margin-bottom: var(--e-2);
+  padding: var(--e-3);
+  border: 1px solid var(--filet);
+  cursor: pointer;
+}
+.cyber-choix:hover { border-color: var(--texte); }
+.cyber-choix input { width: 1.2rem; height: 1.2rem; margin: 0.15rem 0 0; accent-color: var(--accent); }
+.cyber-choix:has(input:checked) { border-color: var(--accent); }
+.cyber-choix.est-bonne { border: 2px solid var(--succes); }
+.cyber-choix.est-ratee { border: 2px solid var(--erreur); }
+.cyber-choix-marque { grid-column: 2; font-size: var(--t-petit); font-weight: 600; color: var(--succes); }
+fieldset:disabled .cyber-choix { cursor: default; }
+.cyber-decision-retour { padding: var(--e-3) var(--e-4); border-left: 3px solid var(--erreur); background: var(--fond-3); }
+.cyber-decision-retour.est-bonne { border-left-color: var(--succes); }
+.cyber-decision-retour p { margin: 0; max-width: 62ch; }
+
+.cyber-dossier-fragment { margin: 0 0 var(--e-4); font-size: var(--t-petit); color: var(--texte-doux); }
+.cyber-dossier-fragment strong { font-family: var(--cyber-mono); color: var(--texte); letter-spacing: 0.1em; }
+
+@keyframes cyber-apparition { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes cyber-derive { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes cyber-couleur { from { filter: grayscale(1) brightness(0.7); } to { filter: none; } }
+@keyframes cyber-papier { from { opacity: 0; transform: rotate(-14deg) scale(1.4); } to { opacity: 1; transform: rotate(-3deg); } }
+
 /* Ceinture et bretelles : aucune animation en mouvement réduit, quelle qu'en soit l'origine */
 :root.mouvement-reduit .cyber *,
-:root.mouvement-reduit .cyber *::before { animation: none !important; transition: none !important; }
+:root.mouvement-reduit .cyber *::before,
+:root.mouvement-reduit .cyber *::after { animation: none !important; transition: none !important; }

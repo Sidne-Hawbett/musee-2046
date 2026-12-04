@@ -31,12 +31,13 @@ export default function Rapport({ mission, dossiers, stats, onRecommencer }) {
             <div><dt>Coffres ouverts</dt><dd>{total} / {total}</dd></div>
             <div><dt>Essais</dt><dd>{b.essais}<span className="discret"> dont {b.rates} raté{b.rates > 1 ? 's' : ''}</span></dd></div>
             <div><dt>Indices</dt><dd>{b.indices}</dd></div>
+            <div><dt>Bonnes décisions</dt><dd>{b.decisions.bonnes} / {b.decisions.total}</dd></div>
             <div><dt>Durée</dt><dd>{formaterDuree(b.duree)}</dd></div>
           </dl>
           <div className="cyber-defile" role="region" aria-label="Détail par coffre" tabIndex={0}>
           <table className="cyber-table">
             <caption>Détail par coffre</caption>
-            <thead><tr><th scope="col">Coffre</th><th scope="col">Domaine</th><th scope="col">Essais</th><th scope="col">Indices</th></tr></thead>
+            <thead><tr><th scope="col">Coffre</th><th scope="col">Domaine</th><th scope="col">Essais</th><th scope="col">Indices</th><th scope="col">Décision</th></tr></thead>
             <tbody>
               {mission.niveaux.map((v, i) => (
                 <tr key={v.n}>
@@ -44,6 +45,7 @@ export default function Rapport({ mission, dossiers, stats, onRecommencer }) {
                   <td>{v.categorie}</td>
                   <td>{b.liste[i].essais}</td>
                   <td>{b.liste[i].indices}</td>
+                  <td>{b.liste[i].decision === true ? 'Bonne' : b.liste[i].decision === false ? 'À revoir' : '—'}</td>
                 </tr>
               ))}
             </tbody>
@@ -52,7 +54,7 @@ export default function Rapport({ mission, dossiers, stats, onRecommencer }) {
         </div>
 
         <div className="actions">
-          <Link to="/frise" className="bouton bouton-principal">Parcourir 2027 → 2046 dans la collection</Link>
+          <Link to="/frise" className="bouton bouton-principal">Parcourir 2006 → 2046 dans la collection</Link>
           <button type="button" className="bouton" onClick={onRecommencer}>Rejouer pour monter en grade</button>
         </div>
       </div>

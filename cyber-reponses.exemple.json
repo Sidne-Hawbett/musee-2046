@@ -1,24 +1,152 @@
 {
-  "_lisezmoi": "Modèle. Copier en cyber-reponses.local.json (jamais versionné), remplir, puis lancer : node scripts/sceller-archives.js. Un niveau par coffre, dans l'ordre de cyber-mission.json.",
+  "_lisezmoi": "Modèle. Copier en cyber-reponses.local.json (jamais versionné), remplir, puis lancer : node scripts/sceller-archives.js. Un niveau par coffre, dans l'ordre de cyber-mission.json. Chaque dossier porte un fragment (morceau du nom du pirate) et une décision de sécurité ; le dernier coffre a pour réponse les fragments mis bout à bout.",
   "niveaux": [
     {
       "reponse": "MOT-1",
-      "vigenere": { "cle": "CLE", "message": "LE MOT DE PASSE EST MOT-1" },
-      "dossier": { "titre": "…", "souvenir": "…", "reflexe": { "titre": "…", "texte": "…" }, "de": 2027, "a": 2036 }
+      "vigenere": {
+        "cle": "CLE",
+        "message": "LE MOT DE PASSE EST MOT-1"
+      },
+      "dossier": {
+        "titre": "…",
+        "souvenir": "…",
+        "reflexe": {
+          "titre": "…",
+          "texte": "…"
+        },
+        "de": 2027,
+        "a": 2036,
+        "fragment": {
+          "piece": "…",
+          "texte": "…"
+        },
+        "decision": {
+          "question": "…",
+          "choix": [
+            "…",
+            "…",
+            "…"
+          ],
+          "bonne": 0,
+          "explication": "…"
+        }
+      }
     },
     {
       "reponse": "MOT-2",
-      "photo": { "source": "client/public/images/oeuvres/base-lunaire.jpg", "sortie": "client/public/cyber/base-lunaire-2040.jpg", "note": "texte en clair, encodé en Base64 dans le commentaire JPEG" },
-      "dossier": { "titre": "…", "souvenir": "…", "reflexe": { "titre": "…", "texte": "…" }, "de": 2037, "a": 2041 }
+      "photo": {
+        "source": "client/public/images/oeuvres/base-lunaire.jpg",
+        "sortie": "client/public/cyber/base-lunaire-2040.jpg",
+        "note": "texte en clair, encodé en Base64 dans le commentaire JPEG"
+      },
+      "dossier": {
+        "titre": "…",
+        "souvenir": "…",
+        "reflexe": {
+          "titre": "…",
+          "texte": "…"
+        },
+        "de": 2037,
+        "a": 2041,
+        "fragment": {
+          "piece": "…",
+          "texte": "…"
+        },
+        "decision": {
+          "question": "…",
+          "choix": [
+            "…",
+            "…",
+            "…"
+          ],
+          "bonne": 0,
+          "explication": "…"
+        }
+      }
     },
     {
       "reponse": "domaine-du-pirate.example",
-      "dossier": { "titre": "…", "souvenir": "…", "reflexe": { "titre": "…", "texte": "…" }, "de": 2042, "a": 2046 }
+      "dossier": {
+        "titre": "…",
+        "souvenir": "…",
+        "reflexe": {
+          "titre": "…",
+          "texte": "…"
+        },
+        "de": 2042,
+        "a": 2046,
+        "fragment": {
+          "piece": "…",
+          "texte": "…"
+        },
+        "decision": {
+          "question": "…",
+          "choix": [
+            "…",
+            "…",
+            "…"
+          ],
+          "bonne": 0,
+          "explication": "…"
+        }
+      }
     },
     {
       "reponse": "192.0.2.1",
-      "journal": { "sortie": "client/public/cyber/journal-acces.txt" },
-      "dossier": { "titre": "…", "souvenir": "…", "reflexe": { "titre": "…", "texte": "…" }, "type": "jamais", "fin": "…" }
+      "journal": {
+        "sortie": "client/public/cyber/journal-acces.txt"
+      },
+      "dossier": {
+        "titre": "…",
+        "souvenir": "…",
+        "reflexe": {
+          "titre": "…",
+          "texte": "…"
+        },
+        "type": "jamais",
+        "fragment": {
+          "piece": "…",
+          "texte": "…"
+        },
+        "decision": {
+          "question": "…",
+          "choix": [
+            "…",
+            "…",
+            "…"
+          ],
+          "bonne": 0,
+          "explication": "…"
+        }
+      }
+    },
+    {
+      "reponse": "MOT-5 (les fragments mis bout à bout)",
+      "dossier": {
+        "titre": "…",
+        "souvenir": "…",
+        "reflexe": {
+          "titre": "…",
+          "texte": "…"
+        },
+        "fragment": {
+          "piece": "…",
+          "texte": "…"
+        },
+        "decision": {
+          "question": "…",
+          "choix": [
+            "…",
+            "…",
+            "…"
+          ],
+          "bonne": 0,
+          "explication": "…"
+        },
+        "de": 2006,
+        "a": 2026,
+        "fin": "…"
+      }
     }
   ]
 }
