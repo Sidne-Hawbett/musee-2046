@@ -40,10 +40,10 @@
   --cyber-or: #c9a67d;            /* l'or de la galerie des salles (8:1 sur le noir) */
   --succes: #8fdcb0;
   --erreur: #ffaaa2;
-  --carte: rgba(22, 22, 25, 0.86);
-  --carte-bord: rgba(255, 255, 255, 0.09);
-  --arrondi: 14px;
-  --rayon: 10px;
+  --carte: rgba(30, 30, 34, 0.62);  /* verre dépoli, comme les panneaux des salles */
+  --carte-bord: rgba(255, 255, 255, 0.18);
+  --arrondi: 24px;
+  --rayon: 999px;                   /* boutons en pilule */
   color-scheme: dark;
 }
 
@@ -59,7 +59,11 @@
   border-radius: var(--arrondi);
 }
 :root:not(.contraste-eleve) .cyber-carte,
-:root:not(.contraste-eleve) .cyber-niveau-texte { box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35); }
+:root:not(.contraste-eleve) .cyber-niveau-texte {
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.5);
+  -webkit-backdrop-filter: blur(22px);
+  backdrop-filter: blur(22px);
+}
 .cyber-carte { padding: var(--e-5); }
 .cyber-carte-titre,
 .cyber-surtitre,
@@ -78,66 +82,70 @@
 }
 .cyber-carte-titre { margin: 0 0 var(--e-4); color: var(--texte-doux); }
 
-/* --- La une : une salle sombre, façon grand musée (le reste de la page reste clair) --- */
+/* --- La une : une scène plein cadre, comme la page « Les salles » ------------- */
+
+.cyber {
+  --verre: rgba(30, 30, 34, 0.56);
+  --verre-pilule: rgba(98, 96, 92, 0.54);
+  --verre-bord: rgba(255, 255, 255, 0.28);
+  --courbe: cubic-bezier(0.22, 1, 0.36, 1);
+}
+:root.contraste-eleve .cyber {
+  --verre: #000000;
+  --verre-pilule: #000000;
+  --verre-bord: #ffffff;
+}
 
 .cyber-une {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  padding-block: clamp(var(--e-7), 8vw, var(--e-9)) var(--e-8);
+  padding-block: clamp(var(--e-6), 5vw, var(--e-8)) var(--e-7);
   background: var(--fond);
   color: var(--texte);
 }
-/* La photo du coffre, en grand derrière le titre, comme la statue de la une du Louvre */
-.cyber-une-fond {
-  position: absolute;
-  inset: 0 0 auto 38%;
-  height: min(46rem, 100%);
-  z-index: -1;
-}
-.cyber-une-photo { position: absolute; inset: 0; background: center 30% / cover no-repeat; }
+.cyber-une-fond { position: absolute; inset: 0; z-index: -1; }
+.cyber-une-photo { position: absolute; inset: 0; background: center / cover no-repeat; }
 :root:not(.contraste-eleve) .cyber-une-fond::after {
   content: '';
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, var(--fond) 0%, rgba(0, 0, 0, 0.72) 30%, rgba(0, 0, 0, 0.2) 70%, rgba(0, 0, 0, 0.5) 100%),
-    linear-gradient(180deg, transparent 55%, var(--fond) 100%);
+    radial-gradient(ellipse 75% 65% at 50% 55%, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0.7) 100%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.3) 40%, rgba(0, 0, 0, 0.55) 80%, #000000 100%);
 }
-:root:not(.contraste-eleve) .cyber-une-fond:not(.est-ouvert) .cyber-une-photo { filter: grayscale(1) brightness(0.8); }
+:root:not(.contraste-eleve) .cyber-une-fond:not(.est-ouvert) .cyber-une-photo { filter: grayscale(1) brightness(0.75); }
 :root:not(.contraste-eleve) .cyber-une-photo { transition: filter 1.4s ease; }
 :root.contraste-eleve .cyber-une-fond { display: none; }
-@media (max-width: 52rem) {
-  .cyber-une-fond { inset: 0; height: 100%; }
-  :root:not(.contraste-eleve) .cyber-une-fond::after { background: rgba(0, 0, 0, 0.84); }
-}
 
-.cyber-une-contenu { position: relative; }
+.cyber-une-contenu { position: relative; text-align: center; }
 
-.cyber-surtitre {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--e-2) var(--e-4);
-  margin: 0 0 var(--e-5);
-  font-size: var(--t-petit);
-  font-weight: 500;
-  color: var(--cyber-or);
-}
-.cyber-trait { width: var(--e-8); height: 1px; background: currentColor; }
-.cyber-une .cyber-surtitre { color: var(--texte); }
-
-/* Titre en capitales serif, comme la une de l'accueil */
-.cyber-une h1 {
-  max-width: 14ch;
-  margin-bottom: var(--e-6);
-  font-family: var(--citation);
-  font-size: clamp(2.25rem, 1.1rem + 4.2vw, 4.75rem);
-  font-weight: 400;
-  line-height: 1.06;
-  letter-spacing: 0.03em;
+/* Pastille au-dessus du titre, comme « 2006–2046 · Musée du temps » sur la frise */
+.cyber-badge {
+  display: inline-flex;
+  margin: 0 0 var(--e-4);
+  padding: 0.3rem 0.9rem;
+  border: 1px solid var(--verre-bord);
+  border-radius: 999px;
+  background: var(--verre);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  font-size: 0.8rem;
+  font-weight: 650;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
+}
+
+/* Titre serif, comme « La frise du temps » */
+.cyber-une h1 {
+  margin: 0 auto var(--e-4);
+  font-family: var(--citation);
+  font-size: clamp(2.4rem, 1.4rem + 3.6vw, 4.5rem);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: 0;
   text-wrap: balance;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.6);
 }
 
 .cyber-intro,
@@ -147,16 +155,246 @@
   font-size: var(--t-chapeau);
   line-height: 1.55;
 }
-.cyber-intro { max-width: 34rem; }
-.cyber-intro p { margin: 0 0 var(--e-2); color: var(--texte-doux); }
+.cyber-intro { max-width: 40rem; margin-inline: auto; text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8); }
+.cyber-intro p { margin: 0 0 var(--e-2); color: #e6e1d8; }
 .cyber-intro footer,
 .cyber-souvenir footer { font: 500 var(--t-petit) / 1.4 var(--sans); color: var(--cyber-or); }
 .cyber-intro footer::before,
 .cyber-souvenir footer::before { content: '— '; }
+:root.contraste-eleve .cyber-intro p { color: #ffffff; }
 
-.cyber-une-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-4) var(--e-6); margin-top: var(--e-6); }
+/* Plateau : barre verticale à gauche, éventail au centre */
+.cyber-plateau {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  max-width: 88rem;
+  margin: var(--e-6) auto 0;
+  padding-inline: var(--gouttiere);
+}
 
-/* L'appel : un lien souligné, comme « Entrer dans le musée » sur l'accueil */
+/* Le verre (barre, capsule, boutons ronds, pastille d'état) */
+.cyber-barre,
+.cyber-dock,
+.cyber-rond,
+.cyber-pilule {
+  border: 1px solid var(--verre-bord);
+  background: var(--verre-pilule);
+  -webkit-backdrop-filter: blur(22px);
+  backdrop-filter: blur(22px);
+  color: #ffffff;
+}
+.cyber-barre { display: none; }
+@media (min-width: 58rem) {
+  .cyber-barre {
+    position: absolute;
+    left: var(--gouttiere);
+    top: 50%;
+    z-index: 4;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 0.45rem;
+    border-radius: 999px;
+    transform: translateY(-50%);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+  }
+}
+.cyber-barre a,
+.cyber-barre button {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s var(--courbe);
+}
+.cyber-barre a:hover,
+.cyber-barre button:hover { background: rgba(255, 255, 255, 0.24); transform: scale(1.06); }
+.cyber-barre button[aria-pressed='true'] { background: var(--accent); color: var(--accent-texte); }
+
+/* L'éventail */
+.cyber-eventail-zone { display: flex; flex-direction: column; align-items: center; gap: var(--e-4); width: 100%; }
+.cyber-eventail {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: clamp(26rem, 56vh, 34rem);
+}
+
+.cyber-carte-arriere {
+  display: none;
+  position: absolute;
+  width: clamp(15rem, 21vw, 20rem);
+  height: clamp(20rem, 42vh, 27rem);
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--verre-bord);
+  border-radius: 24px;
+  background: var(--fond-3);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.38);
+  cursor: pointer;
+  transition: transform 0.45s var(--courbe), filter 0.35s ease;
+}
+.cyber-carte-arriere img,
+.cyber-carte-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+:root:not(.contraste-eleve) .cyber-carte-arriere:not(.est-ouvert) img,
+:root:not(.contraste-eleve) .cyber-carte-centrale:not(.est-ouvert) .cyber-carte-photo img { filter: grayscale(1); }
+@media (min-width: 48rem) {
+  .cyber-carte-arriere.pos-g1,
+  .cyber-carte-arriere.pos-d1 { display: block; z-index: 2; filter: brightness(0.7); }
+  .cyber-carte-arriere.pos-g1 { transform: translateX(-14rem) scale(0.9); }
+  .cyber-carte-arriere.pos-d1 { transform: translateX(14rem) scale(0.9); }
+  .cyber-carte-arriere.pos-g1:hover { transform: translateX(-14.8rem) scale(0.93); filter: brightness(0.9); }
+  .cyber-carte-arriere.pos-d1:hover { transform: translateX(14.8rem) scale(0.93); filter: brightness(0.9); }
+}
+@media (min-width: 68rem) {
+  .cyber-carte-arriere.pos-g2,
+  .cyber-carte-arriere.pos-d2 { display: block; z-index: 1; filter: brightness(0.5); }
+  .cyber-carte-arriere.pos-g2 { transform: translateX(-22rem) scale(0.8); }
+  .cyber-carte-arriere.pos-d2 { transform: translateX(22rem) scale(0.8); }
+}
+:root.contraste-eleve .cyber-carte-arriere { filter: none; }
+
+/* La carte centrale : photo plein cadre, texte posé dessus */
+.cyber-carte-centrale {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: min(100%, 32rem);
+  min-height: clamp(26rem, 54vh, 33rem);
+  overflow: hidden;
+  border: 1px solid var(--verre-bord);
+  border-radius: 28px;
+  background: var(--fond-3);
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.55);
+  animation: cyber-pop 0.45s var(--courbe) both;
+}
+.cyber-carte-photo { position: absolute; inset: 0; }
+.cyber-carte-voile {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.25) 0%, transparent 30%, rgba(0, 0, 0, 0.62) 58%, rgba(0, 0, 0, 0.88) 100%);
+}
+:root.contraste-eleve .cyber-carte-photo { opacity: 0.35; }
+:root.contraste-eleve .cyber-carte-voile { background: rgba(0, 0, 0, 0.75); }
+.cyber-carte-controles { position: relative; display: flex; align-items: center; justify-content: space-between; padding: var(--e-4); }
+.cyber-rond {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  background: rgba(30, 30, 34, 0.48);
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s var(--courbe);
+}
+.cyber-rond:hover { background: rgba(255, 255, 255, 0.28); transform: scale(1.06); }
+.cyber-pilule {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 34px;
+  padding: 0.25rem 1rem;
+  border-radius: 999px;
+  background: rgba(30, 30, 34, 0.48);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+.cyber-pilule .cadenas { width: 14px; height: 14px; }
+.cyber-pilule.est-courant { color: var(--cyber-or); border-color: rgba(201, 166, 125, 0.6); }
+.cyber-pilule.est-ouvert { color: var(--succes); border-color: rgba(143, 220, 176, 0.6); }
+:root.contraste-eleve .cyber-pilule,
+:root.contraste-eleve .cyber-rond { background: #000000; color: #ffffff; }
+
+.cyber-carte-corps { position: relative; padding: var(--e-5); text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85); }
+.cyber-carte-ligne { display: flex; align-items: baseline; justify-content: space-between; gap: var(--e-3); margin: 0 0 var(--e-2); }
+.cyber-carte-nom { font-size: clamp(1.2rem, 1rem + 0.5vw, 1.5rem); font-weight: 650; line-height: 1.2; }
+.cyber-carte-numero { flex: none; font-size: 0.86rem; color: rgba(255, 255, 255, 0.88); font-variant-numeric: tabular-nums; }
+.cyber-carte-texte {
+  display: -webkit-box;
+  margin: 0 0 var(--e-3);
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+  font-size: 0.96rem;
+  line-height: 1.5;
+}
+.cyber-carte-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--e-2); margin: 0; font-size: 0.86rem; color: rgba(255, 255, 255, 0.88); }
+.cyber-carte-meta a { display: inline-flex; align-items: center; min-height: 44px; color: #ffffff; font-weight: 650; text-decoration: none; }
+.cyber-carte-meta a:hover { text-decoration: underline; }
+:root.contraste-eleve .cyber-carte-meta,
+:root.contraste-eleve .cyber-carte-numero { color: #ffffff; }
+
+/* La capsule du bas */
+.cyber-dock {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-3);
+  max-width: 100%;
+  padding: 0.5rem 0.75rem;
+  border-radius: 999px;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.3);
+}
+.cyber-dock-btn {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  color: inherit;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s var(--courbe);
+}
+.cyber-dock-btn:hover { background: rgba(255, 255, 255, 0.28); transform: scale(1.06); }
+:root.contraste-eleve .cyber-dock-btn { border-color: #ffffff; background: #000000; }
+.cyber-dock-avatar {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--verre-bord);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  font-family: var(--citation);
+  font-variant-numeric: tabular-nums;
+}
+.cyber-dock-texte { display: grid; min-width: 0; margin: 0 var(--e-2) 0 0; line-height: 1.3; }
+.cyber-dock-texte strong { font-size: 0.92rem; }
+.cyber-dock-texte span { font-size: 0.8rem; color: rgba(255, 255, 255, 0.82); }
+:root.contraste-eleve .cyber-dock-texte span { color: #ffffff; }
+@media (max-width: 30rem) {
+  .cyber-dock { gap: var(--e-2); }
+  .cyber-dock-avatar { display: none; }
+}
+
+/* Les points d'avancement, comme sous l'éventail des salles */
+.cyber-points { display: flex; gap: 0.4rem; margin: 0; padding: 0; list-style: none; }
+.cyber-points li { width: 8px; height: 4px; border-radius: 999px; background: rgba(255, 255, 255, 0.3); transition: width 0.3s var(--courbe); }
+.cyber-points li.est-ouvert { background: var(--succes); }
+.cyber-points li.est-vu { width: 28px; background: #ffffff; }
+.cyber-points li.est-vu.est-ouvert { background: var(--succes); }
+:root.contraste-eleve .cyber-points li { border: 1px solid #ffffff; }
+
+/* L'appel et les sons, sous la scène */
+.cyber-une-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--e-4) var(--e-6); margin-top: var(--e-6); }
 .cyber-cta {
   display: inline-flex;
   align-items: center;
@@ -171,157 +409,51 @@
 }
 .cyber-cta::after { content: '→'; }
 .cyber-cta:hover { text-decoration-thickness: 2px; }
-
 .cyber-sons {
-  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-2);
+  min-height: 44px;
   padding: 0 var(--e-5);
-  border: 1px solid var(--carte-bord);
+  border: 1px solid var(--verre-bord);
   border-radius: 999px;
-  background: transparent;
-  color: var(--texte-doux);
+  background: var(--verre);
+  color: var(--texte);
   font: 500 var(--t-petit) / 1 var(--sans);
   cursor: pointer;
 }
-.cyber-sons[aria-pressed='true'] { border-color: var(--accent); color: var(--texte); }
-.cyber-sons:hover { color: var(--texte); border-color: var(--texte); }
+.cyber-sons[aria-pressed='true'] { border-color: var(--cyber-or); }
+.cyber-sons:hover { background: rgba(255, 255, 255, 0.2); }
 
-/* Pied de la une : la légende du coffre affiché et le défileur « ← 1/5 → » */
-.cyber-une-pied {
+/* En contraste élevé : pas de verre dépoli, des aplats noirs à bord blanc */
+:root.contraste-eleve .cyber * { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+
+@keyframes cyber-pop { from { opacity: 0.45; transform: scale(0.96); } to { opacity: 1; transform: scale(1); } }
+
+.cyber-surtitre {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: end;
-  gap: var(--e-4);
-  margin-top: clamp(var(--e-7), 8vw, var(--e-9));
-}
-.cyber-une-legende { display: grid; gap: 0; margin: 0; font-size: var(--t-petit); color: var(--texte-doux); }
-.cyber-une-legende strong { font-size: var(--t-moyen); color: var(--texte); }
-.cyber-une-etat { color: var(--cyber-or); }
-.cyber-une-pied { align-items: center; }
-
-/* Les vignettes des coffres, en colonne à droite, comme les bustes d'Épictète */
-.cyber-vignettes { display: flex; align-items: center; gap: var(--e-2); }
-.cyber-vignettes ul { display: flex; gap: var(--e-2); margin: 0; padding: 0; list-style: none; }
-.cyber-vignette {
-  display: block;
-  width: 3.5rem;
-  height: 3.5rem;
-  padding: 0;
-  overflow: hidden;
-  border: 1px solid var(--carte-bord);
-  border-radius: 10px;
-  background: var(--fond-3);
-  cursor: pointer;
-}
-.cyber-vignette img { display: block; width: 100%; height: 100%; object-fit: cover; }
-:root:not(.contraste-eleve) .cyber-vignette:not(.est-ouvert) img { filter: grayscale(1) brightness(0.8); }
-.cyber-vignette[aria-pressed='true'] { border: 2px solid var(--accent); }
-.cyber-vignette:hover { border-color: var(--texte); }
-.cyber-vignettes-fleche {
-  display: inline-grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border: 1px solid var(--carte-bord);
-  border-radius: 50%;
-  background: transparent;
-  color: var(--texte);
-  font-size: 1.4rem;
-  cursor: pointer;
-}
-.cyber-vignettes-fleche:hover { border-color: var(--texte); }
-.cyber-vignettes-compte { min-width: 2.5em; margin: 0; font-family: var(--citation); font-size: var(--t-moyen); text-align: center; font-variant-numeric: tabular-nums; }
-@media (max-width: 30rem) {
-  .cyber-vignettes { flex-wrap: wrap; gap: var(--e-1); }
-  .cyber-vignettes ul { gap: var(--e-1); }
-  .cyber-vignette { width: 2.5rem; height: 2.5rem; border-radius: 8px; }
-  .cyber-vignettes-fleche { width: 40px; height: 40px; }
-}
-
-/* En décor : une lueur de projecteur, comme la galerie des salles */
-:root:not(.contraste-eleve) .cyber-une {
-  background:
-    radial-gradient(ellipse 50% 45% at 15% 85%, rgba(110, 125, 148, 0.12), transparent 65%),
-    var(--fond);
-}
-
-/* --- La galerie : les coffres accrochés, avec leur cartel ------------------------ */
-
-.cyber-une-galerie { position: relative; margin-top: var(--e-7); }
-
-.cyber-pagination {
-  display: flex;
   align-items: center;
-  gap: var(--e-4);
+  gap: var(--e-2) var(--e-4);
   margin: 0 0 var(--e-5);
-  font-size: var(--t-petit);
-  color: var(--texte-doux);
-  font-variant-numeric: tabular-nums;
-}
-.cyber-pagination strong { font-family: var(--citation); font-size: var(--t-grand); font-weight: 400; color: var(--texte); }
-.cyber-pagination-jauge { flex: 1; max-width: 16rem; height: 2px; background: var(--filet); }
-.cyber-pagination-jauge span { display: block; height: 100%; background: var(--cyber-or); transition: width 1s ease; }
-:root.contraste-eleve .cyber-pagination-jauge { border: 1px solid var(--texte); }
-
-.cyber-galerie {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: var(--e-5);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-@media (max-width: 64rem) { .cyber-galerie { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 40rem) { .cyber-galerie { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-
-/* Les tableaux flottent doucement, chacun à son rythme (coupé en mouvement réduit) */
-:root:not(.contraste-eleve) .cyber-oeuvre { animation: cyber-derive 9s ease-in-out infinite; }
-.cyber-oeuvre:nth-child(2) { animation-delay: -2s; animation-duration: 11s; }
-.cyber-oeuvre:nth-child(3) { animation-delay: -5s; }
-.cyber-oeuvre:nth-child(4) { animation-delay: -1s; animation-duration: 10s; }
-.cyber-oeuvre:nth-child(5) { animation-delay: -4s; animation-duration: 12s; }
-
-.cyber-oeuvre { padding: var(--e-2) var(--e-2) var(--e-3); border: 1px solid var(--carte-bord); border-radius: var(--arrondi); background: var(--carte); }
-.cyber-oeuvre.est-courant { border-color: var(--accent); }
-.cyber-oeuvre-cadre { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: calc(var(--arrondi) - 6px); background: var(--fond-3); }
-.cyber-oeuvre-cadre img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.cyber-oeuvre-sceau { position: absolute; inset: 0; display: grid; place-items: center; color: var(--texte); }
-.cyber-oeuvre-sceau .cadenas { width: 2.5rem; height: 2.5rem; padding: var(--e-2); border-radius: 50%; background: rgba(0, 0, 0, 0.75); }
-:root.contraste-eleve .cyber-oeuvre-sceau { place-items: start end; padding: var(--e-2); }
-:root.contraste-eleve .cyber-oeuvre-sceau .cadenas { background: var(--fond); }
-
-/* Scellé : noir et blanc ; ouvert : la couleur revient */
-:root:not(.contraste-eleve) .cyber-oeuvre:not(.est-ouvert) img { filter: grayscale(1) brightness(0.7); }
-:root:not(.contraste-eleve) .cyber-oeuvre.est-courant:not(.est-ouvert) img { filter: grayscale(1) brightness(0.95); }
-:root:not(.contraste-eleve) .cyber-oeuvre img { transition: filter 1.6s ease, transform 1.6s ease; }
-:root:not(.contraste-eleve) .cyber-oeuvre.est-ouvert img { animation: cyber-couleur 1.6s ease; }
-
-.cyber-oeuvre-cartel { display: grid; gap: var(--e-1); margin: var(--e-3) var(--e-1) 0; }
-/* L'étiquette en capitales, soulignée d'un filet, comme « EVENT » ou « GUIDED TOURS » */
-/* Étiquette en pastille dorée, comme les badges de la galerie des salles */
-.cyber-oeuvre-numero {
-  justify-self: start;
-  padding: 0.15rem 0.6rem;
-  border: 1px solid rgba(201, 166, 125, 0.38);
-  border-radius: 0.8rem;
-  background: rgba(201, 166, 125, 0.12);
-  line-height: 1.5;
   color: var(--cyber-or);
 }
-:root.contraste-eleve .cyber-oeuvre-numero { border-color: var(--texte); background: none; color: var(--texte); }
-.cyber-oeuvre-titre { margin-top: var(--e-2); font-weight: 650; line-height: 1.3; }
-.cyber-oeuvre-etat { font-size: var(--t-petit); color: var(--texte-doux); }
-.cyber-oeuvre.est-courant .cyber-oeuvre-numero,
-.cyber-oeuvre.est-courant .cyber-oeuvre-etat { color: var(--cyber-or); }
-.cyber-oeuvre.est-ouvert .cyber-oeuvre-etat { color: var(--succes); }
 
 .cadenas { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: square; }
 
 /* --- La scène : l'énigme dans un grand panneau, la fiche et le Voyageur à côté ------- */
 
-.cyber-scene { padding-block: clamp(var(--e-7), 6vw, var(--e-9)); }
-:root:not(.contraste-eleve) .cyber-scene {
-  background: radial-gradient(ellipse 60% 50% at 80% 10%, rgba(201, 166, 125, 0.07), transparent 70%);
+.cyber-scene { position: relative; isolation: isolate; padding-block: clamp(var(--e-7), 6vw, var(--e-9)); }
+/* Derrière les panneaux de verre : la photo du coffre en cours, très assombrie */
+:root:not(.contraste-eleve) .cyber-scene::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, #000000 0%, rgba(0, 0, 0, 0.72) 18%, rgba(0, 0, 0, 0.78) 82%, #000000 100%),
+    var(--cyber-photo, none) center / cover no-repeat;
+  filter: grayscale(0.4);
 }
 
 .cyber-niveau {

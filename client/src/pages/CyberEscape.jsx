@@ -4,10 +4,10 @@ import { coffreCourant, useCyber } from '../stores/cyber.js';
 import Niveau from '../components/cyber/Niveau.jsx';
 import Dossier from '../components/cyber/Dossier.jsx';
 import Rapport from '../components/cyber/Rapport.jsx';
-import Galerie from '../components/cyber/Galerie.jsx';
+import Eventail from '../components/cyber/Eventail.jsx';
+import Icone from '../components/Icone.jsx';
 import '../styles/cyber.css';
 
-const deux = (n) => String(n).padStart(2, '0');
 
 // Défi AMAN Technologies : « Brèche dans l'archive ». Un pirate a scellé les souvenirs du
 // Voyageur (2027 → 2046) dans quatre coffres ; chaque bonne réponse en rouvre un.
@@ -65,85 +65,60 @@ export default function CyberEscape() {
   // L'image de la une : celle choisie avec les flèches, sinon le coffre en cours.
   const numeroVedette = vue ?? Math.min(courant, total);
   const vedette = mission?.niveaux.find((v) => v.n === numeroVedette);
-  const defiler = (pas) => setVue(((numeroVedette - 1 + pas + total) % total) + 1);
   const cible = fini ? '#cyber-fin' : `#titre-coffre-${courant}`;
 
   return (
     <div className="cyber">
       <header className="cyber-une">
+        {/* La photo du coffre choisi, en plein cadre derrière la scène, comme les salles */}
         {vedette?.visuel && (
           <div className={`cyber-une-fond${dossiers[vedette.n] ? ' est-ouvert' : ''}`} aria-hidden="true">
             <div className="cyber-une-photo" style={{ backgroundImage: `url("${vedette.visuel.fichier}")` }} />
           </div>
         )}
         <div className="conteneur cyber-une-contenu">
-          <p className="cyber-surtitre">
-            <span>Défi AMAN Technologies</span>
-            <span className="cyber-trait" aria-hidden="true" />
-            <span>{total || 5} coffres, {total || 5} énigmes, un pirate</span>
-          </p>
-          <h1>{mission?.titre ?? 'Brèche dans l\'archive'}</h1>
+          <p className="cyber-badge">Défi AMAN Technologies · {total || 5} coffres, un pirate</p>
+          <h1>{mission?.titre ?? "Brèche dans l'archive"}</h1>
           {mission && (
             <blockquote className="cyber-intro">
               <p>{mission.intro}</p>
               <footer>Le Voyageur</footer>
             </blockquote>
           )}
-          {mission && (
-            <div className="cyber-une-actions">
-              <a href={cible} className="cyber-cta">
-                {fini ? 'Lire le rapport de mission' : ouverts ? 'Reprendre l\'enquête' : 'Commencer l\'enquête'}
-              </a>
-              <button type="button" className="cyber-sons" aria-pressed={sons} onClick={basculerSons}>
-                Sons {sons ? 'activés' : 'coupés'}
-              </button>
-            </div>
-          )}
-
-          {vedette && (
-            <div className="cyber-une-pied">
-              <p className="cyber-une-legende">
-                <span>Coffre {deux(vedette.n)} · {vedette.categorie}</span>
-                <strong>{vedette.titre}</strong>
-                <span className="cyber-une-etat">{dossiers[vedette.n] ? 'Ouvert' : vedette.n === courant ? 'En cours' : 'Scellé'}</span>
-              </p>
-              {/* Le sélecteur de coffres : des vignettes, comme les bustes d'une galerie */}
-              <div className="cyber-vignettes">
-                <button type="button" className="cyber-vignettes-fleche" onClick={() => defiler(-1)} aria-label="Coffre précédent">
-                  <span aria-hidden="true">‹</span>
-                </button>
-                <ul>
-                  {mission.niveaux.map((v) => (
-                    <li key={v.n}>
-                      <button
-                        type="button"
-                        className={`cyber-vignette${dossiers[v.n] ? ' est-ouvert' : ''}`}
-                        aria-pressed={v.n === vedette.n}
-                        aria-label={`Voir le coffre ${v.n} : ${v.titre}`}
-                        onClick={() => setVue(v.n)}
-                      >
-                        {v.visuel && <img src={v.visuel.fichier} alt="" loading="lazy" decoding="async" />}
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-                <button type="button" className="cyber-vignettes-fleche" onClick={() => defiler(1)} aria-label="Coffre suivant">
-                  <span aria-hidden="true">›</span>
-                </button>
-                <p className="cyber-vignettes-compte" aria-hidden="true">{vedette.n}/{total}</p>
-              </div>
-            </div>
-          )}
         </div>
 
         {mission && (
-          <div className="conteneur cyber-une-galerie">
-            <p className="cyber-pagination">
-              <span className="visuellement-cache">{ouverts} coffre{ouverts > 1 ? 's' : ''} ouvert{ouverts > 1 ? 's' : ''} sur {total}</span>
-              <span aria-hidden="true"><strong>{deux(ouverts)}</strong> / {deux(total)} ouverts</span>
-              <span className="cyber-pagination-jauge" aria-hidden="true"><span style={{ width: `${(ouverts / total) * 100}%` }} /></span>
-            </p>
-            <Galerie niveaux={mission.niveaux} dossiers={dossiers} courant={courant} />
+          <div className="cyber-plateau">
+            {/* Barre verticale de raccourcis, comme dans les salles */}
+            <nav className="cyber-barre" aria-label="Raccourcis de l'enquête">
+              <a href={cible} aria-label={fini ? 'Lire le rapport de mission' : "Aller à l'énigme en cours"} title="Énigme en cours">
+                <Icone nom="fiche" />
+              </a>
+              <a href="#titre-archives" aria-label="Archives restaurées" title="Archives restaurées">
+                <Icone nom="cadre" />
+              </a>
+              <button type="button" aria-pressed={sons} onClick={basculerSons} aria-label="Sons de l'enquête" title={sons ? 'Sons activés' : 'Sons coupés'}>
+                <Icone nom="audio" />
+              </button>
+            </nav>
+            <Eventail
+              niveaux={mission.niveaux}
+              dossiers={dossiers}
+              courant={courant}
+              vedette={numeroVedette}
+              onChoisir={setVue}
+            />
+          </div>
+        )}
+
+        {mission && (
+          <div className="conteneur cyber-une-actions">
+            <a href={cible} className="cyber-cta">
+              {fini ? 'Lire le rapport de mission' : ouverts ? "Reprendre l'enquête" : "Commencer l'enquête"}
+            </a>
+            <button type="button" className="cyber-sons" aria-pressed={sons} onClick={basculerSons}>
+              <Icone nom="audio" taille={16} /> Sons {sons ? 'activés' : 'coupés'}
+            </button>
           </div>
         )}
       </header>
@@ -157,7 +132,7 @@ export default function CyberEscape() {
       )}
 
       {mission && (
-        <div className="cyber-scene">
+        <div className="cyber-scene" style={vedette?.visuel ? { '--cyber-photo': `url("${niveau?.visuel?.fichier ?? vedette.visuel.fichier}")` } : undefined}>
           <div className="conteneur">
             {niveau && (
               <Niveau

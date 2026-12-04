@@ -25,7 +25,7 @@ Sur Render : Environment → ajouter `CYBER_SECRET` (valeur longue et aléatoire
 - `server/data/cyber-archives.json` : coffres chiffrés, produits par le script.
 - `scripts/sceller-archives.js` : lit `cyber-reponses.local.json` (non versionné), chiffre les
   coffres et fabrique `client/public/cyber/` (photo au commentaire JPEG, journal d'accès).
-- Interface : `client/src/pages/CyberEscape.jsx`, `client/src/components/cyber/` (Coffre, Galerie,
+- Interface : `client/src/pages/CyberEscape.jsx`, `client/src/components/cyber/` (Coffre, Eventail,
   Niveau, Voyageur, Decision, Courriels, Outils, Dossier, Rapport, `sons.js`), `client/src/stores/cyber.js`, `client/src/styles/cyber.css`.
 - Tests : `node --test server/cyber/` (20 tests : crypto, jeton falsifié, niveau sauté, jeton d'une
   autre version, archives invalides, verrou progressif, 400, 403, 429, 503).
@@ -56,16 +56,20 @@ site avant l'ouverture du coffre.
 Même habillage que le site principal : `/cyber` fait partie des pages « sombres » (classe
 `.page-sombre` posée par `App.jsx` et `main.jsx` : fond noir, texte ivoire, barre de navigation en
 capsule). `.cyber` dans `cyber.css` reprend ces valeurs et ajoute l'or de la galerie des salles
-(`#c9a67d`) pour les repères et les cartes arrondies de cette galerie.
-- **Une** : comme l'accueil, titre en capitales serif et lien souligné « Commencer l'enquête → » ;
-  photo du coffre en grand (noir et blanc tant qu'il est scellé), vignettes des 5 coffres avec
-  flèches et « 1/5 ».
-- **Galerie** : les 5 coffres en cartes arrondies (étiquette en pastille dorée), qui flottent
-  doucement ; la couleur revient à l'ouverture.
+(`#c9a67d`) pour les repères. Les motifs viennent des pages « Les salles » et « La frise » :
+- **Une** : photo du coffre choisi en plein cadre sous un voile (noir et blanc tant qu'il est
+  scellé), pastille « Défi AMAN Technologies » au-dessus d'un titre serif, comme la frise.
+- **Éventail des coffres** (`Eventail.jsx`), comme celui des salles : la carte du coffre au centre,
+  photo plein cadre et texte posé dessus (état en pastille, énoncé, lien « Ouvrir le coffre → »),
+  ses voisins en retrait de chaque côté (éventail circulaire), la capsule de verre dessous
+  (‹ numéro, titre, avancement ›) et les points d'avancement. À gauche, la barre verticale de
+  raccourcis (énigme, archives, sons).
+- **Panneaux en verre dépoli** (flou, bord blanc translucide, coins de 24 px, boutons en pilule)
+  posés sur la photo du coffre en cours, très assombrie.
 - **Coffre en cours** : l'énigme dans un grand panneau ; à côté, la « pièce exposée » (le coffre et
   sa fiche : domaine, état, essais, indices) et la « note du Voyageur », qui réagit au joueur.
 - **Sons** discrets synthétisés dans le navigateur, **coupés par défaut** (bouton « Sons »).
-- **Contraste élevé** : noir, blanc et jaune du musée, sans photo de fond, ni ombre, ni filtre.
+- **Contraste élevé** : noir, blanc et jaune du musée, sans photo de fond, ni verre dépoli, ni filtre.
 - **Mouvement réduit** : aucune animation ni transition. Aucun effet ne touche le texte.
 
 ## Choix de sécurité (pour le jury)
