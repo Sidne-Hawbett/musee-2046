@@ -25,7 +25,9 @@ const sansRetour = (chemin) =>
   chemin === '/'
   || chemin === '/salles'
   || chemin === '/frise'
-  || chemin === '/recherche';
+  || chemin === '/recherche'
+  // Page sombre : la barre de navigation y est posée sur le contenu et couvrirait le bouton.
+  || /^\/cyber\/?$/.test(chemin);
 
 // Les routes immersives occupent tout l'écran, sans en-tête ni pied de page.
 const estImmersive = (chemin) => /^\/visite(\/|$)|^\/visite-guidee(\/|$)/.test(chemin);

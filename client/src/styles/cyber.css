@@ -100,7 +100,8 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  padding-block: clamp(var(--e-6), 5vw, var(--e-8)) var(--e-7);
+  /* La barre de navigation (60 px) est posée sur la page : on la dégage. */
+  padding-block: calc(60px + clamp(var(--e-5), 3vw, var(--e-7))) var(--e-7);
   background: var(--fond);
   color: var(--texte);
 }
