@@ -45,6 +45,17 @@ export const aUnCredit = (element) => Boolean(element?.image?.credit || element?
 // on ne prête pas cette description à la tuile.
 export const altSansPhoto = (oeuvre) => `Photo indisponible pour « ${oeuvre.titre} ».`;
 
+// Photo de fond commune (public/images/fond-site.jpg) : la licence CC BY-SA impose de citer l'auteur.
+export const FOND_SITE = {
+  nom: 'Fond du site',
+  photo: '/images/fond-site.jpg',
+  image: {
+    credit: 'PattayaPatrol (image redimensionnée)',
+    licence: 'CC BY-SA 4.0',
+    source: 'https://commons.wikimedia.org/wiki/File:DSC_6211_Crowd_member_holding_up_a_phone_to_capture_a_nighttime_waterfront_light_display_with_colorful_bokeh_lights_reflecting_on_the_water.jpg',
+  },
+};
+
 export function usePhoto(oeuvre) {
   const src = oeuvre?.image ? adresse(oeuvre) : null;
   const absente = useAbsentes((s) => s.adresses.has(src));

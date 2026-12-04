@@ -9,9 +9,10 @@
     "speciale": false,
     "image": {
       "fichier": "climat.jpg",
-      "alt": "Salle d'exposition sombre au sol noir miroir : projections lumineuses vert émeraude et or d'une forêt bioluminescente et de rubans d'énergie propre sur les murs et le plafond.",
-      "credit": "Musée 2046",
-      "licence": "Création originale"
+      "alt": "Photo : avant le lever du soleil, une mer de nuages bleus entre les montagnes sous un ciel rose.",
+      "credit": "Alpsdake",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Sea_of_clouds_from_Mount_Karamstsu.jpg"
     }
   },
   {
@@ -24,9 +25,10 @@
     "speciale": false,
     "image": {
       "fichier": "sante.jpg",
-      "alt": "Salle d'exposition sombre au sol noir miroir : projections holographiques rouge corail et bleu cyan de doubles hélices d'ADN, de cellules lumineuses et d'ondes cardiaques.",
-      "credit": "Musée 2046",
-      "licence": "Création originale"
+      "alt": "Image de microscope : une coupe de cervelet de souris, dont les neurones dessinent des rubans clairs sur fond noir.",
+      "credit": "Achinraj",
+      "licence": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Mouse_cerebellar_sclices_showing_Purkinje_neurons.jpg"
     }
   },
   {
@@ -39,9 +41,10 @@
     "speciale": false,
     "image": {
       "fichier": "espace.jpg",
-      "alt": "Salle d'exposition sombre au sol noir miroir : projections lumineuses bleu nuit et or d'un trou noir, de nébuleuses et de constellations sur les murs et le plafond.",
-      "credit": "Musée 2046",
-      "licence": "Création originale"
+      "alt": "Photo panoramique : la Voie lactée forme une arche au-dessus de l'observatoire de Paranal, au Chili.",
+      "credit": "ESO/G. Brammer",
+      "licence": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:A_Milky_Arc_Over_Paranal.jpg"
     }
   },
   {
@@ -54,9 +57,10 @@
     "speciale": false,
     "image": {
       "fichier": "numerique.jpg",
-      "alt": "Salle d'exposition sombre au sol noir miroir : visage filaire lumineux bleu-vert, lignes de code projetées au plafond et silhouettes numériques iridescentes sur les murs.",
-      "credit": "Musée 2046",
-      "licence": "Création originale"
+      "alt": "Photo abstraite : des traînées de lumière dorées traversent un flou bleu nuit.",
+      "credit": "A S M Jobaer",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Long-exposure_golden_light_trails_and_motion_blur_at_night,_Bangladesh.jpg"
     }
   },
   {
@@ -69,9 +73,10 @@
     "speciale": false,
     "image": {
       "fichier": "societe.jpg",
-      "alt": "Salle d'exposition sombre au sol noir miroir : silhouettes humaines lumineuses dorées reliées par des fils de lumière et des ondes chaleureuses sur les murs.",
-      "credit": "Musée 2046",
-      "licence": "Création originale"
+      "alt": "Photo : au coucher du soleil, de petites silhouettes sur une plage face à une baie couverte de bateaux.",
+      "credit": "PattayaPatrol",
+      "licence": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:DSC_8422_Golden_sunset_over_a_busy_bay_silhouettes_of_people_on_the_beach_and_boats_drifting_on_the_shimmering_water.jpg"
     }
   },
   {
@@ -84,9 +89,10 @@
     "speciale": true,
     "image": {
       "fichier": "insolite.jpg",
-      "alt": "Salle d'exposition sombre au sol noir miroir : projections lumineuses dorées et turquoise d'engrenages, de vélos ailés, de montgolfières à hélices et d'inventions mécaniques.",
-      "credit": "Musée 2046",
-      "licence": "Création originale"
+      "alt": "Photo : trois montgolfières sombres dans un ciel orangé, près d'un soleil bas.",
+      "credit": "Whit Welles",
+      "licence": "CC BY 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Balloons_Mara.jpg"
     }
   },
   {
@@ -99,9 +105,10 @@
     "speciale": true,
     "image": {
       "fichier": "science-fiction.jpg",
-      "alt": "Salle d'exposition sombre au sol noir miroir : projections holographiques cyan et violettes d'un portail de téléportation, de vaisseaux rétro-futuristes et de cités de demain.",
-      "credit": "Musée 2046",
-      "licence": "Création originale"
+      "alt": "Image composite et colorisée du rover Curiosity : un paysage de Mars aux teintes orangées et bleues, avec une partie du robot au premier plan.",
+      "credit": "NASA/JPL-Caltech",
+      "licence": "Domaine public",
+      "source": "https://commons.wikimedia.org/wiki/File:Curiosity_Sends_a_Postcard_From_Mount_Sharp%E2%80%99s_Boxwork_Region_(PIA26680).jpg"
     }
   }
 ]

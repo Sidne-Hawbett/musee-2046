@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { anneeTexte, useMusee } from '../stores/musee.js';
 import { useTitre } from '../hooks/useTitre.js';
 import { LigneCredit } from '../components/CreditPhoto.jsx';
-import { aUnCredit } from '../utils/photo.js';
+import { aUnCredit, FOND_SITE } from '../utils/photo.js';
 import LectureAudio from '../components/LectureAudio.jsx';
 
 export default function APropos() {
@@ -74,16 +74,15 @@ export default function APropos() {
         </p>
       </section>
 
-      {decors.length > 0 && (
-        <section aria-labelledby="decors">
-          <h2 id="decors">Photos de fond</h2>
-          <ul className="liste-nue">
-            {decors.map((d) => (
-              <li key={d.cle}><LigneCredit image={d.image} prefixe={d.prefixe} /></li>
-            ))}
-          </ul>
-        </section>
-      )}
+      <section aria-labelledby="decors">
+        <h2 id="decors">Photos de fond</h2>
+        <ul className="liste-nue">
+          <li><LigneCredit image={FOND_SITE.image} prefixe={FOND_SITE.nom} /></li>
+          {decors.map((d) => (
+            <li key={d.cle}><LigneCredit image={d.image} prefixe={d.prefixe} /></li>
+          ))}
+        </ul>
+      </section>
 
       <section aria-labelledby="sources">
         <h2 id="sources">Sources des œuvres</h2>

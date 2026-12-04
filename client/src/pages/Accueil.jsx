@@ -6,6 +6,7 @@ import { useTitre } from '../hooks/useTitre.js';
 import FondEpoque from '../components/FondEpoque.jsx';
 import AnneesGeantes from '../components/AnneesGeantes.jsx';
 import CreditFond from '../components/CreditFond.jsx';
+import { FOND_SITE } from '../utils/photo.js';
 import TuilesSalles from '../components/TuilesSalles.jsx';
 import RecitVoyageur from '../components/RecitVoyageur.jsx';
 import JaugeMemoire from '../components/JaugeMemoire.jsx';
@@ -56,7 +57,7 @@ export default function Accueil() {
             </p>
           </div>
           <AnneesGeantes />
-          <CreditFond epoque={epoque} />
+          <CreditFond epoque={FOND_SITE} />
         </div>
       </section>
 

@@ -585,9 +585,10 @@
    ========================================================================== */
 
 :root:not(.contraste-eleve) body:has(.collection-ecran) {
+  /* La photo reste dans le bandeau ; dessous, un fond sobre sans la répéter. */
   background:
-    linear-gradient(180deg, rgba(0, 0, 0, 0.48) 0%, rgba(0, 0, 0, 0.8) 45%, rgba(0, 0, 0, 0.92) 100%),
-    url('/images/fond-site.jpg') center top / cover no-repeat fixed,
+    radial-gradient(ellipse 60% 35% at 50% 0%, rgba(207, 198, 180, 0.07) 0%, transparent 70%),
+    linear-gradient(180deg, #000000 0%, #0a0a0c 40%, #050506 100%) fixed,
     #000000;
 }
 

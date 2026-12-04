@@ -55,9 +55,10 @@
 :root.ambiance.page-accueil[data-theme][data-epoque]:not(.contraste-eleve) body,
 :root.page-sombre:not(.contraste-eleve) body:has(.collection-ecran),
 :root.ambiance.page-sombre[data-theme][data-epoque]:not(.contraste-eleve) body:has(.collection-ecran) {
+  /* Sous l'affiche, un fond sobre : la photo n'est montrée qu'une fois, dans l'affiche. */
   background:
-    linear-gradient(180deg, rgba(0, 0, 0, 0.34) 0%, rgba(0, 0, 0, 0.72) 48%, rgba(0, 0, 0, 0.92) 100%),
-    url('/images/fond-site.jpg') center top / cover no-repeat fixed,
+    radial-gradient(ellipse 60% 35% at 50% 0%, rgba(207, 198, 180, 0.07) 0%, transparent 70%),
+    linear-gradient(180deg, #000000 0%, #0a0a0c 40%, #050506 100%) fixed,
     #000000;
 }
 
@@ -83,7 +84,7 @@
   z-index: -1;
   inset: 0;
   background:
-    linear-gradient(90deg, rgba(0, 0, 0, 0.84) 0%, rgba(0, 0, 0, 0.45) 44%, rgba(0, 0, 0, 0.08) 80%),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.66) 46%, rgba(0, 0, 0, 0.12) 82%),
     linear-gradient(180deg, rgba(0, 0, 0, 0.58) 0%, transparent 22%, transparent 70%, #000000 100%);
   pointer-events: none;
 }
