@@ -12,7 +12,7 @@ export const ITERATIONS = 600_000; // recommandation OWASP pour PBKDF2-SHA256
 const LONGUEUR_CLE = 32; // AES-256
 const DUREE_JETON = 7 * 24 * 3600 * 1000; // une semaine pour finir la mission
 
-// « Aurore », « AURORE » et «  aurore » sont la même réponse.
+// « Boussole », « BOUSSOLE » et «  boussole » sont la même réponse.
 export function normaliser(reponse) {
   return String(reponse)
     .normalize('NFD')

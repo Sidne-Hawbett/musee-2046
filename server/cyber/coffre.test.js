@@ -9,22 +9,22 @@ test('normaliser ignore casse, accents et espaces', () => {
 });
 
 test('la bonne réponse ouvre le coffre, toute autre échoue', async () => {
-  const coffre = await sceller('Aurore', { souvenir: 'test' }, RAPIDE);
-  assert.deepEqual(await ouvrir(' aurore ', coffre), { souvenir: 'test' });
-  assert.equal(await ouvrir('aurora', coffre), null);
+  const coffre = await sceller('Boussole', { souvenir: 'test' }, RAPIDE);
+  assert.deepEqual(await ouvrir(' boussole ', coffre), { souvenir: 'test' });
+  assert.equal(await ouvrir('boussola', coffre), null);
   assert.equal(await ouvrir('', coffre), null);
 });
 
 test('un coffre modifié est refusé (intégrité GCM)', async () => {
-  const coffre = await sceller('Aurore', { souvenir: 'test' }, RAPIDE);
+  const coffre = await sceller('Boussole', { souvenir: 'test' }, RAPIDE);
   const octets = Buffer.from(coffre.donnees, 'base64');
   octets[0] ^= 1;
-  assert.equal(await ouvrir('Aurore', { ...coffre, donnees: octets.toString('base64') }), null);
+  assert.equal(await ouvrir('Boussole', { ...coffre, donnees: octets.toString('base64') }), null);
 });
 
 test('aucune trace de la réponse dans le coffre scellé', async () => {
-  const coffre = await sceller('Aurore', { souvenir: 'x' }, RAPIDE);
-  assert.ok(!JSON.stringify(coffre).toUpperCase().includes('AURORE'));
+  const coffre = await sceller('Boussole', { souvenir: 'x' }, RAPIDE);
+  assert.ok(!JSON.stringify(coffre).toUpperCase().includes('BOUSSOLE'));
 });
 
 test('jeton : valide pour son niveau seulement', () => {
@@ -48,7 +48,7 @@ test('jeton expiré : refusé', () => {
 });
 
 test('Vigenère : aller-retour', () => {
-  const chiffre = vigenere('Le mot est aurore', 'glace');
-  assert.notEqual(chiffre, 'LE MOT EST AURORE');
-  assert.equal(vigenere(chiffre, 'GLACE', -1), 'LE MOT EST AURORE');
+  const chiffre = vigenere('Le mot est boussole', 'phare');
+  assert.notEqual(chiffre, 'LE MOT EST BOUSSOLE');
+  assert.equal(vigenere(chiffre, 'PHARE', -1), 'LE MOT EST BOUSSOLE');
 });
