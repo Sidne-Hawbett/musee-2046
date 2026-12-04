@@ -1,26 +1,26 @@
 /* ==========================================================================
    Cyber Escape Challenge — « Brèche dans l'archive » (défi AMAN Technologies)
 
-   La salle des coffres, la nuit : une exception assumée au thème clair du musée,
-   limitée à cette page. Fond photographique assombri, panneaux de verre dépoli,
-   grands titres en serif, un seul accent doré.
+   La salle des coffres, de nuit, traitée comme une salle de musée : des photos
+   accrochées avec leur cartel, de grands titres en capitales serif, des filets
+   fins plutôt que des boîtes, un seul panneau par coffre. Exception assumée au
+   thème clair du musée, limitée à cette page.
 
-   Les jetons du musée sont redéfinis pour cette salle seulement (mêmes rôles,
-   valeurs sombres) : les composants partagés (cartes d'œuvres, boutons) suivent.
+   Les jetons du musée sont redéfinis ici seulement (mêmes rôles, valeurs
+   sombres) : les composants partagés (cartes d'œuvres, boutons) suivent.
    En contraste élevé, rien n'est redéfini : noir, blanc et jaune du musée, sans
-   transparence ni flou. Toute animation et toute 3D se coupent avec les réglages.
+   transparence, sans filtre sur les photos. Toute animation se coupe avec les
+   réglages, et aucun effet ne touche le texte.
    ========================================================================== */
 
 .cyber {
   --cyber-mono: ui-monospace, 'Cascadia Mono', 'SF Mono', Consolas, 'Liberation Mono', monospace;
-  /* Verre : en contraste élevé, des aplats sans transparence */
+  --cyber-or: var(--accent);
+  /* Panneau : en contraste élevé, un aplat sans transparence */
   --verre: var(--fond);
-  --verre-fort: var(--fond);
   --verre-bord: var(--texte);
   --verre-flou: none;
-  --verre-ombre: none;
   --arrondi: 0;
-  --arrondi-grand: 0;
 
   position: relative;
   isolation: isolate;
@@ -29,93 +29,74 @@
 }
 
 :root:not(.contraste-eleve) .cyber {
-  --fond: #0c0b0a;
-  --fond-2: #161412;
-  --fond-3: #1f1c19;
-  --fond-4: #2b2723;
-  --texte: #f5f1ea;
-  --texte-doux: #c9c1b4;          /* 9:1 sur le fond, 6:1 au moins sur le verre */
-  --filet: rgba(255, 244, 228, 0.14);
-  --bordure: #8e877c;
-  --accent: #dcbb85;              /* or pâle : 10:1 sur le fond */
-  --accent-hover: #f0d7ab;
-  --accent-texte: #1b1409;
+  --fond: #0d0c0b;
+  --fond-2: #151412;
+  --fond-3: #1d1b18;
+  --fond-4: #282521;
+  --texte: #f2ede4;
+  --texte-doux: #bdb5a8;          /* 8,9:1 sur le fond, 6:1 au moins sur le panneau */
+  --filet: rgba(242, 237, 228, 0.16);
+  --bordure: #8a8378;
+  --accent: #f2ede4;              /* l'ivoire : bouton principal, liens forts */
+  --accent-hover: #ffffff;
+  --accent-texte: #0d0c0b;
+  --cyber-or: #c9a66b;            /* l'or, rare : surtitres et numéros (7,6:1) */
   --focus: #ffffff;
-  --succes: #93dfb5;
-  --erreur: #ffaba3;
-  --verre: rgba(24, 21, 18, 0.58);
-  --verre-fort: rgba(18, 16, 14, 0.8);
-  --verre-bord: rgba(255, 244, 228, 0.16);
-  --verre-flou: blur(22px) saturate(140%);
-  --verre-ombre: 0 30px 80px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-  --arrondi: 1rem;
-  --arrondi-grand: 1.75rem;
-  --rayon: 999px;                 /* boutons en pilule, comme les commandes flottantes */
+  --succes: #8fd6ac;
+  --erreur: #ff9f96;
+  --verre: rgba(13, 12, 11, 0.72);
+  --verre-bord: rgba(242, 237, 228, 0.14);
+  --verre-flou: blur(18px);
+  --arrondi: 2px;
+  --rayon: 2px;
   color-scheme: dark;
 }
 
-/* Le fond : la photo de la salle « numérique », très assombrie, et un halo doré.
-   Pas de filtre sur un parent en 3D : le fond est un pseudo-élément à part. */
-:root:not(.contraste-eleve) .cyber::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background:
-    radial-gradient(ellipse 70% 45% at 50% 18%, rgba(220, 187, 133, 0.16), transparent 70%),
-    linear-gradient(180deg, rgba(12, 11, 10, 0.7) 0%, rgba(12, 11, 10, 0.9) 38rem, #0c0b0a 70rem),
-    url('/images/salles/numerique.jpg') center top / cover no-repeat;
-}
-:root.fond-anime:not(.contraste-eleve) .cyber::before { background-attachment: scroll, scroll, fixed; }
-
-/* Panneau de verre, partagé par tous les blocs de la salle */
-.cyber-niveau-texte,
-.cyber-dock,
-.cyber-boite,
-.cyber-dossier,
-.cyber-rapport,
-.cyber-coulisses,
-.cyber-courriel,
-.cyber-vitrine {
-  background: var(--verre);
-  border: 1px solid var(--verre-bord);
-  border-radius: var(--arrondi-grand);
-  box-shadow: var(--verre-ombre);
-  -webkit-backdrop-filter: var(--verre-flou);
-  backdrop-filter: var(--verre-flou);
-}
-
-/* Titres : la serif du Voyageur, fine et ample */
+/* Titres : capitales serif, espacées, comme les salles d'un grand musée */
 .cyber h1,
 .cyber h2,
 .cyber h3 {
   font-family: var(--citation);
   font-weight: 400;
-  letter-spacing: -0.01em;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
-
-/* --- Tête : le titre, puis les coffres accrochés comme des tableaux ---------- */
-
-.cyber-entete { padding-block: clamp(var(--e-7), 8vw, var(--e-9)) var(--e-7); text-align: center; }
-.cyber-entete .conteneur { display: flex; flex-direction: column; align-items: center; }
-.cyber-surtitre { width: 100%; }
 
 .cyber-surtitre {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
   gap: var(--e-2) var(--e-4);
   margin: 0 0 var(--e-5);
   font-size: var(--t-petit);
   font-weight: 500;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--cyber-or);
 }
-.cyber-surtitre-trait { width: var(--e-8); height: 1px; background: currentColor; }
+.cyber-trait { width: var(--e-8); height: 1px; background: currentColor; }
 
-.cyber-entete h1 { font-size: var(--t-geant); line-height: 1; max-width: 14ch; margin-bottom: var(--e-6); }
+.cadenas { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: square; }
+
+/* --- La une : le titre à gauche, le coffre en cours accroché à droite ------------ */
+
+.cyber-une { padding-block: clamp(var(--e-7), 7vw, var(--e-9)) var(--e-7); border-bottom: 1px solid var(--filet); }
+
+.cyber-une-grille {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--e-7) clamp(var(--e-6), 6vw, var(--e-9));
+  align-items: end;
+}
+@media (max-width: 52rem) { .cyber-une-grille { grid-template-columns: minmax(0, 1fr); } }
+
+.cyber-une h1 {
+  max-width: 12ch;
+  margin-bottom: var(--e-6);
+  font-size: clamp(2.6rem, 6.4vw, 5.6rem);
+  line-height: 0.98;
+  letter-spacing: 0.03em;
+}
 
 .cyber-intro,
 .cyber-souvenir {
@@ -124,190 +105,235 @@
   font-size: var(--t-chapeau);
   line-height: 1.55;
 }
-.cyber-intro { max-width: 40rem; }
-.cyber-intro p { margin: 0 auto var(--e-2); color: var(--texte-doux); }
+.cyber-intro { max-width: 36rem; padding-left: var(--e-5); border-left: 1px solid var(--cyber-or); }
+.cyber-intro p { margin: 0 0 var(--e-2); color: var(--texte-doux); font-style: italic; }
 .cyber-intro footer,
-.cyber-souvenir footer { font: 500 var(--t-petit) / 1.4 var(--sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.cyber-souvenir footer { font: 500 var(--t-petit) / 1.4 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--cyber-or); }
 .cyber-intro footer::before,
 .cyber-souvenir footer::before { content: '— '; }
 
-/* Le carrousel des coffres */
-.cyber-carrousel {
-  --largeur-vitrine: clamp(10rem, 17vw, 14rem);
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
-  gap: var(--e-3);
-  width: 100%;
-  max-width: 64rem;
-  margin: var(--e-8) auto var(--e-6);
-  padding: 0 var(--gouttiere);
-  list-style: none;
-}
-.cyber-vitrine {
-  display: flex;
-  flex-direction: column;
-  padding: var(--e-3);
-  text-align: left;
-}
-.cyber-vitrine-image {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 1;
-  padding: var(--e-4);
-  border-radius: var(--arrondi);
-  background: radial-gradient(circle at 50% 40%, var(--fond-4), var(--fond-2) 75%);
-}
-.cyber-vitrine .coffre { max-width: 100%; }
-.cyber-vitrine-cartel { display: grid; gap: 0; padding: var(--e-3) var(--e-2) var(--e-1); }
-.cyber-vitrine-titre { font-family: var(--citation); font-size: var(--t-moyen); line-height: 1.2; }
-.cyber-vitrine-cat { font-size: var(--t-petit); color: var(--texte-doux); }
-.cyber-vitrine-etat {
-  justify-self: start;
-  margin-top: var(--e-2);
-  padding: 0 var(--e-2);
-  border: 1px solid var(--verre-bord);
-  border-radius: 999px;
-  font-size: var(--t-petit);
-  font-weight: 600;
-}
-.cyber-vitrine.est-ouvert .cyber-vitrine-etat { border-color: var(--succes); color: var(--succes); }
-.cyber-vitrine.est-courant { border-color: var(--accent); }
-.cyber-vitrine.est-courant .cyber-vitrine-etat { border-color: var(--accent); color: var(--accent); }
-
-/* En profondeur : le coffre en cours au centre, les autres de biais (comme une galerie). */
-@media (min-width: 48rem) {
-  .cyber-carrousel.est-3d {
-    position: relative;
-    display: block;
-    max-width: none;
-    height: calc(var(--largeur-vitrine) + 9.5rem);
-    perspective: 1400px;
-    transform-style: preserve-3d;
-  }
-  .cyber-carrousel.est-3d .cyber-vitrine {
-    position: absolute;
-    top: 0;
-    left: 50%;
-    width: var(--largeur-vitrine);
-    margin-left: calc(var(--largeur-vitrine) / -2);
-    opacity: 0.82;
-    transform:
-      translateX(calc(var(--d) * var(--largeur-vitrine) * 0.92))
-      translateZ(calc(var(--abs) * -6rem))
-      rotateY(calc(var(--d) * 26deg));
-    transition: transform 0.9s cubic-bezier(0.22, 0.8, 0.24, 1), opacity 0.9s ease;
-  }
-  .cyber-carrousel.est-3d .cyber-vitrine.est-courant {
-    opacity: 1;
-    transform: translateX(calc(var(--d) * var(--largeur-vitrine) * 0.92)) translateZ(4rem);
-  }
-}
-
-/* Le « dock » flottant : où en est la mission */
-.cyber-dock {
+.cyber-une-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
-  gap: var(--e-3) var(--e-5);
-  margin: 0 auto;
-  padding: var(--e-3) var(--e-3) var(--e-3) var(--e-5);
-  border-radius: 999px;
-  text-align: left;
+  gap: var(--e-4) var(--e-7);
+  margin-top: var(--e-7);
 }
-.cyber-compte { margin: 0; font-size: var(--t-interface); color: var(--texte-doux); }
-.cyber-compte strong { margin-right: var(--e-1); font-family: var(--citation); font-size: var(--t-grand); font-weight: 400; color: var(--texte); }
-.cyber-dock-jauge { width: clamp(5rem, 14vw, 10rem); height: 4px; border-radius: 999px; background: var(--filet); overflow: hidden; }
-.cyber-dock-jauge span { display: block; height: 100%; background: var(--accent); }
-.cyber-dock-lien {
+
+/* L'appel : un lien souligné et une flèche, pas une pilule */
+.cyber-cta {
   display: inline-flex;
   align-items: center;
+  gap: var(--e-3);
   min-height: 44px;
-  padding: 0 var(--e-5);
-  border-radius: 999px;
-  background: var(--accent);
-  color: var(--accent-texte);
+  font-size: var(--t-petit);
   font-weight: 600;
-  text-decoration: none;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--texte);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.6em;
 }
-.cyber-dock-lien:hover { background: var(--accent-hover); text-decoration: underline; }
-.cadenas { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: square; }
+.cyber-cta::after { content: '→'; font-size: 1.2em; letter-spacing: 0; text-decoration: none; }
+.cyber-cta:hover { color: var(--cyber-or); }
 
-/* --- Un coffre : le coffre sur son socle, l'énigme dans un panneau de verre ------ */
+.cyber-pagination {
+  display: flex;
+  align-items: center;
+  gap: var(--e-3);
+  margin: 0;
+  font-size: var(--t-petit);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--texte-doux);
+  font-variant-numeric: tabular-nums;
+}
+.cyber-pagination strong { font-family: var(--citation); font-size: var(--t-grand); font-weight: 400; letter-spacing: 0; color: var(--texte); }
+.cyber-pagination-jauge { width: clamp(4rem, 10vw, 7rem); height: 1px; background: var(--filet); }
+.cyber-pagination-jauge span { display: block; height: 100%; background: var(--texte); }
+:root.contraste-eleve .cyber-pagination-jauge { height: 2px; border: 1px solid var(--texte); }
 
-.cyber-corps { padding-top: var(--e-6); }
+/* La photo du coffre en cours */
+.cyber-une-image { margin: 0; }
+.cyber-une-cadre { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--fond-3); }
+.cyber-une-cadre img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.cyber-une-image figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--e-3);
+  padding-top: var(--e-3);
+  border-top: 1px solid var(--filet);
+  margin-top: var(--e-3);
+  font-size: var(--t-petit);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--texte-doux);
+}
+.cyber-une-etat { color: var(--cyber-or); }
+.cyber-une-image.est-ouvert .cyber-une-etat { color: var(--succes); }
+@media (max-width: 52rem) { .cyber-une-cadre { aspect-ratio: 16 / 10; } }
+
+/* Scellé : la photo est éteinte (noir et blanc, voilée). Ouverte : ses couleurs. */
+:root:not(.contraste-eleve) .cyber-une-image:not(.est-ouvert) img,
+:root:not(.contraste-eleve) .cyber-oeuvre:not(.est-ouvert) img { filter: grayscale(1) brightness(0.5) contrast(1.1); }
+:root:not(.contraste-eleve) .cyber-une-image img,
+:root:not(.contraste-eleve) .cyber-oeuvre img { transition: filter 1.2s ease, transform 1.2s ease; }
+
+/* --- La galerie : les quatre coffres accrochés, chacun avec son cartel -------- */
+
+.cyber-galerie {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--e-5);
+  margin: var(--e-8) 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: none;
+}
+@media (max-width: 52rem) { .cyber-galerie { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.cyber-oeuvre-cadre { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--fond-3); }
+.cyber-oeuvre-cadre img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.cyber-oeuvre-sceau {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--texte);
+}
+.cyber-oeuvre-sceau .cadenas { width: 1.75rem; height: 1.75rem; }
+:root.contraste-eleve .cyber-oeuvre-sceau { place-items: start end; padding: var(--e-2); }
+:root.contraste-eleve .cyber-oeuvre-sceau .cadenas { background: var(--fond); }
+
+.cyber-oeuvre-cartel {
+  display: grid;
+  gap: var(--e-1);
+  margin: 0;
+  padding-top: var(--e-3);
+  border-top: 1px solid var(--filet);
+  margin-top: var(--e-3);
+}
+.cyber-oeuvre-numero { font-size: var(--t-petit); letter-spacing: 0.12em; text-transform: uppercase; color: var(--texte-doux); }
+.cyber-oeuvre-titre { font-family: var(--citation); font-size: var(--t-moyen); line-height: 1.25; }
+.cyber-oeuvre-etat { font-size: var(--t-petit); font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--texte-doux); }
+.cyber-oeuvre.est-ouvert .cyber-oeuvre-etat { color: var(--succes); }
+.cyber-oeuvre.est-courant .cyber-oeuvre-cartel { border-top: 2px solid var(--cyber-or); padding-top: calc(var(--e-3) - 1px); }
+.cyber-oeuvre.est-courant .cyber-oeuvre-etat { color: var(--cyber-or); }
+.cyber-oeuvre.est-ouvert .cyber-oeuvre-etat { color: var(--succes); }
+:root:not(.contraste-eleve) .cyber-oeuvre.est-courant:not(.est-ouvert) img { filter: grayscale(0.6) brightness(0.72); }
+
+/* --- La scène : la photo du coffre devient le décor, l'énigme dans un panneau -- */
+
+.cyber-scene {
+  position: relative;
+  isolation: isolate;
+  padding-block: clamp(var(--e-7), 7vw, var(--e-9));
+  border-bottom: 1px solid var(--filet);
+}
+/* Le décor est un pseudo-élément à part : le filtre ne touche ni le texte ni la 3D */
+:root:not(.contraste-eleve) .cyber-scene::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--scene, none) center / cover no-repeat;
+  filter: grayscale(0.7) brightness(0.32) blur(2px);
+}
+:root:not(.contraste-eleve) .cyber-scene::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, var(--fond) 0%, transparent 18%, transparent 75%, var(--fond) 100%);
+}
 
 .cyber-niveau {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
   gap: var(--e-6) clamp(var(--e-6), 5vw, var(--e-8));
   align-items: start;
 }
 .cyber-niveau h2 { scroll-margin-top: var(--e-6); }
 .cyber-niveau-visuel { position: sticky; top: var(--e-6); display: flex; flex-direction: column; align-items: center; padding-top: var(--e-6); }
 .cyber-niveau-visuel .coffre { position: relative; z-index: 1; }
-/* Le socle : une ellipse de lumière sous le coffre, comme la statue sur son estrade */
+/* Le socle : une ellipse de lumière sous le coffre, comme une statue sur son estrade */
 .cyber-niveau-visuel::before {
   content: '';
   width: 80%;
-  max-width: 20rem;
+  max-width: 18rem;
   aspect-ratio: 5 / 1;
   margin-top: calc(var(--e-5) * -1);
   order: 1;
-  border: 1px solid var(--verre-bord);
   border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(220, 187, 133, 0.22), transparent 70%);
+  background: radial-gradient(ellipse at center, rgba(242, 237, 228, 0.16), transparent 70%);
 }
-:root.contraste-eleve .cyber-niveau-visuel::before { background: none; border-color: var(--texte); }
+:root.contraste-eleve .cyber-niveau-visuel::before { background: none; border: 1px solid var(--texte); }
 .cyber-niveau-visuel > p { order: 2; }
 @media (max-width: 52rem) {
   .cyber-niveau { grid-template-columns: minmax(0, 1fr); }
-  .cyber-niveau-visuel { position: static; max-width: 16rem; margin-inline: auto; }
+  .cyber-niveau-visuel { position: static; max-width: 14rem; margin-inline: auto; padding-top: 0; }
 }
 
-.cyber-niveau-texte { padding: clamp(var(--e-5), 4vw, var(--e-7)); }
+/* Le seul panneau de la page */
+.cyber-niveau-texte {
+  padding: clamp(var(--e-5), 4vw, var(--e-7));
+  background: var(--verre);
+  border: 1px solid var(--verre-bord);
+  border-radius: var(--arrondi);
+  -webkit-backdrop-filter: var(--verre-flou);
+  backdrop-filter: var(--verre-flou);
+}
 
 .cyber-etat { display: flex; align-items: center; gap: var(--e-3); margin: var(--e-4) 0 0; font-size: var(--t-petit); color: var(--texte-doux); }
 .cyber-pastille {
-  padding: 0 var(--e-3);
-  border: 1px solid var(--texte);
-  border-radius: 999px;
-  color: var(--texte);
-  font-weight: 700;
+  font-weight: 600;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  color: var(--cyber-or);
 }
-.cyber-pastille-ouverte { border-color: var(--succes); color: var(--succes); }
+.cyber-pastille-ouverte { color: var(--succes); }
 .cyber-compteurs { margin: var(--e-1) 0 0; font-size: var(--t-petit); color: var(--texte-doux); font-variant-numeric: tabular-nums; }
 
-.cyber-niveau-texte .surtitre { color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase; }
-.cyber-niveau-texte h2 { font-size: var(--t-titre); line-height: 1.05; margin-bottom: var(--e-4); }
-.cyber-enonce { font-size: var(--t-chapeau); line-height: 1.5; max-width: 54ch; color: var(--texte-doux); }
+.cyber-niveau-texte .surtitre,
+.cyber-dossier .surtitre { color: var(--cyber-or); letter-spacing: 0.18em; text-transform: uppercase; font-weight: 500; }
+.cyber-niveau-texte h2 { font-size: clamp(1.8rem, 3.4vw, 2.8rem); line-height: 1.05; margin-bottom: var(--e-5); }
+.cyber-enonce { font-size: var(--t-chapeau); line-height: 1.55; max-width: 54ch; color: var(--texte-doux); }
 
-/* Les pièces à examiner */
-.cyber-piece { margin: var(--e-5) 0; }
+/* Les pièces à examiner : des filets, pas des boîtes */
+.cyber-piece { margin: var(--e-6) 0; }
 .cyber-piece-titre,
-.cyber-message figcaption { margin: 0 0 var(--e-3); font-size: var(--t-petit); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--texte-doux); }
-.cyber-message { padding: var(--e-5); border: 1px solid var(--verre-bord); border-radius: var(--arrondi); background: var(--verre-fort); }
+.cyber-message figcaption {
+  margin: 0 0 var(--e-3);
+  padding-bottom: var(--e-2);
+  border-bottom: 1px solid var(--filet);
+  font-size: var(--t-petit);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--texte-doux);
+}
+.cyber-message { margin: var(--e-6) 0; }
 .cyber-message pre {
   margin: 0 0 var(--e-4);
+  padding: var(--e-4) 0;
   font-family: var(--cyber-mono);
   font-size: var(--t-moyen);
-  line-height: 1.6;
-  letter-spacing: 0.16em;
-  color: var(--accent);
+  line-height: 1.7;
+  letter-spacing: 0.2em;
+  color: var(--texte);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
 
 .cyber-ressources { margin: var(--e-4) 0; padding: 0; list-style: none; }
-.cyber-photo img { display: block; width: 100%; max-width: 34rem; height: auto; border-radius: var(--arrondi); border: 1px solid var(--verre-bord); }
-.cyber-photo figcaption { display: flex; flex-direction: column; margin-top: var(--e-2); }
+.cyber-photo img { display: block; width: 100%; max-width: 34rem; height: auto; }
+.cyber-photo figcaption { display: flex; flex-direction: column; margin-top: var(--e-2); font-size: var(--t-petit); color: var(--texte-doux); }
 
-/* Les courriels */
-.cyber-courriels { display: grid; gap: var(--e-3); margin: 0; padding: 0; list-style: none; }
-.cyber-courriel { padding: var(--e-4) var(--e-5); border-radius: var(--arrondi); box-shadow: none; }
-.cyber-courriel h4 { margin: var(--e-2) 0; font-size: var(--t-corps); }
+/* Les courriels : une boîte de réception, des lignes séparées par un filet */
+.cyber-courriels { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--filet); }
+.cyber-courriel { padding: var(--e-4) 0; border-bottom: 1px solid var(--filet); }
+.cyber-courriel h4 { margin: var(--e-2) 0; font-family: var(--citation); font-size: var(--t-moyen); font-weight: 400; }
 .cyber-courriel p { margin-bottom: var(--e-2); }
 .cyber-courriel-entete { display: grid; grid-template-columns: auto 1fr; gap: 0 var(--e-3); margin: 0; font-size: var(--t-petit); color: var(--texte-doux); }
 .cyber-courriel-entete dt { font-weight: 600; }
@@ -316,140 +342,148 @@
 .cyber-destination code,
 .cyber-outil-sortie code,
 .cyber-table code { font-family: var(--cyber-mono); font-size: 0.95em; color: var(--texte); overflow-wrap: anywhere; }
-.cyber-faux-lien { color: var(--accent); text-decoration: underline; text-underline-offset: 0.2em; overflow-wrap: anywhere; }
+.cyber-faux-lien { color: var(--texte); text-decoration: underline; text-underline-offset: 0.2em; overflow-wrap: anywhere; }
 .cyber-courriel .lien-bouton { min-height: 44px; font-size: var(--t-petit); font-weight: 600; }
-.cyber-destination { padding: var(--e-2) var(--e-3); border-radius: calc(var(--arrondi) / 2); background: var(--verre-fort); font-size: var(--t-petit); }
+.cyber-destination { padding: var(--e-2) 0 var(--e-2) var(--e-3); border-left: 2px solid var(--cyber-or); font-size: var(--t-petit); }
 
-/* La boîte à outils */
-.cyber-boite { margin: var(--e-5) 0; border-radius: var(--arrondi); box-shadow: none; overflow: hidden; }
-.cyber .cyber-boite-titre { margin: 0; font-family: var(--sans); font-size: var(--t-corps); }
+/* La boîte à outils : un tiroir ouvert sous un filet */
+.cyber-boite { margin: var(--e-6) 0; border-top: 1px solid var(--filet); border-bottom: 1px solid var(--filet); }
+.cyber .cyber-boite-titre { margin: 0; font-family: var(--sans); font-size: var(--t-corps); letter-spacing: 0; text-transform: none; }
 .cyber-boite-titre button {
   display: flex; align-items: center; gap: var(--e-3); width: 100%; min-height: 52px;
-  padding: var(--e-2) var(--e-5); border: 0; background: transparent;
-  font: 600 var(--t-interface) / 1.3 var(--sans); text-align: left; cursor: pointer;
+  padding: var(--e-2) 0; border: 0; background: transparent; color: var(--texte);
+  font: 600 var(--t-petit) / 1.3 var(--sans); letter-spacing: 0.16em; text-transform: uppercase;
+  text-align: left; cursor: pointer;
 }
-.cyber-boite-titre button:hover { background: var(--filet); }
-.cyber-boite-signe { display: inline-grid; place-items: center; width: 1.6rem; height: 1.6rem; border: 1px solid var(--accent); border-radius: 50%; color: var(--accent); font-family: var(--cyber-mono); }
-.cyber-boite > div { padding: 0 var(--e-5) var(--e-5); }
+.cyber-boite-titre button:hover { color: var(--cyber-or); }
+.cyber-boite-signe { display: inline-grid; place-items: center; width: 1.5rem; height: 1.5rem; border: 1px solid currentColor; font-family: var(--cyber-mono); letter-spacing: 0; }
+.cyber-boite > div { padding: 0 0 var(--e-5); }
 .cyber-outil + .cyber-outil { margin-top: var(--e-5); padding-top: var(--e-5); border-top: 1px solid var(--filet); }
 .cyber-outil h4 { margin: var(--e-4) 0 var(--e-3); font-size: var(--t-corps); }
 .cyber-outil h4:first-child { margin-top: 0; }
 .cyber-outil-champs { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--e-3); }
 @media (max-width: 40rem) { .cyber-outil-champs { grid-template-columns: minmax(0, 1fr); } }
 
-/* Champs de la salle */
+/* Champs : une ligne et un fond à peine plus clair */
 .cyber input[type='text'],
 .cyber input[type='search'],
 .cyber textarea {
-  width: 100%; min-width: 0; min-height: 44px; padding: var(--e-2) var(--e-4);
-  border: 1px solid var(--bordure); border-radius: calc(var(--arrondi) * 0.75);
-  background: var(--verre-fort); color: var(--texte);
+  width: 100%; min-width: 0; min-height: 44px; padding: var(--e-2) var(--e-3);
+  border: 1px solid var(--bordure); border-radius: var(--arrondi);
+  background: var(--fond-2); color: var(--texte);
   font: 500 var(--t-interface) / 1.5 var(--cyber-mono); resize: vertical;
 }
 .cyber input[type='text']:hover,
 .cyber input[type='search']:hover,
 .cyber textarea:hover { border-color: var(--texte); }
 .cyber input:focus-visible,
-.cyber textarea:focus-visible { border-color: var(--accent); }
+.cyber textarea:focus-visible { border-color: var(--texte); }
 :root.contraste-eleve .cyber input,
 :root.contraste-eleve .cyber textarea { border: 2px solid var(--texte); }
 
 .cyber-outil-sortie {
   max-width: none; min-height: 3rem; margin: var(--e-3) 0 0; padding: var(--e-3) var(--e-4);
-  border-radius: calc(var(--arrondi) * 0.75); background: var(--verre-fort);
-  font: 500 var(--t-interface) / 1.6 var(--cyber-mono); letter-spacing: 0.06em; color: var(--accent); overflow-wrap: anywhere;
+  border-left: 2px solid var(--cyber-or); background: var(--fond-2);
+  font: 500 var(--t-interface) / 1.6 var(--cyber-mono); letter-spacing: 0.06em; color: var(--texte); overflow-wrap: anywhere;
 }
 .cyber-fichier { flex: 1 1 16rem; min-width: 0; }
 .cyber-fichier input { max-width: 100%; font-size: var(--t-petit); }
 .cyber-journal {
   max-height: 18rem; margin: var(--e-2) 0 var(--e-3); padding: var(--e-3) var(--e-4);
-  overflow: auto; border-radius: calc(var(--arrondi) * 0.75); background: var(--verre-fort); color: var(--texte);
+  overflow: auto; background: var(--fond-2); color: var(--texte);
   font: 400 var(--t-petit) / 1.55 var(--cyber-mono); white-space: pre;
 }
 .cyber-table { width: 100%; margin: var(--e-3) 0; border-collapse: collapse; font-size: var(--t-petit); font-variant-numeric: tabular-nums; }
 .cyber-table caption { margin-bottom: var(--e-2); text-align: left; font-weight: 600; }
 .cyber-table th,
 .cyber-table td { padding: var(--e-2) var(--e-3); border-bottom: 1px solid var(--filet); text-align: left; vertical-align: top; }
-.cyber-table thead th { border-bottom-color: var(--bordure); color: var(--texte-doux); font-weight: 600; }
+.cyber-table thead th { border-bottom-color: var(--bordure); color: var(--texte-doux); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
 .cyber-table tbody th { font-weight: 500; }
 .cyber-defile { max-width: 100%; overflow-x: auto; }
 
 /* Indices */
-.cyber-indices { margin: var(--e-5) 0; padding-left: var(--e-4); border-left: 1px solid var(--accent); }
-.cyber-indices ol { margin: 0; padding: 0; list-style: none; }
-.cyber-indices li { margin-bottom: var(--e-3); max-width: 60ch; }
-.cyber-indices .lien-bouton { min-height: 44px; font-weight: 600; color: var(--accent); }
+.cyber-indices { margin: var(--e-6) 0; }
+.cyber-indices ol { margin: 0; padding: 0; list-style: none; counter-reset: indice; }
+.cyber-indices li { counter-increment: indice; display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); margin-bottom: var(--e-3); max-width: 64ch; }
+.cyber-indices li::before { content: counter(indice, decimal-leading-zero); font-family: var(--citation); color: var(--cyber-or); }
+.cyber-indices .lien-bouton { min-height: 44px; font-weight: 600; color: var(--texte); text-underline-offset: 0.35em; }
 
 /* La réponse */
 .cyber-formulaire,
-.cyber-reussite { margin-top: var(--e-6); padding-top: var(--e-5); border-top: 1px solid var(--filet); }
-.cyber-formulaire label { display: block; margin-bottom: var(--e-3); font-family: var(--citation); font-size: var(--t-moyen); line-height: 1.3; }
+.cyber-reussite { margin-top: var(--e-7); padding-top: var(--e-5); border-top: 1px solid var(--filet); }
+.cyber-formulaire label { display: block; margin-bottom: var(--e-4); font-family: var(--citation); font-size: var(--t-moyen); line-height: 1.3; }
 .cyber-saisie { display: flex; flex-wrap: wrap; gap: var(--e-3); }
-.cyber .cyber-saisie input[type='text'] { flex: 1 1 14rem; min-height: 52px; border-radius: 999px; padding-inline: var(--e-5); font-size: var(--t-chapeau); letter-spacing: 0.06em; }
-.cyber-saisie input[aria-invalid='true'] { border-color: var(--erreur); box-shadow: inset 0 0 0 1px var(--erreur); }
-.cyber-saisie .bouton-principal { min-height: 52px; }
+.cyber .cyber-saisie input[type='text'] {
+  flex: 1 1 14rem; min-height: 52px; padding-inline: 0;
+  border-width: 0 0 1px; background: transparent;
+  font-size: var(--t-chapeau); letter-spacing: 0.08em;
+}
+.cyber .cyber-saisie input[type='text']:focus-visible { border-bottom-width: 2px; }
+:root.contraste-eleve .cyber .cyber-saisie input[type='text'] { padding-inline: var(--e-3); border-width: 2px; }
+.cyber-saisie input[aria-invalid='true'] { border-color: var(--erreur); }
+.cyber .bouton-principal,
+.cyber .bouton { border-radius: var(--rayon); letter-spacing: 0.12em; text-transform: uppercase; font-size: var(--t-petit); font-weight: 600; }
+.cyber-saisie .bouton-principal { min-height: 52px; padding-inline: var(--e-6); }
 .cyber-retour { min-height: 1.6em; margin: var(--e-3) 0 0; font-weight: 600; max-width: 60ch; }
 .cyber-retour-echec { color: var(--erreur); }
 .cyber-retour-reussite { margin: 0 0 var(--e-4); color: var(--succes); font-family: var(--citation); font-size: var(--t-chapeau); font-weight: 400; }
 
-.cyber-alerte { max-width: none; margin-bottom: var(--e-6); padding: var(--e-4) var(--e-5); border: 2px solid var(--erreur); border-radius: var(--arrondi); background: var(--verre-fort); font-weight: 600; }
+.cyber-alerte { max-width: none; margin-block: var(--e-5); padding: var(--e-4) var(--e-5); border-left: 3px solid var(--erreur); background: var(--fond-2); font-weight: 600; }
 
-/* --- Rapport, archives, coulisses ----------------------------------------------- */
+/* --- Rapport ---------------------------------------------------------------- */
 
 .cyber-souvenir-final { font-size: var(--t-moyen); margin-bottom: var(--e-5); }
 .cyber-fin .actions { margin-top: var(--e-5); }
 
-.cyber-rapport { margin: var(--e-6) 0; padding: clamp(var(--e-4), 3vw, var(--e-6)); border-radius: var(--arrondi); box-shadow: none; }
+.cyber-rapport { margin: var(--e-6) 0; padding-top: var(--e-5); border-top: 1px solid var(--filet); }
 .cyber-rang { display: flex; flex-direction: column; gap: var(--e-1); max-width: none; margin-bottom: var(--e-5); }
-.cyber-rang-surtitre { font-size: var(--t-petit); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--texte-doux); }
-.cyber-rang strong { font-family: var(--citation); font-size: var(--t-affiche); font-weight: 400; line-height: 1; color: var(--accent); }
-.cyber-chiffres { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); gap: var(--e-3); margin: 0 0 var(--e-5); }
-.cyber-chiffres div { padding: var(--e-3) var(--e-4); border-radius: calc(var(--arrondi) * 0.75); background: var(--verre-fort); border: 1px solid var(--verre-bord); }
-.cyber-chiffres dt { font-size: var(--t-petit); color: var(--texte-doux); }
+.cyber-rang-surtitre { font-size: var(--t-petit); font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--texte-doux); }
+.cyber-rang strong { font-family: var(--citation); font-size: var(--t-affiche); font-weight: 400; line-height: 1; letter-spacing: 0.04em; text-transform: uppercase; color: var(--cyber-or); }
+.cyber-chiffres { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); margin: 0 0 var(--e-5); border-top: 1px solid var(--filet); }
+.cyber-chiffres div { padding: var(--e-3) var(--e-4) var(--e-3) 0; border-bottom: 1px solid var(--filet); }
+.cyber-chiffres dt { font-size: var(--t-petit); letter-spacing: 0.1em; text-transform: uppercase; color: var(--texte-doux); }
 .cyber-chiffres dd { margin: 0; font-family: var(--citation); font-size: var(--t-grand); font-variant-numeric: tabular-nums; }
-.cyber-chiffres dd .discret { display: block; font-family: var(--sans); }
+.cyber-chiffres dd .discret { display: block; font-family: var(--sans); font-size: var(--t-petit); }
 
-.cyber-archives { margin-top: var(--rythme); }
-.cyber-archives > h2 { font-size: var(--t-titre); text-align: center; margin-bottom: var(--e-6); }
-.cyber-archives > .discret { text-align: center; margin-inline: auto; }
-.cyber-dossier { margin-top: var(--e-6); padding: clamp(var(--e-5), 4vw, var(--e-7)); }
-.cyber-dossier .surtitre { color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase; }
-.cyber-dossier h3 { font-size: var(--t-grand); margin-bottom: var(--e-4); }
-.cyber-souvenir { margin-bottom: var(--e-5); padding-left: var(--e-5); border-left: 2px solid var(--accent); }
-.cyber-souvenir p { max-width: 52ch; margin-bottom: var(--e-2); }
+/* --- Archives, coulisses, crédits --------------------------------------------- */
+
+.cyber-corps { padding-block: var(--rythme) var(--e-8); }
+
+.cyber-archives > h2 { font-size: clamp(2rem, 4.5vw, 3.6rem); line-height: 1; margin-bottom: var(--e-6); }
+.cyber-vide { max-width: 52ch; color: var(--texte-doux); }
+.cyber-dossier { margin-top: var(--e-7); padding-top: var(--e-6); border-top: 1px solid var(--filet); }
+.cyber-dossier h3 { font-size: var(--t-grand); margin-bottom: var(--e-5); }
+.cyber-souvenir { margin-bottom: var(--e-6); padding-left: var(--e-5); border-left: 1px solid var(--cyber-or); }
+.cyber-souvenir p { max-width: 52ch; margin-bottom: var(--e-2); font-style: italic; }
 .cyber-cartes { margin-top: var(--e-5); }
 .cyber-plus { margin-top: var(--e-6); }
 
-.cyber-reflexe {
-  margin: 0 0 var(--e-5);
-  padding: var(--e-4) var(--e-5);
-  max-width: 60rem;
-  border: 1px solid var(--verre-bord);
-  border-top: 2px solid var(--succes);
-  border-radius: var(--arrondi);
-  background: var(--verre-fort);
-}
-.cyber-reflexe-surtitre { margin: 0; font-size: var(--t-petit); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--succes); }
+.cyber-reflexe { margin: 0 0 var(--e-6); max-width: 46rem; }
+.cyber-reflexe-surtitre { margin: 0; font-size: var(--t-petit); font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--succes); }
 .cyber-reflexe-titre { margin: var(--e-1) 0 var(--e-2); font-family: var(--citation); font-size: var(--t-moyen); line-height: 1.3; }
 
-.cyber-coulisses { margin-top: var(--rythme); padding: var(--e-2) var(--e-5); border-radius: var(--arrondi); box-shadow: none; }
-.cyber-coulisses summary { min-height: 44px; padding-block: var(--e-3); font-weight: 600; cursor: pointer; }
-.cyber-coulisses ul { margin: var(--e-2) 0 var(--e-4); padding-left: var(--e-5); }
-.cyber-coulisses li { margin-bottom: var(--e-2); max-width: 72ch; }
+.cyber-coulisses { margin-top: var(--rythme); border-top: 1px solid var(--filet); border-bottom: 1px solid var(--filet); }
+.cyber-coulisses summary { min-height: 52px; padding-block: var(--e-4); font-size: var(--t-petit); font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; cursor: pointer; }
+.cyber-coulisses ul { margin: 0 0 var(--e-5); padding-left: var(--e-5); }
+.cyber-coulisses li { margin-bottom: var(--e-2); max-width: 72ch; color: var(--texte-doux); }
+.cyber-coulisses li strong { color: var(--texte); }
 .cyber-coulisses .lien-bouton { min-height: 44px; margin-bottom: var(--e-3); }
 
-.cyber-credit { margin: var(--e-6) auto 0; font-size: var(--t-petit); color: var(--texte-doux); text-align: center; }
+.cyber-credits { margin-top: var(--e-7); font-size: var(--t-petit); color: var(--texte-doux); }
+.cyber-credits p { margin: 0 0 var(--e-2); letter-spacing: 0.14em; text-transform: uppercase; }
+.cyber-credits ul { margin: 0; padding: 0; list-style: none; }
+.cyber-credits a { color: inherit; }
 
 /* --- Le coffre (SVG) ----------------------------------------------------------- */
 
-.coffre { position: relative; width: 100%; max-width: 22rem; aspect-ratio: 1; perspective: 1000px; }
+.coffre { position: relative; width: 100%; max-width: 20rem; aspect-ratio: 1; perspective: 1000px; }
 .coffre svg { display: block; width: 100%; height: 100%; }
 .coffre-corps { position: absolute; inset: 0; }
 .coffre-caisse { fill: var(--fond-4); stroke: var(--texte); stroke-width: 2; }
 .coffre-pied { fill: var(--texte); }
 .coffre-fond { fill: var(--fond); stroke: var(--texte); stroke-width: 1.5; }
-.coffre-lueur { fill: var(--accent); opacity: 0; }
-.coffre-dossiers rect { fill: var(--fond-3); stroke: var(--accent); stroke-width: 1.5; }
+.coffre-lueur { fill: var(--cyber-or); opacity: 0; }
+.coffre-dossiers rect { fill: var(--fond-3); stroke: var(--cyber-or); stroke-width: 1.5; }
 
 .coffre-porte { position: absolute; left: 13%; top: 13%; width: 74%; height: 74%; transform-origin: left center; }
 .coffre-battant { fill: var(--fond-2); stroke: var(--texte); stroke-width: 2; }
@@ -458,8 +492,8 @@
 .coffre-cadran { transform-box: fill-box; transform-origin: center; }
 .coffre-cadran-disque { fill: var(--fond-3); stroke: var(--texte); stroke-width: 2; }
 .coffre-graduation { stroke: var(--texte); stroke-width: 1.5; }
-.coffre-cadran-centre { fill: var(--accent); }
-.coffre-aiguille { stroke: var(--accent); stroke-width: 3; }
+.coffre-cadran-centre { fill: var(--cyber-or); }
+.coffre-aiguille { stroke: var(--cyber-or); stroke-width: 3; }
 .coffre-poignee { stroke: var(--texte); stroke-width: 6; stroke-linecap: round; }
 .coffre-numero { fill: var(--texte-doux); font: 600 14px var(--sans); }
 .coffre-voyant { fill: var(--erreur); stroke: var(--texte); stroke-width: 1; }
@@ -475,9 +509,6 @@
 .coffre-anime.coffre-essai .coffre-voyant { animation: cyber-clignote 0.55s steps(2, jump-none) infinite; }
 .coffre-anime.coffre-ouvert .coffre-cadran { animation: cyber-deverrouiller 0.5s ease-out; }
 .coffre-anime.coffre-echec { animation: cyber-secousse 0.45s ease-in-out; }
-/* Le grand coffre flotte doucement au-dessus de son socle */
-.cyber-niveau-visuel .coffre-anime { animation: cyber-flotte 6s ease-in-out infinite; }
-.cyber-niveau-visuel .coffre-anime.coffre-echec { animation: cyber-secousse 0.45s ease-in-out; }
 
 @keyframes cyber-cadran {
   0% { transform: rotate(0deg); }
@@ -492,13 +523,7 @@
   40%, 80% { transform: translateX(6px); }
 }
 @keyframes cyber-clignote { from { opacity: 1; } to { opacity: 0.25; } }
-@keyframes cyber-flotte { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
 
 /* Ceinture et bretelles : aucune animation en mouvement réduit, quelle qu'en soit l'origine */
 :root.mouvement-reduit .cyber *,
 :root.mouvement-reduit .cyber *::before { animation: none !important; transition: none !important; }
-
-@media (max-width: 30rem) {
-  .cyber-rapport { padding: var(--e-4) var(--e-3); }
-  .cyber-dock { border-radius: var(--arrondi-grand); padding: var(--e-3) var(--e-4); }
-}

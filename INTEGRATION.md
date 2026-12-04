@@ -25,8 +25,8 @@ Sur Render : Environment → ajouter `CYBER_SECRET` (valeur longue et aléatoire
 - `server/data/cyber-archives.json` : coffres chiffrés, produits par le script.
 - `scripts/sceller-archives.js` : lit `cyber-reponses.local.json` (non versionné), chiffre les
   coffres et fabrique `client/public/cyber/` (photo au commentaire JPEG, journal d'accès).
-- Interface : `client/src/pages/CyberEscape.jsx`, `client/src/components/cyber/` (Coffre, Niveau,
-  Courriels, Outils, Dossier, Rapport), `client/src/stores/cyber.js`, `client/src/styles/cyber.css`.
+- Interface : `client/src/pages/CyberEscape.jsx`, `client/src/components/cyber/` (Coffre, Galerie,
+  Niveau, Courriels, Outils, Dossier, Rapport), `client/src/stores/cyber.js`, `client/src/styles/cyber.css`.
 - Tests : `node --test server/cyber/` (19 tests : crypto, jeton falsifié, niveau sauté, jeton d'une
   autre version, archives invalides, 400, 403, 429, 503).
 
@@ -43,14 +43,23 @@ Chaque coffre rouvert donne un souvenir du Voyageur, les œuvres de la période 
 
 
 ## Design de la page
-La page `/cyber` est une « salle des coffres » de nuit : **exception assumée au thème clair**,
-limitée à cette page (`.cyber` dans `cyber.css`). Les jetons du musée y sont redéfinis avec des
-valeurs sombres (mêmes rôles), plus quelques jetons propres à la salle (`--verre`, `--arrondi`,
-or `--accent: #dcbb85`). Fond : la photo déjà créditée de la salle « numérique », assombrie.
-- **Contraste élevé** : aucune redéfinition (noir, blanc, jaune du musée), ni verre ni flou.
-- **Mouvement réduit** : aucune animation ; la 3D du carrousel suit le réglage « effet de
-  profondeur » (`parallaxeActive`) et laisse place à une grille à plat.
-- Textes au moins 6:1 sur le verre ; aucun effet ne touche le texte.
+La page `/cyber` est une « salle des coffres » de nuit, traitée comme une salle de musée :
+**exception assumée au thème clair**, limitée à cette page (`.cyber` dans `cyber.css`). Les jetons
+du musée y sont redéfinis avec des valeurs sombres (mêmes rôles) : ivoire pour le texte et le
+bouton principal, or (`--cyber-or`) réservé aux surtitres et numéros.
+- **Une** : titre en capitales serif, citation du Voyageur, lien « Commencer l'enquête »,
+  progression « 01 / 04 », et la photo du coffre en cours.
+- **Galerie** : les 4 coffres accrochés avec leur cartel. Scellé, la photo est en noir et blanc
+  et voilée, avec un cadenas ; ouvert, elle retrouve ses couleurs. L'état est toujours écrit.
+- **Scène** : la photo du coffre en cours, très assombrie, sert de décor ; l'énigme tient dans un
+  seul panneau, découpé par des filets fins.
+- Photos déjà présentes dans le musée et créditées (`visuel` dans `cyber-mission.json`, crédits
+  en bas de page).
+- **Contraste élevé** : aucune redéfinition (noir, blanc, jaune du musée), ni transparence, ni
+  filtre sur les photos.
+- **Mouvement réduit** : aucune animation ni transition.
+- Textes au moins 6:1 sur le panneau ; les filtres sont sur des images ou des pseudo-éléments,
+  jamais sur le texte.
 
 ## Choix de sécurité (pour le jury)
 - **Aucune réponse dans le code ni dans le dépôt**, pas même un hash : la réponse normalisée est

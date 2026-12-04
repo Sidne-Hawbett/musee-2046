@@ -13,8 +13,19 @@
         "Ouvrez la Collection, allez à l'année 2046 et lisez son titre jusqu'au dernier mot.",
         "Seules les lettres sont chiffrées : les espaces restent à leur place, et la clé ne les compte pas."
       ],
-      "ressources": [{ "lien": "/frise", "texte": "Ouvrir la frise du musée" }],
-      "outil": "vigenere"
+      "ressources": [
+        {
+          "lien": "/frise",
+          "texte": "Ouvrir la frise du musée"
+        }
+      ],
+      "outil": "vigenere",
+      "visuel": {
+        "fichier": "/images/epoques/2027-2036.jpg",
+        "alt": "Photo : une rangée d'éoliennes en mer calme, sous un ciel gris bleuté.",
+        "credit": "Kim Hansen, retouches de Richard Bartz et Kim Hansen, CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Middelgrunden_wind_farm_2009-07-01_edit_filtered.jpg"
+      }
     },
     {
       "n": 2,
@@ -28,9 +39,20 @@
         "La note est encodée en Base64 : décodez-la avec l'outil prévu."
       ],
       "ressources": [
-        { "fichier": "/cyber/base-lunaire-2040.jpg", "texte": "Télécharger la photo (JPEG)", "alt": "Illustration d'artiste : des astronautes et des installations sur le sol de la Lune.", "credit": "NASA/SAIC/Pat Rawlings, domaine public" }
+        {
+          "fichier": "/cyber/base-lunaire-2040.jpg",
+          "texte": "Télécharger la photo (JPEG)",
+          "alt": "Illustration d'artiste : des astronautes et des installations sur le sol de la Lune.",
+          "credit": "NASA/SAIC/Pat Rawlings, domaine public"
+        }
       ],
-      "outil": "fichier"
+      "outil": "fichier",
+      "visuel": {
+        "fichier": "/images/oeuvres/base-lunaire.jpg",
+        "alt": "Illustration d'artiste : des astronautes et des installations sur le sol de la Lune.",
+        "credit": "NASA/SAIC/Pat Rawlings, domaine public",
+        "source": "https://commons.wikimedia.org/wiki/File:Mooncolony.jpg"
+      }
     },
     {
       "n": 3,
@@ -50,7 +72,10 @@
           "date": "13 janvier 2046, 18 h 02",
           "objet": "Votre billet pour la Nuit des musées",
           "corps": "Bonjour, votre billet est prêt. Présentez-le à l'entrée, sur papier ou sur votre téléphone.",
-          "lien": { "texte": "https://musee2046.example/billets", "cible": "https://musee2046.example/billets" }
+          "lien": {
+            "texte": "https://musee2046.example/billets",
+            "cible": "https://musee2046.example/billets"
+          }
         },
         {
           "de": "Le Voyageur",
@@ -65,7 +90,10 @@
           "date": "14 janvier 2046, 01 h 57",
           "objet": "URGENT : vos souvenirs seront effacés dans 24 h",
           "corps": "Votre accès aux archives expire cette nuit. Confirmez immédiatement votre identifiant et votre mot de passe, sinon vos souvenirs seront supprimés définitivement.",
-          "lien": { "texte": "https://musee2046.example/restaurer", "cible": "https://rnusee2046.example/connexion" }
+          "lien": {
+            "texte": "https://musee2046.example/restaurer",
+            "cible": "https://rnusee2046.example/connexion"
+          }
         },
         {
           "de": "Musée 2046 — Service technique",
@@ -73,9 +101,18 @@
           "date": "14 janvier 2046, 08 h 15",
           "objet": "Maintenance des serveurs samedi",
           "corps": "Le site sera indisponible samedi de 6 h à 7 h. Aucune action de votre part n'est nécessaire.",
-          "lien": { "texte": "https://musee2046.example/maintenance", "cible": "https://musee2046.example/maintenance" }
+          "lien": {
+            "texte": "https://musee2046.example/maintenance",
+            "cible": "https://musee2046.example/maintenance"
+          }
         }
-      ]
+      ],
+      "visuel": {
+        "fichier": "/images/epoques/2037-2046.jpg",
+        "alt": "Photo prise de la Station spatiale : un fin croissant de Lune au-dessus de l'atmosphère terrestre.",
+        "credit": "NASA, domaine public",
+        "source": "https://commons.wikimedia.org/wiki/File:ISS-59_Waxing_Crescent_Moon_just_above_Earth%27s_limb_(1).jpg"
+      }
     },
     {
       "n": 4,
@@ -88,8 +125,19 @@
         "Filtrez le journal sur /api/billets/ : chez le pirate, les numéros se suivent. Attention aux robots, rapides mais honnêtes.",
         "Répondez avec l'adresse IP complète, par exemple 192.0.2.1."
       ],
-      "ressources": [{ "fichier": "/cyber/journal-acces.txt", "texte": "Ouvrir le journal d'accès brut (texte)" }],
-      "outil": "journal"
+      "ressources": [
+        {
+          "fichier": "/cyber/journal-acces.txt",
+          "texte": "Ouvrir le journal d'accès brut (texte)"
+        }
+      ],
+      "outil": "journal",
+      "visuel": {
+        "fichier": "/images/epoques/hors-du-temps.jpg",
+        "alt": "Image du télescope James-Webb : les falaises cosmiques de la nébuleuse de la Carène.",
+        "credit": "NASA, ESA, CSA, STScI, domaine public",
+        "source": "https://commons.wikimedia.org/wiki/File:NASA%E2%80%99s_Webb_Reveals_Cosmic_Cliffs,_Glittering_Landscape_of_Star_Birth.jpg"
+      }
     }
   ]
 }
