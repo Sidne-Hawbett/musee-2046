@@ -9,13 +9,12 @@
 
 :root:not(.contraste-eleve) body:has(.vitrine-ecran),
 :root:not(.contraste-eleve) body:has(.collection-ecran) {
-  background:
-    radial-gradient(ellipse 90% 55% at 50% 0%, #252320 0%, #1a1917 45%, #161513 100%);
+  background: #000000;
   color: #f0ede8;
-  --fond: #171614;
-  --fond-2: #201f1c;
-  --fond-3: #272522;
-  --fond-4: #32302c;
+  --fond: #000000;
+  --fond-2: #141311;
+  --fond-3: #1c1b18;
+  --fond-4: #272522;
   --texte: #f0ede8;
   --texte-doux: #9a958d;
   --filet: rgba(217, 212, 203, 0.2);
@@ -585,6 +584,17 @@
    2027–2046 : Futur (nuit cosmique, bleu saphir & cyan holographique)
    ========================================================================== */
 
+:root:not(.contraste-eleve) body:has(.collection-ecran) {
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.48) 0%, rgba(0, 0, 0, 0.8) 45%, rgba(0, 0, 0, 0.92) 100%),
+    url('/images/fond-accueil-collection.jpg') center top / cover no-repeat fixed,
+    #000000;
+}
+
+:root:not(.contraste-eleve) body:has(.collection-ecran) .entete-visite {
+  background: transparent;
+}
+
 :root:not(.contraste-eleve) .collection-ecran.page {
   padding-top: 0;
 }
@@ -597,24 +607,24 @@
   padding: clamp(5rem, 11vw, 9.5rem) 0 clamp(3.5rem, 7vw, 6rem);
   border: 0;
   border-radius: 0;
-  background: #161513;
+  background: #000000;
   box-shadow: none;
   isolation: isolate;
 }
 :root:not(.contraste-eleve) .collection-bandeau-image {
   position: absolute;
   inset: 0;
-  background: var(--image) center / cover no-repeat;
-  opacity: 0.65;
-  filter: grayscale(100%) contrast(1.06) brightness(0.74);
+  background: url('/images/fond-accueil-collection.jpg') center / cover no-repeat;
+  opacity: 0.9;
+  filter: contrast(1.04) brightness(0.9);
   z-index: 0;
 }
 :root:not(.contraste-eleve) .collection-bandeau-voile {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, rgba(23, 22, 20, 0.28) 0%, rgba(23, 22, 20, 0.42) 48%, rgba(23, 22, 20, 0.88) 84%, #171614 100%),
-    linear-gradient(90deg, rgba(22, 21, 19, 0.72) 0%, rgba(22, 21, 19, 0.24) 55%, transparent 100%);
+    linear-gradient(180deg, rgba(0, 0, 0, 0.32) 0%, rgba(0, 0, 0, 0.42) 48%, rgba(0, 0, 0, 0.86) 84%, #000000 100%),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.24) 55%, transparent 100%);
   z-index: 1;
 }
 .collection-bandeau-contenu {

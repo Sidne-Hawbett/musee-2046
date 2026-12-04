@@ -1,22 +1,17 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { anneeTexte, oeuvresDeSalle, trouverSalle, useMusee } from '../../stores/musee.js';
+import { Link, useNavigate } from 'react-router-dom';
+import { anneeTexte, trouverSalle, useMusee } from '../../stores/musee.js';
 import { useMemoire } from '../../stores/memoire.js';
 import { effacementActif, useReglages } from '../../stores/reglages.js';
-import { useInterface } from '../../stores/interface.js';
 import { useInterets, useNomsInterets } from '../../stores/interets.js';
 import { quitterVisite, regarder } from '../../stores/epoque.js';
 import { useParole, paroleDisponible } from '../../hooks/useParole.js';
 import { segmentsOeuvre } from '../../utils/lecture.js';
 import { altSansPhoto, useFond, usePhoto } from '../../utils/photo.js';
+import Entete from '../Entete.jsx';
 import Icone from '../Icone.jsx';
-import Logo from '../Logo.jsx';
 import { Absente } from '../Planche.jsx';
-import Panneau from '../Panneau.jsx';
-import { OeuvreRiche, SalleRiche } from '../ElementRiche.jsx';
 import Tiroir from './Tiroir.jsx';
-
-const pluriel = (n, mot) => `${n} ${mot}${n > 1 ? 's' : ''}`;
 
 function CarteAccordeon({
   oeuvre, salle, rang, total, active, visitee, effacement, restauree,
@@ -146,18 +141,14 @@ function CarteAccordeon({
 
 export default function GalerieGuidee({ etapes, numero, onAller, onPrecedent, onSuivant }) {
   const salles = useMusee((s) => s.salles);
-  const toutesOeuvres = useMusee((s) => s.oeuvres);
   const visitees = useMemoire((s) => s.visitees);
   const facileALire = useReglages((s) => s.r.facileALire);
   const effacement = useReglages(effacementActif);
-  const ouvrirReglages = useInterface((s) => s.ouvrirReglages);
   const interesse = useInterets((s) => s.salles.length > 0);
   const nomsInterets = useNomsInterets();
   const naviguer = useNavigate();
-  const { pathname } = useLocation();
 
   const [tiroir, setTiroir] = useState(false);
-  const [menu, setMenu] = useState(false);
   const [restauree, setRestauree] = useState(null);
   const accordeonRef = useRef(null);
 
@@ -180,9 +171,6 @@ export default function GalerieGuidee({ etapes, numero, onAller, onPrecedent, on
     setRestauree(courante.id);
     memoire.visiter(courante.id);
   }, [courante]);
-
-  // Fermer le panneau Salles si la route change.
-  useEffect(() => setMenu(false), [pathname]);
 
   // Raccourcis clavier : ← → F.
   useEffect(() => {
@@ -229,44 +217,8 @@ export default function GalerieGuidee({ etapes, numero, onAller, onPrecedent, on
         <div className="vg-fond-spot" />
       </div>
 
-      {/* Bandeau supérieur */}
-      <header className="vg-haut">
-        <div className="vg-haut-gauche">
-          <Link to="/" className="vg-marque" aria-label="Musée 2046, accueil">
-            <Logo taille={28} />
-          </Link>
-        </div>
-
-        <nav className="vg-haut-nav" aria-label="Navigation de la visite guidée">
-          <button
-            type="button"
-            className="vg-lien-haut"
-            aria-haspopup="dialog"
-            onClick={() => setMenu(true)}
-          >
-            Salles
-          </button>
-          <Link to="/frise" className="vg-lien-haut">
-            Collection
-          </Link>
-          <button
-            type="button"
-            className="vg-lien-haut"
-            aria-haspopup="dialog"
-            onClick={ouvrirReglages}
-          >
-            Réglages
-          </button>
-          <Link
-            to="/"
-            className="vg-fermer"
-            aria-label="Quitter la visite guidée"
-            title="Quitter la visite guidée"
-          >
-            <Icone nom="fermer" taille={22} />
-          </Link>
-        </nav>
-      </header>
+      {/* Même navbar capsule que toutes les autres pages */}
+      <Entete />
 
       {/* Corps principal : en-tête éditorial + accordéon des 10 cartes */}
       <div className="vg-stage">
@@ -353,75 +305,6 @@ export default function GalerieGuidee({ etapes, numero, onAller, onPrecedent, on
           })}
         </section>
       </div>
-
-      {/* Panneau latéral : Étapes de la visite guidée + toutes les salles */}
-      <Panneau
-        ouvert={menu}
-        onFermer={() => setMenu(false)}
-        titre="Visite guidée et salles"
-        className="panneau-salles vg-panneau"
-      >
-        <section aria-labelledby="vg-titre-etapes">
-          <h3 id="vg-titre-etapes">Les {etapes.length} étapes avec Archi</h3>
-          <ol className="liste-riche">
-            {etapes.map((o, i) => {
-              const rang = i + 1;
-              const ici = rang === numero;
-              return (
-                <li key={o.id}>
-                  <OeuvreRiche
-                    comme="button"
-                    type="button"
-                    oeuvre={o}
-                    courant={ici}
-                    mention={ici ? `Étape ${rang} · En cours` : `Étape ${rang}`}
-                    aria-current={ici ? 'step' : undefined}
-                    onClick={() => {
-                      setMenu(false);
-                      onAller(rang);
-                    }}
-                  />
-                </li>
-              );
-            })}
-          </ol>
-        </section>
-
-        <section className="panneau-bloc" aria-labelledby="vg-titre-salles">
-          <h3 id="vg-titre-salles">Explorer librement par salle</h3>
-          <ul className="liste-riche">
-            {salles.map((s, i) => {
-              const liste = oeuvresDeSalle(toutesOeuvres, s.id);
-              const restaurees = liste.filter((o) => visitees.has(o.id)).length;
-              const ici = s.id === salle?.id;
-              return (
-                <li key={s.id}>
-                  <SalleRiche
-                    comme={Link}
-                    to={`/visite/${s.id}`}
-                    salle={s}
-                    numero={i + 1}
-                    meta={`${pluriel(liste.length, 'œuvre')} · ${pluriel(restaurees, 'restaurée')}`}
-                    progres={liste.length ? restaurees / liste.length : 0}
-                    courant={ici}
-                    mention={ici ? 'Salle actuelle' : undefined}
-                    onClick={() => setMenu(false)}
-                  />
-                </li>
-              );
-            })}
-          </ul>
-        </section>
-
-        <div className="vg-panneau-liens">
-          <Link to="/visite" className="lien-fleche" onClick={() => setMenu(false)}>
-            Passer en visite libre <Icone nom="fleche" taille={18} />
-          </Link>
-          <Link to="/salles#interets" className="lien-fleche" onClick={() => setMenu(false)}>
-            Personnaliser mon parcours <Icone nom="fleche" taille={18} />
-          </Link>
-        </div>
-      </Panneau>
 
       {/* Tiroir Fiche de l'œuvre */}
       <Tiroir

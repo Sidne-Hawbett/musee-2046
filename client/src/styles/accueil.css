@@ -7,14 +7,15 @@
    le contraste élevé garde la main.
    ========================================================================== */
 
-:root.page-sombre:not(.contraste-eleve) {
-  --fond: #1a1a19;
-  --fond-2: #222221;
-  --fond-3: #232322;
-  --fond-4: #2e2e2c;
+:root.page-sombre:not(.contraste-eleve),
+:root.ambiance.page-sombre[data-theme][data-epoque]:not(.contraste-eleve) {
+  --fond: #000000;
+  --fond-2: #0d0d0c;
+  --fond-3: #141413;
+  --fond-4: #1e1e1c;
   --texte: #f2efe8;
   --texte-doux: #b9b5ac;
-  --filet: #3a3936;
+  --filet: #2b2a28;
   --bordure: #8d8a83;
   --accent: #e9e3d5;
   --accent-hover: #ffffff;
@@ -23,12 +24,18 @@
   color-scheme: dark;
 }
 
-/* Un fond qui rappelle la pierre : deux halos très doux sur l'anthracite. */
-:root.page-sombre:not(.contraste-eleve) body {
-  background:
-    radial-gradient(ellipse 70% 50% at 15% 0%, #2a2a28 0%, transparent 70%),
-    radial-gradient(ellipse 60% 45% at 95% 55%, #252523 0%, transparent 70%),
-    var(--fond);
+/* Fond noir pur pour l'accueil, les salles, la collection et la recherche. */
+:root.page-sombre:not(.contraste-eleve) body,
+:root.ambiance.page-sombre[data-theme][data-epoque]:not(.contraste-eleve) body {
+  background: #000000;
+}
+
+:root.page-sombre:not(.contraste-eleve) .entete-visite {
+  background: #000000;
+}
+
+:root.page-accueil:not(.contraste-eleve) .entete-visite {
+  background: transparent;
 }
 
 /* Le décor d'époque de l'« ambiance » est pensé pour le fond clair : les pages sombres s'en passent. */
@@ -44,7 +51,31 @@
 
 /* --- Grande affiche ------------------------------------------------------------ */
 
-.accueil-hero .affiche-epoque { display: flex; align-items: center; height: auto; min-height: clamp(34rem, 92svh, 54rem); }
+:root.page-accueil:not(.contraste-eleve) body,
+:root.ambiance.page-accueil[data-theme][data-epoque]:not(.contraste-eleve) body,
+:root.page-sombre:not(.contraste-eleve) body:has(.collection-ecran),
+:root.ambiance.page-sombre[data-theme][data-epoque]:not(.contraste-eleve) body:has(.collection-ecran) {
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.34) 0%, rgba(0, 0, 0, 0.72) 48%, rgba(0, 0, 0, 0.92) 100%),
+    url('/images/fond-accueil-collection.jpg') center top / cover no-repeat fixed,
+    #000000;
+}
+
+:root.page-sombre:not(.contraste-eleve) body:has(.collection-ecran) .entete-visite {
+  background: transparent;
+}
+
+:root.page-accueil:not(.contraste-eleve) .accueil-hero .fond-epoque {
+  display: none;
+}
+
+.accueil-hero .affiche-epoque {
+  display: flex;
+  align-items: center;
+  height: auto;
+  min-height: clamp(34rem, 92svh, 54rem);
+  background: url('/images/fond-accueil-collection.jpg') center / cover no-repeat;
+}
 /* Voile : sombre à gauche sous le texte, la photo se dévoile vers la droite ; fondu vers le bas. */
 .accueil-hero .affiche-epoque::before {
   content: '';
@@ -52,8 +83,8 @@
   z-index: -1;
   inset: 0;
   background:
-    linear-gradient(90deg, rgb(18 18 17 / 0.9) 0%, rgb(18 18 17 / 0.55) 42%, rgb(18 18 17 / 0) 78%),
-    linear-gradient(180deg, rgb(18 18 17 / 0.7) 0%, transparent 20%, transparent 72%, var(--fond) 100%);
+    linear-gradient(90deg, rgba(0, 0, 0, 0.84) 0%, rgba(0, 0, 0, 0.45) 44%, rgba(0, 0, 0, 0.08) 80%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.58) 0%, transparent 22%, transparent 70%, #000000 100%);
   pointer-events: none;
 }
 .accueil-hero .affiche-epoque:has(.annees-geantes)::after { display: none; }

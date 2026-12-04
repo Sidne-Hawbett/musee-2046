@@ -5,7 +5,7 @@ import { useProgression } from '../stores/memoire.js';
 import { useVisite } from '../stores/interets.js';
 import { useTitre } from '../hooks/useTitre.js';
 import GalerieGuidee from '../components/visite/GalerieGuidee.jsx';
-import Icone from '../components/Icone.jsx';
+import Entete from '../components/Entete.jsx';
 
 // Visite guidée : /visite-guidee (étape 1 par défaut) et /visite-guidee/:etape dans la galerie sombre.
 export default function VisiteGuidee() {
@@ -32,6 +32,7 @@ export default function VisiteGuidee() {
   if (etat !== 'pret') {
     return (
       <div className="vg-ecran">
+        <Entete />
         <div className="vg-ecran-carte">
           <p className="vg-ecran-surtitre">VISITE GUIDÉE</p>
           <p role="status">Le guide Archi arrive…</p>
@@ -45,6 +46,7 @@ export default function VisiteGuidee() {
   if (!courante) {
     return (
       <div className="vg-ecran">
+        <Entete />
         <div className="vg-ecran-carte">
           <p className="vg-ecran-surtitre">VISITE GUIDÉE</p>
           <h1>Étape introuvable</h1>
@@ -54,9 +56,6 @@ export default function VisiteGuidee() {
             <Link to="/" className="bouton">Retour à l'accueil</Link>
           </div>
         </div>
-        <Link to="/" className="vg-fermer ecran-fermer" aria-label="Quitter la visite guidée">
-          <Icone nom="fermer" taille={24} />
-        </Link>
       </div>
     );
   }
@@ -76,6 +75,7 @@ function Fin() {
   const { nombre, total, pourcentage } = useProgression();
   return (
     <div className="vg-ecran">
+      <Entete />
       <div className="vg-ecran-carte">
         <p className="vg-ecran-surtitre">VISITE GUIDÉE TERMINÉE</p>
         <h1>Visite terminée !</h1>
@@ -89,9 +89,6 @@ function Fin() {
           <Link to="/visite-guidee/1" className="bouton">Recommencer la visite</Link>
         </div>
       </div>
-      <Link to="/" className="vg-fermer ecran-fermer" aria-label="Quitter la visite guidée">
-        <Icone nom="fermer" taille={24} />
-      </Link>
     </div>
   );
 }

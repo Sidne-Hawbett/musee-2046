@@ -19,19 +19,21 @@ import './styles/fonds.css';
 import './styles/voyage.css';
 import './styles/ambiance.css';
 import './styles/accueil.css';
-import './styles/reglages.css';
 import './styles/visite-guidee.css';
 import './stores/reglages.js'; // applique les réglages avant le premier affichage
 import './stores/epoque.js'; // puis l'époque mémorisée
 import { routes } from './routes.jsx';
 
-// Habillage sombre (accueil, recherche) posé avant le premier affichage (pas de flash blanc).
+// Habillage sombre posé avant le premier affichage (pas de flash blanc).
 {
   const chemin = window.location.pathname;
   const racine = document.documentElement.classList;
   racine.toggle('page-accueil', chemin === '/');
   racine.toggle('page-recherche', chemin === '/recherche');
-  racine.toggle('page-sombre', chemin === '/' || chemin === '/recherche');
+  racine.toggle(
+    'page-sombre',
+    chemin === '/' || chemin === '/recherche' || chemin === '/frise' || /^\/salles(\/|$)/.test(chemin),
+  );
 }
 
 const routeur = createBrowserRouter(routes);

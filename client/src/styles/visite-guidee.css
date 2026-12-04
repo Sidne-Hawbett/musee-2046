@@ -5,7 +5,7 @@
    ========================================================================== */
 
 .vg {
-  --vg-fond: #0c0b09;
+  --vg-fond: #000000;
   --vg-texte: #f5f1e8;
   --vg-texte-doux: #b4ada1;
   --vg-or: #e2cb96;
@@ -22,6 +22,19 @@
   background: var(--vg-fond);
   color: var(--vg-texte);
   color-scheme: dark;
+}
+
+.vg .entete-visite,
+.vg-ecran .entete-visite {
+  position: relative;
+  z-index: 12;
+  flex: none;
+  background: transparent;
+}
+
+.vg-ecran {
+  display: flex;
+  flex-direction: column;
 }
 
 .vg :focus-visible {
@@ -972,19 +985,20 @@
 .vg-ecran {
   position: fixed;
   inset: 0;
-  display: grid;
+  display: flex;
+  flex-direction: column;
   overflow: auto;
-  padding: var(--e-8) var(--gouttiere) var(--e-8);
+  padding: 0 0 var(--e-8);
   background:
     radial-gradient(ellipse 65% 55% at 50% 32%, rgba(226, 203, 150, 0.12) 0%, transparent 70%),
-    #0c0b09;
+    #000000;
   color: #f5f1e8;
   color-scheme: dark;
 }
 
 .vg-ecran-carte {
   margin: auto;
-  width: min(44rem, 100%);
+  width: min(44rem, calc(100% - 2 * var(--gouttiere)));
   padding: clamp(1.5rem, 4vw, 2.75rem);
   border: 1px solid rgba(255, 248, 232, 0.12);
   border-radius: 14px;
