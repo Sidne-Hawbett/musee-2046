@@ -46,6 +46,30 @@ main { display: block; flex: 1 0 auto; }
 .entete-nav a.active { border-bottom-color: var(--accent); font-weight: 700; }
 .entete-nav { margin-right: var(--e-4); }
 
+/* Retour à l'accueil, sous l'en-tête de chaque page */
+.barre-retour { padding-block: var(--e-2); }
+/* Petit bouton discret ; une marge invisible garde une zone de 44 px pour le doigt. */
+.bouton-retour {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: 30px;
+  padding: 0.2rem 0.75rem 0.2rem 0.45rem;
+  border: 1px solid var(--bordure);
+  border-radius: 999px;
+  color: var(--texte-doux);
+  font-size: var(--t-petit);
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none;
+}
+.bouton-retour::before { content: ''; position: absolute; inset: -7px -2px; }
+.bouton-retour .icone { width: 16px; height: 16px; }
+.bouton-retour:hover { border-color: var(--accent); color: var(--accent); }
+.bouton-retour:hover .icone { transform: translateX(-3px); }
+.bouton-retour .icone { transition: transform 0.2s ease; }
+
 .menu { display: none; position: relative; }
 .menu summary { list-style: none; display: flex; align-items: center; gap: var(--e-2); min-height: 44px; font-size: var(--t-interface); font-weight: 600; cursor: pointer; }
 .menu summary::-webkit-details-marker { display: none; }

@@ -1,0 +1,228 @@
+/* ==========================================================================
+   Accueil — habillage sombre de « grand musée » : fond anthracite, menu fin posé sur
+   la photo, titre en serif capitales, liens soulignés plutôt que boutons pleins.
+   Seulement sur l'accueil (classe .page-accueil posée sur <html> par App.jsx) ;
+   le contraste élevé garde la main.
+   ========================================================================== */
+
+:root.page-accueil:not(.contraste-eleve) {
+  --fond: #1a1a19;
+  --fond-2: #222221;
+  --fond-3: #232322;
+  --fond-4: #2e2e2c;
+  --texte: #f2efe8;
+  --texte-doux: #b9b5ac;
+  --filet: #3a3936;
+  --bordure: #8d8a83;
+  --accent: #e9e3d5;
+  --accent-hover: #ffffff;
+  --accent-texte: #141414;
+  --focus: #ffffff;
+  color-scheme: dark;
+}
+
+/* Un fond qui rappelle la pierre : deux halos très doux sur l'anthracite. */
+:root.page-accueil:not(.contraste-eleve) body {
+  background:
+    radial-gradient(ellipse 70% 50% at 15% 0%, #2a2a28 0%, transparent 70%),
+    radial-gradient(ellipse 60% 45% at 95% 55%, #252523 0%, transparent 70%),
+    var(--fond);
+}
+
+/* Le décor d'époque de l'« ambiance » est pensé pour le fond clair : l'accueil sombre s'en passe. */
+:root.page-accueil:not(.contraste-eleve) .ambiance-fond { display: none; }
+
+/* --- En-tête posé sur la photo ------------------------------------------------ */
+
+:root.page-accueil:not(.contraste-eleve) .entete { position: absolute; z-index: 5; top: 0; left: 0; right: 0; }
+.page-accueil .entete-nav a, .page-accueil .entete-reglages { font-size: var(--t-petit); font-weight: 400; letter-spacing: 0.02em; }
+.page-accueil .entete-nav a.active { font-weight: 600; border-bottom-width: 1px; }
+.page-accueil .entete-nav ul { gap: 0 var(--e-5); }
+.page-accueil .logo-nom { font-family: var(--citation); font-weight: 400; text-transform: uppercase; letter-spacing: 0.12em; }
+
+/* --- Grande affiche ------------------------------------------------------------ */
+
+.accueil-hero .affiche-epoque { display: flex; align-items: center; height: auto; min-height: clamp(34rem, 92svh, 54rem); }
+/* Voile : sombre à gauche sous le texte, la photo se dévoile vers la droite ; fondu vers le bas. */
+.accueil-hero .affiche-epoque::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgb(18 18 17 / 0.9) 0%, rgb(18 18 17 / 0.55) 42%, rgb(18 18 17 / 0) 78%),
+    linear-gradient(180deg, rgb(18 18 17 / 0.7) 0%, transparent 20%, transparent 72%, var(--fond) 100%);
+  pointer-events: none;
+}
+.accueil-hero .affiche-epoque:has(.annees-geantes)::after { display: none; }
+
+.accueil-hero-texte { position: relative; z-index: 1; width: 100%; padding-block: 7rem 6rem; color: var(--texte); }
+.accueil-surtitre { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-2) var(--e-4); margin: 0 0 var(--e-5); font-size: var(--t-petit); letter-spacing: 0.04em; color: var(--texte-doux); }
+.accueil-trait { display: inline-block; width: 3.5rem; height: 1px; background: currentColor; }
+.accueil-hero h1 {
+  max-width: 17ch;
+  margin: 0 0 var(--e-5);
+  font-family: var(--citation);
+  font-size: clamp(2.25rem, 1.1rem + 4.2vw, 4.75rem);
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.accueil-hero .chapeau { max-width: 34ch; margin-bottom: var(--e-6); color: #d6d2c9; }
+
+/* L'entrée : un lien souligné, comme une invitation, et non un gros bouton. */
+.lien-entree {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-2);
+  min-height: 44px;
+  color: var(--texte);
+  font-size: var(--t-corps);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.45em;
+}
+.lien-entree:hover { text-decoration-thickness: 2px; }
+.lien-entree .icone { transition: transform 0.2s ease; }
+.lien-entree:hover .icone { transform: translateX(4px); }
+:root.mouvement-reduit .lien-entree .icone { transition: none; }
+
+/* Les millésimes deviennent un repère discret en bas à droite, précédé d'un trait. */
+.accueil-hero .annees-geantes {
+  left: auto;
+  right: max(var(--gouttiere), calc((100% - var(--largeur)) / 2));
+  bottom: 4.25rem;
+  z-index: 1;
+  font-family: var(--citation);
+  font-size: var(--t-grand);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: rgb(255 255 255 / 0.88);
+}
+.accueil-hero .annees-geantes::before { content: ''; display: inline-block; width: 2.5rem; height: 1px; margin-right: var(--e-3); background: currentColor; vertical-align: middle; }
+
+/* --- Suite de la page : titres en serif, salles en cartes « exposition » ------- */
+
+.page-accueil main h2 { font-family: var(--citation); font-weight: 400; letter-spacing: 0.02em; }
+.page-accueil .accueil-suite { padding-top: var(--e-6); }
+
+/* Salles : toutes les images au même format, en colonnes égales (3 sur grand écran).
+   Le cadre impose le format et recadre au centre : toute photo ajoutée plus tard s'y aligne ;
+   sans photo, la planche géométrique occupe le même cadre. */
+.page-accueil .tuiles { counter-reset: salle; gap: var(--e-7) var(--e-6); }
+@media (min-width: 40rem) {
+  .page-accueil .tuiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .page-accueil .tuiles > li, .page-accueil .tuiles > li:nth-child(n) { grid-column: auto; }
+}
+@media (min-width: 62rem) {
+  .page-accueil .tuiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.page-accueil .tuile-image { aspect-ratio: 16 / 10; }
+.page-accueil .tuile-image > span { background-size: cover; background-position: center; }
+.page-accueil .tuile .cartel { padding-top: var(--e-4); }
+.page-accueil .tuile .cartel-meta { font-size: var(--t-petit); }
+.page-accueil .tuile .tuile-jauge { height: 2px; }
+.page-accueil .tuile .cartel::before {
+  counter-increment: salle;
+  content: 'Salle ' counter(salle, decimal-leading-zero);
+  display: inline-block;
+  margin-bottom: var(--e-3);
+  padding-bottom: var(--e-1);
+  border-bottom: 1px solid var(--bordure);
+  font-size: var(--t-petit);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--texte-doux);
+}
+.page-accueil .tuile .cartel-titre { font-size: var(--t-corps); font-weight: 600; }
+.page-accueil .tuile:hover .tuile-image { outline: 1px solid var(--accent); outline-offset: 4px; }
+
+/* --- Le Voyageur et son journal (style seulement : la logique ne change pas) ---- */
+
+/* La bande : plus de fond gris, deux filets fins comme une salle d'exposition. */
+.page-accueil .bande {
+  margin-top: var(--rythme);
+  background: transparent;
+  border-block: 1px solid var(--filet);
+}
+/* « Le Voyageur, revenu de 2046 » devient une étiquette, comme « Salle 01 ». */
+.page-accueil .voyageur p {
+  display: inline-block;
+  margin-top: var(--e-2);
+  padding-bottom: var(--e-1);
+  border-bottom: 1px solid var(--bordure);
+  font-size: var(--t-petit);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.page-accueil .voyageur-silhouette { width: clamp(5.5rem, 14vw, 9rem); opacity: 0.92; }
+.page-accueil .chapitre-texte p { font-size: clamp(1.25rem, 1rem + 0.9vw, 1.75rem); line-height: 1.45; color: var(--texte); }
+.page-accueil .chapitre-texte p[aria-current] span { background: var(--accent); color: var(--accent-texte); }
+
+/* Commandes du récit : des liens soulignés plutôt que des boîtes. */
+.page-accueil .chapitre-commandes { gap: var(--e-2) var(--e-6); }
+.page-accueil .chapitre-commandes .actions { display: flex; flex-wrap: wrap; gap: var(--e-2) var(--e-6); }
+.page-accueil :is(.chapitre-commandes, .chapitre-appel) .bouton {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--texte);
+  font-weight: 500;
+  font-size: var(--t-corps);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.45em;
+}
+.page-accueil :is(.chapitre-commandes, .chapitre-appel) .bouton:hover { background: none; text-decoration-thickness: 2px; }
+
+/* Journal : des cartels alignés sous un filet, sans cadres pointillés. */
+.page-accueil .journal { padding-top: var(--e-7); border-top: 1px solid var(--filet); }
+.page-accueil .journal-tete { margin-bottom: var(--e-6); }
+.page-accueil .journal-tete h3 { font-family: var(--citation); font-size: var(--t-grand); font-weight: 400; letter-spacing: 0.02em; }
+.page-accueil .journal-tete p { font-size: var(--t-petit); color: var(--texte-doux); }
+.page-accueil .journal-tete strong { color: var(--texte); font-weight: 600; }
+.page-accueil .journal-pages { grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: var(--e-6) var(--e-6); }
+.page-accueil .journal-page,
+.page-accueil .journal-effacee {
+  padding: var(--e-4) 0 0;
+  border: 0;
+  border-top: 1px solid var(--bordure);
+  background: none;
+}
+.page-accueil .journal-page h4 {
+  margin-bottom: var(--e-3);
+  font-size: var(--t-petit);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--texte-doux);
+}
+/* Page retrouvée : le souvenir en serif clair, un trait clair au-dessus. */
+.page-accueil .journal-page:not(.journal-effacee) { border-top-color: var(--accent); }
+.page-accueil .journal-page:not(.journal-effacee) h4 { color: var(--accent); }
+.page-accueil .journal-souvenir { font-size: var(--t-corps); line-height: 1.5; color: var(--texte); }
+/* Page effacée : texte en serif italique, comme un souvenir qui s'estompe. */
+.page-accueil .journal-effacee { border-top-style: dashed; border-top-color: var(--filet); }
+.page-accueil .journal-effacee > p:not(.journal-condition) { font-family: var(--citation); font-style: italic; font-size: var(--t-chapeau); color: var(--texte-doux); }
+.page-accueil .journal-condition { font-size: var(--t-petit); color: var(--texte-doux); }
+
+/* --- Contraste élevé : pas de photo ni de voile, le texte reste ---------------- */
+
+:root.contraste-eleve .accueil-hero .affiche-epoque { display: flex; min-height: 0; }
+:root.contraste-eleve .accueil-hero .affiche-epoque::before,
+:root.contraste-eleve .accueil-hero .fond-epoque { display: none; }
+:root.contraste-eleve .accueil-hero-texte { padding-block: var(--e-6); }
+:root.contraste-eleve .accueil-hero .chapeau { color: var(--texte); }
+:root.contraste-eleve.page-accueil .journal-page { border-top: 2px solid #fff; }
+
+@media (max-width: 40rem) {
+  /* Petit écran : le nom garde la police normale, sinon le menu passe à la ligne. */
+  .page-accueil .logo-nom { font-family: inherit; font-weight: 700; text-transform: none; letter-spacing: normal; }
+  .accueil-hero-texte { padding-block: 7rem 7rem; }
+  .accueil-hero .annees-geantes { bottom: 4.5rem; font-size: var(--t-moyen); }
+}
+@media print { .accueil-hero .affiche-epoque::before { display: none; } }

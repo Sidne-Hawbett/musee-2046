@@ -18,9 +18,13 @@ import './styles/epoques.css';
 import './styles/fonds.css';
 import './styles/voyage.css';
 import './styles/ambiance.css';
+import './styles/accueil.css';
 import './stores/reglages.js'; // applique les réglages avant le premier affichage
 import './stores/epoque.js'; // puis l'époque mémorisée
 import { routes } from './routes.jsx';
+
+// Habillage sombre de l'accueil posé avant le premier affichage (pas de flash blanc).
+document.documentElement.classList.toggle('page-accueil', window.location.pathname === '/');
 
 const routeur = createBrowserRouter(routes);
 

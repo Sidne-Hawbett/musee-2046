@@ -5,6 +5,7 @@ import { useMusee } from './stores/musee.js';
 import { useMemoire, useProgression } from './stores/memoire.js';
 import Entete from './components/Entete.jsx';
 import Pied from './components/Pied.jsx';
+import BoutonRetour from './components/BoutonRetour.jsx';
 import PanneauReglages from './components/PanneauReglages.jsx';
 import MessageFinal from './components/MessageFinal.jsx';
 import CarteEpoque from './components/CarteEpoque.jsx';
@@ -66,6 +67,11 @@ export default function App() {
     charger();
   }, [charger]);
 
+  // L'accueil a son propre habillage sombre (voir styles/accueil.css).
+  useEffect(() => {
+    document.documentElement.classList.toggle('page-accueil', pathname === '/');
+  }, [pathname]);
+
   // Les données et la première page sont là : l'écran de démarrage (index.html) peut partir.
   useEffect(() => {
     if (chargement) return undefined;
@@ -97,6 +103,7 @@ export default function App() {
       <a href="#contenu" className="lien-evitement" onClick={allerAuContenu}>Aller au contenu</a>
       <div className="ambiance-fond" aria-hidden="true" />
       {!immersive && <Entete />}
+      {!immersive && pathname !== '/' && <BoutonRetour />}
 
       <main id="contenu" ref={principal} tabIndex={-1}>
         {etat === 'erreur' ? (
