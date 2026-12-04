@@ -11,7 +11,7 @@ const LIENS = [
   { to: '/recherche', texte: 'Rechercher' },
 ];
 // Dans le menu des petits écrans, tout est à portée.
-const LIENS_MENU = [...LIENS, { to: '/quiz', texte: 'Quiz' }, { to: '/coup-de-coeur', texte: 'Coup de cœur' }];
+const LIENS_MENU = [...LIENS, { to: '/quiz', texte: 'Quiz' }, { to: '/coup-de-coeur', texte: 'Coup de cœur' }, { to: '/cyber', texte: 'Cyber Escape' }];
 
 const Liens = ({ liens }) => (
   <ul>

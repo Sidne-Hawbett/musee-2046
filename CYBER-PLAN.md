@@ -1,5 +1,8 @@
 # Cyber Escape Challenge — plan à deux (branche `defi-cyber`)
 
+> **État : les deux parties sont faites** (serveur et interface, page `/cyber`). Ce plan reste
+> comme description du travail ; la partie B peut reprendre ou améliorer l'interface.
+
 Défi AMAN Technologies : « Brèche dans l'archive ». Un pirate a scellé les archives du futur ;
 le Voyageur ne se souvient plus de 2027 à 2046. Le joueur ouvre 3 coffres, un par un :
 chaque bonne réponse ouvre un coffre, montre un souvenir et des œuvres, et donne accès au suivant.

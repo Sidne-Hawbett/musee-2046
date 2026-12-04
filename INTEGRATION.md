@@ -7,8 +7,8 @@ fichiers de l'équipe :
 |---|---|
 | `server/index.js` | `import cyber from './routes/cyber.js';` et `app.use('/api/cyber', cyber);` (avant le 404 de `/api`) |
 | `.gitignore` | `cyber-reponses.local.json` |
-| `client/src/routes.jsx` | `{ path: 'cyber', lazy: differee(() => import('./pages/CyberEscape.jsx')) },` *(partie B)* |
-| `client/src/components/Entete.jsx` | `{ to: '/cyber', texte: 'Cyber Escape' }` dans `LIENS_MENU` *(partie B)* |
+| `client/src/routes.jsx` | `{ path: 'cyber', lazy: differee(() => import('./pages/CyberEscape.jsx')) },` |
+| `client/src/components/Entete.jsx` | `{ to: '/cyber', texte: 'Cyber Escape' }` dans `LIENS_MENU` |
 
 Aucune dépendance ajoutée (`express-rate-limit` est déjà là). `package.json` n'est pas modifié.
 

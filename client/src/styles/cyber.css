@@ -1,0 +1,231 @@
+/* ==========================================================================
+   Cyber Escape Challenge — « Brèche dans l'archive » (défi AMAN Technologies)
+   Même langage que le musée : fond clair, encre, un seul accent, angles droits.
+   Le seul ajout est une police à chasse fixe pour les pièces techniques.
+   Animations du coffre seulement avec .coffre-anime (jamais en mouvement réduit
+   ni en contraste élevé) ; elles ne touchent jamais le texte.
+   ========================================================================== */
+
+.cyber {
+  --cyber-mono: ui-monospace, 'Cascadia Mono', 'SF Mono', Consolas, 'Liberation Mono', monospace;
+}
+
+/* --- Tête : le mur de la salle des coffres ------------------------------------ */
+
+.cyber-entete {
+  background: var(--fond-3);
+  border-bottom: 1px solid var(--filet);
+  padding-block: clamp(var(--e-6), 6vw, var(--e-8)) var(--e-6);
+}
+.cyber-entete h1 { font-size: var(--t-affiche); max-width: 14ch; margin-bottom: var(--e-5); }
+
+.cyber-intro,
+.cyber-souvenir {
+  margin: 0 0 var(--e-6);
+  padding-left: var(--e-5);
+  border-left: 3px solid var(--accent);
+  font-family: var(--citation);
+  font-size: var(--t-chapeau);
+  line-height: 1.5;
+}
+.cyber-intro p,
+.cyber-souvenir p { max-width: 52ch; margin-bottom: var(--e-2); }
+.cyber-intro footer,
+.cyber-souvenir footer { font: 500 var(--t-petit) / 1.4 var(--sans); color: var(--texte-doux); }
+.cyber-intro footer::before,
+.cyber-souvenir footer::before { content: '— '; }
+
+.cyber-bilan {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e-4) var(--e-7);
+  padding-top: var(--e-5);
+  border-top: 1px solid var(--filet);
+}
+.cyber-compte { margin: 0; font-size: var(--t-interface); color: var(--texte-doux); }
+.cyber-compte strong { margin-right: var(--e-1); font-size: var(--t-grand); color: var(--texte); }
+
+.cyber-progression {
+  flex: 1 1 32rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: var(--e-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cyber-progression li {
+  display: flex;
+  align-items: center;
+  gap: var(--e-3);
+  min-height: 3.5rem;
+  padding: var(--e-2) var(--e-4);
+  border: 1px solid var(--filet);
+  background: var(--fond);
+}
+.cyber-progression li.est-courant { border-color: var(--accent); box-shadow: inset 0 -3px 0 var(--accent); }
+.cyber-progression li.est-ouvert .cadenas { stroke: var(--succes); }
+.cyber-progression-n { display: block; font-size: var(--t-interface); font-weight: 600; line-height: 1.3; }
+.cyber-progression-cat { display: block; font-size: var(--t-petit); color: var(--texte-doux); line-height: 1.3; }
+.cadenas { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: square; }
+:root.contraste-eleve .cyber-progression li { border-width: 2px; }
+
+/* --- Un coffre : le visuel à gauche, l'énigme à droite ------------------------- */
+
+.cyber-corps { padding-top: clamp(var(--e-6), 5vw, var(--e-8)); }
+
+.cyber-niveau {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--e-6) clamp(var(--e-6), 6vw, var(--e-9));
+  align-items: start;
+}
+.cyber-niveau-visuel { position: sticky; top: var(--e-6); }
+@media (max-width: 52rem) {
+  .cyber-niveau { grid-template-columns: minmax(0, 1fr); }
+  .cyber-niveau-visuel { position: static; max-width: 15rem; }
+}
+
+.cyber-etat {
+  display: flex;
+  align-items: center;
+  gap: var(--e-3);
+  margin: var(--e-4) 0 0;
+  font-size: var(--t-petit);
+  color: var(--texte-doux);
+}
+.cyber-pastille {
+  padding: 0 var(--e-2);
+  border: 1px solid var(--texte);
+  color: var(--texte);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.cyber-pastille-ouverte { border-color: var(--succes); color: var(--succes); }
+
+.cyber-niveau-texte h2 { font-size: var(--t-titre); margin-bottom: var(--e-4); }
+.cyber-enonce { font-size: var(--t-chapeau); line-height: 1.45; max-width: 54ch; }
+
+/* Les pièces à examiner */
+.cyber-piece { margin: var(--e-5) 0; }
+.cyber-message {
+  padding: var(--e-5);
+  background: var(--texte);
+  color: var(--fond);
+}
+.cyber-message figcaption { font-size: var(--t-petit); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+.cyber-message pre {
+  margin: var(--e-3) 0 var(--e-4);
+  font-family: var(--cyber-mono);
+  font-size: var(--t-moyen);
+  line-height: 1.6;
+  letter-spacing: 0.14em;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.cyber-message .bouton { border-color: var(--fond); }
+.cyber-message .bouton:hover { background: var(--fond); color: var(--texte); }
+
+.cyber-ressources { margin: var(--e-4) 0; padding: 0; list-style: none; }
+.cyber-photo img { display: block; width: 100%; max-width: 34rem; height: auto; border: 1px solid var(--filet); }
+.cyber-photo figcaption { display: flex; flex-direction: column; margin-top: var(--e-2); }
+
+.cyber-indices { margin: var(--e-5) 0; padding-left: var(--e-4); border-left: 1px solid var(--bordure); }
+.cyber-indices ol { margin: 0; padding: 0; list-style: none; }
+.cyber-indices li { margin-bottom: var(--e-3); max-width: 60ch; }
+.cyber-indices .lien-bouton { min-height: 44px; font-weight: 600; }
+
+/* La réponse */
+.cyber-formulaire,
+.cyber-reussite { margin-top: var(--e-6); padding-top: var(--e-5); border-top: 1px solid var(--texte); }
+.cyber-formulaire label { display: block; margin-bottom: var(--e-3); font-size: var(--t-moyen); font-weight: 600; line-height: 1.3; }
+.cyber-saisie { display: flex; flex-wrap: wrap; gap: var(--e-3); }
+.cyber-saisie input {
+  flex: 1 1 16rem;
+  min-height: 48px;
+  padding: 0 var(--e-4);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
+  background: var(--fond);
+  color: var(--texte);
+  font: 500 var(--t-chapeau) / 1.2 var(--cyber-mono);
+  letter-spacing: 0.06em;
+}
+.cyber-saisie input:hover { border-color: var(--texte); }
+.cyber-saisie input[aria-invalid='true'] { border-color: var(--erreur); box-shadow: inset 0 0 0 1px var(--erreur); }
+:root.contraste-eleve .cyber-saisie input { border: 2px solid var(--texte); }
+
+.cyber-retour { min-height: 1.6em; margin: var(--e-3) 0 0; font-weight: 600; max-width: 60ch; }
+.cyber-retour-echec { color: var(--erreur); }
+.cyber-retour-reussite { margin: 0 0 var(--e-4); color: var(--succes); font-size: var(--t-chapeau); }
+
+.cyber-alerte { max-width: none; margin-bottom: var(--e-6); padding: var(--e-4) var(--e-5); border: 2px solid var(--erreur); font-weight: 600; }
+
+/* --- Fin, archives et coulisses ---------------------------------------------- */
+
+.cyber-souvenir-final { font-size: var(--t-moyen); }
+.cyber-fin .actions { margin-top: var(--e-5); }
+
+.cyber-archives { margin-top: var(--rythme); padding-top: var(--e-6); border-top: 1px solid var(--texte); }
+.cyber-dossier { margin-top: var(--e-7); }
+.cyber-dossier h3 { font-size: var(--t-grand); margin-bottom: var(--e-4); }
+.cyber-cartes { margin-top: var(--e-5); }
+.cyber-plus { margin-top: var(--e-6); }
+
+.cyber-coulisses { margin-top: var(--rythme); padding: var(--e-2) var(--e-5); border: 1px solid var(--filet); background: var(--fond-3); }
+.cyber-coulisses summary { min-height: 44px; padding-block: var(--e-3); font-weight: 600; cursor: pointer; }
+.cyber-coulisses ul { margin: var(--e-2) 0 var(--e-4); padding-left: var(--e-5); }
+.cyber-coulisses li { margin-bottom: var(--e-2); max-width: 72ch; }
+.cyber-coulisses .lien-bouton { min-height: 44px; margin-bottom: var(--e-3); }
+
+/* --- Le coffre (SVG) ----------------------------------------------------------- */
+
+.coffre { position: relative; width: 100%; max-width: 22rem; aspect-ratio: 1; perspective: 1000px; }
+.coffre svg { display: block; width: 100%; height: 100%; }
+.coffre-corps { position: absolute; inset: 0; }
+.coffre-caisse { fill: var(--fond-4); stroke: var(--texte); stroke-width: 2; }
+.coffre-pied { fill: var(--texte); }
+.coffre-fond { fill: var(--fond); stroke: var(--texte); stroke-width: 1.5; }
+.coffre-lueur { fill: var(--accent); opacity: 0; }
+.coffre-dossiers rect { fill: var(--fond-3); stroke: var(--texte); stroke-width: 1.5; }
+
+/* La porte couvre l'ouverture (26 → 174 sur 200) et pivote sur sa charnière gauche. */
+.coffre-porte { position: absolute; left: 13%; top: 13%; width: 74%; height: 74%; transform-origin: left center; }
+.coffre-battant { fill: var(--fond-2); stroke: var(--texte); stroke-width: 2; }
+.coffre-moulure { fill: none; stroke: var(--bordure); stroke-width: 1; }
+.coffre-boulon { fill: var(--texte); }
+.coffre-cadran { transform-box: fill-box; transform-origin: center; }
+.coffre-cadran-disque { fill: var(--fond-3); stroke: var(--texte); stroke-width: 2; }
+.coffre-graduation { stroke: var(--texte); stroke-width: 1.5; }
+.coffre-cadran-centre { fill: var(--texte); }
+.coffre-aiguille { stroke: var(--accent); stroke-width: 3; }
+.coffre-poignee { stroke: var(--texte); stroke-width: 6; stroke-linecap: round; }
+.coffre-numero { fill: var(--texte-doux); font: 600 14px var(--sans); }
+
+.coffre-ouvert .coffre-porte { transform: rotateY(-110deg); }
+.coffre-ouvert .coffre-lueur { opacity: 0.14; }
+
+/* Mouvement : seulement si le coffre est animé */
+.coffre-anime .coffre-porte { transition: transform 1s cubic-bezier(0.65, 0, 0.25, 1) 0.45s; }
+.coffre-anime .coffre-lueur { transition: opacity 0.8s ease 0.9s; }
+.coffre-anime.coffre-essai .coffre-cadran { animation: cyber-cadran 1.1s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+.coffre-anime.coffre-ouvert .coffre-cadran { animation: cyber-deverrouiller 0.5s ease-out; }
+.coffre-anime.coffre-echec { animation: cyber-secousse 0.45s ease-in-out; }
+
+@keyframes cyber-cadran {
+  0% { transform: rotate(0deg); }
+  35% { transform: rotate(160deg); }
+  60% { transform: rotate(70deg); }
+  100% { transform: rotate(360deg); }
+}
+@keyframes cyber-deverrouiller {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-90deg); }
+}
+@keyframes cyber-secousse {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
