@@ -1,6 +1,6 @@
 {
   "titre": "Brèche dans l'archive",
-  "intro": "Je reviens de 2046, et quelqu'un a forcé mes archives. Un pirate a scellé mes souvenirs de 2006 à 2046 dans cinq coffres. Il a laissé des traces : aidez-moi à les rouvrir, un par un, et à découvrir qui il est.",
+  "intro": "Je reviens de 2046, et quelqu'un a forcé mes archives. Un pirate a scellé mes souvenirs de 2006 à 2046 dans trois coffres. Il a laissé des traces : aidez-moi à les rouvrir, un par un, et à découvrir qui il est.",
   "niveaux": [
     {
       "n": 1,
@@ -33,37 +33,6 @@
     },
     {
       "n": 2,
-      "categorie": "Forensique",
-      "titre": "La photo qui en dit trop",
-      "enonce": "Dans le deuxième coffre, une seule photo : celle de la base lunaire de 2040. Une image ne montre pas tout. Un fichier garde aussi des notes cachées, ses métadonnées, et le pirate en a oublié une.",
-      "question": "Quel mot le pirate a-t-il caché dans la photo ?",
-      "indices": [
-        "Téléchargez la photo, puis glissez-la dans l'inspecteur de fichier de la boîte à outils (ou utilisez exiftool, ou même un éditeur de texte).",
-        "Cherchez le champ « Comment » du JPEG (le segment COM).",
-        "La note est encodée en Base64 : décodez-la avec l'outil prévu."
-      ],
-      "ressources": [
-        {
-          "fichier": "/cyber/base-lunaire-2040.jpg",
-          "texte": "Télécharger la photo (JPEG)",
-          "alt": "Illustration d'artiste : des astronautes et des installations sur le sol de la Lune.",
-          "credit": "NASA/SAIC/Pat Rawlings, domaine public"
-        }
-      ],
-      "outil": "fichier",
-      "visuel": {
-        "fichier": "/images/oeuvres/base-lunaire.jpg",
-        "alt": "Illustration d'artiste : des astronautes et des installations sur le sol de la Lune.",
-        "credit": "NASA/SAIC/Pat Rawlings, domaine public",
-        "source": "https://commons.wikimedia.org/wiki/File:Mooncolony.jpg"
-      },
-      "voyageur": {
-        "arrivee": "Une seule photo dans ce coffre. Elle a l'air banale. Les fichiers ont pourtant une mémoire que les yeux ne voient pas.",
-        "reussite": "La photo a parlé ! Le pirate a été négligent, et il a encore laissé un morceau de papier."
-      }
-    },
-    {
-      "n": 3,
       "categorie": "Ingénierie sociale",
       "titre": "Le courriel trop pressé",
       "enonce": "Avant de forcer mes archives, le pirate m'a piégé par courriel. Voici ma boîte de réception de cette nuit-là. Un seul message est faux : il imite le musée pour me faire donner mes accès.",
@@ -127,7 +96,7 @@
       }
     },
     {
-      "n": 4,
+      "n": 3,
       "categorie": "Réseau et Web",
       "titre": "Le journal d'accès",
       "enonce": "Dernier coffre. Avec mes accès volés, le pirate est passé par l'API du musée. Voici le journal du serveur : une adresse a demandé les billets un par un, en changeant seulement le numéro dans l'adresse. C'est ainsi qu'il a vidé les archives.",
@@ -153,29 +122,6 @@
       "voyageur": {
         "arrivee": "Le dernier coffre de mes souvenirs. Le pirate est passé par l'API du musée : le serveur, lui, a tout noté.",
         "reussite": "Je tiens son adresse ! Et le dernier morceau de sa signature."
-      }
-    },
-    {
-      "n": 5,
-      "categorie": "Synthèse",
-      "titre": "Le nom du pirate",
-      "enonce": "Quatre coffres, quatre morceaux de papier déchirés, tous de la même main. Remis dans l'ordre des coffres, ils forment la signature de celui qui a forcé mes archives : un nom qui dit ce qu'il voulait faire de nos souvenirs.",
-      "question": "Quel est le nom du pirate ?",
-      "indices": [
-        "Ouvrez la boîte à outils : les morceaux retrouvés y sont rangés dans l'ordre des coffres.",
-        "Mettez les quatre morceaux bout à bout, sans espace.",
-        "Le nom vient du grec : khronos, le temps, et phagein, manger."
-      ],
-      "outil": "fragments",
-      "visuel": {
-        "fichier": "/images/oeuvres/ordinateur-eniac.jpg",
-        "alt": "Photo en noir et blanc : deux femmes manipulent les panneaux et les câbles de l'ordinateur ENIAC.",
-        "credit": "U.S. Army, domaine public",
-        "source": "https://commons.wikimedia.org/wiki/File:Two_women_operating_ENIAC_(full_resolution).jpg"
-      },
-      "voyageur": {
-        "arrivee": "Quatre morceaux de papier, la même écriture. Remettons-les dans l'ordre : le pirate va enfin avoir un nom.",
-        "reussite": "Son nom est tombé : le mangeur de temps. Mes archives sont libres."
       }
     }
   ],

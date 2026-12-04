@@ -94,9 +94,9 @@ export function bilan(stats, total) {
   const decisions = liste.filter((s) => typeof s.decision === 'boolean');
   const bonnes = decisions.filter((s) => s.decision).length;
   const penalites = rates + indices + (decisions.length - bonnes);
-  const rang = penalites <= 2
+  const rang = penalites <= 1
     ? { nom: 'Sentinelle', texte: 'Presque aucun faux pas : vous lisez une attaque comme un livre ouvert.' }
-    : penalites <= 7
+    : penalites <= 4
       ? { nom: 'Analyste', texte: 'Méthodique et tenace : vous avez remonté la piste jusqu\'au bout.' }
       : { nom: 'Recrue prometteuse', texte: 'Vous avez tenu bon jusqu\'au dernier coffre. Rejouez sans indice pour monter en grade !' };
   return { essais, rates, indices, duree, rang, liste, decisions: { bonnes, total: decisions.length }, penalites };

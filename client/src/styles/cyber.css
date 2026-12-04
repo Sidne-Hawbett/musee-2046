@@ -588,8 +588,6 @@
   border-left: 2px solid var(--cyber-or); background: var(--fond-2);
   font: 500 var(--t-interface) / 1.6 var(--cyber-mono); color: var(--texte); overflow-wrap: anywhere;
 }
-.cyber-fichier { flex: 1 1 16rem; min-width: 0; }
-.cyber-fichier input { max-width: 100%; font-size: var(--t-petit); }
 .cyber-journal {
   max-height: 18rem; margin: var(--e-2) 0 var(--e-3); padding: var(--e-3) var(--e-4);
   overflow: auto; background: var(--fond-2); color: var(--texte);
@@ -773,11 +771,6 @@
 :root:not(.contraste-eleve) .cyber-fragment-piece { animation: cyber-papier 0.8s cubic-bezier(0.2, 0.8, 0.3, 1.2) both; }
 @media (max-width: 30rem) { .cyber-fragment { grid-template-columns: minmax(0, 1fr); } }
 
-.cyber-fragments { display: flex; flex-wrap: wrap; gap: var(--e-3); margin: 0; padding: 0; list-style: none; }
-.cyber-fragments li { display: grid; gap: var(--e-1); min-width: 6rem; padding: var(--e-3); border: 1px dashed var(--bordure); text-align: center; }
-.cyber-fragments .cyber-fragment-coffre { font-size: var(--t-petit); color: var(--texte-doux); }
-.cyber-fragments .cyber-fragment-piece { justify-self: center; font-size: var(--t-moyen); animation: none; }
-.cyber-fragments li:not(.est-trouve) .cyber-fragment-piece { color: var(--texte-doux); box-shadow: none; }
 
 .cyber-decision { margin: var(--e-6) 0; padding-top: var(--e-5); border-top: 1px solid var(--filet); }
 .cyber-decision-surtitre { margin: 0 0 var(--e-2); font-size: var(--t-petit); font-weight: 600; color: var(--accent); }
@@ -950,3 +943,12 @@ fieldset:disabled .cyber-choix { cursor: default; }
   background: var(--carte);
 }
 .cyber-coulisses summary { display: flex; align-items: center; min-height: 56px; }
+
+/* Le rapport : la signature du pirate, ses morceaux remis bout à bout */
+.cyber-signature { margin: var(--e-6) 0 0; padding: var(--e-5); border: 1px dashed rgba(226, 203, 150, 0.45); border-radius: var(--arrondi); }
+.cyber-signature-titre { margin: 0 0 var(--e-4); color: #e2cb96; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.cyber-signature-morceaux { display: flex; flex-wrap: wrap; gap: var(--e-3); margin: 0; padding: 0; list-style: none; }
+.cyber-signature-morceaux .cyber-fragment-piece { display: inline-block; font-size: var(--t-moyen); animation: none; }
+.cyber-signature-nom { margin: var(--e-4) 0 0; font-family: var(--citation); font-size: var(--t-grand); letter-spacing: 0.12em; }
+:root.contraste-eleve .cyber-signature { border-color: #ffffff; }
+:root.contraste-eleve .cyber-signature-titre { color: var(--accent); }

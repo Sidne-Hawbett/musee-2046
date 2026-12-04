@@ -7,6 +7,9 @@ export default function Rapport({ mission, dossiers, stats, onRecommencer }) {
   const total = mission.niveaux.length;
   const b = bilan(stats, total);
   const fin = dossiers[total]?.fin;
+  // Le nom du pirate : les morceaux de sa signature, remis dans l'ordre des coffres.
+  const pieces = mission.niveaux.map((v) => dossiers[v.n]?.fragment?.piece).filter(Boolean);
+  const pirate = pieces.length === total ? pieces.join('') : null;
 
   return (
     <section className="cyber-niveau cyber-fin" aria-labelledby="cyber-fin">
@@ -18,6 +21,18 @@ export default function Rapport({ mission, dossiers, stats, onRecommencer }) {
             <p>{fin}</p>
             <footer>Le Voyageur, de retour de 2046</footer>
           </blockquote>
+        )}
+
+        {pirate && (
+          <figure className="cyber-signature">
+            <figcaption className="cyber-signature-titre">La signature du pirate, remise dans l'ordre</figcaption>
+            <ol className="cyber-signature-morceaux" aria-label="Les morceaux, coffre par coffre">
+              {pieces.map((p, i) => (
+                <li key={i}><span className="visuellement-cache">Coffre {i + 1} : </span><span className="cyber-fragment-piece">{p}</span></li>
+              ))}
+            </ol>
+            <p className="cyber-signature-nom"><span aria-hidden="true">= </span>{pirate}</p>
+          </figure>
         )}
 
         <div className="cyber-rapport">

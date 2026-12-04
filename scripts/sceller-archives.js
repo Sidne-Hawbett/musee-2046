@@ -1,8 +1,8 @@
 // Scelle les coffres du Cyber Escape Challenge à partir de cyber-reponses.local.json
 // (jamais versionné) et fabrique les fichiers des énigmes :
-//   - server/data/cyber-archives.json : les dossiers chiffrés (AES-256-GCM) + le message Vigenère ;
-//   - la photo au commentaire JPEG piégé (niveau 2) ;
-//   - le faux journal d'accès de l'API (niveau 3).
+//   - server/data/cyber-archives.json : les dossiers chiffrés (AES-256-GCM) + le message Vigenère
+//     (coffre 1) ;
+//   - le faux journal d'accès de l'API (coffre 3).
 // Usage : node scripts/sceller-archives.js
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
@@ -22,28 +22,15 @@ try {
 }
 const oeuvres = lireJson('server/data/oeuvres.json');
 
-// Œuvres débloquées par un dossier : une période (de, a) ou un type (« jamais »).
+// Œuvres débloquées par un dossier : une période (de, a), un type (« jamais » : les œuvres sans
+// date), ou les deux.
 function oeuvresDu(d) {
-  return oeuvres
-    .filter((o) => (d.type ? o.type === d.type : o.annee >= d.de && o.annee <= d.a))
-    .map((o) => o.id);
+  const periode = (o) => d.de != null && o.annee >= d.de && o.annee <= d.a;
+  const type = (o) => Boolean(d.type) && o.type === d.type;
+  return oeuvres.filter((o) => periode(o) || type(o)).map((o) => o.id);
 }
 
-// Niveau 2 : insère un segment COM (commentaire JPEG, 0xFFFE) juste après SOI (0xFFD8).
-function pieger(source, sortie, note) {
-  const jpeg = readFileSync(chemin(source));
-  if (jpeg[0] !== 0xff || jpeg[1] !== 0xd8) throw new Error(`${source} n'est pas un JPEG`);
-  const texte = Buffer.from(
-    `Note perso, ne pas publier. Mot de passe du coffre 2, en Base64 : ${Buffer.from(note, 'utf8').toString('base64')}`,
-    'latin1',
-  );
-  const entete = Buffer.from([0xff, 0xfe, 0, 0]);
-  entete.writeUInt16BE(texte.length + 2, 2);
-  mkdirSync(path.dirname(chemin(sortie)), { recursive: true });
-  writeFileSync(chemin(sortie), Buffer.concat([jpeg.subarray(0, 2), entete, texte, jpeg.subarray(2)]));
-}
-
-// Niveau 3 : journal au format « combined » d'Apache, reproductible (graine fixe).
+// Coffre 3 : journal au format « combined » d'Apache, reproductible (graine fixe).
 // Adresses des plages réservées à la documentation (RFC 5737) : aucune vraie personne.
 function journal(sortie, pirate) {
   let graine = 2046;
@@ -100,7 +87,6 @@ for (const [i, niveau] of local.niveaux.entries()) {
   const n = i + 1;
   const sortie = { n };
   if (niveau.vigenere) sortie.message = vigenere(niveau.vigenere.message, niveau.vigenere.cle);
-  if (niveau.photo) pieger(niveau.photo.source, niveau.photo.sortie, niveau.photo.note);
   if (niveau.journal) journal(niveau.journal.sortie, niveau.reponse);
 
   const { de, a, type, ...texte } = niveau.dossier;
