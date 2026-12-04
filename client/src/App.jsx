@@ -16,12 +16,12 @@ import { useEpoque } from './stores/epoque.js';
 const PAGES_SOMBRES = ['/', '/recherche'];
 
 // Les routes immersives occupent tout l'écran, sans en-tête ni pied de page.
-const estImmersive = (chemin) => /^\/visite(\/|$)|^\/visite-guidee\/[^/]+/.test(chemin);
+const estImmersive = (chemin) => /^\/visite(\/|$)|^\/visite-guidee(\/|$)/.test(chemin);
 
 // Se déplacer dans la visite ne change pas de « page » : le focus y reste en place.
 const cleDeVue = (chemin) => {
   if (/^\/visite(\/|$)/.test(chemin)) return '/visite';
-  if (/^\/visite-guidee\/[^/]+/.test(chemin)) return '/visite-guidee/*';
+  if (/^\/visite-guidee(\/|$)/.test(chemin)) return '/visite-guidee';
   return chemin;
 };
 

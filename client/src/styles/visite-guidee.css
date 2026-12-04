@@ -1,0 +1,1226 @@
+/* ==========================================================================
+   Visite guidée — Galerie sombre muséale en accordéon de 10 cartes catégories
+   Direction : même palette obsidienne + or champagne, sans barre inférieure,
+   10 cartes verticales côte à côte qui s'ouvrent en douceur au clic.
+   ========================================================================== */
+
+.vg {
+  --vg-fond: #0c0b09;
+  --vg-texte: #f5f1e8;
+  --vg-texte-doux: #b4ada1;
+  --vg-or: #e2cb96;
+  --vg-or-vif: #f0dfb4;
+  --vg-or-sombre: #9a7c3d;
+  --vg-filet: rgba(255, 248, 232, 0.11);
+
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  overflow: clip;
+  background: var(--vg-fond);
+  color: var(--vg-texte);
+  color-scheme: dark;
+}
+
+.vg :focus-visible {
+  outline: 3px solid var(--vg-or-vif);
+  outline-offset: 2px;
+}
+
+/* --- Fond atmosphérique et projecteur de galerie ----------------------------- */
+
+.vg-fond,
+.vg-fond > div {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.vg-fond {
+  z-index: 0;
+  background: var(--vg-fond);
+}
+
+.vg-fond-photo {
+  background-position: center;
+  background-size: cover;
+  opacity: 0.2;
+  filter: grayscale(0.45) contrast(1.06) brightness(0.62);
+  transform: scale(1.04);
+  transition: opacity 0.6s ease;
+}
+
+.vg-fond-voile {
+  background:
+    linear-gradient(180deg, rgba(8, 7, 6, 0.92) 0%, rgba(12, 11, 9, 0.6) 30%, rgba(12, 11, 9, 0.72) 74%, rgba(8, 7, 6, 0.96) 100%),
+    radial-gradient(ellipse 90% 82% at 50% 50%, transparent 32%, rgba(6, 5, 4, 0.8) 100%);
+}
+
+.vg-fond-spot {
+  background:
+    radial-gradient(ellipse 56% 60% at 50% 48%, rgba(255, 241, 205, 0.14) 0%, rgba(218, 188, 128, 0.05) 48%, transparent 74%);
+}
+
+/* --- Bandeau supérieur ------------------------------------------------------- */
+
+.vg-haut {
+  position: relative;
+  z-index: 8;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e-4);
+  min-height: 4.25rem;
+  padding: var(--e-3) var(--gouttiere);
+  border-bottom: 1px solid rgba(255, 248, 232, 0.07);
+  background: rgba(10, 9, 7, 0.74);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.vg-haut-gauche {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.vg-marque {
+  flex: none;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.vg-marque .logo {
+  font-size: var(--t-corps);
+  color: #ffffff;
+}
+
+.vg-marque .logo-nom {
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.vg-haut-nav {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: clamp(0.75rem, 1.8vw, 1.5rem);
+}
+
+.vg-lien-haut {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.2rem;
+  border: 0;
+  background: none;
+  color: #ebe6dc;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.vg-lien-haut:hover {
+  color: var(--vg-or-vif);
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
+}
+
+.vg-fermer {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: #ebe6dc;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.vg-fermer:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+/* --- Scène principale : en-tête éditorial + accordéon 10 cartes -------------- */
+
+.vg-stage {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(1rem, 2.2vh, 1.75rem);
+  width: min(92rem, 100%);
+  margin: 0 auto;
+  padding: clamp(1rem, 2.4vh, 2rem) var(--gouttiere) clamp(1.5rem, 3.5vh, 2.75rem);
+}
+
+.vg-intro {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+}
+
+.vg-intro-gauche {
+  min-width: 0;
+  max-width: 46rem;
+}
+
+.vg-intro-surtitre {
+  max-width: none;
+  margin: 0 0 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--vg-or);
+}
+
+.vg-intro-titre {
+  max-width: none;
+  margin: 0;
+  font-size: clamp(1.5rem, 2.6vw, 2.35rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+}
+
+.vg-intro-sous-titre {
+  max-width: none;
+  margin: 0.35rem 0 0;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  color: var(--vg-texte-doux);
+}
+
+.vg-intro-interets a {
+  color: var(--vg-or-vif);
+  font-weight: 600;
+}
+
+.vg-intro-commandes {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex: none;
+}
+
+.vg-intro-compteur {
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--vg-or);
+  font-variant-numeric: tabular-nums;
+}
+
+.vg-fleches {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.vg-rond {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid rgba(255, 248, 232, 0.26);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.04);
+  color: #f5f1e8;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.vg-rond:hover:not([aria-disabled='true']) {
+  border-color: var(--vg-or);
+  background: rgba(226, 203, 150, 0.16);
+  color: #ffffff;
+}
+
+.vg-rond[aria-disabled='true'] {
+  opacity: 0.34;
+  cursor: default;
+}
+
+.vg-terminer {
+  min-height: 44px;
+  padding: 0 1.2rem;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #eedbb0 0%, #d9be83 100%);
+  color: #16130d;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: filter 0.2s ease;
+}
+
+.vg-terminer:hover {
+  filter: brightness(1.07);
+}
+
+/* --- Accordéon horizontal des 10 cartes catégories --------------------------- */
+
+.vg-accordeon {
+  flex: 1;
+  min-height: 0;
+  max-height: 36rem;
+  display: flex;
+  align-items: stretch;
+  gap: clamp(8px, 0.9vw, 13px);
+  width: 100%;
+}
+
+.vg-card {
+  position: relative;
+  flex: 0.72 1 0%;
+  min-width: 50px;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 248, 232, 0.14);
+  background: #14120f;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.55);
+  transition:
+    flex 0.58s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease,
+    box-shadow 0.45s ease;
+}
+
+.vg-card:hover:not(.vg-card-active) {
+  flex: 1.08 1 0%;
+  border-color: rgba(226, 203, 150, 0.68);
+  box-shadow: 0 20px 46px rgba(0, 0, 0, 0.72), 0 0 24px rgba(226, 203, 150, 0.14);
+}
+
+.vg-card-active {
+  flex: 5.5 1 0%;
+  border: 2px solid rgba(226, 203, 150, 0.88);
+  box-shadow:
+    0 26px 64px rgba(0, 0, 0, 0.84),
+    0 0 48px rgba(226, 203, 150, 0.22);
+}
+
+.vg-card:has(.vg-card-hit:focus-visible) {
+  outline: 3px solid var(--vg-or-vif);
+  outline-offset: 3px;
+}
+
+.vg-card-hit {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.vg-card-hit:focus-visible {
+  outline: none;
+}
+
+/* Image de fond plein cadre */
+.vg-card-media {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.vg-card-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.68) saturate(0.92);
+  transform: scale(1.03);
+  transition: filter 0.5s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vg-card:hover:not(.vg-card-active) .vg-card-media img {
+  filter: brightness(0.92) saturate(1.02);
+  transform: scale(1.05);
+}
+
+.vg-card-active .vg-card-media img {
+  filter: brightness(0.96) saturate(1.04);
+  transform: scale(1);
+}
+
+/* Effet souvenir effacé / restauré */
+.vg-card-effacee .vg-card-media img {
+  filter: sepia(0.88) saturate(0.7) brightness(0.64);
+}
+
+.vg-card-active.vg-card-effacee .vg-card-media img {
+  filter: sepia(0.85) saturate(0.75) brightness(0.88);
+}
+
+.vg-card-restauration .vg-card-media img {
+  animation: vg-restaurer 1.2s ease-out both;
+}
+
+@keyframes vg-restaurer {
+  from { filter: sepia(0.88) saturate(0.72) brightness(0.82); }
+  to { filter: sepia(0) saturate(1.04) brightness(0.96); }
+}
+
+/* Voile de contraste pour la lisibilité des catégories et titres */
+.vg-card-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(9, 8, 6, 0.62) 0%,
+    rgba(9, 8, 6, 0.14) 24%,
+    rgba(9, 8, 6, 0.2) 48%,
+    rgba(9, 8, 6, 0.92) 100%
+  );
+  transition: background 0.45s ease;
+}
+
+.vg-card-active .vg-card-scrim {
+  background: linear-gradient(
+    180deg,
+    rgba(9, 8, 6, 0.55) 0%,
+    rgba(9, 8, 6, 0.06) 24%,
+    rgba(9, 8, 6, 0.25) 54%,
+    rgba(9, 8, 6, 0.94) 100%
+  );
+}
+
+/* --- Contenu des cartes repliées : numéro + catégorie très lisible ----------- */
+
+.vg-card-collapsed {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 0.35rem 1.05rem;
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 0.28s ease;
+}
+
+.vg-card-active .vg-card-collapsed {
+  opacity: 0;
+}
+
+.vg-card-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2rem;
+  padding: 0.22rem 0.45rem;
+  border: 1px solid rgba(226, 203, 150, 0.42);
+  border-radius: 999px;
+  background: rgba(12, 11, 9, 0.78);
+  color: var(--vg-or-vif);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+}
+
+.vg-card-cat-vertical {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  max-height: 72%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
+}
+
+.vg-card:hover:not(.vg-card-active) .vg-card-cat-vertical {
+  color: var(--vg-or-vif);
+}
+
+.vg-card-emoji {
+  font-size: 0.95rem;
+  writing-mode: horizontal-tb;
+}
+
+/* --- Contenu de la carte active (ouverte) ------------------------------------ */
+
+.vg-card-expanded {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(1rem, 1.9vw, 1.6rem);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.35s ease 0.08s, transform 0.4s ease 0.08s;
+}
+
+.vg-card-active .vg-card-expanded {
+  opacity: 1;
+  transform: none;
+}
+
+.vg-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.vg-card-cat-badge {
+  position: relative;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.45rem 0.95rem;
+  border: 1px solid rgba(226, 203, 150, 0.62);
+  border-radius: 999px;
+  background: rgba(12, 11, 9, 0.8);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: var(--vg-or-vif);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  pointer-events: auto;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.vg-card-cat-badge:hover {
+  border-color: var(--vg-or-vif);
+  background: rgba(226, 203, 150, 0.22);
+  color: #ffffff;
+}
+
+.vg-card-cat-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--cat-couleur, var(--vg-or));
+  box-shadow: 0 0 0 2px rgba(255, 248, 232, 0.35);
+}
+
+.vg-card-annee-pill {
+  padding: 0.4rem 0.85rem;
+  border: 1px solid rgba(255, 248, 232, 0.22);
+  border-radius: 999px;
+  background: rgba(12, 11, 9, 0.72);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: #f3efe6;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  font-variant-numeric: tabular-nums;
+}
+
+.vg-card-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.vg-card-titre {
+  margin: 0;
+  max-width: 24ch;
+  font-size: clamp(1.35rem, 2.25vw, 2.15rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.72);
+}
+
+.vg-card-guide {
+  margin: 0;
+  max-width: 54ch;
+  font-size: 0.94rem;
+  line-height: 1.45;
+  color: #e4ded3;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.vg-card-actions {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 0.35rem;
+  pointer-events: auto;
+}
+
+.vg-card-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 40px;
+  padding: 0 0.95rem;
+  border: 1px solid rgba(255, 248, 232, 0.28);
+  border-radius: 999px;
+  background: rgba(12, 11, 9, 0.76);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: #f5f1e8;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.vg-card-btn:hover,
+.vg-card-btn[aria-pressed='true'] {
+  border-color: var(--vg-or);
+  background: rgba(226, 203, 150, 0.18);
+  color: var(--vg-or-vif);
+}
+
+/* Bouton capsule signature « VOIR L'ŒUVRE > » */
+.vg-card-cta {
+  margin-left: auto;
+}
+
+.vg-cta-capsule {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px;
+  border: 1px solid rgba(255, 248, 232, 0.24);
+  border-radius: 999px;
+  background: rgba(12, 11, 9, 0.76);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  text-decoration: none;
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.vg-cta-pilule {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0 1.15rem;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #eedbb0 0%, #d9be83 100%);
+  color: #16130d;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  transition: filter 0.2s ease;
+}
+
+.vg-cta-fleche {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(255, 248, 232, 0.2);
+  border-radius: 50%;
+  background: rgba(14, 13, 10, 0.85);
+  color: #f5f1e8;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.vg-cta-capsule:hover {
+  border-color: var(--vg-or);
+  background: rgba(226, 203, 150, 0.12);
+}
+
+.vg-cta-capsule:hover .vg-cta-pilule {
+  filter: brightness(1.06);
+}
+
+.vg-cta-capsule:hover .vg-cta-fleche {
+  border-color: var(--vg-or);
+  transform: translateX(2px);
+}
+
+/* --- Panneaux latéraux (Fiche, Salles, Réglages) — même design galerie sombre - */
+
+.vg .panneau,
+:root:has(.vg) .panneau {
+  --fond: #11100d;
+  --fond-2: #181612;
+  --fond-3: rgba(255, 248, 232, 0.06);
+  --fond-4: rgba(255, 248, 232, 0.12);
+  --texte: #f5f1e8;
+  --texte-doux: #b4ada0;
+  --filet: rgba(255, 248, 232, 0.11);
+  --bordure: rgba(255, 248, 232, 0.28);
+  --accent: #e2cb96;
+  --accent-hover: #f0dfb4;
+  --accent-texte: #16130d;
+  --focus: #f0dfb4;
+
+  width: min(max(420px, 26.5rem), 100vw);
+  border-left: 1px solid rgba(226, 203, 150, 0.24);
+  background: linear-gradient(180deg, #14120f 0%, #0c0b09 100%);
+  color: var(--texte);
+  box-shadow: -24px 0 64px rgba(0, 0, 0, 0.78);
+  color-scheme: dark;
+}
+
+.vg .panneau::backdrop,
+:root:has(.vg) .panneau::backdrop {
+  background: rgba(5, 4, 3, 0.68);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+.vg .panneau-entete,
+:root:has(.vg) .panneau-entete {
+  padding: 1rem 1.35rem;
+  border-bottom: 1px solid rgba(255, 248, 232, 0.1);
+  background: rgba(14, 13, 10, 0.92);
+}
+
+.vg .panneau-titre,
+:root:has(.vg) .panneau-titre {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: #ffffff;
+}
+
+.vg .panneau-fermer,
+:root:has(.vg) .panneau-fermer {
+  min-height: 40px;
+  padding: 0 1rem;
+  border: 1px solid rgba(255, 248, 232, 0.24);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #f5f1e8;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.vg .panneau-fermer:hover,
+:root:has(.vg) .panneau-fermer:hover {
+  border-color: #e2cb96;
+  background: rgba(226, 203, 150, 0.14);
+  color: #ffffff;
+}
+
+.vg .panneau-corps,
+:root:has(.vg) .panneau-corps {
+  padding: 1.35rem 1.35rem 2.25rem;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(226, 203, 150, 0.32) transparent;
+}
+
+.vg .panneau-corps::-webkit-scrollbar,
+:root:has(.vg) .panneau-corps::-webkit-scrollbar {
+  width: 6px;
+}
+
+.vg .panneau-corps::-webkit-scrollbar-track,
+:root:has(.vg) .panneau-corps::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.vg .panneau-corps::-webkit-scrollbar-thumb,
+:root:has(.vg) .panneau-corps::-webkit-scrollbar-thumb {
+  background: rgba(226, 203, 150, 0.28);
+  border-radius: 999px;
+}
+
+.vg .panneau-corps::-webkit-scrollbar-thumb:hover,
+:root:has(.vg) .panneau-corps::-webkit-scrollbar-thumb:hover {
+  background: rgba(226, 203, 150, 0.5);
+}
+
+/* Fiche d'œuvre dans le tiroir : cadre champagne-or et typographie muséale */
+.vg .panneau .fiche-planche {
+  padding: 7px;
+  border-radius: 6px;
+  background:
+    linear-gradient(
+      135deg,
+      #f4e5c0 0%,
+      #c7aa69 22%,
+      #ecd9aa 46%,
+      #9a7c3f 72%,
+      #e5cf99 100%
+    );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 253, 240, 0.72),
+    inset 0 -1px 1px rgba(62, 46, 16, 0.78),
+    0 14px 36px rgba(0, 0, 0, 0.62);
+}
+
+:root .vg .panneau .fiche-planche .planche[data-ere],
+:root.ambiance .vg .panneau .fiche-planche .planche[data-ere] {
+  margin-bottom: 0;
+  border: 2px solid #1a1610;
+  box-shadow: none;
+  -webkit-box-reflect: none;
+  animation: none;
+}
+
+:root .vg .panneau .fiche-planche .planche[data-ere]::after,
+:root.ambiance .vg .panneau .fiche-planche .planche[data-ere]::after {
+  box-shadow: none;
+}
+
+.vg .panneau .credit-photo {
+  margin-top: 0.65rem;
+  font-size: 0.78rem;
+  color: #9e9689;
+}
+
+.vg .panneau .credit-photo a:hover {
+  color: #f0dfb4;
+}
+
+.vg .panneau .fiche-meta {
+  margin: 1.25rem 0 0.45rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #d7c49a;
+}
+
+.vg .panneau .fiche-meta a {
+  color: #e6d5ab;
+  text-decoration: none;
+}
+
+.vg .panneau .fiche-meta a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.vg .panneau .fiche-titre {
+  margin-bottom: 1.15rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.16;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.vg .panneau .fiche-guide {
+  margin: 0 0 1.25rem;
+  padding: 0.95rem 1.1rem;
+  border: 1px solid rgba(226, 203, 150, 0.2);
+  border-left: 3px solid #e2cb96;
+  border-radius: 4px;
+  background: rgba(226, 203, 150, 0.07);
+  color: #f2ede3;
+  line-height: 1.55;
+}
+
+.vg .panneau .fiche-guide strong {
+  color: #f0dfb4;
+}
+
+.vg .panneau .fiche-chapeau {
+  color: #f4f0e7;
+  font-size: 1.08rem;
+  line-height: 1.52;
+}
+
+.vg .panneau .fiche-texte {
+  color: #d6d0c4;
+}
+
+.vg .panneau .bouton,
+:root:has(.vg) .panneau .bouton {
+  border-radius: 999px;
+  border-color: rgba(226, 203, 150, 0.36);
+  background: rgba(226, 203, 150, 0.08);
+  color: #f3e4be;
+  padding: 0.55rem 1.25rem;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.vg .panneau .bouton:hover,
+:root:has(.vg) .panneau .bouton:hover {
+  border-color: #f0dfb4;
+  background: rgba(226, 203, 150, 0.18);
+  color: #ffffff;
+}
+
+.vg .panneau .fiche-souvenir {
+  margin: 1.5rem 0 1.25rem;
+  padding: 1.1rem 0;
+  border-top: 1px solid rgba(255, 248, 232, 0.11);
+  border-bottom: 1px solid rgba(255, 248, 232, 0.11);
+  color: #f3efe6;
+}
+
+.vg .panneau .fiche-souvenir .surtitre {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #d7c49a;
+}
+
+.vg .panneau .fiche-bloc > :is(h2, h3, h4),
+.vg .panneau .panneau-bloc > h3,
+.vg .panneau section > h3 {
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #d7c49a;
+  margin-bottom: 0.65rem;
+}
+
+.vg .panneau .fiche-bloc a,
+.vg .panneau .fiche-sources a {
+  color: #ead7a7;
+}
+
+.vg .panneau .fiche-bloc a:hover,
+.vg .panneau .fiche-sources a:hover {
+  color: #ffffff;
+}
+
+.vg .panneau .riche {
+  border-radius: 6px;
+  transition: background-color 0.2s ease;
+}
+
+.vg .panneau .riche:hover {
+  background: rgba(255, 248, 232, 0.06);
+}
+
+.vg .panneau .riche-courant {
+  border-left-color: #e2cb96;
+  background: rgba(226, 203, 150, 0.1);
+}
+
+.vg .panneau .riche-mention {
+  color: #e2cb96;
+}
+
+.vg .panneau .riche-vignette {
+  border: 1px solid rgba(226, 203, 150, 0.28);
+  border-radius: 4px;
+}
+
+.vg .panneau .riche-jauge {
+  background: rgba(255, 248, 232, 0.14);
+}
+
+.vg .panneau .riche-jauge > span {
+  background: #e2cb96;
+}
+
+.vg-panneau-liens {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-2);
+  margin-top: var(--e-5);
+  padding-top: var(--e-4);
+  border-top: 1px solid var(--filet);
+}
+
+.vg-panneau-liens .lien-fleche {
+  color: #ead7a7;
+}
+
+.vg-panneau-liens .lien-fleche:hover {
+  color: #ffffff;
+}
+
+/* --- Écrans plein cadre (chargement, fin de visite) -------------------------- */
+
+.vg-ecran {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  overflow: auto;
+  padding: var(--e-8) var(--gouttiere) var(--e-8);
+  background:
+    radial-gradient(ellipse 65% 55% at 50% 32%, rgba(226, 203, 150, 0.12) 0%, transparent 70%),
+    #0c0b09;
+  color: #f5f1e8;
+  color-scheme: dark;
+}
+
+.vg-ecran-carte {
+  margin: auto;
+  width: min(44rem, 100%);
+  padding: clamp(1.5rem, 4vw, 2.75rem);
+  border: 1px solid rgba(255, 248, 232, 0.12);
+  border-radius: 14px;
+  background: rgba(18, 17, 14, 0.88);
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.65);
+}
+
+.vg-ecran-surtitre {
+  margin: 0 0 0.75rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #e2cb96;
+}
+
+.vg-ecran-carte h1 {
+  color: #ffffff;
+}
+
+.vg-ecran-carte .chapeau {
+  color: #c5beb2;
+}
+
+.vg-ecran-carte .bouton {
+  border-radius: 999px;
+  border-color: rgba(255, 248, 232, 0.28);
+  color: #f5f1e8;
+}
+
+.vg-ecran-carte .bouton:hover {
+  border-color: #e2cb96;
+  background: rgba(226, 203, 150, 0.12);
+}
+
+.vg-ecran-carte .bouton-principal {
+  border-color: #e2cb96;
+  background: linear-gradient(180deg, #eedbb0 0%, #d9be83 100%);
+  color: #16130d;
+}
+
+.vg-ecran-carte .bouton-principal:hover {
+  border-color: #f5e6c2;
+  background: #f2e1b8;
+  color: #16130d;
+}
+
+/* --- Responsive : tablettes et mobiles --------------------------------------- */
+
+@media (max-width: 60rem) {
+  .vg {
+    overflow-y: auto;
+  }
+
+  .vg-stage {
+    justify-content: flex-start;
+  }
+
+  .vg-accordeon {
+    flex-direction: column;
+    flex: none;
+    max-height: none;
+    gap: 10px;
+  }
+
+  .vg-card {
+    flex: none;
+    width: 100%;
+    min-width: 0;
+    height: 68px;
+    transition: height 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+  }
+
+  .vg-card:hover:not(.vg-card-active) {
+    flex: none;
+    height: 76px;
+  }
+
+  .vg-card-active {
+    flex: none;
+    height: clamp(360px, 60vh, 460px);
+  }
+
+  .vg-card-collapsed {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 0.85rem;
+    padding: 0 1rem;
+  }
+
+  .vg-card-cat-vertical {
+    writing-mode: horizontal-tb;
+    transform: none;
+    max-height: none;
+    font-size: 0.98rem;
+  }
+
+  .vg-card-cta {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 40rem) {
+  .vg-haut-nav .vg-lien-haut:nth-child(2) {
+    display: none;
+  }
+
+  .vg-intro-sous-titre {
+    font-size: 0.875rem;
+  }
+
+  .vg-card-guide {
+    -webkit-line-clamp: 3;
+  }
+}
+
+/* --- Mouvement réduit -------------------------------------------------------- */
+
+:root.mouvement-reduit .vg-card,
+:root.mouvement-reduit .vg-card-media img,
+:root.mouvement-reduit .vg-card-expanded,
+:root.mouvement-reduit .vg-card-collapsed {
+  transition: none;
+  animation: none;
+}
+
+/* --- Contraste élevé (WCAG 2.1 AA/AAA) --------------------------------------- */
+
+:root.contraste-eleve .vg,
+:root.contraste-eleve .vg .panneau,
+:root.contraste-eleve:has(.vg) .panneau,
+:root.contraste-eleve .vg-ecran {
+  --vg-fond: #000000;
+  --vg-texte: #ffffff;
+  --vg-texte-doux: #ffffff;
+  --vg-or: #ffff00;
+  --vg-or-vif: #ffff00;
+  --vg-filet: #ffffff;
+  --fond: #000000;
+  --fond-2: #000000;
+  --fond-3: #000000;
+  --fond-4: #1a1a1a;
+  --texte: #ffffff;
+  --texte-doux: #ffffff;
+  --filet: #ffffff;
+  --bordure: #ffffff;
+  --accent: #ffff00;
+  --accent-hover: #ffffff;
+  --accent-texte: #000000;
+  --focus: #00ffff;
+  background: #000000;
+  box-shadow: none;
+}
+
+:root.contraste-eleve .vg-fond-photo,
+:root.contraste-eleve .vg-fond-voile,
+:root.contraste-eleve .vg-fond-spot {
+  display: none;
+}
+
+:root.contraste-eleve .vg-haut,
+:root.contraste-eleve .vg-ecran-carte,
+:root.contraste-eleve .vg .panneau-entete,
+:root.contraste-eleve:has(.vg) .panneau-entete,
+:root.contraste-eleve .vg .panneau .fiche-guide,
+:root.contraste-eleve .vg .panneau .bouton,
+:root.contraste-eleve:has(.vg) .panneau .bouton {
+  background: #000000;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border-color: #ffffff;
+  color: #ffffff;
+}
+
+:root.contraste-eleve .vg-haut {
+  border-bottom: 2px solid #ffffff;
+}
+
+:root.contraste-eleve .vg .panneau,
+:root.contraste-eleve:has(.vg) .panneau {
+  border-left: 2px solid #ffffff;
+}
+
+:root.contraste-eleve .vg-card {
+  border: 2px solid #ffffff;
+  box-shadow: none;
+}
+
+:root.contraste-eleve .vg-card-active {
+  border: 3px solid #ffff00;
+  box-shadow: none;
+}
+
+:root.contraste-eleve .vg-card-num,
+:root.contraste-eleve .vg-card-cat-badge,
+:root.contraste-eleve .vg-card-annee-pill,
+:root.contraste-eleve .vg-card-btn,
+:root.contraste-eleve .vg-rond,
+:root.contraste-eleve .vg-cta-capsule {
+  background: #000000;
+  border: 2px solid #ffffff;
+  color: #ffffff;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+:root.contraste-eleve .vg-card-cat-badge,
+:root.contraste-eleve .vg-card-num {
+  border-color: #ffff00;
+  color: #ffff00;
+}
+
+:root.contraste-eleve .vg-cta-pilule,
+:root.contraste-eleve .vg-terminer {
+  background: #ffff00;
+  color: #000000;
+}
+
+:root.contraste-eleve .vg-cta-fleche {
+  border: 2px solid #ffffff;
+  background: #000000;
+  color: #ffffff;
+}
+
+:root.contraste-eleve .vg .panneau .fiche-planche {
+  background: #ffffff;
+  box-shadow: none;
+  padding: 2px;
+}
+
+:root.contraste-eleve .vg .panneau .fiche-meta,
+:root.contraste-eleve .vg .panneau .fiche-guide strong,
+:root.contraste-eleve .vg .panneau .fiche-souvenir .surtitre,
+:root.contraste-eleve .vg .panneau .fiche-bloc > :is(h2, h3, h4),
+:root.contraste-eleve .vg .panneau .panneau-bloc > h3,
+:root.contraste-eleve .vg .panneau section > h3,
+:root.contraste-eleve .vg .panneau .riche-mention {
+  color: #ffff00;
+}
