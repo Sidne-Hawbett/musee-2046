@@ -1,25 +1,21 @@
 import { useCallback } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { oeuvresDeSalle, trouverSalle, useMusee } from '../stores/musee.js';
+import { useMusee } from '../stores/musee.js';
 import { useProgression } from '../stores/memoire.js';
-import { useInterets, useNomsInterets, useVisite } from '../stores/interets.js';
+import { useVisite } from '../stores/interets.js';
 import { useTitre } from '../hooks/useTitre.js';
-import VisiteImmersive from '../components/visite/VisiteImmersive.jsx';
-import EcranVisite from '../components/visite/EcranVisite.jsx';
-import Icone from '../components/Icone.jsx';
-import Planche from '../components/Planche.jsx';
+import GalerieGuidee from '../components/visite/GalerieGuidee.jsx';
+import Entete from '../components/Entete.jsx';
 
-// Visite guidée : /visite-guidee (présentation), puis /visite-guidee/:etape dans la galerie.
+// Visite guidée : /visite-guidee (étape 1 par défaut) et /visite-guidee/:etape dans la galerie sombre.
 export default function VisiteGuidee() {
   const { etape } = useParams();
   const etat = useMusee((s) => s.etat);
-  const oeuvres = useMusee((s) => s.oeuvres);
-  const salles = useMusee((s) => s.salles);
   // Visite composée selon les centres d'intérêt (F15), sinon visite standard.
   const etapes = useVisite();
   const naviguer = useNavigate();
 
-  const numero = /^\d+$/.test(etape ?? '') ? Number(etape) : 0;
+  const numero = !etape ? 1 : /^\d+$/.test(etape) ? Number(etape) : 0;
   const courante = etapes[numero - 1];
   const terminee = etapes.length > 0 && numero === etapes.length + 1;
 
@@ -34,97 +30,65 @@ export default function VisiteGuidee() {
   const suivant = useCallback(() => aller(numero + 1), [aller, numero]);
 
   if (etat !== 'pret') {
-    return etape
-      ? <EcranVisite><p role="status">Le guide arrive…</p></EcranVisite>
-      : <p className="etat-chargement" role="status">Le guide arrive…</p>;
+    return (
+      <div className="vg-ecran">
+        <Entete />
+        <div className="vg-ecran-carte">
+          <p className="vg-ecran-surtitre">VISITE GUIDÉE</p>
+          <p role="status">Le guide Archi arrive…</p>
+        </div>
+      </div>
+    );
   }
-
-  if (!etape) return <Presentation etapes={etapes} />;
 
   if (terminee) return <Fin />;
 
   if (!courante) {
     return (
-      <EcranVisite>
-        <h1>Étape introuvable</h1>
-        <p><Link to="/visite-guidee">Revenir au début de la visite</Link></p>
-      </EcranVisite>
+      <div className="vg-ecran">
+        <Entete />
+        <div className="vg-ecran-carte">
+          <p className="vg-ecran-surtitre">VISITE GUIDÉE</p>
+          <h1>Étape introuvable</h1>
+          <p className="chapeau">Cette étape ne figure pas dans le parcours guidé.</p>
+          <div className="actions">
+            <Link to="/visite-guidee" className="bouton bouton-principal">Revenir au début de la visite</Link>
+            <Link to="/" className="bouton">Retour à l'accueil</Link>
+          </div>
+        </div>
+      </div>
     );
   }
 
-  const salle = trouverSalle(salles, courante.salle);
-  const liste = oeuvresDeSalle(oeuvres, salle.id);
-  const etapeDe = (position) => etapes.findIndex((e) => e.id === liste[position - 1]?.id) + 1;
-
   return (
-    <VisiteImmersive
-      salle={salle}
-      oeuvres={liste}
-      index={liste.findIndex((o) => o.id === courante.id) + 1}
-      surtitreBarre={`Étape ${numero} / ${etapes.length}`}
-      commentaire={courante.guide}
+    <GalerieGuidee
+      etapes={etapes}
+      numero={numero}
+      onAller={aller}
       onPrecedent={numero > 1 ? precedent : null}
       onSuivant={suivant}
-      libelleSuivant={numero === etapes.length ? 'Terminer la visite' : 'Suivant'}
-      interactive={(i) => etapeDe(i) > 0}
-      onChoisir={(i) => etapeDe(i) > 0 && aller(etapeDe(i))}
     />
-  );
-}
-
-function Presentation({ etapes }) {
-  const salles = useMusee((s) => s.salles);
-  const interesse = useInterets((s) => s.salles.length > 0);
-  const noms = useNomsInterets();
-
-  return (
-    <div className="conteneur page">
-      <h1>Visite guidée par Archi</h1>
-      <p className="chapeau">{etapes.length} œuvres commentées, environ 10 minutes.</p>
-      {interesse && (
-        <p>
-          Composée pour vous : {noms.join(', ')}. <Link to="/salles#interets">Modifier</Link>
-        </p>
-      )}
-      <p className="actions">
-        <Link to="/visite-guidee/1" className="bouton bouton-principal">Commencer la visite</Link>
-        <Link to="/visite" className="lien-fleche">Visiter librement <Icone nom="fleche" taille={18} /></Link>
-      </p>
-
-      <section className="section" aria-labelledby="titre-selection">
-        <div className="section-titre">
-          <h2 id="titre-selection">Les {etapes.length} étapes</h2>
-        </div>
-        <ol className="etapes">
-          {etapes.map((o, i) => {
-            const salle = trouverSalle(salles, o.salle);
-            return (
-              <li key={o.id}>
-                <span className="etapes-vignette"><Planche oeuvre={o} couleur={salle?.couleur} decorative /></span>
-                <Link to={`/visite-guidee/${i + 1}`}>{o.titre}</Link>
-                <span className="etapes-annee">{o.annee ?? 'Jamais'}</span>
-              </li>
-            );
-          })}
-        </ol>
-      </section>
-    </div>
   );
 }
 
 function Fin() {
   const { nombre, total, pourcentage } = useProgression();
   return (
-    <EcranVisite>
-      <h1>Visite terminée !</h1>
-      <p className="chapeau">
-        Vous avez restauré {nombre} souvenirs sur {total} ({pourcentage} %).
-      </p>
-      <div className="actions">
-        <Link to="/quiz" className="bouton bouton-principal">Faire le quiz de sortie</Link>
-        <Link to="/frise" className="bouton">Explorer la collection</Link>
-        <Link to="/coup-de-coeur" className="bouton">Voter pour mon œuvre préférée</Link>
+    <div className="vg-ecran">
+      <Entete />
+      <div className="vg-ecran-carte">
+        <p className="vg-ecran-surtitre">VISITE GUIDÉE TERMINÉE</p>
+        <h1>Visite terminée !</h1>
+        <p className="chapeau">
+          Vous avez restauré {nombre} souvenirs sur {total} ({pourcentage} %).
+        </p>
+        <div className="actions">
+          <Link to="/quiz" className="bouton bouton-principal">Faire le quiz de sortie</Link>
+          <Link to="/frise" className="bouton">Explorer la collection</Link>
+          <Link to="/coup-de-coeur" className="bouton">Voter pour mon œuvre préférée</Link>
+          <Link to="/visite-guidee/1" className="bouton">Recommencer la visite</Link>
+        </div>
       </div>
-    </EcranVisite>
+    </div>
   );
 }

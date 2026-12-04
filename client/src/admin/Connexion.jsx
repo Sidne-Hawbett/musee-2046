@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import Symbole from '../components/Symbole.jsx';
 import { useTitre } from '../hooks/useTitre.js';
-import { useInterface } from '../stores/interface.js';
 import { appeler } from './api.js';
 import { ChampSecret, Envoyer, Texte, useEnvoi } from './formulaire.jsx';
 
@@ -11,7 +10,6 @@ export default function Connexion({ onConnecte, expiree }) {
   const [identifiant, setIdentifiant] = useState('');
   const [motDePasse, setMotDePasse] = useState('');
   const envoi = useEnvoi();
-  const ouvrirReglages = useInterface((s) => s.ouvrirReglages);
 
   async function envoyer(e) {
     e.preventDefault();
@@ -40,7 +38,6 @@ export default function Connexion({ onConnecte, expiree }) {
       </div>
       <p className="bo-connexion-pied">
         <Link to="/">Retour au musée</Link>
-        <button type="button" className="lien-bouton" aria-haspopup="dialog" onClick={ouvrirReglages}>Réglages d'affichage</button>
       </p>
     </main>
   );

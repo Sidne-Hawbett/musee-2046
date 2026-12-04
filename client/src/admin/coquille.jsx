@@ -85,7 +85,6 @@ function Navigation() {
 // Le menu du compte : un bouton rond à l'initiale, qui déplie ses actions.
 function MenuCompte({ session, onDeconnecter, enSortie, onRaccourcis }) {
   const { pathname } = useLocation();
-  const ouvrirReglages = useInterface((s) => s.ouvrirReglages);
   const [ouvert, setOuvert] = useState(false);
   const racine = useRef(null);
   const bouton = useRef(null);
@@ -115,7 +114,6 @@ function MenuCompte({ session, onDeconnecter, enSortie, onRaccourcis }) {
         <p>Connecté en tant que <strong>{session}</strong></p>
         <ul>
           <li><Link to="/admin/compte"><Icone nom="personne" /> Mon compte</Link></li>
-          <li><button type="button" aria-haspopup="dialog" onClick={() => { fermer(); ouvrirReglages(); }}><Icone nom="accessibilite" /> Réglages d'affichage</button></li>
           <li><button type="button" aria-haspopup="dialog" onClick={() => { fermer(); onRaccourcis(); }}><Icone nom="clavier" /> Raccourcis clavier</button></li>
           <li><button type="button" onClick={onDeconnecter} aria-disabled={enSortie} aria-busy={enSortie || undefined}>{enSortie ? <Roue /> : <Icone nom="sortie" />} {enSortie ? 'Déconnexion…' : 'Se déconnecter'}</button></li>
         </ul>

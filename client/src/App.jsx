@@ -6,22 +6,36 @@ import { useMemoire, useProgression } from './stores/memoire.js';
 import Entete from './components/Entete.jsx';
 import Pied from './components/Pied.jsx';
 import BoutonRetour from './components/BoutonRetour.jsx';
-import PanneauReglages from './components/PanneauReglages.jsx';
 import MessageFinal from './components/MessageFinal.jsx';
 import CarteEpoque from './components/CarteEpoque.jsx';
 import { ambianceActive, useReglages } from './stores/reglages.js';
 import { useEpoque } from './stores/epoque.js';
 
-// Pages à l'habillage sombre de « grand musée ».
-const PAGES_SOMBRES = ['/', '/recherche'];
+// Pages à l'habillage sombre (fond noir).
+const estPageSombre = (chemin) =>
+  chemin === '/'
+  || chemin === '/recherche'
+  || chemin === '/frise'
+  || /^\/cyber\/?$/.test(chemin)
+  || /^\/salles(\/|$)/.test(chemin)
+  || /^\/visite(\/|$)/.test(chemin);
+
+// Pages sans bouton « Retour à l'accueil ».
+const sansRetour = (chemin) =>
+  chemin === '/'
+  || chemin === '/salles'
+  || chemin === '/frise'
+  || chemin === '/recherche'
+  // Page sombre : la barre de navigation y est posée sur le contenu et couvrirait le bouton.
+  || /^\/cyber\/?$/.test(chemin);
 
 // Les routes immersives occupent tout l'écran, sans en-tête ni pied de page.
-const estImmersive = (chemin) => /^\/visite(\/|$)|^\/visite-guidee\/[^/]+/.test(chemin);
+const estImmersive = (chemin) => /^\/visite(\/|$)|^\/visite-guidee(\/|$)/.test(chemin);
 
 // Se déplacer dans la visite ne change pas de « page » : le focus y reste en place.
 const cleDeVue = (chemin) => {
   if (/^\/visite(\/|$)/.test(chemin)) return '/visite';
-  if (/^\/visite-guidee\/[^/]+/.test(chemin)) return '/visite-guidee/*';
+  if (/^\/visite-guidee(\/|$)/.test(chemin)) return '/visite-guidee';
   return chemin;
 };
 
@@ -71,12 +85,12 @@ export default function App() {
     charger();
   }, [charger]);
 
-  // L'accueil et la recherche ont un habillage sombre (voir styles/accueil.css).
+  // L'accueil, les salles, la collection et la recherche ont un fond noir.
   useEffect(() => {
     const racine = document.documentElement.classList;
     racine.toggle('page-accueil', pathname === '/');
     racine.toggle('page-recherche', pathname === '/recherche');
-    racine.toggle('page-sombre', PAGES_SOMBRES.includes(pathname));
+    racine.toggle('page-sombre', estPageSombre(pathname));
   }, [pathname]);
 
   // Les données et la première page sont là : l'écran de démarrage (index.html) peut partir.
@@ -122,7 +136,7 @@ export default function App() {
       <a href="#contenu" className="lien-evitement" onClick={allerAuContenu}>Aller au contenu</a>
       <div className="ambiance-fond" aria-hidden="true" />
       {!immersive && !admin && <Entete />}
-      {!immersive && !admin && pathname !== '/' && <BoutonRetour />}
+      {!immersive && !admin && !sansRetour(pathname) && !/^\/salles(\/|$)/.test(pathname) && <BoutonRetour />}
 
       {admin && !chargement && etat !== 'erreur' ? page : <main id="contenu" tabIndex={-1}>{page}</main>}
       {attente && (
@@ -133,7 +147,6 @@ export default function App() {
       {/* Avec l'ambiance, c'est la carte d'entrée qui annonce l'époque. */}
       <p className="visuellement-cache" aria-live="polite" aria-atomic="true">{ambiance ? '' : annonceEpoque}</p>
       <CarteEpoque />
-      <PanneauReglages />
       {complete && !messageFinalVu && !admin && <MessageFinal />}
 
       <p className="visuellement-cache" aria-live="polite" aria-atomic="true">{annonce}</p>

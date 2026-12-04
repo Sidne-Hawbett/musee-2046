@@ -22,7 +22,8 @@
   overflow: hidden;
   overflow: clip;
   background:
-    radial-gradient(ellipse 85% 75% at 50% 38%, #262421 0%, #1a1917 52%, #161513 100%);
+    radial-gradient(ellipse 85% 75% at 50% 38%, rgba(28, 28, 34, 0.7) 0%, rgba(16, 16, 20, 0.88) 65%, rgba(10, 10, 14, 0.96) 100%),
+    url('/images/fond-site.jpg') center / cover no-repeat;
   color: var(--v-texte);
   color-scheme: dark;
 }

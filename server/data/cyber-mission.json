@@ -1,0 +1,139 @@
+{
+  "titre": "Brèche dans l'archive",
+  "intro": "Je reviens de 2046, et quelqu'un a forcé mes archives. Un pirate a scellé mes souvenirs de 2006 à 2046 dans trois coffres. Il a laissé des traces : aidez-moi à les rouvrir, un par un, et à découvrir qui il est.",
+  "niveaux": [
+    {
+      "n": 1,
+      "categorie": "Cryptographie",
+      "titre": "Le message brouillé",
+      "enonce": "Le pirate m'a laissé un message, brouillé avec un chiffre ancien : le chiffre de Vigenère. Sa clé, je l'ai moi-même gravée dans la frise du musée : c'est le dernier mot du titre de l'année 2046.",
+      "question": "Quel mot de passe le message déchiffré révèle-t-il ?",
+      "indices": [
+        "Le chiffre de Vigenère décale chaque lettre du message d'autant de rangs que la lettre de la clé qui lui fait face (A = 0, B = 1…). La clé se répète.",
+        "Ouvrez la Collection, allez à l'année 2046 et lisez son titre jusqu'au dernier mot.",
+        "Seules les lettres sont chiffrées : les espaces restent à leur place, et la clé ne les compte pas."
+      ],
+      "ressources": [
+        {
+          "lien": "/frise",
+          "texte": "Ouvrir la frise du musée"
+        }
+      ],
+      "outil": "vigenere",
+      "visuel": {
+        "fichier": "/images/epoques/2027-2036.jpg",
+        "alt": "Photo : une rangée d'éoliennes en mer calme, sous un ciel gris bleuté.",
+        "credit": "Kim Hansen, retouches de Richard Bartz et Kim Hansen, CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Middelgrunden_wind_farm_2009-07-01_edit_filtered.jpg"
+      },
+      "voyageur": {
+        "arrivee": "Le premier coffre. Le pirate m'a laissé un message brouillé, comme pour se moquer de moi. Un chiffre ancien… mais la clé, c'est moi qui l'ai gravée.",
+        "reussite": "Le premier verrou saute ! Et regardez : un morceau de papier, au fond du coffre."
+      }
+    },
+    {
+      "n": 2,
+      "categorie": "Ingénierie sociale",
+      "titre": "Le courriel trop pressé",
+      "enonce": "Avant de forcer mes archives, le pirate m'a piégé par courriel. Voici ma boîte de réception de cette nuit-là. Un seul message est faux : il imite le musée pour me faire donner mes accès.",
+      "question": "Quel nom de domaine le pirate utilise-t-il ? (par exemple : exemple.example)",
+      "indices": [
+        "Le nom affiché (« Musée 2046 ») ne prouve rien : n'importe qui peut l'écrire. Regardez l'adresse elle-même, après le @.",
+        "Méfiez-vous de l'urgence et des menaces. Puis comparez le texte du lien et sa vraie destination.",
+        "Lisez le domaine lettre par lettre : deux lettres collées peuvent se faire passer pour une seule."
+      ],
+      "courriels": [
+        {
+          "de": "Musée 2046 — Billetterie",
+          "adresse": "billetterie@musee2046.example",
+          "date": "13 janvier 2046, 18 h 02",
+          "objet": "Votre billet pour la Nuit des musées",
+          "corps": "Bonjour, votre billet est prêt. Présentez-le à l'entrée, sur papier ou sur votre téléphone.",
+          "lien": {
+            "texte": "https://musee2046.example/billets",
+            "cible": "https://musee2046.example/billets"
+          }
+        },
+        {
+          "de": "Le Voyageur",
+          "adresse": "voyageur@musee2046.example",
+          "date": "13 janvier 2046, 22 h 40",
+          "objet": "Note pour moi-même",
+          "corps": "Ne pas oublier : la clé de mes archives est dans la frise, et je ne la donne à personne."
+        },
+        {
+          "de": "Musée 2046 — Conservation",
+          "adresse": "conservation@rnusee2046.example",
+          "date": "14 janvier 2046, 01 h 57",
+          "objet": "URGENT : vos souvenirs seront effacés dans 24 h",
+          "corps": "Votre accès aux archives expire cette nuit. Confirmez immédiatement votre identifiant et votre mot de passe, sinon vos souvenirs seront supprimés définitivement.",
+          "lien": {
+            "texte": "https://musee2046.example/restaurer",
+            "cible": "https://rnusee2046.example/connexion"
+          }
+        },
+        {
+          "de": "Musée 2046 — Service technique",
+          "adresse": "technique@musee2046.example",
+          "date": "14 janvier 2046, 08 h 15",
+          "objet": "Maintenance des serveurs samedi",
+          "corps": "Le site sera indisponible samedi de 6 h à 7 h. Aucune action de votre part n'est nécessaire.",
+          "lien": {
+            "texte": "https://musee2046.example/maintenance",
+            "cible": "https://musee2046.example/maintenance"
+          }
+        }
+      ],
+      "visuel": {
+        "fichier": "/images/epoques/2037-2046.jpg",
+        "alt": "Photo prise de la Station spatiale : un fin croissant de Lune au-dessus de l'atmosphère terrestre.",
+        "credit": "NASA, domaine public",
+        "source": "https://commons.wikimedia.org/wiki/File:ISS-59_Waxing_Crescent_Moon_just_above_Earth%27s_limb_(1).jpg"
+      },
+      "voyageur": {
+        "arrivee": "Ma boîte de réception, la nuit de l'attaque. Un de ces messages m'a trahi. Lequel ?",
+        "reussite": "Démasqué ! Ce faux courriel était la porte d'entrée de toute l'attaque."
+      }
+    },
+    {
+      "n": 3,
+      "categorie": "Réseau et Web",
+      "titre": "Le journal d'accès",
+      "enonce": "Dernier coffre. Avec mes accès volés, le pirate est passé par l'API du musée. Voici le journal du serveur : une adresse a demandé les billets un par un, en changeant seulement le numéro dans l'adresse. C'est ainsi qu'il a vidé les archives.",
+      "question": "Quelle adresse IP a énuméré les identifiants ?",
+      "indices": [
+        "C'est une faille IDOR : le serveur rend une ressource à quiconque change son identifiant, sans vérifier qu'elle lui appartient.",
+        "Filtrez le journal sur /api/billets/ : chez le pirate, les numéros se suivent. Attention aux robots, rapides mais honnêtes.",
+        "Répondez avec l'adresse IP complète, par exemple 192.0.2.1."
+      ],
+      "ressources": [
+        {
+          "fichier": "/cyber/journal-acces.txt",
+          "texte": "Ouvrir le journal d'accès brut (texte)"
+        }
+      ],
+      "outil": "journal",
+      "visuel": {
+        "fichier": "/images/epoques/hors-du-temps.jpg",
+        "alt": "Image du télescope James-Webb : les falaises cosmiques de la nébuleuse de la Carène.",
+        "credit": "NASA, ESA, CSA, STScI, domaine public",
+        "source": "https://commons.wikimedia.org/wiki/File:NASA%E2%80%99s_Webb_Reveals_Cosmic_Cliffs,_Glittering_Landscape_of_Star_Birth.jpg"
+      },
+      "voyageur": {
+        "arrivee": "Le dernier coffre de mes souvenirs. Le pirate est passé par l'API du musée : le serveur, lui, a tout noté.",
+        "reussite": "Je tiens son adresse ! Et le dernier morceau de sa signature."
+      }
+    }
+  ],
+  "voyageur": {
+    "echecs": [
+      "Hum… ce n'est pas ça. Le pirate aime les détails : relisons la pièce ensemble.",
+      "Le cadran a résisté. Pas de panique : chaque erreur élimine une piste.",
+      "Toujours fermé. Un indice ne serait pas une honte, vous savez.",
+      "Le coffre tient bon. Respirez, et reprenons depuis l'énoncé."
+    ],
+    "indice": "Je fouille ma mémoire… Voilà ce dont je me souviens.",
+    "decisionBonne": "Exactement. C'est ce réflexe qui aurait protégé mes archives.",
+    "decisionRatee": "Pas tout à fait. Retenez bien celui-ci : il sert tous les jours."
+  }
+}

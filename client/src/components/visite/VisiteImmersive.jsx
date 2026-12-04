@@ -3,16 +3,15 @@ import { Link, useLocation } from 'react-router-dom';
 import { anneeTexte, useMusee } from '../../stores/musee.js';
 import { useMemoire } from '../../stores/memoire.js';
 import { useReglages } from '../../stores/reglages.js';
-import { useInterface } from '../../stores/interface.js';
 import { useParole, paroleDisponible } from '../../hooks/useParole.js';
 import { useCalme } from '../../hooks/useCalme.js';
 import { segmentsOeuvre } from '../../utils/lecture.js';
 import { altSansPhoto, usePhoto } from '../../utils/photo.js';
 import Icone from '../Icone.jsx';
 import Logo from '../Logo.jsx';
+import Entete from '../Entete.jsx';
 import Scene from './Scene.jsx';
 import Tiroir from './Tiroir.jsx';
-import PanneauSalles from './PanneauSalles.jsx';
 import CreditFond from '../CreditFond.jsx';
 import { dansEpoque, quitterVisite, regarder, useEpoque } from '../../stores/epoque.js';
 
@@ -89,17 +88,14 @@ export default function VisiteImmersive({
   const narrateur = useReglages((s) => s.r.narrateur);
   const facileALire = useReglages((s) => s.r.facileALire);
   const legendes = useReglages((s) => s.r.legendes);
-  const ouvrirReglages = useInterface((s) => s.ouvrirReglages);
-  const reglagesOuverts = useInterface((s) => s.reglagesOuverts);
   const { pathname } = useLocation();
   const [zoom, setZoom] = useState(1);
   const [tiroir, setTiroir] = useState(false);
-  const [menu, setMenu] = useState(false);
   const [restauree, setRestauree] = useState(null);
   const [haut, hauteurHaut] = useHauteur(56);
   const [bas, hauteurBas] = useHauteur(120);
   const ecran = usePleinEcran();
-  const calme = useCalme(menu || tiroir || reglagesOuverts);
+  const calme = useCalme(tiroir);
 
   const oeuvre = index > 0 ? oeuvres[index - 1] : null;
   const photo = usePhoto(oeuvre);
@@ -138,9 +134,6 @@ export default function VisiteImmersive({
     setRestauree(oeuvre.id);
     memoire.visiter(oeuvre.id);
   }, [oeuvre]);
-
-  // Se déplacer referme la liste des salles.
-  useEffect(() => setMenu(false), [pathname]);
 
   const zoomer = (sens) =>
     setZoom((z) => Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, Math.round((z + sens * PAS_ZOOM) * 10) / 10)));
@@ -189,28 +182,29 @@ export default function VisiteImmersive({
       <h1 className="visuellement-cache">Visite immersive : {salle.nom}</h1>
       <p className="visuellement-cache" role="status">{annonce}</p>
 
-      <header ref={haut} className="hud-haut" data-hud>
-        <div className="hud-capsule">
-          <Link to="/" className="hud-marque" aria-label="Musée 2046, accueil"><Logo /></Link>
-          <nav className="hud-nav" aria-label="Navigation de la visite">
-            <button type="button" className="hud-texte hud-salles" aria-haspopup="dialog" onClick={() => setMenu(true)}>
-              Salles
-            </button>
-            <Link to="/frise" className="hud-texte hud-lien">Collection</Link>
-            <button type="button" className="hud-texte" aria-haspopup="dialog" onClick={ouvrirReglages}>
-              Réglages
-            </button>
-          </nav>
-          <Link to="/" className="hud-quitter" aria-label="Quitter la visite" title="Quitter la visite">
-            <span>Quitter</span>
-            <Icone nom="fermer" taille={16} />
-          </Link>
-        </div>
+      <div ref={haut} className="hud-haut" data-hud>
+        {pathname.startsWith('/visite-guidee') ? (
+          <header className="hud-capsule">
+            <Link to="/" className="hud-marque" aria-label="Musée 2046, accueil"><Logo /></Link>
+            <nav className="hud-nav" aria-label="Navigation de la visite">
+              <Link to="/salles" className="hud-texte hud-lien">Salles</Link>
+              <Link to="/frise" className="hud-texte hud-lien">Collection</Link>
+            </nav>
+            <Link to="/" className="hud-quitter" aria-label="Quitter la visite" title="Quitter la visite">
+              <span>Quitter</span>
+              <Icone nom="fermer" taille={16} />
+            </Link>
+          </header>
+        ) : (
+          <div style={{ width: '100%', pointerEvents: 'auto' }}>
+            <Entete />
+          </div>
+        )}
         <div className="hud-expo">
           <span className="hud-expo-titre">{salle.nom}</span>
           <span className="hud-expo-sous">{index > 0 ? surtitreBarre : `${oeuvres.length} œuvres`} · {salle.sousTitre}</span>
         </div>
-      </header>
+      </div>
 
       <Scene
         salle={salle}
@@ -280,16 +274,6 @@ export default function VisiteImmersive({
           </div>
         </div>
       </div>
-
-      <PanneauSalles
-        ouvert={menu}
-        onFermer={() => setMenu(false)}
-        salle={salle}
-        oeuvres={oeuvres}
-        index={index}
-        interactive={interactive}
-        onChoisir={onChoisir}
-      />
 
       <Tiroir ouvert={tiroir} onFermer={() => setTiroir(false)} oeuvre={oeuvre} salle={salle} commentaire={commentaire ?? ''} />
     </div>

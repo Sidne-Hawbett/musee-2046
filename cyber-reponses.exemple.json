@@ -1,0 +1,95 @@
+{
+  "_lisezmoi": "Modèle. Copier en cyber-reponses.local.json (jamais versionné), remplir, puis lancer : node scripts/sceller-archives.js. Un niveau par coffre (3), dans l'ordre de cyber-mission.json. Chaque dossier porte un fragment (morceau du nom du pirate) et une décision de sécurité ; le dernier porte aussi « fin », le mot de la fin du rapport. Période des œuvres : « de » et « a » (années), et « type » pour ajouter les œuvres sans date (« jamais »).",
+  "niveaux": [
+    {
+      "reponse": "MOT-1",
+      "vigenere": {
+        "cle": "CLE",
+        "message": "LE MOT DE PASSE EST MOT-1"
+      },
+      "dossier": {
+        "titre": "…",
+        "souvenir": "…",
+        "reflexe": {
+          "titre": "…",
+          "texte": "…"
+        },
+        "de": 2006,
+        "a": 2026,
+        "fragment": {
+          "piece": "…",
+          "texte": "…"
+        },
+        "decision": {
+          "question": "…",
+          "choix": [
+            "…",
+            "…",
+            "…"
+          ],
+          "bonne": 0,
+          "explication": "…"
+        }
+      }
+    },
+    {
+      "reponse": "MOT-2",
+      "dossier": {
+        "titre": "…",
+        "souvenir": "…",
+        "reflexe": {
+          "titre": "…",
+          "texte": "…"
+        },
+        "de": 2027,
+        "a": 2041,
+        "fragment": {
+          "piece": "…",
+          "texte": "…"
+        },
+        "decision": {
+          "question": "…",
+          "choix": [
+            "…",
+            "…",
+            "…"
+          ],
+          "bonne": 0,
+          "explication": "…"
+        }
+      }
+    },
+    {
+      "reponse": "MOT-3",
+      "journal": {
+        "sortie": "client/public/cyber/journal-acces.txt"
+      },
+      "dossier": {
+        "titre": "…",
+        "souvenir": "…",
+        "reflexe": {
+          "titre": "…",
+          "texte": "…"
+        },
+        "fragment": {
+          "piece": "…",
+          "texte": "…"
+        },
+        "decision": {
+          "question": "…",
+          "choix": [
+            "…",
+            "…",
+            "…"
+          ],
+          "bonne": 0,
+          "explication": "…"
+        },
+        "de": 2042,
+        "a": 2046,
+        "type": "jamais",
+        "fin": "…"
+      }
+    }
+  ]
+}

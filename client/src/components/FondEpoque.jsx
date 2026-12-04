@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { useEpoqueCourante } from '../stores/epoque.js';
-import { mouvementReduitEffectif, useReglages } from '../stores/reglages.js';
-import { signalerPhotoAbsente, useFond } from '../utils/photo.js';
+import { contrasteEffectif, mouvementReduitEffectif, useReglages } from '../stores/reglages.js';
+import { signalerPhotoAbsente } from '../utils/photo.js';
 
 const DUREE_FONDU = 800; // ms, comme dans styles/fonds.css et voyage.css
 
@@ -11,7 +10,8 @@ const DUREE_FONDU = 800; // ms, comme dans styles/fonds.css et voyage.css
  * puis les deux se croisent. Sans photo, il ne reste que la couleur de l'époque.
  */
 export default function FondEpoque() {
-  const src = useFond(useEpoqueCourante());
+  const contraste = useReglages(contrasteEffectif);
+  const src = contraste ? null : '/images/fond-site.jpg';
   const reduit = useReglages(mouvementReduitEffectif);
   const [couches, setCouches] = useState([]);
   const numero = useRef(0);

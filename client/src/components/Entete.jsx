@@ -1,5 +1,4 @@
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { useInterface } from '../stores/interface.js';
 import Icone from './Icone.jsx';
 import Logo from './Logo.jsx';
 
@@ -9,10 +8,17 @@ const LIENS = [
   { to: '/visite-guidee', texte: 'Visite guidée' },
   { to: '/salles', texte: 'Salles' },
   { to: '/frise', texte: 'Collection' },
+  { to: '/quiz', texte: 'Quiz' },
   { to: '/recherche', texte: 'Rechercher' },
 ];
+
+const DEFIS_SECONDAIRES = [
+  { to: '/cyber', texte: 'Cyber Escape Challenge' },
+  { to: '/defis#televora', texte: 'Televora' },
+];
+
 // Dans le menu des petits écrans, tout est à portée.
-const LIENS_MENU = [...LIENS, { to: '/quiz', texte: 'Quiz' }, { to: '/coup-de-coeur', texte: 'Coup de cœur' }];
+const LIENS_MENU = [...LIENS, ...DEFIS_SECONDAIRES];
 
 const Liens = ({ liens }) => (
   <ul>
@@ -30,6 +36,35 @@ export function NavPrincipale() {
     <nav className="entete-nav" aria-label="Navigation principale">
       <Liens liens={LIENS} />
     </nav>
+  );
+}
+
+/** Menu des deux défis secondaires (icône menu visible sur grand écran). */
+export function MenuDefis() {
+  const { pathname } = useLocation();
+  return (
+    <details
+      key={`defis-${pathname}`}
+      className="menu menu-defis"
+      onKeyDown={(e) => {
+        if (e.key !== 'Escape') return;
+        e.currentTarget.open = false;
+        e.currentTarget.querySelector('summary').focus();
+      }}
+    >
+      <summary aria-label="Défis secondaires" title="Défis secondaires">
+        <Icone nom="menu" taille={20} />
+      </summary>
+      <nav aria-label="Défis secondaires">
+        <ul>
+          {DEFIS_SECONDAIRES.map((d) => (
+            <li key={d.to}>
+              <NavLink to={d.to}>{d.texte}</NavLink>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </details>
   );
 }
 
@@ -57,40 +92,12 @@ export function MenuPrincipal() {
 }
 
 export default function Entete() {
-  const { pathname } = useLocation();
-  const ouvrirReglages = useInterface((s) => s.ouvrirReglages);
-  const estVisiteGuidee = /^\/visite-guidee(\/|$)/.test(pathname);
-
-  if (estVisiteGuidee) {
-    return (
-      <header className="entete">
-        <div className="conteneur entete-haut">
-          <Link to="/" className="entete-accueil" aria-label="Musée 2046, accueil"><Logo taille={40} devise /></Link>
-          <NavPrincipale />
-          <button type="button" className="entete-reglages" aria-haspopup="dialog" onClick={ouvrirReglages}>
-            Accessibilité
-          </button>
-          <MenuPrincipal />
-        </div>
-      </header>
-    );
-  }
-
   return (
-    <header className="entete-visite">
-      <div className="hud-capsule entete-capsule">
-        <Link to="/" className="hud-marque" aria-label="Musée 2046, accueil"><Logo /></Link>
-        <nav className="hud-nav entete-capsule-nav" aria-label="Navigation principale">
-          {LIENS.map((l) => (
-            <NavLink key={l.to} to={l.to} end={l.exact} className="hud-texte">
-              {l.texte}
-            </NavLink>
-          ))}
-        </nav>
-        <button type="button" className="hud-quitter" aria-haspopup="dialog" onClick={ouvrirReglages}>
-          <Icone nom="reglages" taille={15} />
-          <span>Réglages</span>
-        </button>
+    <header className="entete">
+      <div className="conteneur entete-haut">
+        <Link to="/" className="entete-accueil" aria-label="Musée 2046, accueil"><Logo taille={40} devise /></Link>
+        <NavPrincipale />
+        <MenuDefis />
         <MenuPrincipal />
       </div>
     </header>
