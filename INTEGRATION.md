@@ -24,30 +24,31 @@ Sur Render : Environment → ajouter `CYBER_SECRET` (valeur longue et aléatoire
 - `server/data/cyber-mission.json` : textes publics des énigmes (à relire).
 - `server/data/cyber-archives.json` : coffres chiffrés, produits par le script.
 - `scripts/sceller-archives.js` : lit `cyber-reponses.local.json` (non versionné), chiffre les
-  coffres et fabrique `client/public/cyber/` (photo au commentaire JPEG, journal d'accès).
+  coffres et fabrique le journal d'accès (`client/public/cyber/journal-acces.txt`).
 - Interface : `client/src/pages/CyberEscape.jsx`, `client/src/components/cyber/` (Coffre, Eventail,
   Niveau, Voyageur, Decision, Courriels, Outils, Dossier, Rapport, `sons.js`), `client/src/stores/cyber.js`, `client/src/styles/cyber.css`.
 - Tests : `node --test server/cyber/` (20 tests : crypto, jeton falsifié, niveau sauté, jeton d'une
   autre version, archives invalides, verrou progressif, 400, 403, 429, 503).
 
-## Le jeu : une enquête en 5 coffres
-Un pirate a scellé les souvenirs du Voyageur (2006 → 2046). Chaque coffre ouvert rend une période
-du musée et un **fragment** de la signature du pirate ; le 5e coffre demande de les assembler.
+## Le jeu : une enquête en 3 coffres
+Le sujet demande « deux ou trois énigmes » : la mission en compte trois, une par grand domaine de la
+cybersécurité. Un pirate a scellé les souvenirs du Voyageur (2006 → 2046). Chaque coffre ouvert rend
+une période du musée et un **fragment** de la signature du pirate ; remis dans l'ordre des coffres
+(CHRO, NOPHA, GE), ils donnent son nom, affiché dans le rapport final.
 
-| Coffre | Domaine | Énigme | Outil intégré |
-|---|---|---|---|
-| 1 | Cryptographie | Message Vigenère, clé dans la frise du musée | Déchiffreur de Vigenère |
-| 2 | Forensique | Mot caché (Base64) dans le commentaire JPEG d'une photo d'œuvre | Inspecteur JPEG + décodeur Base64 |
-| 3 | Ingénierie sociale | Repérer le faux courriel et son domaine sosie (rn au lieu de m) | Vraie destination des liens |
-| 4 | Réseau et Web | Trouver l'IP qui énumère les billets (IDOR) dans un journal d'accès | Filtre et comptage du journal |
-| 5 | Synthèse | Assembler les 4 fragments : le nom du pirate | Les fragments retrouvés, dans l'ordre |
+| Coffre | Domaine | Énigme | Outil intégré | Œuvres rendues |
+|---|---|---|---|---|
+| 1 | Cryptographie | Message Vigenère, clé dans la frise du musée | Déchiffreur de Vigenère | 2006–2026 |
+| 2 | Ingénierie sociale | Repérer le faux courriel et son domaine sosie (rn au lieu de m) | Vraie destination des liens | 2027–2041 |
+| 3 | Réseau et Web | Trouver l'IP qui énumère les billets (IDOR) dans un journal d'accès | Filtre et comptage du journal | 2042–2046 et hors du temps |
 
 Après chaque coffre : le souvenir du Voyageur, les œuvres de la période, le fragment, une fiche
 « réflexe de défense » et une **décision de sécurité** (question à choix, avec explication).
 Le Voyageur guide le joueur : il réagit à l'arrivée, aux erreurs, aux indices, à la réussite et
 aux décisions (texte écrit à la main, à relire ; lecture à voix haute possible).
 À la fin : rapport de mission (essais, indices, bonnes décisions, durée) et rang (Sentinelle,
-Analyste, Recrue prometteuse) : chaque essai raté, indice ou mauvaise décision coûte un point.
+Analyste, Recrue prometteuse) : chaque essai raté, indice ou mauvaise décision coûte un point
+(Sentinelle jusqu'à 1 point, Analyste jusqu'à 4).
 
 Les fragments et les décisions sont **dans les dossiers chiffrés** : rien n'est visible dans le
 site avant l'ouverture du coffre.
@@ -92,7 +93,7 @@ capsule). `.cyber` dans `cyber.css` reprend ces valeurs et ajoute l'or de la gal
 - **Progression par visiteur et par session** : le serveur ne garde aucun état d'ouverture ;
   jetons, dossiers et statistiques vivent dans le `sessionStorage` de l'onglet (clé
   `musee2046.cyber`). Ils survivent à un rechargement mais disparaissent à la fermeture de
-  l'onglet : un autre visiteur, même sur le même ordinateur, trouve les 5 coffres fermés. Seule la
+  l'onglet : un autre visiteur, même sur le même ordinateur, trouve les 3 coffres fermés. Seule la
   préférence « sons » reste en `localStorage` (`musee2046.cyber.sons`). L'ancienne progression
   partagée en `localStorage` est effacée au premier chargement.
 - **Outils côté client** : l'inspecteur de fichier et l'analyseur de journal tournent dans le
@@ -103,8 +104,8 @@ capsule). `.cyber` dans `cyber.css` reprend ces valeurs et ajoute l'or de la gal
   le compteur à zéro. Seuls l'adresse et un compteur sont gardés, en mémoire.
 - **10 essais/min/IP**, compteur en mémoire. La réponse n'est jamais stockée ni journalisée
   (y compris un JSON mal formé : géré par `erreursCyber` avant le gestionnaire général).
-- **Aucune vraie faille** : la « fuite » des métadonnées et le journal d'accès sont des fichiers
-  statiques simulés (photo, courriels, journal) ; les IP viennent des plages de documentation (RFC 5737).
+- **Aucune vraie faille** : le faux courriel et le journal d'accès sont des fichiers
+  statiques simulés ; les IP viennent des plages de documentation (RFC 5737).
 - **Limite assumée** : `cyber-archives.json` est public, donc une réponse peut être devinée hors
   ligne par force brute ; PBKDF2 la ralentit (600 000 itérations par essai) sans l'empêcher.
   Pour un jeu d'énigmes, c'est le compromis choisi : le serveur n'a aucun secret à protéger
