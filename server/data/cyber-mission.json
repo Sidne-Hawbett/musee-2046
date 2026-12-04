@@ -1,6 +1,6 @@
 {
   "titre": "Brèche dans l'archive",
-  "intro": "Je reviens de 2046, et quelqu'un a forcé mes archives. Un pirate a scellé trois coffres : derrière eux, mes souvenirs de 2027 à 2046. Aidez-moi à les rouvrir, un par un.",
+  "intro": "Je reviens de 2046, et quelqu'un a forcé mes archives. Un pirate a scellé quatre coffres : derrière eux, mes souvenirs de 2027 à 2046. Aidez-moi à les rouvrir, un par un.",
   "niveaux": [
     {
       "n": 1,
@@ -13,7 +13,8 @@
         "Ouvrez la Collection, allez à l'année 2046 et lisez son titre jusqu'au dernier mot.",
         "Seules les lettres sont chiffrées : les espaces restent à leur place, et la clé ne les compte pas."
       ],
-      "ressources": [{ "lien": "/frise", "texte": "Ouvrir la frise du musée" }]
+      "ressources": [{ "lien": "/frise", "texte": "Ouvrir la frise du musée" }],
+      "outil": "vigenere"
     },
     {
       "n": 2,
@@ -22,26 +23,73 @@
       "enonce": "Dans le deuxième coffre, une seule photo : celle de la base lunaire de 2040. Une image ne montre pas tout. Un fichier garde aussi des notes cachées, ses métadonnées, et le pirate en a oublié une.",
       "question": "Quel mot le pirate a-t-il caché dans la photo ?",
       "indices": [
-        "Téléchargez le fichier, puis ouvrez-le avec un lecteur de métadonnées (exiftool, ou un site d'analyse EXIF) ou même un simple éditeur de texte.",
+        "Téléchargez la photo, puis glissez-la dans l'inspecteur de fichier de la boîte à outils (ou utilisez exiftool, ou même un éditeur de texte).",
         "Cherchez le champ « Comment » du JPEG (le segment COM).",
-        "La note est encodée en Base64 : il faut la décoder."
+        "La note est encodée en Base64 : décodez-la avec l'outil prévu."
       ],
       "ressources": [
         { "fichier": "/cyber/base-lunaire-2040.jpg", "texte": "Télécharger la photo (JPEG)", "alt": "Illustration d'artiste : des astronautes et des installations sur le sol de la Lune.", "credit": "NASA/SAIC/Pat Rawlings, domaine public" }
-      ]
+      ],
+      "outil": "fichier"
     },
     {
       "n": 3,
+      "categorie": "Ingénierie sociale",
+      "titre": "Le courriel trop pressé",
+      "enonce": "Avant de forcer mes archives, le pirate m'a piégé par courriel. Voici ma boîte de réception de cette nuit-là. Un seul message est faux : il imite le musée pour me faire donner mes accès.",
+      "question": "Quel nom de domaine le pirate utilise-t-il ? (par exemple : exemple.example)",
+      "indices": [
+        "Le nom affiché (« Musée 2046 ») ne prouve rien : n'importe qui peut l'écrire. Regardez l'adresse elle-même, après le @.",
+        "Méfiez-vous de l'urgence et des menaces. Puis comparez le texte du lien et sa vraie destination.",
+        "Lisez le domaine lettre par lettre : deux lettres collées peuvent se faire passer pour une seule."
+      ],
+      "courriels": [
+        {
+          "de": "Musée 2046 — Billetterie",
+          "adresse": "billetterie@musee2046.example",
+          "date": "13 janvier 2046, 18 h 02",
+          "objet": "Votre billet pour la Nuit des musées",
+          "corps": "Bonjour, votre billet est prêt. Présentez-le à l'entrée, sur papier ou sur votre téléphone.",
+          "lien": { "texte": "https://musee2046.example/billets", "cible": "https://musee2046.example/billets" }
+        },
+        {
+          "de": "Le Voyageur",
+          "adresse": "voyageur@musee2046.example",
+          "date": "13 janvier 2046, 22 h 40",
+          "objet": "Note pour moi-même",
+          "corps": "Ne pas oublier : la clé de mes archives est dans la frise, et je ne la donne à personne."
+        },
+        {
+          "de": "Musée 2046 — Conservation",
+          "adresse": "conservation@rnusee2046.example",
+          "date": "14 janvier 2046, 01 h 57",
+          "objet": "URGENT : vos souvenirs seront effacés dans 24 h",
+          "corps": "Votre accès aux archives expire cette nuit. Confirmez immédiatement votre identifiant et votre mot de passe, sinon vos souvenirs seront supprimés définitivement.",
+          "lien": { "texte": "https://musee2046.example/restaurer", "cible": "https://rnusee2046.example/connexion" }
+        },
+        {
+          "de": "Musée 2046 — Service technique",
+          "adresse": "technique@musee2046.example",
+          "date": "14 janvier 2046, 08 h 15",
+          "objet": "Maintenance des serveurs samedi",
+          "corps": "Le site sera indisponible samedi de 6 h à 7 h. Aucune action de votre part n'est nécessaire.",
+          "lien": { "texte": "https://musee2046.example/maintenance", "cible": "https://musee2046.example/maintenance" }
+        }
+      ]
+    },
+    {
+      "n": 4,
       "categorie": "Réseau et Web",
       "titre": "Le journal d'accès",
-      "enonce": "Dernier coffre. Le pirate est passé par l'API du musée. Voici le journal du serveur : une adresse a demandé les billets un par un, en changeant seulement le numéro dans l'adresse. C'est ainsi qu'il a vidé les archives.",
+      "enonce": "Dernier coffre. Avec mes accès volés, le pirate est passé par l'API du musée. Voici le journal du serveur : une adresse a demandé les billets un par un, en changeant seulement le numéro dans l'adresse. C'est ainsi qu'il a vidé les archives.",
       "question": "Quelle adresse IP a énuméré les identifiants ?",
       "indices": [
         "C'est une faille IDOR : le serveur rend une ressource à quiconque change son identifiant, sans vérifier qu'elle lui appartient.",
-        "Regardez les requêtes vers /api/billets/ : chez le pirate, les numéros se suivent.",
+        "Filtrez le journal sur /api/billets/ : chez le pirate, les numéros se suivent. Attention aux robots, rapides mais honnêtes.",
         "Répondez avec l'adresse IP complète, par exemple 192.0.2.1."
       ],
-      "ressources": [{ "fichier": "/cyber/journal-acces.txt", "texte": "Ouvrir le journal d'accès (texte)" }]
+      "ressources": [{ "fichier": "/cyber/journal-acces.txt", "texte": "Ouvrir le journal d'accès brut (texte)" }],
+      "outil": "journal"
     }
   ]
 }

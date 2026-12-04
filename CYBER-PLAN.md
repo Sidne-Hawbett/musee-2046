@@ -4,14 +4,19 @@
 > comme description du travail ; la partie B peut reprendre ou améliorer l'interface.
 
 Défi AMAN Technologies : « Brèche dans l'archive ». Un pirate a scellé les archives du futur ;
-le Voyageur ne se souvient plus de 2027 à 2046. Le joueur ouvre 3 coffres, un par un :
-chaque bonne réponse ouvre un coffre, montre un souvenir et des œuvres, et donne accès au suivant.
+le Voyageur ne se souvient plus de 2027 à 2046. Le joueur ouvre 4 coffres, un par un :
+chaque bonne réponse ouvre un coffre, montre un souvenir, des œuvres et un « réflexe de défense »,
+et donne accès au suivant. À la fin : rapport de mission (essais, indices, durée, rang).
 
 | Coffre | Catégorie | Énigme | Débloque |
 |---|---|---|---|
 | 1 | Cryptographie | Message chiffré en Vigenère, clé dans la frise | Œuvres 2027-2036 + souvenir |
-| 2 | Forensique | Mot caché dans le commentaire JPEG d'une photo | Œuvres 2037-2046 + souvenir |
-| 3 | Réseau / Web | Journal d'accès : trouver l'IP qui énumère les identifiants (IDOR) | Hors du temps + message final |
+| 2 | Forensique | Mot caché dans le commentaire JPEG d'une photo | Œuvres 2037-2041 + souvenir |
+| 3 | Ingénierie sociale | Faux courriel : trouver le domaine sosie | Œuvres 2042-2046 + souvenir |
+| 4 | Réseau / Web | Journal d'accès : trouver l'IP qui énumère les identifiants (IDOR) | Hors du temps + message final |
+
+Ce tableau décrit la version actuelle ; la répartition ci-dessous date du premier plan
+(3 coffres). Le détail à jour est dans `INTEGRATION.md`.
 
 ## Qui fait quoi (aucun fichier en commun)
 

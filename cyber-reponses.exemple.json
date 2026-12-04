@@ -1,20 +1,24 @@
 {
-  "_lisezmoi": "Modèle. Copier en cyber-reponses.local.json (jamais versionné), remplir, puis lancer : node scripts/sceller-archives.js",
+  "_lisezmoi": "Modèle. Copier en cyber-reponses.local.json (jamais versionné), remplir, puis lancer : node scripts/sceller-archives.js. Un niveau par coffre, dans l'ordre de cyber-mission.json.",
   "niveaux": [
     {
       "reponse": "MOT-1",
       "vigenere": { "cle": "CLE", "message": "LE MOT DE PASSE EST MOT-1" },
-      "dossier": { "titre": "…", "souvenir": "…", "de": 2027, "a": 2036 }
+      "dossier": { "titre": "…", "souvenir": "…", "reflexe": { "titre": "…", "texte": "…" }, "de": 2027, "a": 2036 }
     },
     {
       "reponse": "MOT-2",
       "photo": { "source": "client/public/images/oeuvres/base-lunaire.jpg", "sortie": "client/public/cyber/base-lunaire-2040.jpg", "note": "texte en clair, encodé en Base64 dans le commentaire JPEG" },
-      "dossier": { "titre": "…", "souvenir": "…", "de": 2037, "a": 2046 }
+      "dossier": { "titre": "…", "souvenir": "…", "reflexe": { "titre": "…", "texte": "…" }, "de": 2037, "a": 2041 }
+    },
+    {
+      "reponse": "domaine-du-pirate.example",
+      "dossier": { "titre": "…", "souvenir": "…", "reflexe": { "titre": "…", "texte": "…" }, "de": 2042, "a": 2046 }
     },
     {
       "reponse": "192.0.2.1",
       "journal": { "sortie": "client/public/cyber/journal-acces.txt" },
-      "dossier": { "titre": "…", "souvenir": "…", "type": "jamais", "fin": "…" }
+      "dossier": { "titre": "…", "souvenir": "…", "reflexe": { "titre": "…", "texte": "…" }, "type": "jamais", "fin": "…" }
     }
   ]
 }

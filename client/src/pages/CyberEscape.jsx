@@ -2,13 +2,14 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTitre } from '../hooks/useTitre.js';
 import { coffreCourant, useCyber } from '../stores/cyber.js';
-import Coffre, { Cadenas } from '../components/cyber/Coffre.jsx';
+import { Cadenas } from '../components/cyber/Coffre.jsx';
 import Niveau from '../components/cyber/Niveau.jsx';
 import Dossier from '../components/cyber/Dossier.jsx';
+import Rapport from '../components/cyber/Rapport.jsx';
 import '../styles/cyber.css';
 
 // Défi AMAN Technologies : « Brèche dans l'archive ». Un pirate a scellé les souvenirs du
-// Voyageur (2027 → 2046) dans trois coffres ; chaque bonne réponse en rouvre un.
+// Voyageur (2027 → 2046) dans quatre coffres ; chaque bonne réponse en rouvre un.
 export default function CyberEscape() {
   useTitre('Cyber Escape Challenge');
   const [mission, setMission] = useState(null);
@@ -16,7 +17,7 @@ export default function CyberEscape() {
   const [affiche, setAffiche] = useState(null); // coffre montré ; null = le premier scellé
   const [alerte, setAlerte] = useState('');
   const deplacerFocus = useRef(false);
-  const { jetons, dossiers, reussir, recommencer } = useCyber();
+  const { jetons, dossiers, stats, reussir, recommencer } = useCyber();
 
   useEffect(() => {
     let actif = true;
@@ -58,7 +59,6 @@ export default function CyberEscape() {
   }
 
   const niveau = mission?.niveaux.find((v) => v.n === courant);
-  const fin = total > 0 && courant > total ? dossiers[total]?.fin : null;
 
   return (
     <div className="cyber">
@@ -117,23 +117,7 @@ export default function CyberEscape() {
         )}
 
         {mission && courant > total && (
-          <section className="cyber-niveau cyber-fin" aria-labelledby="cyber-fin">
-            <div className="cyber-niveau-visuel"><Coffre etat="ouvert" /></div>
-            <div className="cyber-niveau-texte">
-              <p className="surtitre">Mission accomplie</p>
-              <h2 id="cyber-fin" tabIndex={-1}>Mémoire restaurée</h2>
-              {fin && (
-                <blockquote className="cyber-souvenir cyber-souvenir-final">
-                  <p>{fin}</p>
-                  <footer>Le Voyageur, de retour de 2046</footer>
-                </blockquote>
-              )}
-              <div className="actions">
-                <Link to="/frise" className="bouton bouton-principal">Parcourir 2027 → 2046 dans la collection</Link>
-                <button type="button" className="bouton" onClick={reprendre}>Recommencer la mission</button>
-              </div>
-            </div>
-          </section>
+          <Rapport mission={mission} dossiers={dossiers} stats={stats} onRecommencer={reprendre} />
         )}
 
         {mission && (
@@ -152,9 +136,12 @@ export default function CyberEscape() {
           <ul>
             <li><strong>Aucune réponse dans le site.</strong> Ni le code de cette page ni le serveur ne contiennent les réponses, pas même sous forme de hash.</li>
             <li><strong>La réponse est la clé.</strong> Le serveur en dérive une clé (PBKDF2-SHA256, 600 000 itérations) et tente d'ouvrir le dossier chiffré en AES-256-GCM. Une mauvaise réponse donne une mauvaise clé : le déchiffrement échoue.</li>
-            <li><strong>Pas de raccourci.</strong> Chaque coffre ouvert donne un jeton signé (HMAC-SHA256) ; le coffre suivant l'exige. Impossible de sauter une étape.</li>
-            <li><strong>Pas d'acharnement.</strong> Dix essais par minute au plus. Votre réponse n'est ni stockée ni journalisée ; seule votre progression reste dans ce navigateur.</li>
-            <li><strong>Des failles simulées.</strong> La photo bavarde et le journal d'accès sont des fichiers de jeu : le musée lui-même n'a pas ces failles.</li>
+            <li><strong>Pas de raccourci.</strong> Chaque coffre ouvert donne un jeton signé (HMAC-SHA256, comparé à temps constant) ; le coffre suivant l'exige. Le jeton est lié à la version des archives et expire au bout d'une semaine.</li>
+            <li><strong>Pas d'acharnement.</strong> Dix essais par minute au plus, et quatre calculs de clé en même temps au maximum : le serveur ne peut pas être noyé sous les essais.</li>
+            <li><strong>Des entrées sous contrôle.</strong> Requête de 1 ko au plus, réponse de 100 caractères au plus, sans caractère de contrôle, et aucun champ inattendu.</li>
+            <li><strong>Rien de vous.</strong> Votre réponse n'est ni stockée ni journalisée. Seuls votre progression et vos statistiques restent dans ce navigateur. Les outils d'analyse tournent ici, sans rien envoyer.</li>
+            <li><strong>Une politique de sécurité stricte.</strong> Le site ne charge que ses propres scripts et images (CSP « self ») : un script injecté ne pourrait pas lire votre progression.</li>
+            <li><strong>Des failles simulées.</strong> La photo bavarde, le faux courriel et le journal d'accès sont des fichiers de jeu, avec des domaines et des adresses réservés à la documentation : le musée lui-même n'a pas ces failles.</li>
           </ul>
           {ouverts > 0 && courant <= total && (
             <button type="button" className="lien-bouton" onClick={reprendre}>Effacer ma progression et recommencer</button>

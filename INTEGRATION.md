@@ -25,17 +25,42 @@ Sur Render : Environment → ajouter `CYBER_SECRET` (valeur longue et aléatoire
 - `server/data/cyber-archives.json` : coffres chiffrés, produits par le script.
 - `scripts/sceller-archives.js` : lit `cyber-reponses.local.json` (non versionné), chiffre les
   coffres et fabrique `client/public/cyber/` (photo au commentaire JPEG, journal d'accès).
-- Tests : `node --test server/cyber/` (15 tests : crypto, jeton falsifié, niveau sauté, 400, 429).
+- Interface : `client/src/pages/CyberEscape.jsx`, `client/src/components/cyber/` (Coffre, Niveau,
+  Courriels, Outils, Dossier, Rapport), `client/src/stores/cyber.js`, `client/src/styles/cyber.css`.
+- Tests : `node --test server/cyber/` (19 tests : crypto, jeton falsifié, niveau sauté, jeton d'une
+  autre version, archives invalides, 400, 403, 429, 503).
+
+## Le jeu : 4 coffres, 4 domaines de la cybersécurité
+| Coffre | Domaine | Énigme | Outil intégré |
+|---|---|---|---|
+| 1 | Cryptographie | Message Vigenère, clé dans la frise du musée | Déchiffreur de Vigenère |
+| 2 | Forensique | Mot caché (Base64) dans le commentaire JPEG d'une photo d'œuvre | Inspecteur JPEG + décodeur Base64 |
+| 3 | Ingénierie sociale | Repérer le faux courriel et son domaine sosie (rn au lieu de m) | Vraie destination des liens |
+| 4 | Réseau et Web | Trouver l'IP qui énumère les billets (IDOR) dans un journal d'accès | Filtre et comptage du journal |
+
+Chaque coffre rouvert donne un souvenir du Voyageur, les œuvres de la période et une fiche
+« réflexe de défense ». À la fin : rapport de mission (essais, indices, durée, rang).
+
 
 ## Choix de sécurité (pour le jury)
 - **Aucune réponse dans le code ni dans le dépôt**, pas même un hash : la réponse normalisée est
   la clé (PBKDF2), et une mauvaise clé fait échouer l'authentification GCM.
 - **Pas de saut de niveau** : le niveau *n* exige un jeton signé par le serveur pour le niveau *n − 1*.
-- **Entrées strictes** : objet JSON avec `reponse` (1 à 100 caractères) et `jeton` seulement, ≤ 1 ko.
+- **Jetons liés à la version des archives** : un rescellement invalide tous les anciens jetons ;
+  expiration au bout de 7 jours.
+- **Entrées strictes** : objet JSON avec `reponse` (1 à 100 caractères, sans caractère de
+  contrôle) et `jeton` seulement, ≤ 1 ko ; tout champ inattendu est refusé.
+- **Anti-déni de service** : au plus 4 dérivations PBKDF2 simultanées (sinon 503 + Retry-After),
+  car chaque essai coûte du calcul au serveur.
+- **Démarrage sûr** : des archives incomplètes ou mal numérotées désactivent le jeu (503) au lieu
+  de servir un état incohérent.
+- **Outils côté client** : l'inspecteur de fichier et l'analyseur de journal tournent dans le
+  navigateur ; aucun fichier du joueur n'est envoyé. Les liens du faux courriel ne sont jamais
+  cliquables, et ses domaines sont réservés (`.example`, RFC 2606).
 - **10 essais/min/IP**, compteur en mémoire. La réponse n'est jamais stockée ni journalisée
   (y compris un JSON mal formé : géré par `erreursCyber` avant le gestionnaire général).
 - **Aucune vraie faille** : la « fuite » des métadonnées et le journal d'accès sont des fichiers
-  statiques simulés ; les IP viennent des plages de documentation (RFC 5737).
+  statiques simulés (photo, courriels, journal) ; les IP viennent des plages de documentation (RFC 5737).
 - **Limite assumée** : `cyber-archives.json` est public, donc une réponse peut être devinée hors
   ligne par force brute ; PBKDF2 la ralentit (600 000 itérations par essai) sans l'empêcher.
   Pour un jeu d'énigmes, c'est le compromis choisi : le serveur n'a aucun secret à protéger

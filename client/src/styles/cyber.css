@@ -153,6 +153,7 @@
   font: 500 var(--t-chapeau) / 1.2 var(--cyber-mono);
   letter-spacing: 0.06em;
 }
+.cyber-saisie input { min-width: 0; width: 100%; }
 .cyber-saisie input:hover { border-color: var(--texte); }
 .cyber-saisie input[aria-invalid='true'] { border-color: var(--erreur); box-shadow: inset 0 0 0 1px var(--erreur); }
 :root.contraste-eleve .cyber-saisie input { border: 2px solid var(--texte); }
@@ -229,3 +230,98 @@
   20%, 60% { transform: translateX(-6px); }
   40%, 80% { transform: translateX(6px); }
 }
+
+/* --- Voyant du coffre : rouge scellé, vert ouvert (l'état est aussi écrit à côté) ---- */
+.coffre-voyant { fill: var(--erreur); stroke: var(--texte); stroke-width: 1; }
+.coffre-ouvert .coffre-voyant { fill: var(--succes); }
+.coffre-anime.coffre-essai .coffre-voyant { animation: cyber-clignote 0.55s steps(2, jump-none) infinite; }
+@keyframes cyber-clignote { from { opacity: 1; } to { opacity: 0.25; } }
+
+.cyber-compteurs { margin: var(--e-1) 0 0; font-size: var(--t-petit); color: var(--texte-doux); font-variant-numeric: tabular-nums; }
+
+/* --- Pièces : titre commun ------------------------------------------------------ */
+.cyber-piece-titre { margin: 0 0 var(--e-3); font-size: var(--t-petit); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--texte-doux); }
+
+/* --- Courriels (ingénierie sociale) ---------------------------------------------- */
+.cyber-courriels { display: grid; gap: var(--e-3); margin: 0; padding: 0; list-style: none; }
+.cyber-courriel { padding: var(--e-4) var(--e-5); border: 1px solid var(--filet); border-left: 3px solid var(--bordure); background: var(--fond-2); }
+.cyber-courriel h4 { margin: var(--e-2) 0 var(--e-2); font-size: var(--t-corps); }
+.cyber-courriel p { margin-bottom: var(--e-2); }
+.cyber-courriel-entete { display: grid; grid-template-columns: auto 1fr; gap: 0 var(--e-3); margin: 0; font-size: var(--t-petit); color: var(--texte-doux); }
+.cyber-courriel-entete dt { font-weight: 600; }
+.cyber-courriel-entete dd { margin: 0; overflow-wrap: anywhere; }
+.cyber-courriel code,
+.cyber-destination code,
+.cyber-outil-sortie code,
+.cyber-table code { font-family: var(--cyber-mono); font-size: 0.95em; color: var(--texte); overflow-wrap: anywhere; }
+.cyber-faux-lien { color: var(--accent); text-decoration: underline; text-underline-offset: 0.2em; overflow-wrap: anywhere; }
+.cyber-courriel .lien-bouton { min-height: 44px; font-size: var(--t-petit); font-weight: 600; }
+.cyber-destination { padding: var(--e-2) var(--e-3); background: var(--fond-3); font-size: var(--t-petit); }
+:root.contraste-eleve .cyber-courriel { border-width: 2px; }
+
+/* --- Boîte à outils de l'analyste ------------------------------------------------ */
+.cyber-boite { margin: var(--e-5) 0; border: 1px solid var(--texte); }
+.cyber-boite-titre { margin: 0; font-size: var(--t-corps); }
+.cyber-boite-titre button {
+  display: flex; align-items: center; gap: var(--e-3); width: 100%; min-height: 48px;
+  padding: var(--e-2) var(--e-4); border: 0; background: var(--fond-3);
+  font: 600 var(--t-interface) / 1.3 var(--sans); text-align: left; cursor: pointer;
+}
+.cyber-boite-titre button:hover { background: var(--fond-4); }
+.cyber-boite-signe { display: inline-grid; place-items: center; width: 1.5rem; height: 1.5rem; border: 1px solid currentColor; font-family: var(--cyber-mono); }
+.cyber-boite > div { padding: var(--e-4); }
+.cyber-outil + .cyber-outil { margin-top: var(--e-5); padding-top: var(--e-5); border-top: 1px solid var(--filet); }
+.cyber-outil h4 { margin: var(--e-4) 0 var(--e-3); font-size: var(--t-corps); }
+.cyber-outil h4:first-child { margin-top: 0; }
+.cyber-outil-champs { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--e-3); }
+@media (max-width: 40rem) { .cyber-outil-champs { grid-template-columns: minmax(0, 1fr); } }
+.cyber-outil textarea,
+.cyber-outil input[type='text'] {
+  width: 100%; min-height: 44px; padding: var(--e-2) var(--e-3);
+  border: 1px solid var(--bordure); border-radius: var(--rayon);
+  background: var(--fond); color: var(--texte);
+  font: 500 var(--t-interface) / 1.5 var(--cyber-mono); resize: vertical;
+}
+.cyber-outil textarea:hover,
+.cyber-outil input[type='text']:hover { border-color: var(--texte); }
+.cyber-outil-sortie {
+  max-width: none; min-height: 3rem; margin: var(--e-3) 0 0; padding: var(--e-3) var(--e-4);
+  background: var(--fond-3); font: 500 var(--t-interface) / 1.6 var(--cyber-mono);
+  letter-spacing: 0.06em; overflow-wrap: anywhere;
+}
+.cyber-fichier { flex: 1 1 16rem; min-width: 0; }
+.cyber-fichier input { max-width: 100%; font-size: var(--t-petit); }
+.cyber-journal {
+  max-height: 18rem; margin: var(--e-2) 0 var(--e-3); padding: var(--e-3);
+  overflow: auto; background: var(--texte); color: var(--fond);
+  font: 400 var(--t-petit) / 1.55 var(--cyber-mono); white-space: pre;
+}
+.cyber-table { width: 100%; margin: var(--e-3) 0; border-collapse: collapse; font-size: var(--t-petit); font-variant-numeric: tabular-nums; }
+.cyber-table caption { margin-bottom: var(--e-2); text-align: left; font-weight: 600; }
+.cyber-table th,
+.cyber-table td { padding: var(--e-2) var(--e-3); border-bottom: 1px solid var(--filet); text-align: left; vertical-align: top; }
+.cyber-table thead th { border-bottom-color: var(--texte); color: var(--texte-doux); font-weight: 600; }
+.cyber-table tbody th { font-weight: 500; }
+
+/* --- Réflexe de défense (dans chaque dossier) ------------------------------------- */
+.cyber-reflexe { margin: 0 0 var(--e-5); padding: var(--e-4) var(--e-5); background: var(--fond-3); border-top: 3px solid var(--succes); max-width: 60rem; }
+.cyber-reflexe-surtitre { margin: 0; font-size: var(--t-petit); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--texte-doux); }
+.cyber-reflexe-titre { margin: var(--e-1) 0 var(--e-2); font-size: var(--t-moyen); font-weight: 600; line-height: 1.3; }
+:root.contraste-eleve .cyber-reflexe { border: 2px solid var(--texte); }
+
+/* --- Rapport de mission -------------------------------------------------------- */
+.cyber-rapport { margin: var(--e-6) 0; padding: var(--e-5); border: 1px solid var(--texte); }
+.cyber-rang { display: flex; flex-direction: column; gap: var(--e-1); max-width: none; margin-bottom: var(--e-5); }
+.cyber-rang-surtitre { font-size: var(--t-petit); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--texte-doux); }
+.cyber-rang strong { font-size: var(--t-titre); line-height: 1.05; letter-spacing: var(--serrage); color: var(--accent); }
+.cyber-chiffres { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); gap: var(--e-3); margin: 0 0 var(--e-5); }
+.cyber-chiffres div { padding: var(--e-3) var(--e-4); background: var(--fond-3); }
+.cyber-chiffres dt { font-size: var(--t-petit); color: var(--texte-doux); }
+.cyber-chiffres dd { margin: 0; font-size: var(--t-grand); font-weight: 600; font-variant-numeric: tabular-nums; }
+.cyber-chiffres dd .discret { display: block; font-weight: 400; }
+:root.contraste-eleve .cyber-rapport,
+:root.contraste-eleve .cyber-boite { border-width: 2px; }
+
+/* Tableau large sur petit écran : il défile seul, la page ne déborde pas. */
+.cyber-defile { max-width: 100%; overflow-x: auto; }
+@media (max-width: 30rem) { .cyber-rapport { padding: var(--e-4) var(--e-3); } }

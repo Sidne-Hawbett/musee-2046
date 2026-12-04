@@ -1,23 +1,30 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { contrasteEffectif, mouvementReduitEffectif, useReglages } from '../../stores/reglages.js';
+import { useCyber } from '../../stores/cyber.js';
 import Coffre from './Coffre.jsx';
+import Courriels from './Courriels.jsx';
+import BoiteAOutils from './Outils.jsx';
 import Icone from '../Icone.jsx';
 
 const pause = (ms) => new Promise((ok) => { setTimeout(ok, ms); });
 
-// Un coffre : l'énoncé, les pièces à examiner, les indices à la demande et la réponse.
+// Un coffre : l'énoncé, les pièces à examiner, les outils, les indices et la réponse.
 // La réponse part au serveur, qui seul peut ouvrir le coffre ; elle n'est gardée nulle part.
 export default function Niveau({ niveau, total, jetonPrecedent, onReussite, onBrecheFermee, onSuivant }) {
   const { n } = niveau;
   const anime = useReglages((s) => !mouvementReduitEffectif(s) && !contrasteEffectif(s));
+  const stat = useCyber((s) => s.stats[n]) || { essais: 0, indices: 0 };
+  const { commencer, compterEssai, demanderIndice } = useCyber.getState();
   const [reponse, setReponse] = useState('');
   const [etat, setEtat] = useState('scelle'); // scelle | essai | echec | ouvert
   const [retour, setRetour] = useState('');
-  const [indices, setIndices] = useState(0);
   const [copie, setCopie] = useState(false);
   const suivant = useRef(null);
   const dernier = n === total;
+  const indices = Math.min(stat.indices, niveau.indices?.length ?? 0);
+
+  useEffect(() => { commencer(n); }, [commencer, n]);
 
   // Le bouton pour continuer reçoit le focus dès que le coffre est ouvert.
   useEffect(() => {
@@ -48,6 +55,7 @@ export default function Niveau({ niveau, total, jetonPrecedent, onReussite, onBr
         setRetour(corps.erreur || 'Le coffre ne répond pas. Réessayez dans un instant.');
         return;
       }
+      compterEssai(n);
       if (!corps.reussi) {
         setEtat('echec');
         setRetour('✘ Le coffre résiste : ce n\'est pas la bonne combinaison. Relisez les pièces, ou demandez un indice.');
@@ -83,10 +91,13 @@ export default function Niveau({ niveau, total, jetonPrecedent, onReussite, onBr
           <span className={`cyber-pastille${ouvert ? ' cyber-pastille-ouverte' : ''}`}>{ouvert ? 'Ouvert' : 'Scellé'}</span>
           {niveau.categorie}
         </p>
+        <p className="cyber-compteurs">
+          {stat.essais} essai{stat.essais > 1 ? 's' : ''} · {indices} indice{indices > 1 ? 's' : ''}
+        </p>
       </div>
 
       <div className="cyber-niveau-texte">
-        <p className="surtitre">Coffre {n} sur {total}</p>
+        <p className="surtitre">Coffre {n} sur {total} · {niveau.categorie}</p>
         <h2 id={`titre-coffre-${n}`} tabIndex={-1}>{niveau.titre}</h2>
         <p className="cyber-enonce">{niveau.enonce}</p>
 
@@ -99,6 +110,8 @@ export default function Niveau({ niveau, total, jetonPrecedent, onReussite, onBr
             </button>
           </figure>
         )}
+
+        {niveau.courriels && <Courriels courriels={niveau.courriels} />}
 
         {niveau.ressources?.length > 0 && (
           <ul className="cyber-ressources">
@@ -126,6 +139,8 @@ export default function Niveau({ niveau, total, jetonPrecedent, onReussite, onBr
           </ul>
         )}
 
+        {!ouvert && <BoiteAOutils niveau={niveau} />}
+
         {niveau.indices?.length > 0 && !ouvert && (
           <div className="cyber-indices">
             <ol aria-live="polite">
@@ -134,8 +149,8 @@ export default function Niveau({ niveau, total, jetonPrecedent, onReussite, onBr
               ))}
             </ol>
             {indices < niveau.indices.length && (
-              <button type="button" className="lien-bouton" onClick={() => setIndices(indices + 1)}>
-                Demander un indice au Voyageur ({indices + 1} sur {niveau.indices.length})
+              <button type="button" className="lien-bouton" onClick={() => demanderIndice(n)}>
+                Demander un indice au Voyageur ({indices + 1} sur {niveau.indices.length}, compte dans le bilan)
               </button>
             )}
           </div>
@@ -152,7 +167,7 @@ export default function Niveau({ niveau, total, jetonPrecedent, onReussite, onBr
                 onChange={(e) => { setReponse(e.target.value); if (etat === 'echec') setEtat('scelle'); }}
                 maxLength={100}
                 autoComplete="off"
-                autoCapitalize="characters"
+                autoCapitalize="none"
                 spellCheck={false}
                 aria-invalid={etat === 'echec' || undefined}
                 aria-describedby={`retour-${n}`}
@@ -167,7 +182,7 @@ export default function Niveau({ niveau, total, jetonPrecedent, onReussite, onBr
           <div className="cyber-reussite">
             <p role="status" className="cyber-retour cyber-retour-reussite">{retour}</p>
             <button ref={suivant} type="button" className="bouton bouton-principal" onClick={onSuivant}>
-              {dernier ? 'Écouter le dernier message du Voyageur' : `Passer au coffre ${n + 1}`}
+              {dernier ? 'Lire le rapport de mission' : `Passer au coffre ${n + 1}`}
               <Icone nom="fleche" taille={18} />
             </button>
           </div>

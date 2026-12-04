@@ -40,6 +40,7 @@ export default function Coffre({ etat = 'scelle', numero }) {
             <line className="coffre-aiguille" x1="74" y1="74" x2="74" y2="50" />
           </g>
           <line className="coffre-poignee" x1="122" y1="58" x2="122" y2="90" />
+          <circle className="coffre-voyant" cx="122" cy="30" r="5" />
           {numero && <text className="coffre-numero" x="18" y="132">{String(numero).padStart(2, '0')}</text>}
         </svg>
       </div>

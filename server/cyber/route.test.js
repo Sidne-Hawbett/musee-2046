@@ -1,7 +1,7 @@
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import express from 'express';
-import { creerRouteurCyber, erreursCyber } from '../routes/cyber.js';
+import { creerRouteurCyber, erreursCyber, verifierArchives } from '../routes/cyber.js';
 import { creerJeton, sceller } from './coffre.js';
 
 const SECRET = 'secret-de-test';
@@ -70,6 +70,36 @@ test('requêtes invalides : 400', async () => {
   assert.equal((await envoyer(1, { reponse: 'un', role: 'admin' })).status, 400);
   assert.equal((await envoyer(1, ['un'])).status, 400);
   assert.equal((await envoyer(1, '{pas du json')).status, 400);
+});
+
+test('caractères de contrôle refusés : 400', async () => {
+  assert.equal((await envoyer(1, { reponse: 'un\u0000' })).status, 400);
+  assert.equal((await envoyer(1, { reponse: 'un\n' })).status, 400);
+});
+
+test('jeton d\'une autre version des archives : 403', async () => {
+  const r1 = await (await envoyer(1, { reponse: 'un' })).json();
+  const [, ...reste] = r1.jeton.split('-');
+  // Même signature, autre version : la signature ne correspond plus.
+  assert.equal((await envoyer(2, { reponse: 'deux', jeton: `000000000000-${reste.join('-')}` })).status, 403);
+});
+
+test('archives incomplètes : le routeur refuse de démarrer', () => {
+  assert.throws(() => creerRouteurCyber({ mission: { niveaux: [] }, archives: { niveaux: [{ n: 2, coffre: {} }] }, secret: SECRET }));
+  assert.equal(verifierArchives({ niveaux: [] }), false);
+});
+
+test('trop de calculs simultanés : 503', async () => {
+  const app = express();
+  app.use(express.json());
+  const archives = { niveaux: [{ n: 1, coffre: await sceller('un', {}, 300000) }] };
+  app.use('/c', creerRouteurCyber({ mission: { niveaux: [] }, archives, secret: SECRET, limite: 100, maxCalculs: 1 }));
+  const s = await new Promise((ok) => { const x = app.listen(0, () => ok(x)); });
+  const url = `http://127.0.0.1:${s.address().port}/c/niveaux/1`;
+  const essai = () => fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{"reponse":"x"}' });
+  const statuts = (await Promise.all([essai(), essai(), essai()])).map((r) => r.status).sort();
+  assert.deepEqual(statuts, [200, 503, 503]);
+  s.close();
 });
 
 test('limite d\'essais : 429', async () => {
